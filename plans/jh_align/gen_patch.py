@@ -23,40 +23,48 @@ WU = "Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, co
 APPROVAL = "Voluntary general conditioning · tentative: pending school approval and facility availability"
 
 # ---------------- Nov 30 – Dec 6: HS only ----------------
-S("2026-12-01", ["No junior high conditioning this week: HS only. Nothing is assigned and nothing gets reported. Play, move and enjoy other sports if you want. JH conditioning is tentatively set to start Tue Jan 5."],
+S("2026-12-01", ["No junior high conditioning this week: HS only. Nothing is assigned and nothing gets reported. Play, move and enjoy other sports if you want. 7th and 8th graders start Tue Dec 8. 6th graders start Tue Jan 5, after winter break."],
   focus="No JH session (HS only)", sess={"kind":"off","title":"No JH session (HS only)","wk":"JH not started","obj":"High school conditioning only this week"})
 for ds in ["2026-12-02","2026-12-03","2026-12-04","2026-12-05","2026-12-06"]: S(ds, [], sess=None)
 
-# ---------------- Dec 7 – Dec 18: conditional early access (7th–8th, coach approval, Tue/Thu only) ----------------
-EA_WHO = "Early access only: 7th and 8th graders with coach approval, if space, staffing and supervision allow (decided by safe capacity, not speed). Voluntary. No 6th graders this window. If there isn't room, today is HS-only."
-EA_NOT = "This isn't the full HS workout and it isn't the start of JH conditioning. Nothing to do at home, nothing to report, and no approval carries over to the next session automatically."
-EA_SESS = lambda title, wk: {"kind":"early","title":title,"wk":wk,"obj":"Conditional early access: shared warm-up, movement stations, basic strength",
-   "cls":"Voluntary general conditioning (confirm JH rules with the AD)",
-   "flag":"Early access: confirm capacity (space, staff, supervision, HS numbers) before inviting JH athletes. No event-specific instruction unless JH/IHSAA rules allow it.",
+# ---------------- Dec 7 – Dec 18: 7th–8th graders start (Tue/Thu). 6th graders start Jan 5 ----------------
+# Distance and mid-distance are split from day one: distance kids run while the sprinters do drills.
+WHO78 = "7th and 8th graders start today (Tue/Thu with the HS group). 6th graders start Tue Jan 5, after winter break."
+WHO78b = "7th and 8th graders only. 6th graders start Tue Jan 5."
+JH78_SESS = lambda title: {"kind":"early","title":title,"wk":"7th–8th start (Dec 7–18)","obj":"7th–8th graders: shared warm-up, distance kids run, everyone lifts",
+   "cls":"Voluntary winter conditioning (confirm JH rules with the AD)",
    "equip":"Mats, mini-bands, light dumbbells, cones"}
+DR = lambda d: f"Drills (5 min): {d}"
+RUN = lambda a, b, c: [f"[A] Easy run: {a} min, conversational", f"[B] Easy run: {b} min, conversational", f"[C] Easy run: {c} min, or run/walk",
+                      "New to running? Take the C run. Runners who trained this fall can take the A run."]
+MRUN = lambda a, b: [f"Easy run: {a} min, conversational ({b} min if you're new to running)"]
 EA = {
- "2026-12-08": ("Early access · movement + strength", [EA_WHO, WU,
-    "Movement stations: A-march 2 × 15m, skips 2 × 15m, wall drives 2 × 4/leg, single-leg balance 2 × 15 sec/leg (8–10 min)",
-    "Optional easy run: 10–20 min, conversational. No pace targets; runners with a training background can take the long end.",
-    "Basic strength (shared weight-room station, JH reps): JH General Strength A1 · Movement Circuit (15 min)", EA_NOT, COOL]),
- "2026-12-10": ("Early access · landing + coordination", [EA_WHO, WU,
-    "Landing basics: snap-downs 2 × 4, squat jump and stick 2 × 3, single-leg balance 2 × 15 sec/leg (about 14 low contacts)",
-    "Coordination games: reaction starts to a clap, partner mirror, line hops (5–8 min). Short and fun, never conditioning.",
-    "Optional easy run: 10–20 min, conversational.",
-    "Basic strength (shared station, JH reps): JH General Strength A2 · Movement Circuit (15 min)", EA_NOT, COOL]),
- "2026-12-15": ("Early access · movement + strength", [EA_WHO, WU,
-    "Movement stations: A-march 2 × 15m, ankling 2 × 15m, wall drives 2 × 4/leg, single-leg balance reach 2 × 4/leg (8–10 min)",
-    "Optional easy run: 10–20 min, conversational.",
-    "Basic strength (shared station, JH reps): JH General Strength A1 · Movement Circuit (15 min)", EA_NOT, COOL]),
- "2026-12-17": ("Early access · landing + coordination", [EA_WHO, WU,
-    "Landing basics: snap-downs 2 × 4, low forward hop and stick 2 × 4, single-leg balance 2 × 15 sec/leg (about 16 low contacts)",
-    "Coordination games: reaction starts, partner mirror, small-box tag (5–8 min).",
-    "Optional easy run: 10–20 min, conversational.",
-    "Basic strength (shared station, JH reps): JH General Strength A2 · Movement Circuit (15 min)", EA_NOT, COOL]),
+ "2026-12-08": ("7th–8th start · easy run + strength",
+    [WHO78, WU, DR("A-march 2 × 15m, skips 2 × 15m"), *RUN("20–25","15–20","10–15"),
+     "Weight room (shared station with HS, JH reps): JH General Strength A1 · Movement Circuit (15 min)", COOL],
+    [WHO78, WU, "Movement stations: A-march 2 × 15m, skips 2 × 15m, wall drives 2 × 4/leg, single-leg balance 2 × 15 sec/leg (8–10 min)", *MRUN("12–15","10"),
+     "Weight room (shared station with HS, JH reps): JH General Strength A1 · Movement Circuit (15 min)", COOL]),
+ "2026-12-10": ("7th–8th · easy run + landing + strength",
+    [WHO78b, WU, "Landing basics (short): snap-downs 2 × 4, squat jump and stick 2 × 3 (about 14 low contacts)", *RUN("20–25","15–20","10–15"),
+     "Weight room (shared station, JH reps): JH General Strength A2 · Movement Circuit (15 min)", COOL],
+    [WHO78b, WU, "Landing basics: snap-downs 2 × 4, squat jump and stick 2 × 3, single-leg balance 2 × 15 sec/leg (about 14 low contacts)",
+     "Coordination games: reaction starts to a clap, partner mirror, line hops (5 min)", *MRUN("10–15","10"),
+     "Weight room (shared station, JH reps): JH General Strength A2 · Movement Circuit (15 min)", COOL]),
+ "2026-12-15": ("7th–8th · easy run + strength",
+    [WHO78b, WU, DR("A-march 2 × 15m, ankling 2 × 15m"), *RUN("20–30","15–20","10–15"),
+     "Weight room (shared station, JH reps): JH General Strength A1 · Movement Circuit (15 min)", COOL],
+    [WHO78b, WU, "Movement stations: A-march 2 × 15m, ankling 2 × 15m, wall drives 2 × 4/leg, single-leg balance reach 2 × 4/leg (8–10 min)", *MRUN("12–15","10"),
+     "Weight room (shared station, JH reps): JH General Strength A1 · Movement Circuit (15 min)", COOL]),
+ "2026-12-17": ("7th–8th · easy run + landing + strength",
+    [WHO78b, WU, "Landing basics (short): snap-downs 2 × 4, low forward hop and stick 2 × 4 (about 16 low contacts)", *RUN("20–25","15–20","10–15"),
+     "Weight room (shared station, JH reps): JH General Strength A2 · Movement Circuit (15 min)", COOL],
+    [WHO78b, WU, "Landing basics: snap-downs 2 × 4, low forward hop and stick 2 × 4, single-leg balance 2 × 15 sec/leg (about 16 low contacts)",
+     "Coordination games: reaction starts, partner mirror, small-box tag (5 min)", *MRUN("10–15","10"),
+     "Weight room (shared station, JH reps): JH General Strength A2 · Movement Circuit (15 min)", COOL]),
 }
 for i in range(7, 21):
     ds = iso(dt.date(2026, 12, i))
-    if ds in EA: t, L = EA[ds]; S(ds, L, focus=t, sess=EA_SESS(t, "JH early access (Dec 7–18)"))
+    if ds in EA: t, L, M = EA[ds]; S(ds, L, M=M, focus=t, gfD="Easy run + strength", gfM="Movement + easy run + strength", sess=JH78_SESS(t))
     else: S(ds, [], sess=None)
 
 # ---------------- Dec 21 – Jan 3: winter break, optional activity menu only ----------------
@@ -103,13 +111,15 @@ def week(n):
             focus="Optional · easy run or rest", sess=sess(n, "indep", "Optional · easy run or rest"))
     # Tue
     if n == 1:
-        L = ["JH Development Week 1, day 1. Everyone starts here, including athletes who came to December early access (they may get slightly harder variations).",
-             "General warm-up + movement games: 8–10 min", "Dynamic mobility + coordination: 5 min", "A-march, ankling and posture drills: 5–8 min",
-             "Introductory acceleration (if permitted and space allows): 3–4 × 10m relaxed and controlled, walk back",
-             "Distance runners with an established running background: swap part of the acceleration/movement block for a 10–15 min easy run",
-             "Foundational strength circuit: JH Strength A · Foundation (15 min)", "Event exploration or team-building: 5–10 min",
-             "No maximal sprinting, time trials, advanced plyometrics or testing today.", COOL]
-        S(ds(1), L, focus="Dev Week 1 · onboarding + movement foundations", sess=sess(1, "tent", "Onboarding + movement foundations", tent=True))
+        W1 = "JH Development Week 1, day 1. 6th graders start today (welcome!). 7th and 8th graders who started in December keep going and take the longer end."
+        L = [W1, WU, "Drills (5 min): A-march 2 × 15m, ankling 2 × 15m",
+             "[A] Easy run: 20–25 min, conversational (7th–8th who trained in December)", "[B] Easy run: 15–20 min, conversational",
+             "[C] Easy run: 10–15 min, or run/walk (all 6th graders start here)",
+             "Weight room (shared station with HS, JH reps): JH Strength A · Foundation (15 min)", COOL]
+        M = [W1, "General warm-up + movement games: 8–10 min", "Dynamic mobility + coordination: 5 min", "A-march, ankling and posture drills: 5–8 min",
+             "Introductory acceleration: 3–4 × 10m relaxed and controlled, walk back", "Easy run: 10–15 min, conversational (10 min or run/walk for 6th graders)",
+             "Foundational strength circuit: JH Strength A · Foundation (15 min)", "No maximal sprinting, time trials, advanced plyometrics or testing today.", COOL]
+        S(ds(1), L, M=M, focus="Dev Week 1 · 6th graders start", gfD="Easy run + strength", gfM="Movement + easy run + strength", sess=sess(1, "tent", "6th graders start · easy run + strength", tent=True))
     else:
         L = [WU, f"[A] Aerobic run: {a} min Easy (conversational)", f"[B] Aerobic run: {b} min Easy (conversational)", f"[C] Aerobic run: {c}"]
         if n == 6: L += ["Ready runners (coach call) can turn the middle of the run into controlled aerobic intervals, 90 sec easy jog between: [C] 2 × 3 min Steady · [B] 3 × 3 min · [A] 3–4 × 3 min. Not a race; finish able to do one more."]
@@ -119,11 +129,15 @@ def week(n):
     S(ds(2), [f"[A] Optional: {a} min Easy", f"[B] Optional: {b} min Easy, or rest", f"[C] Optional: {c}, or rest"], focus="Optional · easy run", sess=sess(n, "indep", "Optional · easy run"))
     # Thu
     if n == 1:
-        L = ["JH Development Week 1, day 2.", "Shared dynamic warm-up: 8–10 min", "Basic skipping + coordination: 5 min",
+        L = ["JH Development Week 1, day 2.", WU,
+             "Landing mechanics (Phase 1, short): snap-downs 2 × 4, squat jump and stick 2 × 3, low pogos 1 × 8 (about 22 contacts)",
+             "[A] Easy run: 20–25 min, conversational", "[B] Easy run: 15–20 min, conversational", "[C] Easy run: 10–15 min, or run/walk (6th graders)",
+             "Weight room (shared station with HS, JH reps): JH Strength A · Foundation (15 min)", COOL]
+        M = ["JH Development Week 1, day 2.", "Shared dynamic warm-up: 8–10 min", "Basic skipping + coordination: 5 min",
              "Landing mechanics + low-level ankle stiffness (Phase 1): snap-downs 2 × 4, squat jump and stick 2 × 3, low pogos 1 × 8, single-leg balance 2 × 15 sec/leg (about 22 contacts)",
-             "Short accelerations if appropriate: 2–3 × 10m relaxed, walk back", "Foundational strength stations: JH Strength A · Foundation (15 min)",
-             "Event exploration where permitted (hurdle walkovers, standing long jump onto a mat, high jump curve runs), or a 10–15 min easy run for distance runners", COOL]
-        S(ds(3), L, focus="Dev Week 1 · landing + movement competency", sess=sess(1, "tent", "Landing + movement competency", tent=True))
+             "Short accelerations: 2–3 × 10m relaxed, walk back", "Easy run: 10–15 min, conversational",
+             "Foundational strength stations: JH Strength A · Foundation (15 min)", COOL]
+        S(ds(3), L, M=M, focus="Dev Week 1 · easy run + landing", gfD="Easy run + landing + strength", gfM="Landing + easy run + strength", sess=sess(1, "tent", "Easy run + landing + strength", tent=True))
     else:
         ta, tb, tc = THU_RUN[n]
         L = [WU, f"Drills (if approved; otherwise general mobility): {DRILL[n]}", f"Strides (if approved; otherwise skip): {STRIDE[n]}",

@@ -12,7 +12,7 @@ const JH = window.JH_CFG = {
   official:null,          // JH official practice start: NOT confirmed. The plan currently mirrors the HS date (Feb 15); set this once the AD confirms.
   hsOfficial:"2027-02-15"
 };
-const ST = [["none","Not yet started"],["ea","Conditional early access"],["tent","Tentative conditioning"],["vol","Active voluntary conditioning"],["off","Official practice"],["comp","Competition"],["done","Season complete"]];
+const ST = [["none","Not yet started"],["ea","7th–8th winter start (Dec 8)"],["tent","Tentative conditioning"],["vol","Active voluntary conditioning"],["off","Official practice"],["comp","Competition"],["done","Season complete"]];
 const LV3 = [["1","Level 1 · Foundation"],["2","Level 2 · Development"],["3","Level 3 · Advanced"]];
 const DIST = [["C","Developing"],["B","Intermediate"],["A","Advanced"]];
 const DESIG = {hs:"HS only", jh:"JH only", warm:"Shared warm-up", tech:"Shared technical station", str:"Shared strength station", ev:"Shared event development", mentor:"Mentorship opportunity", cond:"Conditional crossover"};
@@ -35,7 +35,7 @@ const md = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y,m-
 function phaseOf(ds){
   if (ds < JH.hsOnly[0]) return ["pre","Before winter conditioning"];
   if (ds <= JH.hsOnly[1]) return ["none","No JH sessions (HS only)"];
-  if (ds <= JH.ea[1]) return ["ea","Conditional early access (7th–8th, coach approval, Tue/Thu)"];
+  if (ds <= JH.ea[1]) return ["ea","7th–8th graders started (Tue/Thu). 6th graders start Jan 5"];
   if (ds < JH.brk[0]) return ["none","No JH sessions"];
   if (ds <= JH.brk[1]) return ["brk","Winter break (optional activity menu only)"];
   if (ds <= JH.winterEnd) { const n = Math.min(6, Math.floor((new Date(ds) - new Date("2027-01-04")) / 6048e5) + 1); return ["dev", `JH Development Week ${n}`]; }
@@ -52,9 +52,9 @@ function overview(){
       <p class="sp-banner" style="margin:8px 0 0"><b>Today:</b> ${esc(ph[1])}</p>`)
    + P("2026–27 junior high calendar", tbl(["Dates","What happens","Expectations"], [
       ["Nov 30 – Dec 6","High school conditioning only","No JH sessions, nothing assigned. Play and stay active if you want."],
-      ["Dec 8 – Dec 17","<b>Conditional early access</b> (Tue/Thu only)","7th and 8th graders with coach approval, if space, staffing and supervision allow. Voluntary. Not the start of JH conditioning. No 6th graders. No home workouts or reporting."],
+      ["Tue Dec 8 – Dec 17","<b>7th and 8th graders start</b> (Tue/Thu with the HS group)","Distance kids run easy while sprinters do movement and drills; everyone lifts together. 6th graders start after winter break."],
       ["Dec 21 – Jan 3","Winter break","No workouts, no reporting. Optional activity menu (tab above)."],
-      ["Tue Jan 5 → Feb 11","<b>JH Development Weeks 1–6</b> (Tue/Thu, 45–65 min)","Tentative: pending school approval and facility availability. Voluntary. Everyone starts at Week 1, including early-access athletes."],
+      ["Tue Jan 5 → Feb 11","<b>JH Development Weeks 1–6</b> (Tue/Thu, 45–65 min)","<b>6th graders start Tue Jan 5.</b> 7th–8th graders keep going and take the longer end. Distance and sprint groups stay split. Tentative: pending school approval and facility availability."],
       ["Feb 15 (HS date)","Official practice","The JH official start date is being confirmed separately from the HS date."],
       ["Mid-April → May 22","Competition + championships","Meets are the hard days. Athletes not continuing to championships get a positive season wrap-up."]]))
    + P("Seasons, not peaks", tbl(["Phase","When","Focus"], [["Foundation","Jan – Feb","Movement competency, aerobic development, acceleration, strength, event exploration"],["Development","Feb – Mar","Progressive speed, controlled aerobic quality, technique, event discovery"],
@@ -63,7 +63,7 @@ function overview(){
    + `<div class="cols">${P("How we develop athletes", ul(["Physical literacy, coordination, balance","Landing and deceleration before big jumps","Multidirectional movement and fundamental strength","Elastic, reactive qualities in small doses","Try lots of events; specialize later","Confidence, enjoyment, and wanting to run in high school"]))}
       ${P("What we borrow from HS (JH version)", tbl(["Idea","Junior high version"], [["Jack Daniels","Easy is truly easy. Learn why intensities differ. Effort and talk test instead of rigid VDOT paces."],["Tony Holler","Short, fast, fun sprints with full recovery. Timing only when ready. Stop when form drops. No conditioning finishers."],
         ["Charlie Francis (high/low)","Fast days and easy days stay separate; meets count as fast days."],["Boo Schexnayder","Landing first, then elastic, then reactive. Count every jump."],["Ralph Mann / Ken Clark","Simple posture and arm cues, one at a time."],["JB Morin","Push the ground back. Resisted work only for coach-approved athletes."],["Lloyd & Oliver","Long-term development over short-term results."],["Clyde Hart","400/800 runners build speed reserve and rhythm, not lactate."]]))}</div>`
-   + P("Voluntary means voluntary", ul(["No required attendance and no penalties for missing","No required workout reporting","No selection advantage for attending, and no automatic advancement from attendance","Early-access spots are decided by safe space and supervision, never by who's fastest"]));
+   + P("Voluntary means voluntary", ul(["No required attendance and no penalties for missing","No required workout reporting","No selection advantage for attending, and no automatic advancement from attendance"]));
 }
 function weeks(){
   return P("JH Development Weeks", `<p style="margin:0 0 6px">Themes, not rigid requirements. Late joiners start at Week 1 work, not the current week's hardest exercise. Missed December training is never squeezed into January.</p>`
@@ -152,9 +152,9 @@ function statusView(){
   const A = ATHLETES.filter(a => a.level==="JH").sort((a,b) => (b.grade||0)-(a.grade||0) || a.name.localeCompare(b.name));
   const sel = (id, k, opts, blank) => `<select aria-label="${k}" onchange="JHP.set('${id}','${k}',this.value)">${blank?`<option value="">—</option>`:""}${opts.map(([v,l])=>`<option value="${v}" ${((D[id]||{})[k]||"")===v?"selected":""}>${esc(l)}</option>`).join("")}</select>`;
   const eaBox = (a, ds) => a.grade>=7 ? `<label class="tchip" style="cursor:pointer"><input type="checkbox" ${((D[a.id]||{}).ea||[]).includes(ds)?"checked":""} onchange="JHP.ea('${a.id}','${ds}',this.checked)"> ${ds.slice(5)}</label>` : "";
-  return P("JH participation status + readiness levels", `<p style="margin:0 0 6px">Levels are independent of grade and of each other: an athlete can be an Advanced runner and still need Level 1 strength or plyos. Early access is per session and only for 7th–8th graders, based on safe capacity and supervision.</p>
+  return P("JH participation status + readiness levels", `<p style="margin:0 0 6px">Levels are independent of grade and of each other: an athlete can be an Advanced runner and still need Level 1 strength or plyos. 7th–8th graders start Dec 8; 6th graders start Jan 5.</p>
       <div class="ed-row" style="gap:8px"><button type="button" class="btn sm primary" onclick="JHP.save()" ${canPost?"":"disabled"}>Save</button><span class="ed-msg" role="status">${esc(cx.msg)}</span></div>`)
-   + `<div class="tbl"><table><thead><tr><th>Athlete</th><th>Gr</th><th>Status</th><th>Sprint/hurdle/jump</th><th>Strength</th><th>Plyos</th><th>Distance group</th><th>Early access (approved)</th></tr></thead><tbody>${A.map(a=>`<tr><td><b>${esc(a.name)}</b></td><td>${a.grade||""}</td>
+   + `<div class="tbl"><table><thead><tr><th>Athlete</th><th>Gr</th><th>Status</th><th>Sprint/hurdle/jump</th><th>Strength</th><th>Plyos</th><th>Distance group</th><th>December sessions</th></tr></thead><tbody>${A.map(a=>`<tr><td><b>${esc(a.name)}</b></td><td>${a.grade||""}</td>
       <td>${sel(a.id,"st",ST,false)}</td><td>${sel(a.id,"spr",LV3,true)}</td><td>${sel(a.id,"str",LV3,true)}</td><td>${sel(a.id,"plyo",LV3,true)}</td><td>${sel(a.id,"dist",DIST,true)}</td><td>${JH.eaDays.map(ds=>eaBox(a,ds)).join(" ")||'<span class="muted">6th grade: not this window</span>'}</td></tr>`).join("")}</tbody></table></div>`;
 }
 views.jhcross = function(){

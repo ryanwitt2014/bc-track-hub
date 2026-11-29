@@ -944,7 +944,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "11-29h";
+const HUB_VERSION = "11-29i";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -2147,9 +2147,9 @@ const LIFTS = {
   JB:{name:"JH Strength B · Progression", when:"JH Dev weeks 4–6, once Strength A looks solid", jh:1, rest:"45–60 sec", note:"Add load only after the movement is consistent. Strength A is always fine if you're still learning the lifts.", ex:[["Goblet squat","2 × 8",1],["Dumbbell RDL","2 × 8",1],["Low step-up","2 × 6/leg"],["Band or dumbbell row","2 × 8"],["Bent-knee calf raise","2 × 10"],["Side plank","2 × 15–20 sec/side"]]},
   JL:{name:"JH Strength Light · Maintenance", when:"Light weeks and busy meet weeks", jh:1, rest:"30–45 sec", note:"Short and easy. Cut it entirely in a two-meet week if legs are tired.", ex:[["Bodyweight squat","1–2 × 6",1],["Hip bridge","1–2 × 8"],["Calf raise","1–2 × 10"],["Wall-supported tibialis raise","1–2 × 12"],["Dead bug","1–2 × 5/side"]]},
   JM:{name:"JH Strength Maintenance", when:"JH week 11 on", jh:1, ex:[["Goblet squat","2 × 6",1],["Dumbbell Romanian deadlift","2 × 6",1],["Step-up","2 × 5/leg"],["Calf raise","2 × 10"],["Side plank","2 × 15 sec/side"]]},
-  JGA1:{name:"JH General Strength A1 · Movement Circuit", when:"JH early access · Tue Dec 8 and Dec 15", jh:1, gen:1, rest:"30–60 sec, as needed", note:"Bodyweight. Technique and confidence, not resistance. Never to failure.",
+  JGA1:{name:"JH General Strength A1 · Movement Circuit", when:"JH 7th–8th · Tue Dec 8 and Dec 15", jh:1, gen:1, rest:"30–60 sec, as needed", note:"Bodyweight. Technique and confidence, not resistance. Never to failure.",
     ex:[["Bodyweight squat","2 × 8",1],["Hip hinge with dowel","2 × 8",1],["Reverse lunge","2 × 5 each leg"],["Incline push-up","2 × 8"],["Glute bridge","2 × 10"],["Dead bug","2 × 6 each side"],["Single-leg balance","2 × 20 sec each leg"]]},
-  JGA2:{name:"JH General Strength A2 · Movement Circuit", when:"JH early access · Thu Dec 10 and Dec 17", jh:1, gen:1, rest:"30–60 sec, as needed", note:"Bodyweight and a light band. No max lifting, never to failure.",
+  JGA2:{name:"JH General Strength A2 · Movement Circuit", when:"JH 7th–8th · Thu Dec 10 and Dec 17", jh:1, gen:1, rest:"30–60 sec, as needed", note:"Bodyweight and a light band. No max lifting, never to failure.",
     ex:[["Step-up","2 × 6 each leg",1],["Bodyweight squat","2 × 8",1],["Light resistance-band row","2 × 10"],["Glute bridge","2 × 10"],["Standing calf raise","2 × 10"],["Bird dog","2 × 6 each side"],["Front plank","2 × 15–20 sec"]]},
   GA1:{name:"General Strength A1 · Movement Foundation", when:"Sprints/hurdles/jumps · Tue Dec 1", gen:1, rest:"45–75 sec, as needed", note:"Light resistance. Technique first. Never to failure.",
     ex:[["Goblet squat","2 × 8",1],["Dumbbell Romanian deadlift","2 × 8",1],["Reverse lunge","2 × 6 each leg"],["Push-up or dumbbell bench press","2 × 8"],["Standing calf raise","2 × 12"],["Dead bug","2 × 8 each side"],["Front plank","2 × 20–30 sec"]]},
@@ -2255,7 +2255,7 @@ function drillHTML(text){
   return `<details class="lift"><summary>How to</summary><div class="lb">${list.map(n=>`<div style="margin:0 0 4px"><b>${esc(n)}</b>: <span class="sub">${esc(EX[n].cue)}</span></div>`).join("")}</div></details>`;
 }
 // Session info on a day (Dec–Feb winter plan): coach-led vs on your own, voluntary, session type
-const SESS_K = {coach:["Coach-led · voluntary","ss-coach"], coachq:["Coach-led if school is open","ss-coach"], tent:["Coach-led · voluntary · tentative","ss-coach"], early:["Early access · 7th–8th, coach approval","ss-coach"], off:["No JH session (HS only)","ss-rest"], indep:["On your own · voluntary","ss-indep"], break:["Winter break · optional","ss-break"], spring:["Spring break · on your own","ss-break"], official:["Official practice","ss-off"], meet:["Meet day","ss-meet"], rest:["Rest day","ss-rest"]};
+const SESS_K = {coach:["Coach-led · voluntary","ss-coach"], coachq:["Coach-led if school is open","ss-coach"], tent:["Coach-led · voluntary · tentative","ss-coach"], early:["Coach-led · 7th–8th graders","ss-coach"], off:["No JH session (HS only)","ss-rest"], indep:["On your own · voluntary","ss-indep"], break:["Winter break · optional","ss-break"], spring:["Spring break · on your own","ss-break"], official:["Official practice","ss-off"], meet:["Meet day","ss-meet"], rest:["Rest day","ss-rest"]};
 const sessOf = (d, lv) => (d && d.sess && d.sess[lv==="Both"?"HS":lv]) || null;
 const isCoachLed = (d, lv) => { const s = sessOf(d, lv); return !!s && (s.kind==="coach" || s.kind==="coachq" || s.kind==="official" || s.kind==="tent" || s.kind==="early"); };
 function sessBadge(d, lv){
@@ -4226,6 +4226,36 @@ function applyWinterDecisions(){
 }
 applyWinterDecisions();
 // Coach decisions are saved to the live roster automatically the first time a coach is signed in after they're added.
+// JH 6–12 alignment: the JH Distance/Mid plan (plans/jh_align/patch.json) goes live by itself the first time a coach is signed in.
+// JH lines only. If anything on the HS side would change, it stops and saves nothing. Runs once per version (hub_data "jh_align").
+const JH_ALIGN_V = "2026-11-29b"; let jhaBusy = false, jhaMsg = "";
+async function persistJhAlign(){
+  const bk = window.HUB_BYKEY;
+  if (jhaBusy || !canPost || !SB || !wLoaded || !bk || !Array.isArray(bk.workouts) || !bk.workouts.length) return;
+  if (bk.jh_align && bk.jh_align.v === JH_ALIGN_V) return;
+  jhaBusy = true;
+  try {
+    const nc = {cache:"no-store"};
+    const [P, src] = await Promise.all([fetch("plans/jh_align/patch.json", nc).then(r=>r.json()), fetch("plans/jh_align/apply.js", nc).then(r=>r.text())]);
+    const base = mergeWeeks(JSON.parse(JSON.stringify(bk.workouts)));
+    // Was the first version already applied? Then only the full-day replacements run again (the line edits and swaps aren't repeatable).
+    const DN = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], probe = P.set.find(x => x.date==="2027-01-12");
+    let done1 = false;
+    if (probe) base.forEach(w => (w.days||[]).forEach(d => { const t = parseD(w.start); t.setDate(t.getDate() + DN.indexOf(d.day)); const iso = isoD(t);
+      if (iso===probe.date) { const cur = ((d.groups||{})["Distance"]||[]).filter(i=>i.lv==="JH").map(i=>i.t); if (JSON.stringify(cur)===JSON.stringify(probe.D)) done1 = true; } }));
+    window._RAW = base; window._PATCH = done1 ? Object.assign({}, P, {ops:[], swap:[]}) : P;
+    const rep = JSON.parse((0, eval)(src));
+    if (!rep.hsSame || (!done1 && rep.opMiss.length)) { jhaMsg = "JH plan update stopped: it would have changed something outside JH. Nothing was saved."; console.warn("jh_align", rep); return; }
+    const err = await publishFiles({"workouts.json": JSON.stringify(window._NEW)});
+    if (err) { console.warn("jh_align", err); return; }
+    bk.workouts = window._NEW; RAW_STARTS = window._NEW.map(w=>w.start); WORKOUTS = mergeWeeks(window._NEW); applyApproved();
+    const mark = {v: JH_ALIGN_V, at: new Date().toISOString(), firstPass: !done1, set: rep.set, cleared: rep.cleared, ops: rep.ops, swaps: rep.swaps};
+    await saveKey("jh_align", mark); bk.jh_align = mark;
+    jhaMsg = "Junior high Distance/Mid plan updated (7th–8th start Dec 8, 6th graders Jan 5).";
+    render();
+  } catch(e) { console.warn("jh_align", e); }
+  finally { jhaBusy = false; delete window._RAW; delete window._PATCH; delete window._NEW; }
+}
 function persistWinterDecisions(){ if (canPost && wLoaded && wDirty && SB) { wDirty = false; saveWinter("Winter roster updated from the interest form."); } }
 function saveWinter(okText){ wMsg = {kind:"",text:"Saving…"}; render();
   wQueue = wQueue.then(async()=>{ try { await saveKey("winter", WINTER); wMsg = {kind:"ok", text: okText || `Saved · ${WINTER.ids.length} starred, ${Object.keys(WINTER.maybe).length} maybe`}; } catch(e){ wMsg = {kind:"err", text:saveErr(e)}; } render(); }); }
@@ -6053,7 +6083,7 @@ const views = {
           ${MD.phases.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table></div></div>
         <div class="panel"><h2>Junior high: same workout, different dosage, individualized pace</h2>
           <p style="margin:0 0 8px">JH runners train with the same drills, words, and lifts as the high school, at JH volume. An elite 7th or 8th grader keeps progressing, a new 6th grader isn't overwhelmed, and everyone shows up to freshman year already knowing the system.</p>
-          <p class="sp-banner" style="margin:0 0 8px"><b>2026–27 JH dates:</b> no JH sessions Nov 30 – Dec 6 · conditional early access Dec 8–17 (7th–8th, coach approval, Tue/Thu only) · winter break Dec 21 – Jan 3 (optional) · <b>JH Development Week 1 starts Tue Jan 5</b> (tentative). Full plan: <a href="#jhprogram">JH Program</a>.</p>
+          <p class="sp-banner" style="margin:0 0 8px"><b>2026–27 JH dates:</b> no JH sessions Nov 30 – Dec 6 · <b>7th–8th graders start Tue Dec 8</b> (Tue/Thu) · winter break Dec 21 – Jan 3 (optional) · <b>6th graders start Tue Jan 5</b> (Dev Week 1, tentative). Distance and sprint groups are split from day one. Full plan: <a href="#jhprogram">JH Program</a>.</p>
           <div class="tbl"><table><thead><tr><th>Level</th><th>Who</th><th>Easy run</th><th>Long run</th></tr></thead><tbody>
             <tr><td><b>Developing [C]</b></td><td>New runners, limited training history, other-sport athletes, run/walk welcome</td><td class="mono">10–15 min or run/walk</td><td class="mono">15–20 min</td></tr>
             <tr><td><b>Intermediate [B]</b></td><td>Basic running foundation; handles consistent easy running</td><td class="mono">15–25 min</td><td class="mono">20–30 min</td></tr>
@@ -6470,6 +6500,7 @@ async function loadAll(){
   if (byKey.drills && typeof byKey.drills === "object" && Array.isArray(byKey.drills.lib)) { DRILLS = Object.assign({lib:[], sets:[], assign:[]}, byKey.drills); drDraft = null; }
   if (byKey.sptests && typeof byKey.sptests === "object") { SPT = byKey.sptests; spt.draft = null; }
   window.HUB_BYKEY = byKey; if (window.SP && SP.onData) SP.onData(byKey);
+  persistJhAlign();
   render();
 }
 applySelfSignups(); render();
@@ -6484,7 +6515,7 @@ async function checkCoach(session){
   let data = null, error = null;
   try { ({data, error} = await withTimeout(SB.from("coaches").select("email").eq("email", coachEmail).maybeSingle(), 10000)); } catch(e) { error = e; }
   canPost = !!data && !error;
-  persistWinterDecisions();
+  persistWinterDecisions(); persistJhAlign();
   // Just came back from a sign-in link: go straight to the Coaches tab
   if (AUTH_RETURN && !checking) { checking = true; if (!/^#(coaches|post)$/.test(location.hash)) location.hash = "#coaches"; }
   render();

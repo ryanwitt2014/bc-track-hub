@@ -456,8 +456,8 @@ const ST_JH = {vol:["Coach-led Tue/Thu assume they're permitted under junior hig
   break:["Holiday: no required practices. Everything this week is optional; family and travel come first. Missed sessions are never made up.","sp-banner brk"],
   off:["Preseason (the junior high official practice start date isn't confirmed yet). Mon/Wed/Fri sessions only run once JH practice has officially started; until then it's Tue/Thu only.","sp-banner off"],
   none:["No junior high sessions this week (HS only). Nothing assigned.","sp-banner off"],
-  ea:["Conditional early access: 7th and 8th graders with coach approval only, if space, staffing and supervision allow. Tue/Thu only, voluntary, nothing at home, nothing to report.","sp-banner"],
-  tent:["JH Development Week 1 (tentative: pending school approval and facility availability). Voluntary. Everyone starts here.","sp-banner"]};
+  ea:["7th and 8th graders start Tue Dec 8 (Tue/Thu with the HS group). Distance kids run; sprint/jump kids do this session. 6th graders start Tue Jan 5.","sp-banner"],
+  tent:["JH Development Week 1: 6th graders start today. 7th–8th graders keep going with slightly harder variations. (Tentative: pending school approval and facility availability.)","sp-banner"]};
 const BLOCKS_JH = [
   {mo:"Stage 1 (Dev weeks 1–2)", t:"Posture + first steps", items:["Wall drives","Falling starts","Standing starts","Push the ground back, low first steps"]},
   {mo:"Stage 2 (Dev weeks 3–4)", t:"Starting positions", items:["Standing starts (everyone)","Three-point starts (Level 2+)","Block setup introduction (Level 3 only)"]},
@@ -523,19 +523,19 @@ const HJTJ = {tech:true, x:"Introductory hurdle / jump movement", p:"10–15 min
 const COOL = {x:"Cooldown","p":"3–5 min", i:"tech", n:"Easy walk, calf and hip-flexor stretch."};
 const JLIFT = (code, p) => ({lift:code, x:"Basic strength", p: p || "15–20 min"});
 const SP_WEEKS_JH = [
- /* JH 6–12 alignment (Nov 29, 2026): no JH sessions Nov 30 – Dec 6; Dec 8–17 = conditional early access (7th–8th, coach approval, Tue/Thu only,
+ /* JH 6–12 alignment (Nov 29, 2026): no JH sessions Nov 30 – Dec 6; Dec 8–17 = 7th–8th graders start (Tue/Thu; 6th graders start Jan 5),
     nothing at home); Dec 21 – Jan 3 = winter break (optional activity menu only); Jan 5 = JH Development Week 1 (tentative). Nothing assumes December. */
  {n:1, start:"2026-11-30", focus:"No JH sessions (HS only)", st:"none", mo:"dec", note:"Nov 30 – Dec 6: high school conditioning only. No junior high sessions, nothing assigned, nothing to report.",
   days:{Mon:{k:"none"},Tue:{k:"none"},Wed:{k:"none"},Thu:{k:"none"},Fri:{k:"none"},Sat:{k:"none"},Sun:{k:"none"}}},
- {n:2, start:"2026-12-07", focus:"Early access · movement + strength", st:"ea", mo:"dec", ea:true,
-  note:"Conditional early access from Tue Dec 8: 7th and 8th graders with coach approval only, if space, staffing and supervision allow. Tue/Thu only, voluntary, no home workouts or reporting. Not the start of JH conditioning.",
+ {n:2, start:"2026-12-07", focus:"7th–8th start · movement + strength", st:"ea", mo:"dec", ea:true,
+  note:"7th and 8th graders start Tue Dec 8 (Tue/Thu with the HS group). Sprint/jump kids do this session; distance kids follow the Distance plan (easy run + strength). 6th graders start Tue Jan 5.",
   days:{Mon:{k:"none"},Wed:{k:"none"},Fri:{k:"none"},Sat:{k:"none"},Sun:{k:"none"}},
   tue:{out:[WUJ,row("Movement stations: A-march, skips, wall drives, single-leg balance","8–10 min",{d:"amarch",i:"tech"}),row("Coordination games","5 min",{d:"coord",i:"tech"}),
        row("Introductory standing starts","3×10m",{d:"stand",r:RJ.acc,i:"near",n:"Only if JH sport-specific work is permitted. If not: more coordination games."}),JLIFT("JGA1","15 min"),COOL], in:null},
   thu:{out:[WUJ,row("Landing basics: snap-downs + squat jump and stick","2×4 / 2×3",{i:"tech",n:"Quiet landings, knees over toes. About 14 low contacts."}),row("Single-leg balance","2×15 s each leg",{i:"tech"}),
        row("Coordination games","5–8 min",{d:"coord",i:"tech"}),JLIFT("JGA2","15 min"),COOL], in:null}},
- {n:3, start:"2026-12-14", focus:"Early access · movement + landing", st:"ea", mo:"dec", ea:true,
-  note:"Conditional early access (Tue Dec 15, Thu Dec 17). Approval is per session; nobody is assumed in for both weeks.",
+ {n:3, start:"2026-12-14", focus:"7th–8th · movement + landing", st:"ea", mo:"dec", ea:true,
+  note:"7th–8th graders (Tue Dec 15, Thu Dec 17). Last sessions before winter break.",
   days:{Mon:{k:"none"},Wed:{k:"none"},Fri:{k:"none"},Sat:{k:"none"},Sun:{k:"none"}},
   tue:{out:[WUJ,row("Movement stations: A-march, ankling, wall drives, balance reach","8–10 min",{d:"amarch",i:"tech"}),row("Falling starts","3×10m",{d:"fall",r:RJ.fall,i:"near",n:"Only if JH sport-specific work is permitted. If not: coordination games."}),
        row("Coordination games","5 min",{d:"coord",i:"tech"}),JLIFT("JGA1","15 min"),COOL], in:null},
@@ -546,7 +546,7 @@ const SP_WEEKS_JH = [
  {n:5, start:"2026-12-28", focus:"Winter break", st:"break", mo:"dec",
   days:{Mon:{k:"opt", tpl:"JBRK", total:"Optional", obj:"Winter break. Nothing assigned, nothing to report."},Tue:{k:"none"},Wed:{k:"none"},Thu:{k:"none"},Fri:{k:"none"},Sat:{k:"none"},Sun:{k:"none"}}},
  {n:6, dev:1, start:"2027-01-04", focus:"Dev Week 1 · movement foundations + onboarding", st:"tent", mo:"dec",
-  note:"JH Development Week 1 (tentative: pending school approval and facility availability). Everyone starts here, including December early-access athletes.",
+  note:"JH Development Week 1 (tentative: pending school approval and facility availability). 6th graders start here; 7th–8th graders who started in December keep going with slightly harder variations.",
   days:{Mon:{k:"none"}},
   tue:{out:[row("General warm-up + movement games","8–10 min",{d:"coord",i:"tech"}),row("Dynamic mobility + coordination","5 min",{i:"tech"}),row("A-march, ankling + posture drills","5–8 min",{d:"amarch",i:"tech"}),
        row("Introductory acceleration","3–4 × 10m",{d:"stand",r:RJ.acc,i:"near",n:"Relaxed and controlled, if permitted and space allows. Not timed."}),JLIFT("JA","15 min"),
@@ -989,7 +989,7 @@ function calendarView(){
       ${SP.sel!==defaultSel() ? `<button type="button" class="btn sm" onclick="SP.sel=null;render()">Today</button>` : ""}</div>
     <div class="${ST[w.st][1]}"><b>${esc(w.focus)}.</b> ${esc(w.note || ST[w.st][0])}${w.test ? " <b>Testing week:</b> times are logged with method, surface and indoor/outdoor." : ""}</div>
     <div class="sp-strip">${strip}</div>
-    ${sel ? dayCard(sel) : `<div class="panel"><p style="margin:0">${CUR_LV==="JH" ? "No junior high session on this day. JH Development Week 1 starts Tue Jan 5 (tentative); early access Dec 8–17 is 7th–8th grade by coach approval only." : "The program starts Tuesday, Dec 1."}</p></div>`}
+    ${sel ? dayCard(sel) : `<div class="panel"><p style="margin:0">${CUR_LV==="JH" ? "No junior high session on this day. 7th–8th graders start Tue Dec 8; 6th graders start Tue Jan 5 (JH Development Week 1)." : "The program starts Tuesday, Dec 1."}</p></div>`}
     <details class="panel"><summary><b>All 13 weeks</b></summary><div class="sp-wkgrid" style="margin-top:8px">${SP_WEEKS.map((x,k)=>`<button type="button" class="sp-wk ${x.st==="break"?"brk":""}" aria-pressed="${k===wi}" onclick="SP.sel='${x.start < PROGRAM_START ? PROGRAM_START : iso(addDays(x.start,1))}';render()"><b>Wk ${x.n} · ${fmt(parseD(x.start < PROGRAM_START ? PROGRAM_START : x.start))}</b>${esc(x.focus)}</button>`).join("")}</div></details>`;
 }
 function drillCard(id){
@@ -1035,7 +1035,7 @@ function philViewJH(){
       <div class="cols">${[1,2,3].map(n=>`<div><h3 style="margin:0">${esc(LEVELS_JH[n].n)}</h3><div class="muted" style="font-size:13px">${esc(LEVELS_JH[n].typ)}</div><ul class="exp" style="margin:6px 0 0">${LEVELS_JH[n].focus.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`).join("")}</div></div>
     ${sprintWhyHTML(true)}
     <div class="cols"><div class="panel"><h2>The week</h2><div class="tbl"><table><tbody>${wk.map(([d,x,m])=>`<tr><td><b>${d}</b></td><td>${x}</td><td class="mono">${m}</td></tr>`).join("")}</tbody></table></div>
-        <p class="note" style="margin:8px 0 0">No JH sessions Nov 30 – Dec 6. Dec 8–17: conditional early access for 7th–8th graders with coach approval (Tue/Thu only, nothing at home). Dec 21 – Jan 3: winter break, optional activity menu only. <b>JH Development Week 1 starts Tue Jan 5</b> (tentative: pending school approval and facility availability), and everyone starts there. Coach-led sessions assume they're permitted under junior high rules and district policy (high school IHSAA rules aren't assumed; confirm with the AD). Voluntary days are optional, with no completion reporting and no selection advantage for attending.</p></div>
+        <p class="note" style="margin:8px 0 0">No JH sessions Nov 30 – Dec 6. <b>Dec 8–17: 7th and 8th graders start</b> (Tue/Thu; distance kids run, sprint/jump kids do movement + speed, everyone lifts). Dec 21 – Jan 3: winter break, optional activity menu only. <b>6th graders start Tue Jan 5</b> (JH Development Week 1, tentative: pending school approval and facility availability). Coach-led sessions assume they're permitted under junior high rules and district policy (high school IHSAA rules aren't assumed; confirm with the AD). Voluntary days are optional, with no completion reporting and no selection advantage for attending.</p></div>
       <div class="panel"><h2>Indoor rules</h2><ul class="exp"><li>Hallway/gym space is about 40–60m <b>including</b> slowing down</li><li>Junior high indoor accelerations start at 5–15m, only with traction, clear lanes and stopping room</li><li>Never force longer sprints indoors. No max sprinting in unsafe hallways</li><li>Every coach-led day has an outdoor and indoor version with the same goal</li></ul></div></div>`;
 }
 function philView(){
@@ -1092,7 +1092,7 @@ function jumpsView(){
 }
 function strengthView(){
   if (CUR_LV==="JH") return `<div class="panel"><h2>Junior high strength</h2><p style="margin:0">Supervised, bodyweight and light loads, technique and confidence first. Never to failure, no max lifting. These are the same JH lifts the junior high distance group uses, so it's one system.</p></div>
-    <div class="cols">${[["JGA1","Early access Tuesdays (Dec 8, 15)"],["JGA2","Early access Thursdays (Dec 10, 17)"],["JA","Dev weeks 1–3 (Jan 5 – Jan 21)"],["JB","Dev weeks 4–6 (Jan 26 – Feb 11)"],["JL","Light weeks + busy meet weeks"],["JM","Season (maintenance)"]].map(([c,w])=>`<div class="panel"><div class="mlabel" style="margin:0">${esc(w)}</div><h3 style="margin:2px 0 6px">${esc(LIFTS[c] ? LIFTS[c].name : c)}</h3>${typeof liftHTML==="function" ? liftHTML(c).replace('<details class="lift">','<details class="lift" open>') : ""}</div>`).join("")}</div>`;
+    <div class="cols">${[["JGA1","7th–8th Tuesdays (Dec 8, 15)"],["JGA2","7th–8th Thursdays (Dec 10, 17)"],["JA","Dev weeks 1–3 (Jan 5 – Jan 21)"],["JB","Dev weeks 4–6 (Jan 26 – Feb 11)"],["JL","Light weeks + busy meet weeks"],["JM","Season (maintenance)"]].map(([c,w])=>`<div class="panel"><div class="mlabel" style="margin:0">${esc(w)}</div><h3 style="margin:2px 0 6px">${esc(LIFTS[c] ? LIFTS[c].name : c)}</h3>${typeof liftHTML==="function" ? liftHTML(c).replace('<details class="lift">','<details class="lift" open>') : ""}</div>`).join("")}</div>`;
   return `<div class="panel"><h2>Thursday weight room · 30–35 min</h2><p style="margin:0">Supervised and individualized. Never to failure. Exercise menu: trap-bar deadlift or squat variation, dumbbell bench, Romanian deadlift, rows or pull-ups, split squats, core stabilization, med-ball power.</p></div>
     <div class="cols">${["dec","jan","feb","spring"].map(k=>{ const S = STR[k]; return `<div class="panel"><h2>${esc(S.n)}</h2><div class="tbl" style="border:0"><table><tbody>${S.ex.map(([n,p])=>`<tr><td>${esc(n)}</td><td class="mono">${esc(p)}</td></tr>`).join("")}</tbody></table></div><p class="note" style="margin:6px 0 0">${esc(S.note)}</p></div>`; }).join("")}</div>`;
 }
@@ -1107,7 +1107,7 @@ function groupsView(){
 const TABS = [["cal","Today & Week"],["phil","Philosophy"],["ex","Exercise Library"],["lib2","Speed & 400 Library"],["hr","Hurdle & Relay Paths"],["model","400 Race Model"],["test","Testing"],["warm","Warm-up"],["drills","Drill Library"],["blocks","Block Starts"],["hurdles","Hurdles"],["jumps","Jumps"],["strength","Strength"],["groups","Groups"]];
 views.sprints = function(){
   const body = SP.tab==="phil" ? philView() + (CUR_LV==="HS" && window.sp2PhilHTML ? sp2PhilHTML() : "") + (typeof spaHTML==="function" ? spaHTML() : "") : SP.tab==="ex" ? exLibHTML() : SP.tab==="lib2" ? sp2LibHTML() : SP.tab==="hr" ? sp2HurdleRelayHTML() : SP.tab==="model" ? sp2ModelHTML() : SP.tab==="test" ? sp2TestHTML() : SP.tab==="warm" ? warmView() : SP.tab==="drills" ? drillsView() : SP.tab==="blocks" ? blocksView() : SP.tab==="hurdles" ? hurdleView() : SP.tab==="jumps" ? jumpsView() : SP.tab==="strength" ? strengthView() : SP.tab==="groups" ? groupsView() : calendarView();
-  return `${back}<div class="stack"><div class="bar"><div><div class="eyebrow">${CUR_LV==="JH" ? "Jan 5 – Feb 28, 2027 (early access Dec 8–17) · Junior high (grades 6–8)" : "Dec 1, 2026 – Feb 28, 2027 · High school"} · every day of the week</div><h1>Sprints, Hurdles &amp; Jumps</h1>
+  return `${back}<div class="stack"><div class="bar"><div><div class="eyebrow">${CUR_LV==="JH" ? "Jan 5 – Feb 28, 2027 (7th–8th from Dec 8) · Junior high (grades 6–8)" : "Dec 1, 2026 – Feb 28, 2027 · High school"} · every day of the week</div><h1>Sprints, Hurdles &amp; Jumps</h1>
       <p class="lede" style="margin:6px 0 0">${CUR_LV==="JH" ? "Learn to run fast and have fun doing it. Same fundamentals as high school, sized for junior high." : "Open this any day and know exactly what to do. Fast and fresh, full recovery, and home days that leave you fresher."}</p></div>
       <div class="seg" role="group" aria-label="Level">${[["JH","Junior High"],["HS","High School"]].map(([k,l])=>`<button type="button" aria-pressed="${CUR_LV===k}" onclick="SP.setLv('${k}')">${l}</button>`).join("")}</div></div>
     <div class="seg mdtabs" role="group" aria-label="Section">${TABS.map(([k,l])=>`<button type="button" aria-pressed="${SP.tab===k}" onclick="SP.tab='${k}';render()">${l}</button>`).join("")}</div>
