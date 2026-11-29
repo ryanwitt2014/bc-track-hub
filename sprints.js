@@ -1268,8 +1268,9 @@ function simpleItems(i, LV, d){
     const env = i.forceIn ? "in" : SP.env, rows = env==="in" ? (i.sess.in||i.sess.out) : i.sess.out;
     if (i.forceIn) out.push(it("Indoors today (hallway/gym)"));
     rows.filter(r=>!r.tech).forEach(r => out.push(it(simpleRow(r))));
-    if (!rows.some(r=>r.wu)) out.unshift(it("Warm-up: sprint warm-up"));
-    out.push(it("Cool-down: easy walk + mobility"));
+    if (!rows.some(r=>r.wu || (JHL && /warm-up/i.test(r.x||"")))) out.unshift(it("Warm-up: sprint warm-up"));
+    if (!(JHL && rows.some(r=>/^cool-?down/i.test(r.x||"")))) out.push(it("Cool-down: easy walk + mobility"));   // JH rows already end with their cooldown
+    if (JHL && i.w && (i.w.ea || i.w.st==="tent")) out.unshift(it(ST[i.w.st][0]));
     s3();
     if (rows.some(r=>r.tech)) {
       const m = i.w.mo, add = (g, arr) => { d.groups[g] = (d.groups[g]||[]).concat(arr.slice(0,2).map(t=>({t, lv:LV}))); };
