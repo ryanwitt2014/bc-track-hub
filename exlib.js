@@ -98,6 +98,67 @@ const PENDING = ["https://www.instagram.com/share/BAXKWfSJcf","https://www.insta
 const EQUIP = [["Large resistance bands","Ordering"],["Mini resistance bands","Confirm"],["Secure horizontal band anchors","Confirm"],["Starting blocks","Have"],["PVC pipes","Confirm"],["Tennis balls","Confirm"],["Painter's tape","Confirm"],["Low collapsible wickets","Ordering"],["Low stable plyo boxes","Confirm"],["Dumbbells","Have"],["Barbells / plates","Have"],["Timing system","Ordering"],["Starting signal","Confirm"],["Pull-up bar","Confirm"],["Knee pads / mats","Confirm"],["Sleds","Ordering"],["Nordic station","Future"],["Tibialis bar","Future"]];
 const EQ_NEED = {"Large band":"Large resistance bands","band":"Mini resistance bands","anchor":"Secure horizontal band anchors","wicket":"Low collapsible wickets","sled":"Sleds","Tib bar":"Tibialis bar","box":"Low stable plyo boxes","PVC":"PVC pipes"};
 
+/* ---- Junior high layer (Nov 29, 2026 6–12 alignment). One shared record per exercise: these fields add the JH side.
+   [eligibility, JH foundational variation, JH progression, prerequisite competencies, JH dose]
+   f = foundational JH work · a = advanced, coach-approved JH athletes only · h = HS only by default (JH uses the variation). */
+const JHX = {
+ "glute-bridge-switches":["f","Glute bridge holds, then switches with no band","Light mini band","Holds a bridge 20 sec with level hips","1–2 × 6 switches/side"],
+ "prone-leg-lift":["f","Prone leg lift, no band","Light mini band","Lies flat without arching","1–2 × 8/leg"],
+ "banded-kickback":["f","Standing kickback, no band","Light mini band","Stands tall on one leg 15 sec","1–2 × 8/leg"],
+ "seated-leg-raise":["f","Seated leg raise, no band","Light mini band","Sits tall","1–2 × 6–8/leg"],
+ "down-dog-walks":["f","Same","Same","None","1 × 8"], "adductor-openers":["f","Same","Same","None","1 × 6"], "all-four-hip-openers":["f","Same","Same","Holds a flat back on hands and knees","1 × 6"],
+ "hip-flexor-raises":["f","Same","Same","None","1 × 8"], "ninety-feet-raises":["f","Same, small range","Same","Sits in 90/90","1 × 6"], "ninety-leg-raises":["f","Same, small range","Same","Sits in 90/90","1 × 6"],
+ "resisted-pogos":["a","Unresisted bilateral pogos","Lightly resisted pogos (coach-approved, secure anchors only)","Clean, quiet bilateral pogos","1–2 × 8 contacts"],
+ "bilateral-pogos":["f","Bilateral pogos","Forward and lateral line hops","Quiet two-foot landings (snap-downs, jump-and-stick)","2 × 8–10 contacts"],
+ "ankle-rebounds":["f","Basic ankle stiffness: rhythmic two-foot hops in place","Supported single-leg rebounds (hold a wall)","Clean bilateral pogos","2 × 8"],
+ "drop-jumps":["h","Snap-downs and controlled landing mechanics","Low box step-off and stick (no rebound) for prepared athletes","Sticks landings from a squat jump every time","2 × 4 snap-downs"],
+ "single-leg-wicket-hops":["a","Bilateral low-line hops, then supported single-leg hops","Low-volume single-leg hops over a line, 5m","Bilateral hops with quiet landings; balances 20 sec per leg","1 pass × 5m per leg"],
+ "tennis-ball-pogos":["a","Bilateral pogos","Low-volume single-leg pogos (2 × 5 per leg)","Clean bilateral pogos","2 × 5 per leg"],
+ "plantarflexion-pulses":["a","Calf raises, bodyweight","Light band, no anchor needed","Full calf raise with control","2 × 10"],
+ "banded-toe-hops":["a","Bilateral pogos","Light band only with a secure anchor","Clean bilateral pogos","2 × 8"],
+ "bridge-pogos":["f","Standard glute bridge + calf raise progression","Bridge pogos once the bridge is solid","Holds a bridge 20 sec","2 × 8 bridges + 2 × 10 calf raises"],
+ "sl-bridge-pogos":["a","Standard glute bridge + calf raise progression","Single-leg bridge holds","Single-leg bridge with level hips","2 × 5 sec/leg"],
+ "band-accel-march":["a","Unresisted A-march","Light resisted marching (coach holds the band)","Good A-march posture","2 × 15m"],
+ "broad-jumps-accel":["a","Standing broad jump and stick, then a separate 10m start","Two broad jumps into a 10m acceleration","Sticks broad jumps","2 × (2 jumps + 10m)"],
+ "wall-leg-switches":["f","Wall marches → wall drives","Wall switches (Level 2+)","Holds a straight line at the wall","2 × 4–5 each leg"],
+ "high-skips":["f","Regular skips for rhythm","Skips for height","Rhythmic skipping","2 × 15m"],
+ "block-drives":["h","Wall drives","Unresisted three-point starts","Solid wall drives and three-point starts","2 × 4 each leg"],
+ "back-forward-broad":["h","Standing broad jump and stick","Unresisted backward-to-forward broad jump (prepared athletes)","Sticks broad jumps","2 × 3"],
+ "drive-down":["h","A-march with a tall posture","Wall switches","Good A-march","2 × 15m"],
+ "reaction-knee-drive":["a","Fun reaction starts (clap or ball drop)","Unbanded reaction knee drives","Balances on one leg","2 × 4 each leg"],
+ "kneeling-jumps":["a","Squat jump and stick","Kneeling jumps on a padded surface (competent athletes)","Sticks squat jumps","2 × 3"],
+ "supine-ham-switches":["f","Unresisted hamstring activation: bridge walk-outs","Light band","Holds a bridge","2 × 6"],
+ "prone-flutter":["f","Unresisted controlled hip extension (prone leg lifts)","Forearm-plank flutter kicks, no band","Holds a forearm plank 20 sec","2 × 6 sec"],
+ "hanging-flutter":["h","Dead bug","Hanging knee raises (if grip allows)","Strong dead bug","2 × 5/side"],
+ "sl-rdl-knee-drive":["a","Dowel single-leg hinge (supported)","Bodyweight single-leg RDL to knee drive","Balanced single-leg hinge","2 × 5/leg"],
+ "resisted-knee-drive":["h","A-march","Wall drives","Good A-march","2 × 15m"],
+ "two-point-start":["f","Standing starts","Three-point starts","None","3 × 10–15m"], "falling-start":["f","Same","Standing starts","None","3 × 10m"],
+ "three-point-start":["f","Standing starts","Three-point starts (Level 2+)","Consistent standing starts","2–3 × 10–15m"],
+ "prone-start":["f","Fun reaction start (not timed)","Same","None","2 × 10m"], "push-up-start":["f","Fun reaction start (not timed)","Same","None","2 × 10m"], "half-kneel-start":["f","Same, on a padded surface","Same","None","2 × 10m"],
+ "seated-start":["f","Fun reaction start (not timed)","Same","None","2 × 10m"], "lateral-start":["f","Fun reaction start (not timed)","Same","None","2 × 10m"], "turn-and-go":["f","Fun reaction start (not timed)","Same","None","2 × 10m"],
+ "block-starts":["a","Three-point starts","Block setup and introductory block starts (Level 3)","Solid three-point starts","2–3 technical starts"],
+ "wicket-marches":["f","Wicket marches, low wickets","Wicket dribbles","Good A-march","2 × 10m"], "wicket-dribbles":["f","Low dribbles without wickets","Wicket dribbles","Wicket marches","2 × 10m"],
+ "accel-wickets":["a","Standing starts","Progressive-spacing wickets, short spacing (Level 2+)","Consistent accelerations","2 passes"],
+ "flying-wickets":["a","Low wicket runs with individual spacing (Level 2+)","More advanced wicket rhythm (Level 3)","Relaxed upright build-ups","2 passes"],
+ "wickets-free":["a","Low wicket runs","Wickets into a free sprint (Level 3)","Low wicket runs","1–2 passes"],
+ "wicket-pogos":["a","Bilateral line pogos","Low wicket pogos","Clean bilateral pogos","2 × 6"],
+ "reverse-lunge":["f","Bodyweight reverse lunges","Goblet reverse lunge, light","Balanced split stance","2 × 5/leg"],
+ "b-stance-rdl":["f","Dowel hip hinge or supported single-leg hinge","Light dumbbell B-stance RDL","Flat-back dowel hinge","2 × 6"],
+ "weighted-step-up":["f","Low-box bodyweight step-ups","Light dumbbell step-up","Controlled lunge","2 × 6/leg"],
+ "nordic":["a","Hamstring bridges and slow assisted lowering","Assisted Nordic curl variations (band or partner), low volume","Strong hamstring bridges; several weeks of strength work first","1–2 × 3 assisted"],
+ "sled-push":["a","Wall drives","Light sled marches or pushes, if available","Good acceleration posture","2–3 × 10m light"],
+ "dl-box-contrast":["h","Separate stations: hip hinge (dowel/light DB) and low jump-and-stick","Light hinge + low box jump on separate days","Flat-back hinge; sticks landings","2 × 6 hinge · 2 × 3 jumps"],
+ "tib-raise-plate":["f","Wall-supported bodyweight tibialis raises","Same, more reps","None","2 × 12–15"], "tib-raise-wall":["f","Same","Same","None","2 × 12–15"],
+ "soleus-raise":["f","Bent-knee calf raise, bodyweight","Hold a light dumbbell","Full calf raise","2 × 10"], "sl-calf-raise":["f","Two-leg calf raise","Single-leg calf raise, bodyweight","Full two-leg calf raise","2 × 10"],
+ "heel-walks":["f","Same","Same","None","2 × 10m"],
+ "toe-sit":["f","Same","Same","None","20 sec"], "ankle-sit":["f","Same","Same","None","20 sec"], "hip-flexor-stretch":["f","Same","Same","None","20–30 sec/side"], "worlds-greatest":["f","Same","Same","None","3/side"],
+ "hip-9090":["f","Same","Same","None","5/side"], "crab-extensions":["f","Same","Same","None","6–8"], "squat-ham-stretch":["f","Same","Same","None","6"], "cossack":["f","Same, small range","Same","None","5/side"], "pigeon":["f","Same","Same","None","20 sec/side"], "calf-stretch":["f","Same","Same","None","8/side"]
+};
+const JH_TIER = {f:"JH foundational", a:"JH advanced · coach-approved", h:"HS only by default"};
+const INDOOR = {act:"Yes", mob:"Yes", reac:"Yes, on a gym floor or mat (not concrete)", acc:"Yes: 5–15m only, with traction, a clear lane and stopping room", cyc:"Yes", start:"Yes: 5–15m only, with traction, a clear lane and stopping room", wick:"Marches and dribbles only, in a safe lane. No flying wickets indoors.", str:"Yes (weight room)", leg:"Yes", cool:"Yes"};
+window.JHX = JHX; window.JH_TIER = JH_TIER;
+const isJHViewer = () => { try { const h = localStorage.getItem("hub-me"); const a = h && typeof ATHLETES!=="undefined" && ATHLETES.find(x=>x.id===h); if (a) return a.level==="JH"; } catch(e){} return !!(window.SP && SP.lv==="JH" && /sprints/.test(location.hash)); };
+
 let EDITS = {}, edLoaded = false;
 const LIB = {}; const ALIAS = {};
 RAW.forEach(r => { const [slug,name,al,cat,tier,ben,how,cues,eq,dose,jh,safe,src,note] = r;
@@ -110,7 +171,12 @@ window.exKey = s => { const k = ALIAS[String(s).toLowerCase()]; return k ? "ex:"
 window.exTip = k => { const x = get(k.slice(3)); return x ? x.benefit : ""; };
 window.exBody = function(slug, line){
   const x = get(slug); if (!x) return null;
-  const c = CAT[x.cat], vid = x.video || "";
+  const c = CAT[x.cat], vid = x.video || "", J = JHX[slug], jhv = isJHViewer() && J;
+  if (jhv) return {eye: c[0] + " · junior high", title: x.name, html: `<p class="lede" style="margin:0 0 8px"><b>How does this help me?</b> ${esc(x.benefit)}</p>
+    <dl class="ab-dl">${J[0]!=="f" ? `<dt>Your version</dt><dd><b>${esc(J[1])}</b>${J[0]==="a" ? " (the full version is only for athletes your coach approves)" : ""}</dd>` : J[1]!=="Same" ? `<dt>Your version</dt><dd>${esc(J[1])}</dd>` : ""}
+    <dt>Cues</dt><dd>${x.cues.map(esc).join(" · ")}</dd><dt>Today's workout</dt><dd>${esc(line || J[4])}</dd>${J[3] && J[3]!=="None" ? `<dt>Ready when</dt><dd>${esc(J[3])}</dd>` : ""}${x.safety?`<dt>Safety</dt><dd>${esc(x.safety)}</dd>`:""}</dl>
+    ${vid ? `<p style="margin:8px 0 0"><a class="btn sm" href="${esc(vid)}" target="_blank" rel="noopener">Watch the video ↗</a></p>` : ""}
+    <p class="note" style="margin:8px 0 0">Anything hurts? Stop and tell a coach or the athletic trainer.</p>`};
   return {eye: c[0], title: x.name, html: `<p class="lede" style="margin:0 0 8px"><b>How does this help me?</b> ${esc(x.benefit)}</p>
     <dl class="ab-dl"><dt>How to do it</dt><dd>${esc(x.how)}</dd><dt>Cues</dt><dd>${x.cues.map(esc).join(" · ")}</dd><dt>Equipment</dt><dd>${esc(x.equip)}</dd>
     <dt>Today's workout</dt><dd>${esc(line || x.dose)}</dd>${x.safety?`<dt>Safety</dt><dd>${esc(x.safety)}</dd>`:""}${x.jh?`<dt>Junior high</dt><dd>${esc(x.jh)}</dd>`:""}</dl>
@@ -122,7 +188,7 @@ async function loadEdits(){ if (edLoaded || typeof SB==="undefined") return; edL
 setTimeout(loadEdits, 1500);
 
 /* ---- Coach library page ---- */
-let EXF = {q:"", cat:"", tier:"", open:"", wk:{n:8, sp:1.65, bu:20, ex:12}, msg:""};
+let EXF = {q:"", cat:"", tier:"", jh:"", open:"", wk:{n:8, sp:1.65, bu:20, ex:12}, msg:""};
 window.exSet = (k,v) => { EXF[k] = v; render(); };
 window.exSave = async function(slug){
   const g = id => (document.getElementById(id)||{}).value;
@@ -149,7 +215,7 @@ function wicketCalc(){
 }
 window.exLibHTML = function(){
   const all = Object.keys(LIB).map(get), q = EXF.q.toLowerCase();
-  const list = all.filter(x => (!EXF.cat || x.cat===EXF.cat) && (!EXF.tier || String(x.tier)===EXF.tier) && (!q || (x.name+" "+x.benefit).toLowerCase().includes(q)));
+  const list = all.filter(x => (!EXF.cat || x.cat===EXF.cat) && (!EXF.tier || String(x.tier)===EXF.tier) && (!EXF.jh || (JHX[x.slug]||[])[0]===EXF.jh) && (!q || (x.name+" "+x.benefit).toLowerCase().includes(q)));
   const eq = Object.assign(Object.fromEntries(EQUIP), EDITS._equip||{});
   const need = x => Object.entries(EQ_NEED).filter(([k]) => x.equip.includes(k)).map(([,v]) => v);
   const tierN = {1:"Tier 1 · staple", 2:"Tier 2 · rotating priority", 3:"Tier 3 · supplemental"};
@@ -160,11 +226,12 @@ window.exLibHTML = function(){
       <p class="note" style="margin:6px 0 0">Exercises that need missing equipment show their regression instead. Never use unsecured hurdles, loose weights or improvised anchors under band tension.</p></div>
     <div class="panel ed"><div class="ed-row" style="flex-wrap:wrap;gap:6px"><input type="search" placeholder="Search" value="${esc(EXF.q)}" oninput="EXF.q=this.value" onchange="render()">
       <select onchange="exSet('cat',this.value)"><option value="">All categories</option>${Object.entries(CAT).map(([k,c])=>`<option value="${k}" ${EXF.cat===k?"selected":""}>${c[0]}</option>`).join("")}</select>
+      <select onchange="exSet('jh',this.value)" aria-label="Junior high"><option value="">JH: all</option>${Object.entries(JH_TIER).map(([k,l])=>`<option value="${k}" ${EXF.jh===k?"selected":""}>${l}</option>`).join("")}</select>
       <select onchange="exSet('tier',this.value)"><option value="">All tiers</option>${[1,2,3].map(t=>`<option value="${t}" ${EXF.tier===String(t)?"selected":""}>${tierN[t]}</option>`).join("")}</select></div>
       <p class="ed-msg" role="status">${esc(EXF.msg)}</p></div>
     <div class="libgrid">${list.map(x => { const c = CAT[x.cat], miss = need(x).filter(n => !["Have"].includes(eq[n]));
       return `<div class="panel libcard"><h3 style="margin:0 0 2px">${esc(x.name)}</h3><p class="muted" style="margin:0 0 6px">${esc(c[0])} · ${tierN[x.tier]}${x.src?` · ${x.verified?"video verified":"<b>unverified</b>"}`:""}</p>
-        <p style="margin:0 0 6px"><b>How does this help me?</b> ${esc(x.benefit)}</p><dl><dt>How</dt><dd>${esc(x.how)}</dd><dt>Cues</dt><dd>${x.cues.map(esc).join(" · ")}</dd><dt>Dose</dt><dd>${esc(x.dose)}</dd><dt>JH</dt><dd>${esc(x.jh||"Same, lighter")}</dd><dt>Equipment</dt><dd>${esc(x.equip)}${miss.length?` <span class="tchip">${esc(miss.join(", "))}: ${esc(miss.map(n=>eq[n]).join("/"))}</span>`:""}</dd>${x.safety?`<dt>Safety</dt><dd>${esc(x.safety)}</dd>`:""}</dl>
+        <p style="margin:0 0 6px"><b>How does this help me?</b> ${esc(x.benefit)}</p><dl><dt>How</dt><dd>${esc(x.how)}</dd><dt>Cues</dt><dd>${x.cues.map(esc).join(" · ")}</dd><dt>Dose</dt><dd>${esc(x.dose)}</dd>${JHX[x.slug] ? `<dt>JH</dt><dd><span class="tchip">${esc(JH_TIER[JHX[x.slug][0]])}</span> ${esc(JHX[x.slug][1])}${JHX[x.slug][2] && JHX[x.slug][2]!=="Same" ? ` → <i>${esc(JHX[x.slug][2])}</i>` : ""} · <span class="mono">${esc(JHX[x.slug][4])}</span>${JHX[x.slug][3] && JHX[x.slug][3]!=="None" ? `<br><span class="muted">Ready when: ${esc(JHX[x.slug][3])}</span>` : ""}</dd>` : `<dt>JH</dt><dd>${esc(x.jh||"Same, lighter")}</dd>`}<dt>Indoors</dt><dd>${esc(INDOOR[x.cat]||"Check space")}</dd><dt>Equipment</dt><dd>${esc(x.equip)}${miss.length?` <span class="tchip">${esc(miss.join(", "))}: ${esc(miss.map(n=>eq[n]).join("/"))}</span>`:""}</dd>${x.safety?`<dt>Safety</dt><dd>${esc(x.safety)}</dd>`:""}</dl>
         ${canPost ? `<details><summary>Coach view &amp; edit</summary><dl><dt>Objective</dt><dd>${esc(c[1])}</dd><dt>Placement</dt><dd>${esc(c[2])}</dd><dt>Season</dt><dd>${esc(c[3])}</dd><dt>Prerequisite</dt><dd>${esc(c[4])}</dd>${x.note?`<dt>Note</dt><dd>${esc(x.note)}</dd>`:""}${x.src?`<dt>Source</dt><dd><a href="${esc(x.src)}" target="_blank" rel="noopener">${esc(x.src.replace(/^https:\/\/(www\.)?/,"").slice(0,40))}…</a></dd>`:""}</dl>
           <label class="ed-row"><span>How it helps</span><textarea id="exb-${x.slug}" rows="2">${esc(x.benefit)}</textarea></label><label class="ed-row"><span>How to</span><textarea id="exh-${x.slug}" rows="2">${esc(x.how)}</textarea></label>
           <label class="ed-row"><span>Cues (split with |)</span><input id="exc-${x.slug}" value="${esc(x.cues.join("|"))}"></label><label class="ed-row"><span>Video link</span><input id="exv-${x.slug}" value="${esc(x.video||"")}" placeholder="YouTube or school video"></label>

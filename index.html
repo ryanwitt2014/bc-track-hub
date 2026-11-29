@@ -1949,6 +1949,8 @@ const SECTIONS = [
   {id:"workouts", g:"train", name:"Workouts", blurb:"Week-by-week plan with drill videos"},
   {id:"calendar", g:"train", name:"Calendar", blurb:"Every date's workout for your group, a month at a time"},
   {id:"middistance", g:"train", cnav:true, name:"Distance & Mid", blurb:"Distance + mid-distance program: philosophy, calendar, strength, workout library, 800 pace"},
+  {id:"jhprogram", g:"train", name:"JH Program", blurb:"Junior high (6th–8th): calendar, development weeks, levels, exercises, and how it lines up with HS"},
+  {id:"jhcross", g:"coach", coach:true, name:"HS + JH Practice", blurb:"Combined daily HS/JH view, crossover matrix, JH status and levels"},
   {id:"paces", g:"train", name:"Paces", blurb:"Training paces for distance and mid-distance runners"},
   {id:"warmups", g:"train", name:"Warm-ups & Care", blurb:"Warm-ups, stretching, soreness vs. pain, injuries, ice"},
   {id:"form", g:"train", name:"Form", blurb:"Technique for every event and relay handoffs"},
@@ -2119,13 +2121,13 @@ const LIFTS = {
   B2:{name:"Strength B2 · Progressive Strength", when:"Weeks 9–10", ex:[["Goblet squat","3 × 6 (or front squat)",1],["Dumbbell Romanian deadlift","3 × 6",1],["Split squat","2 × 8/leg"],["Bent-knee calf raise","3 × 10 (hold a dumbbell when ready)"],["Isometric calf hold","3 × 20 sec"],["Assisted Nordic curl","2 × 4"],["Dumbbell row","2 × 10"],["Pallof press","2 × 10/side"]]},
   M:{name:"Strength M · Maintenance", when:"Week 11 on", note:"In season (Feb–Apr): one main session a week, 2+ reps in reserve, no big soreness. May–June: 1 set each in heavy race weeks, no new exercises.", ex:[["Goblet squat","2 × 6",1],["Romanian deadlift","2 × 6",1],["Split squat","2 × 6/leg"],["Bent-knee calf raise","2 × 10"],["Hamstring sliders","2 × 6"],["Short-lever Copenhagen plank","2 × 15 sec/side"],["Row","2 × 8"]]},
   H1:{name:"Home strength H1", when:"Winter break, week 1", home:1, ex:[["Bodyweight squat","2 × 10"],["Hip bridge","2 × 12"],["Reverse lunge","2 × 6/leg"],["Calf raise","2 × 15"],["Push-up","2 × 8"],["Side plank","2 × 20 sec/side"]]},
-  JA:{name:"JH Strength A · Foundation", when:"JH weeks 1–2, 6", jh:1, ex:[["Squat","2 × 8",1],["Reverse lunge","2 × 6/leg"],["Hip bridge","2 × 10"],["Calf raise","2 × 12"],["Push-up","2 × 6–10"],["Dead bug","2 × 8/side"]]},
-  JB:{name:"JH Strength B · Progression", when:"JH weeks 3, 7, 9–10", jh:1, ex:[["Goblet squat","2 × 8",1],["Dumbbell Romanian deadlift","2 × 8",1],["Step-up","2 × 6/leg"],["Bent-knee calf raise","2 × 12"],["Row","2 × 10"],["Side plank","2 × 20 sec/side"]]},
-  JL:{name:"JH Strength Light", when:"JH week 8 (recovery)", jh:1, ex:[["Squat","2 × 8",1],["Hip bridge","2 × 10"],["Calf raise","2 × 10"],["Dead bug","2 × 6/side"]]},
+  JA:{name:"JH Strength A · Foundation", when:"JH Dev weeks 1–3 (Jan 5 – Jan 21)", jh:1, rest:"45–60 sec", note:"Technique before load. No max tests, never to failure: leave several reps in the tank. Same squat / hinge / lunge / push / calf / trunk patterns as HS.", ex:[["Bodyweight or light goblet squat","2 × 6–8",1],["Dowel or light dumbbell RDL","2 × 6–8",1],["Reverse lunge","2 × 5/leg"],["Incline push-up","2 × 6–8"],["Calf raise","2 × 10"],["Dead bug","2 × 5/side"]]},
+  JB:{name:"JH Strength B · Progression", when:"JH Dev weeks 4–6, once Strength A looks solid", jh:1, rest:"45–60 sec", note:"Add load only after the movement is consistent. Strength A is always fine if you're still learning the lifts.", ex:[["Goblet squat","2 × 8",1],["Dumbbell RDL","2 × 8",1],["Low step-up","2 × 6/leg"],["Band or dumbbell row","2 × 8"],["Bent-knee calf raise","2 × 10"],["Side plank","2 × 15–20 sec/side"]]},
+  JL:{name:"JH Strength Light · Maintenance", when:"Light weeks and busy meet weeks", jh:1, rest:"30–45 sec", note:"Short and easy. Cut it entirely in a two-meet week if legs are tired.", ex:[["Bodyweight squat","1–2 × 6",1],["Hip bridge","1–2 × 8"],["Calf raise","1–2 × 10"],["Wall-supported tibialis raise","1–2 × 12"],["Dead bug","1–2 × 5/side"]]},
   JM:{name:"JH Strength Maintenance", when:"JH week 11 on", jh:1, ex:[["Goblet squat","2 × 6",1],["Dumbbell Romanian deadlift","2 × 6",1],["Step-up","2 × 5/leg"],["Calf raise","2 × 10"],["Side plank","2 × 15 sec/side"]]},
-  JGA1:{name:"JH General Strength A1 · Movement Circuit", when:"JH sprints/hurdles/jumps · Tue Dec 1", jh:1, gen:1, rest:"30–60 sec, as needed", note:"Bodyweight. Technique and confidence, not resistance. Never to failure.",
+  JGA1:{name:"JH General Strength A1 · Movement Circuit", when:"JH early access · Tue Dec 8 and Dec 15", jh:1, gen:1, rest:"30–60 sec, as needed", note:"Bodyweight. Technique and confidence, not resistance. Never to failure.",
     ex:[["Bodyweight squat","2 × 8",1],["Hip hinge with dowel","2 × 8",1],["Reverse lunge","2 × 5 each leg"],["Incline push-up","2 × 8"],["Glute bridge","2 × 10"],["Dead bug","2 × 6 each side"],["Single-leg balance","2 × 20 sec each leg"]]},
-  JGA2:{name:"JH General Strength A2 · Movement Circuit", when:"JH sprints/hurdles/jumps · Thu Dec 3", jh:1, gen:1, rest:"30–60 sec, as needed", note:"Bodyweight and a light band. No max lifting, never to failure.",
+  JGA2:{name:"JH General Strength A2 · Movement Circuit", when:"JH early access · Thu Dec 10 and Dec 17", jh:1, gen:1, rest:"30–60 sec, as needed", note:"Bodyweight and a light band. No max lifting, never to failure.",
     ex:[["Step-up","2 × 6 each leg",1],["Bodyweight squat","2 × 8",1],["Light resistance-band row","2 × 10"],["Glute bridge","2 × 10"],["Standing calf raise","2 × 10"],["Bird dog","2 × 6 each side"],["Front plank","2 × 15–20 sec"]]},
   GA1:{name:"General Strength A1 · Movement Foundation", when:"Sprints/hurdles/jumps · Tue Dec 1", gen:1, rest:"45–75 sec, as needed", note:"Light resistance. Technique first. Never to failure.",
     ex:[["Goblet squat","2 × 8",1],["Dumbbell Romanian deadlift","2 × 8",1],["Reverse lunge","2 × 6 each leg"],["Push-up or dumbbell bench press","2 × 8"],["Standing calf raise","2 × 12"],["Dead bug","2 × 8 each side"],["Front plank","2 × 20–30 sec"]]},
@@ -2231,9 +2233,9 @@ function drillHTML(text){
   return `<details class="lift"><summary>How to</summary><div class="lb">${list.map(n=>`<div style="margin:0 0 4px"><b>${esc(n)}</b>: <span class="sub">${esc(EX[n].cue)}</span></div>`).join("")}</div></details>`;
 }
 // Session info on a day (Dec–Feb winter plan): coach-led vs on your own, voluntary, session type
-const SESS_K = {coach:["Coach-led · voluntary","ss-coach"], coachq:["Coach-led if school is open","ss-coach"], indep:["On your own · voluntary","ss-indep"], break:["Winter break · optional","ss-break"], spring:["Spring break · on your own","ss-break"], official:["Official practice","ss-off"], meet:["Meet day","ss-meet"], rest:["Rest day","ss-rest"]};
+const SESS_K = {coach:["Coach-led · voluntary","ss-coach"], coachq:["Coach-led if school is open","ss-coach"], tent:["Coach-led · voluntary · tentative","ss-coach"], early:["Early access · 7th–8th, coach approval","ss-coach"], off:["No JH session (HS only)","ss-rest"], indep:["On your own · voluntary","ss-indep"], break:["Winter break · optional","ss-break"], spring:["Spring break · on your own","ss-break"], official:["Official practice","ss-off"], meet:["Meet day","ss-meet"], rest:["Rest day","ss-rest"]};
 const sessOf = (d, lv) => (d && d.sess && d.sess[lv==="Both"?"HS":lv]) || null;
-const isCoachLed = (d, lv) => { const s = sessOf(d, lv); return !!s && (s.kind==="coach" || s.kind==="coachq" || s.kind==="official"); };
+const isCoachLed = (d, lv) => { const s = sessOf(d, lv); return !!s && (s.kind==="coach" || s.kind==="coachq" || s.kind==="official" || s.kind==="tent" || s.kind==="early"); };
 function sessBadge(d, lv){
   const S = sessOf(d, lv); if (!S || !SESS_K[S.kind]) return "";
   return `<span class="sess ${SESS_K[S.kind][1]}">${esc(SESS_K[S.kind][0])}</span>${S.flag && canPost ? `<span class="sess-flag" title="${esc(S.flag)}">⚑ check</span>` : ""}`;
@@ -3381,7 +3383,7 @@ const AUD_PROGS = [{k:"hsd", lv:"HS", g:"Distance", path:"Distance", n:"HS Dista
   {k:"hsm", lv:"HS", g:"Mid Distance", path:"Mid", n:"HS Mid-Distance (800-focused)"}, {k:"jhd", lv:"JH", g:"Distance", path:"", n:"JH Distance"}, {k:"jhm", lv:"JH", g:"Mid Distance", path:"", n:"JH Mid-Distance"}];
 // Phases. Championship starts at the conference meet week.
 const AUD_PH = {HS:[["base","Winter / base","2026-12-01","2027-02-14"],["pre","Pre-competition","2027-02-15","2027-03-04"],["comp","Competition","2027-03-05","2027-05-02"],["champ","Championship","2027-05-03","2027-05-25"]],
-  JH:[["base","Winter / base","2026-12-01","2027-02-14"],["pre","Pre-competition","2027-02-15","2027-04-14"],["comp","Competition","2027-04-15","2027-05-09"],["champ","Championship","2027-05-10","2027-05-22"]]};
+  JH:[["base","Foundation (Dev weeks 1–6)","2027-01-04","2027-02-14"],["pre","Development + precompetition","2027-02-15","2027-04-14"],["comp","Competition","2027-04-15","2027-05-09"],["champ","Championship + transition","2027-05-10","2027-05-22"]]};
 // Earliest keyword in a line decides its purpose (ties go to the first in this list). Documented on the page.
 const AUD_RX = [["broken",/broken|speed endurance|between segments|\bC\d\b/i],["int",/michigan|ladder|interval|event reps|event-specific|race pace|\b(3200|1600|800|3k|mile|1500) (pace|effort|rhythm)|long hills|\bD\d\b|\b\d{3,4}m at (?!rep)|\bat 800\b/i],
   ["tempo",/threshold|tempo|mystery|1000s/i],["steady",/controlled aerobic|\bsteady\b/i],["speed",/\bspeed\b|flyers?|accelerat|hill sprints?|short hills|max velocity|flying|sharpen|rep pace|fast but relaxed|relaxed fast|fast and relaxed|\bA\d\b/i],
@@ -6022,13 +6024,14 @@ const views = {
         <div class="panel"><h2>The season</h2><div class="tbl"><table><thead><tr><th>Phase</th><th>Dates</th><th>Distance</th><th>Mid-distance</th></tr></thead><tbody>
           ${MD.phases.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table></div></div>
         <div class="panel"><h2>Junior high: same workout, different dosage, individualized pace</h2>
-          <p style="margin:0 0 8px">JH runners train on the same calendar, with the same drills, words, and lifts as the high school, at JH volume. An elite 7th or 8th grader keeps progressing, a new 6th grader isn't overwhelmed, and everyone shows up to freshman year already knowing the system.</p>
+          <p style="margin:0 0 8px">JH runners train with the same drills, words, and lifts as the high school, at JH volume. An elite 7th or 8th grader keeps progressing, a new 6th grader isn't overwhelmed, and everyone shows up to freshman year already knowing the system.</p>
+          <p class="sp-banner" style="margin:0 0 8px"><b>2026–27 JH dates:</b> no JH sessions Nov 30 – Dec 6 · conditional early access Dec 8–17 (7th–8th, coach approval, Tue/Thu only) · winter break Dec 21 – Jan 3 (optional) · <b>JH Development Week 1 starts Tue Jan 5</b> (tentative). Full plan: <a href="#jhprogram">JH Program</a>.</p>
           <div class="tbl"><table><thead><tr><th>Level</th><th>Who</th><th>Easy run</th><th>Long run</th></tr></thead><tbody>
-            <tr><td><b>Foundation</b></td><td>Newer or lower-volume runner</td><td class="mono">10–20 min</td><td class="mono">20–30 min</td></tr>
-            <tr><td><b>Development</b></td><td>Consistent JH runner (the plan as written)</td><td class="mono">20–30 min</td><td class="mono">30–45 min</td></tr>
-            <tr><td><b>Advanced</b></td><td>Established runner with proven training tolerance</td><td class="mono">30–45 min</td><td class="mono">40–60 min</td></tr></tbody></table></div>
-          <p class="note" style="margin:6px 0 10px">Advanced is an option, not a goal. A fast PR never adds mileage by itself. 3–4 running days a week is plenty for most JH runners in winter.</p>
-          <div class="cols"><div><h3 style="margin:0 0 6px">Season</h3><ul class="exp"><li><b>Dec</b> · Foundation</li><li><b>Jan</b> · Aerobic development</li><li><b>Feb</b> · Transition (controlled aerobic reps start Feb 15)</li><li><b>Mar</b> · Event development; 800 and 1600 branch on Thursdays from Mar 29</li><li><b>Apr</b> · Competition</li><li><b>May</b> · Championship taper</li></ul></div>
+            <tr><td><b>Developing [C]</b></td><td>New runners, limited training history, other-sport athletes, run/walk welcome</td><td class="mono">10–15 min or run/walk</td><td class="mono">15–20 min</td></tr>
+            <tr><td><b>Intermediate [B]</b></td><td>Basic running foundation; handles consistent easy running</td><td class="mono">15–25 min</td><td class="mono">20–30 min</td></tr>
+            <tr><td><b>Advanced [A]</b></td><td>Experienced, consistently trained, recovers well (never assigned by race time or age)</td><td class="mono">20–30 min</td><td class="mono">30–40 min</td></tr></tbody></table></div>
+          <p class="note" style="margin:6px 0 10px">Starting guidelines, not mileage targets. Experienced runners may keep their established volume with a coach's OK; longer runs (45–60 min) are earned through history, consistency and recovery, never assigned by the calendar. A fast PR never adds mileage by itself.</p>
+          <div class="cols"><div><h3 style="margin:0 0 6px">Season</h3><ul class="exp"><li><b>Jan 5 – Feb 14</b> · Foundation (Development Weeks 1–6)</li><li><b>Feb 15 →</b> · Development (controlled aerobic reps; JH start date: confirm)</li><li><b>Mar</b> · Event development; 800 and 1600 branch on Thursdays from Mar 29</li><li><b>Apr</b> · Competition</li><li><b>May</b> · Championship taper</li></ul></div>
             <div><h3 style="margin:0 0 6px">Championship path</h3><ul class="exp"><li>Apr 15 · Lafayette Tecumseh (home): baseline times</li><li>Apr 19 · BC / Wea / West Lafayette</li><li>Apr 30 · <b>Bison Invitational</b> (home, top two per event)</li><li>May 3 &amp; 6 · Seeger, Delphi</li><li>May 10 · <b>WCJC Championships</b></li><li>May 15 · Regional at Avon (qualifiers)</li><li>May 22 · <b>MS State Finals</b>, Indiana State</li></ul></div></div>
           <p class="note" style="margin:8px 0 0"><b>Controlled aerobic</b> reps are not automatically threshold. Only advanced runners with reliable paces push toward Tempo. Advanced JH runners the coaches invite can join HS warm-ups, drills, and strength coaching on Tuesdays and still run JH reps. Runners who don't qualify for regional or state get a season wrap-up, not more taper.</p></div>
         <div class="panel"><h2>Speed vs. aerobic, by event</h2>
@@ -6525,8 +6528,9 @@ if (SB) {
 }
 </script>
 <script src="intelligence.js?v=11-10i"></script>
-<script src="sprints.js?v=11-27h"></script>
+<script src="sprints.js?v=11-29j"></script>
 <script src="sprint2.js?v=11-27e"></script>
-<script src="exlib.js?v=11-27h"></script>
+<script src="exlib.js?v=11-29j"></script>
+<script src="jh.js?v=11-29j"></script>
 </body>
 </html>

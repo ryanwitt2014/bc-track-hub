@@ -1,0 +1,1748 @@
+{
+"set": [
+{
+"date": "2026-12-01",
+"D": [
+"No junior high conditioning this week: HS only. Nothing is assigned and nothing gets reported. Play, move and enjoy other sports if you want. JH conditioning is tentatively set to start Tue Jan 5."
+],
+"M": [
+"No junior high conditioning this week: HS only. Nothing is assigned and nothing gets reported. Play, move and enjoy other sports if you want. JH conditioning is tentatively set to start Tue Jan 5."
+],
+"focus": "No JH session (HS only)",
+"gfD": "No JH session (HS only)",
+"gfM": "No JH session (HS only)",
+"sess": {
+"kind": "off",
+"title": "No JH session (HS only)",
+"wk": "JH not started",
+"obj": "High school conditioning only this week"
+}
+},
+{
+"date": "2026-12-02",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2026-12-03",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2026-12-04",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2026-12-05",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2026-12-06",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2026-12-07",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2026-12-08",
+"D": [
+"Early access only: 7th and 8th graders with coach approval, if space, staffing and supervision allow (decided by safe capacity, not speed). Voluntary. No 6th graders this window. If there isn't room, today is HS-only.",
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"Movement stations: A-march 2 × 15m, skips 2 × 15m, wall drives 2 × 4/leg, single-leg balance 2 × 15 sec/leg (8–10 min)",
+"Optional easy run: 10–20 min, conversational. No pace targets; runners with a training background can take the long end.",
+"Basic strength (shared weight-room station, JH reps): JH General Strength A1 · Movement Circuit (15 min)",
+"This isn't the full HS workout and it isn't the start of JH conditioning. Nothing to do at home, nothing to report, and no approval carries over to the next session automatically.",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"M": [
+"Early access only: 7th and 8th graders with coach approval, if space, staffing and supervision allow (decided by safe capacity, not speed). Voluntary. No 6th graders this window. If there isn't room, today is HS-only.",
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"Movement stations: A-march 2 × 15m, skips 2 × 15m, wall drives 2 × 4/leg, single-leg balance 2 × 15 sec/leg (8–10 min)",
+"Optional easy run: 10–20 min, conversational. No pace targets; runners with a training background can take the long end.",
+"Basic strength (shared weight-room station, JH reps): JH General Strength A1 · Movement Circuit (15 min)",
+"This isn't the full HS workout and it isn't the start of JH conditioning. Nothing to do at home, nothing to report, and no approval carries over to the next session automatically.",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"focus": "Early access · movement + strength",
+"gfD": "Early access · movement + strength",
+"gfM": "Early access · movement + strength",
+"sess": {
+"kind": "early",
+"title": "Early access · movement + strength",
+"wk": "JH early access (Dec 7–18)",
+"obj": "Conditional early access: shared warm-up, movement stations, basic strength",
+"cls": "Voluntary general conditioning (confirm JH rules with the AD)",
+"flag": "Early access: confirm capacity (space, staff, supervision, HS numbers) before inviting JH athletes. No event-specific instruction unless JH/IHSAA rules allow it.",
+"equip": "Mats, mini-bands, light dumbbells, cones"
+}
+},
+{
+"date": "2026-12-09",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2026-12-10",
+"D": [
+"Early access only: 7th and 8th graders with coach approval, if space, staffing and supervision allow (decided by safe capacity, not speed). Voluntary. No 6th graders this window. If there isn't room, today is HS-only.",
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"Landing basics: snap-downs 2 × 4, squat jump and stick 2 × 3, single-leg balance 2 × 15 sec/leg (about 14 low contacts)",
+"Coordination games: reaction starts to a clap, partner mirror, line hops (5–8 min). Short and fun, never conditioning.",
+"Optional easy run: 10–20 min, conversational.",
+"Basic strength (shared station, JH reps): JH General Strength A2 · Movement Circuit (15 min)",
+"This isn't the full HS workout and it isn't the start of JH conditioning. Nothing to do at home, nothing to report, and no approval carries over to the next session automatically.",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"M": [
+"Early access only: 7th and 8th graders with coach approval, if space, staffing and supervision allow (decided by safe capacity, not speed). Voluntary. No 6th graders this window. If there isn't room, today is HS-only.",
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"Landing basics: snap-downs 2 × 4, squat jump and stick 2 × 3, single-leg balance 2 × 15 sec/leg (about 14 low contacts)",
+"Coordination games: reaction starts to a clap, partner mirror, line hops (5–8 min). Short and fun, never conditioning.",
+"Optional easy run: 10–20 min, conversational.",
+"Basic strength (shared station, JH reps): JH General Strength A2 · Movement Circuit (15 min)",
+"This isn't the full HS workout and it isn't the start of JH conditioning. Nothing to do at home, nothing to report, and no approval carries over to the next session automatically.",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"focus": "Early access · landing + coordination",
+"gfD": "Early access · landing + coordination",
+"gfM": "Early access · landing + coordination",
+"sess": {
+"kind": "early",
+"title": "Early access · landing + coordination",
+"wk": "JH early access (Dec 7–18)",
+"obj": "Conditional early access: shared warm-up, movement stations, basic strength",
+"cls": "Voluntary general conditioning (confirm JH rules with the AD)",
+"flag": "Early access: confirm capacity (space, staff, supervision, HS numbers) before inviting JH athletes. No event-specific instruction unless JH/IHSAA rules allow it.",
+"equip": "Mats, mini-bands, light dumbbells, cones"
+}
+},
+{
+"date": "2026-12-11",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2026-12-12",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2026-12-13",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2026-12-14",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2026-12-15",
+"D": [
+"Early access only: 7th and 8th graders with coach approval, if space, staffing and supervision allow (decided by safe capacity, not speed). Voluntary. No 6th graders this window. If there isn't room, today is HS-only.",
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"Movement stations: A-march 2 × 15m, ankling 2 × 15m, wall drives 2 × 4/leg, single-leg balance reach 2 × 4/leg (8–10 min)",
+"Optional easy run: 10–20 min, conversational.",
+"Basic strength (shared station, JH reps): JH General Strength A1 · Movement Circuit (15 min)",
+"This isn't the full HS workout and it isn't the start of JH conditioning. Nothing to do at home, nothing to report, and no approval carries over to the next session automatically.",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"M": [
+"Early access only: 7th and 8th graders with coach approval, if space, staffing and supervision allow (decided by safe capacity, not speed). Voluntary. No 6th graders this window. If there isn't room, today is HS-only.",
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"Movement stations: A-march 2 × 15m, ankling 2 × 15m, wall drives 2 × 4/leg, single-leg balance reach 2 × 4/leg (8–10 min)",
+"Optional easy run: 10–20 min, conversational.",
+"Basic strength (shared station, JH reps): JH General Strength A1 · Movement Circuit (15 min)",
+"This isn't the full HS workout and it isn't the start of JH conditioning. Nothing to do at home, nothing to report, and no approval carries over to the next session automatically.",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"focus": "Early access · movement + strength",
+"gfD": "Early access · movement + strength",
+"gfM": "Early access · movement + strength",
+"sess": {
+"kind": "early",
+"title": "Early access · movement + strength",
+"wk": "JH early access (Dec 7–18)",
+"obj": "Conditional early access: shared warm-up, movement stations, basic strength",
+"cls": "Voluntary general conditioning (confirm JH rules with the AD)",
+"flag": "Early access: confirm capacity (space, staff, supervision, HS numbers) before inviting JH athletes. No event-specific instruction unless JH/IHSAA rules allow it.",
+"equip": "Mats, mini-bands, light dumbbells, cones"
+}
+},
+{
+"date": "2026-12-16",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2026-12-17",
+"D": [
+"Early access only: 7th and 8th graders with coach approval, if space, staffing and supervision allow (decided by safe capacity, not speed). Voluntary. No 6th graders this window. If there isn't room, today is HS-only.",
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"Landing basics: snap-downs 2 × 4, low forward hop and stick 2 × 4, single-leg balance 2 × 15 sec/leg (about 16 low contacts)",
+"Coordination games: reaction starts, partner mirror, small-box tag (5–8 min).",
+"Optional easy run: 10–20 min, conversational.",
+"Basic strength (shared station, JH reps): JH General Strength A2 · Movement Circuit (15 min)",
+"This isn't the full HS workout and it isn't the start of JH conditioning. Nothing to do at home, nothing to report, and no approval carries over to the next session automatically.",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"M": [
+"Early access only: 7th and 8th graders with coach approval, if space, staffing and supervision allow (decided by safe capacity, not speed). Voluntary. No 6th graders this window. If there isn't room, today is HS-only.",
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"Landing basics: snap-downs 2 × 4, low forward hop and stick 2 × 4, single-leg balance 2 × 15 sec/leg (about 16 low contacts)",
+"Coordination games: reaction starts, partner mirror, small-box tag (5–8 min).",
+"Optional easy run: 10–20 min, conversational.",
+"Basic strength (shared station, JH reps): JH General Strength A2 · Movement Circuit (15 min)",
+"This isn't the full HS workout and it isn't the start of JH conditioning. Nothing to do at home, nothing to report, and no approval carries over to the next session automatically.",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"focus": "Early access · landing + coordination",
+"gfD": "Early access · landing + coordination",
+"gfM": "Early access · landing + coordination",
+"sess": {
+"kind": "early",
+"title": "Early access · landing + coordination",
+"wk": "JH early access (Dec 7–18)",
+"obj": "Conditional early access: shared warm-up, movement stations, basic strength",
+"cls": "Voluntary general conditioning (confirm JH rules with the AD)",
+"flag": "Early access: confirm capacity (space, staff, supervision, HS numbers) before inviting JH athletes. No event-specific instruction unless JH/IHSAA rules allow it.",
+"equip": "Mats, mini-bands, light dumbbells, cones"
+}
+},
+{
+"date": "2026-12-18",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2026-12-19",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2026-12-20",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2026-12-21",
+"D": [
+"Winter break: no JH workouts, no reporting and no schedule to keep. Want ideas? The optional activity menu is on the JH Program page (Train → JH Program). Rest is fine too."
+],
+"M": [
+"Winter break: no JH workouts, no reporting and no schedule to keep. Want ideas? The optional activity menu is on the JH Program page (Train → JH Program). Rest is fine too."
+],
+"focus": "Winter break · optional",
+"gfD": "Winter break · optional",
+"gfM": "Winter break · optional",
+"sess": {
+"kind": "break",
+"title": "Winter break · optional",
+"wk": "Winter break",
+"obj": "Nothing assigned. Optional activity menu only."
+}
+},
+{
+"date": "2026-12-22",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2026-12-23",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2026-12-24",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2026-12-25",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2026-12-26",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2026-12-27",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2026-12-28",
+"D": [
+"Winter break: no JH workouts, no reporting and no schedule to keep. Want ideas? The optional activity menu is on the JH Program page (Train → JH Program). Rest is fine too."
+],
+"M": [
+"Winter break: no JH workouts, no reporting and no schedule to keep. Want ideas? The optional activity menu is on the JH Program page (Train → JH Program). Rest is fine too."
+],
+"focus": "Winter break · optional",
+"gfD": "Winter break · optional",
+"gfM": "Winter break · optional",
+"sess": {
+"kind": "break",
+"title": "Winter break · optional",
+"wk": "Winter break",
+"obj": "Nothing assigned. Optional activity menu only."
+}
+},
+{
+"date": "2026-12-29",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2026-12-30",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2026-12-31",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2027-01-01",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2027-01-02",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2027-01-03",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2027-01-04",
+"D": [],
+"M": [],
+"focus": null,
+"gfD": null,
+"gfM": null,
+"sess": null
+},
+{
+"date": "2027-01-05",
+"D": [
+"JH Development Week 1, day 1. Everyone starts here, including athletes who came to December early access (they may get slightly harder variations).",
+"General warm-up + movement games: 8–10 min",
+"Dynamic mobility + coordination: 5 min",
+"A-march, ankling and posture drills: 5–8 min",
+"Introductory acceleration (if permitted and space allows): 3–4 × 10m relaxed and controlled, walk back",
+"Distance runners with an established running background: swap part of the acceleration/movement block for a 10–15 min easy run",
+"Foundational strength circuit: JH Strength A · Foundation (15 min)",
+"Event exploration or team-building: 5–10 min",
+"No maximal sprinting, time trials, advanced plyometrics or testing today.",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"M": [
+"JH Development Week 1, day 1. Everyone starts here, including athletes who came to December early access (they may get slightly harder variations).",
+"General warm-up + movement games: 8–10 min",
+"Dynamic mobility + coordination: 5 min",
+"A-march, ankling and posture drills: 5–8 min",
+"Introductory acceleration (if permitted and space allows): 3–4 × 10m relaxed and controlled, walk back",
+"Distance runners with an established running background: swap part of the acceleration/movement block for a 10–15 min easy run",
+"Foundational strength circuit: JH Strength A · Foundation (15 min)",
+"Event exploration or team-building: 5–10 min",
+"No maximal sprinting, time trials, advanced plyometrics or testing today.",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"focus": "Dev Week 1 · onboarding + movement foundations",
+"gfD": "Dev Week 1 · onboarding + movement foundations",
+"gfM": "Dev Week 1 · onboarding + movement foundations",
+"sess": {
+"kind": "tent",
+"title": "Onboarding + movement foundations",
+"wk": "JH Development Week 1",
+"obj": "Movement foundations, onboarding + introductory acceleration",
+"cls": "Voluntary general conditioning · tentative: pending school approval and facility availability",
+"flag": "JH winter conditioning: voluntary, open to all JH students, no attendance requirement, no selection advantage. Confirm JH rules and district supervision requirements with the AD.",
+"equip": "Mats, light dumbbells, mini-bands, cones, low wickets"
+}
+},
+{
+"date": "2027-01-06",
+"D": [
+"[A] Optional: 20–25 min Easy",
+"[B] Optional: 15–20 min Easy, or rest",
+"[C] Optional: 10–15 min Easy, or run/walk, or rest"
+],
+"M": [
+"[A] Optional: 20–25 min Easy",
+"[B] Optional: 15–20 min Easy, or rest",
+"[C] Optional: 10–15 min Easy, or run/walk, or rest"
+],
+"focus": "Optional · easy run",
+"gfD": "Optional · easy run",
+"gfM": "Optional · easy run",
+"sess": {
+"kind": "indep",
+"title": "Optional · easy run",
+"wk": "JH Development Week 1",
+"obj": "Movement foundations, onboarding + introductory acceleration"
+}
+},
+{
+"date": "2027-01-07",
+"D": [
+"JH Development Week 1, day 2.",
+"Shared dynamic warm-up: 8–10 min",
+"Basic skipping + coordination: 5 min",
+"Landing mechanics + low-level ankle stiffness (Phase 1): snap-downs 2 × 4, squat jump and stick 2 × 3, low pogos 1 × 8, single-leg balance 2 × 15 sec/leg (about 22 contacts)",
+"Short accelerations if appropriate: 2–3 × 10m relaxed, walk back",
+"Foundational strength stations: JH Strength A · Foundation (15 min)",
+"Event exploration where permitted (hurdle walkovers, standing long jump onto a mat, high jump curve runs), or a 10–15 min easy run for distance runners",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"M": [
+"JH Development Week 1, day 2.",
+"Shared dynamic warm-up: 8–10 min",
+"Basic skipping + coordination: 5 min",
+"Landing mechanics + low-level ankle stiffness (Phase 1): snap-downs 2 × 4, squat jump and stick 2 × 3, low pogos 1 × 8, single-leg balance 2 × 15 sec/leg (about 22 contacts)",
+"Short accelerations if appropriate: 2–3 × 10m relaxed, walk back",
+"Foundational strength stations: JH Strength A · Foundation (15 min)",
+"Event exploration where permitted (hurdle walkovers, standing long jump onto a mat, high jump curve runs), or a 10–15 min easy run for distance runners",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"focus": "Dev Week 1 · landing + movement competency",
+"gfD": "Dev Week 1 · landing + movement competency",
+"gfM": "Dev Week 1 · landing + movement competency",
+"sess": {
+"kind": "tent",
+"title": "Landing + movement competency",
+"wk": "JH Development Week 1",
+"obj": "Movement foundations, onboarding + introductory acceleration",
+"cls": "Voluntary general conditioning · tentative: pending school approval and facility availability",
+"flag": "JH winter conditioning: voluntary, open to all JH students, no attendance requirement, no selection advantage. Confirm JH rules and district supervision requirements with the AD.",
+"equip": "Mats, light dumbbells, mini-bands, cones, low wickets"
+}
+},
+{
+"date": "2027-01-08",
+"D": [
+"Rest, or an active game, walk or bike ride. Nothing assigned."
+],
+"M": [
+"Rest, or an active game, walk or bike ride. Nothing assigned."
+],
+"focus": "Rest or play",
+"gfD": "Rest or play",
+"gfM": "Rest or play",
+"sess": {
+"kind": "indep",
+"title": "Rest or play",
+"wk": "JH Development Week 1",
+"obj": "Movement foundations, onboarding + introductory acceleration"
+}
+},
+{
+"date": "2027-01-09",
+"D": [
+"[A] Optional longer easy run: 25–30 min Easy",
+"[B] Optional longer easy run: 20–25 min Easy",
+"[C] Optional easy run: 15–20 min Easy, or run/walk",
+"Only if you feel good. Longer runs are earned through consistency and recovery, not the calendar."
+],
+"M": [
+"[A] Optional longer easy run: 25–30 min Easy",
+"[B] Optional longer easy run: 20–25 min Easy",
+"[C] Optional easy run: 15–20 min Easy, or run/walk",
+"Only if you feel good. Longer runs are earned through consistency and recovery, not the calendar."
+],
+"focus": "Optional · longer easy run",
+"gfD": "Optional · longer easy run",
+"gfM": "Optional · longer easy run",
+"sess": {
+"kind": "indep",
+"title": "Optional · longer easy run",
+"wk": "JH Development Week 1",
+"obj": "Movement foundations, onboarding + introductory acceleration"
+}
+},
+{
+"date": "2027-01-10",
+"D": [
+"Rest"
+],
+"M": [
+"Rest"
+],
+"focus": "Rest",
+"gfD": "Rest",
+"gfM": "Rest",
+"sess": {
+"kind": "rest",
+"title": "Rest",
+"wk": "JH Development Week 1",
+"obj": "Movement foundations, onboarding + introductory acceleration"
+}
+},
+{
+"date": "2027-01-11",
+"D": [
+"[A] Optional: 20–30 min Easy (conversational), or rest",
+"[B] Optional: 15–25 min Easy, or rest",
+"[C] Rest, or easy play or a walk",
+"[A] Experienced runners who already train more than this can keep their established volume. Check with Coach Witt first."
+],
+"M": [
+"[A] Optional: 20–30 min Easy (conversational), or rest",
+"[B] Optional: 15–25 min Easy, or rest",
+"[C] Rest, or easy play or a walk",
+"[A] Experienced runners who already train more than this can keep their established volume. Check with Coach Witt first."
+],
+"focus": "Optional · easy run or rest",
+"gfD": "Optional · easy run or rest",
+"gfM": "Optional · easy run or rest",
+"sess": {
+"kind": "indep",
+"title": "Optional · easy run or rest",
+"wk": "JH Development Week 2",
+"obj": "Acceleration mechanics, landing competency + strength foundations"
+}
+},
+{
+"date": "2027-01-12",
+"D": [
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"[A] Aerobic run: 20–30 min Easy (conversational)",
+"[B] Aerobic run: 15–25 min Easy (conversational)",
+"[C] Aerobic run: 10–15 min Easy, or run/walk",
+"Weight room (shared station with HS, JH reps): JH Strength A · Foundation (15 min)",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"M": [
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"[A] Aerobic run: 20–30 min Easy (conversational)",
+"[B] Aerobic run: 15–25 min Easy (conversational)",
+"[C] Aerobic run: 10–15 min Easy, or run/walk",
+"Weight room (shared station with HS, JH reps): JH Strength A · Foundation (15 min)",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"focus": "Aerobic run + strength",
+"gfD": "Aerobic run + strength",
+"gfM": "Aerobic run + strength",
+"sess": {
+"kind": "coach",
+"title": "Aerobic run + strength",
+"wk": "JH Development Week 2",
+"obj": "Acceleration mechanics, landing competency + strength foundations",
+"cls": "Voluntary general conditioning (confirm JH rules with the AD)",
+"flag": "JH winter conditioning: voluntary, open to all JH students, no attendance requirement, no selection advantage. Confirm JH rules and district supervision requirements with the AD.",
+"equip": "Mats, light dumbbells, mini-bands, cones, low wickets"
+}
+},
+{
+"date": "2027-01-13",
+"D": [
+"[A] Optional: 20–30 min Easy",
+"[B] Optional: 15–25 min Easy, or rest",
+"[C] Optional: 10–15 min Easy, or run/walk, or rest"
+],
+"M": [
+"[A] Optional: 20–30 min Easy",
+"[B] Optional: 15–25 min Easy, or rest",
+"[C] Optional: 10–15 min Easy, or run/walk, or rest"
+],
+"focus": "Optional · easy run",
+"gfD": "Optional · easy run",
+"gfM": "Optional · easy run",
+"sess": {
+"kind": "indep",
+"title": "Optional · easy run",
+"wk": "JH Development Week 2",
+"obj": "Acceleration mechanics, landing competency + strength foundations"
+}
+},
+{
+"date": "2027-01-14",
+"D": [
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"Drills (if approved; otherwise general mobility): A-march 2 × 15m, A-skip 2 × 15m",
+"Strides (if approved; otherwise skip): 3 × 50–60m relaxed, walk back",
+"[A] Easy run: 15–25 min Easy",
+"[B] Easy run: 15–20 min Easy",
+"[C] Easy run: 10–15 min Easy, or run/walk",
+"Landing competency (Phase 1): snap-downs 2 × 4, squat jump and stick 2 × 3, low forward hop and stick 2 × 4, single-leg balance 2 × 20 sec/leg (about 22 low contacts)",
+"Lower leg: wall-supported tibialis raises 2 × 12 + calf raises 2 × 10 (bodyweight)",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"M": [
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"Drills (if approved; otherwise general mobility): A-march 2 × 15m, A-skip 2 × 15m",
+"Strides (if approved; otherwise skip): 3 × 50–60m relaxed, walk back",
+"[A] Easy run: 15–25 min Easy",
+"[B] Easy run: 15–20 min Easy",
+"[C] Easy run: 10–15 min Easy, or run/walk",
+"Landing competency (Phase 1): snap-downs 2 × 4, squat jump and stick 2 × 3, low forward hop and stick 2 × 4, single-leg balance 2 × 20 sec/leg (about 22 low contacts)",
+"Lower leg: wall-supported tibialis raises 2 × 12 + calf raises 2 × 10 (bodyweight)",
+"400/800 runners who also train with the sprinters: ONE session today (your coach assigns it). Never the full sprint session plus this one.",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"focus": "Athletic development + easy run",
+"gfD": "Athletic development + easy run",
+"gfM": "Athletic development + easy run",
+"sess": {
+"kind": "coach",
+"title": "Athletic development + easy run",
+"wk": "JH Development Week 2",
+"obj": "Acceleration mechanics, landing competency + strength foundations",
+"cls": "Voluntary general conditioning (confirm JH rules with the AD)",
+"flag": "JH winter conditioning: voluntary, open to all JH students, no attendance requirement, no selection advantage. Confirm JH rules and district supervision requirements with the AD.",
+"equip": "Mats, light dumbbells, mini-bands, cones, low wickets"
+}
+},
+{
+"date": "2027-01-15",
+"D": [
+"Rest, or an active game, walk or bike ride. Nothing assigned."
+],
+"M": [
+"Rest, or an active game, walk or bike ride. Nothing assigned."
+],
+"focus": "Rest or play",
+"gfD": "Rest or play",
+"gfM": "Rest or play",
+"sess": {
+"kind": "indep",
+"title": "Rest or play",
+"wk": "JH Development Week 2",
+"obj": "Acceleration mechanics, landing competency + strength foundations"
+}
+},
+{
+"date": "2027-01-16",
+"D": [
+"[A] Optional longer easy run: 30–35 min Easy",
+"[B] Optional longer easy run: 20–30 min Easy",
+"[C] Optional easy run: 15–20 min Easy, or run/walk",
+"Only if you feel good. Longer runs are earned through consistency and recovery, not the calendar."
+],
+"M": [
+"[A] Optional longer easy run: 30–35 min Easy",
+"[B] Optional longer easy run: 20–30 min Easy",
+"[C] Optional easy run: 15–20 min Easy, or run/walk",
+"Only if you feel good. Longer runs are earned through consistency and recovery, not the calendar."
+],
+"focus": "Optional · longer easy run",
+"gfD": "Optional · longer easy run",
+"gfM": "Optional · longer easy run",
+"sess": {
+"kind": "indep",
+"title": "Optional · longer easy run",
+"wk": "JH Development Week 2",
+"obj": "Acceleration mechanics, landing competency + strength foundations"
+}
+},
+{
+"date": "2027-01-17",
+"D": [
+"Rest"
+],
+"M": [
+"Rest"
+],
+"focus": "Rest",
+"gfD": "Rest",
+"gfM": "Rest",
+"sess": {
+"kind": "rest",
+"title": "Rest",
+"wk": "JH Development Week 2",
+"obj": "Acceleration mechanics, landing competency + strength foundations"
+}
+},
+{
+"date": "2027-01-18",
+"D": [
+"[A] Optional: 25–30 min Easy (conversational), or rest",
+"[B] Optional: 20–25 min Easy, or rest",
+"[C] Rest, or easy play or a walk",
+"[A] Experienced runners who already train more than this can keep their established volume. Check with Coach Witt first."
+],
+"M": [
+"[A] Optional: 25–30 min Easy (conversational), or rest",
+"[B] Optional: 20–25 min Easy, or rest",
+"[C] Rest, or easy play or a walk",
+"[A] Experienced runners who already train more than this can keep their established volume. Check with Coach Witt first."
+],
+"focus": "Optional · easy run or rest",
+"gfD": "Optional · easy run or rest",
+"gfM": "Optional · easy run or rest",
+"sess": {
+"kind": "indep",
+"title": "Optional · easy run or rest",
+"wk": "JH Development Week 3",
+"obj": "Acceleration progression, coordination + upright running"
+}
+},
+{
+"date": "2027-01-19",
+"D": [
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"[A] Aerobic run: 25–30 min Easy (conversational)",
+"[B] Aerobic run: 20–25 min Easy (conversational)",
+"[C] Aerobic run: 10–15 min Easy",
+"Weight room (shared station with HS, JH reps): JH Strength A · Foundation (15 min)",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"M": [
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"[A] Aerobic run: 25–30 min Easy (conversational)",
+"[B] Aerobic run: 20–25 min Easy (conversational)",
+"[C] Aerobic run: 10–15 min Easy",
+"Weight room (shared station with HS, JH reps): JH Strength A · Foundation (15 min)",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"focus": "Aerobic run + strength",
+"gfD": "Aerobic run + strength",
+"gfM": "Aerobic run + strength",
+"sess": {
+"kind": "coach",
+"title": "Aerobic run + strength",
+"wk": "JH Development Week 3",
+"obj": "Acceleration progression, coordination + upright running",
+"cls": "Voluntary general conditioning (confirm JH rules with the AD)",
+"flag": "JH winter conditioning: voluntary, open to all JH students, no attendance requirement, no selection advantage. Confirm JH rules and district supervision requirements with the AD.",
+"equip": "Mats, light dumbbells, mini-bands, cones, low wickets"
+}
+},
+{
+"date": "2027-01-20",
+"D": [
+"[A] Optional: 25–30 min Easy",
+"[B] Optional: 20–25 min Easy, or rest",
+"[C] Optional: 10–15 min Easy, or rest"
+],
+"M": [
+"[A] Optional: 25–30 min Easy",
+"[B] Optional: 20–25 min Easy, or rest",
+"[C] Optional: 10–15 min Easy, or rest"
+],
+"focus": "Optional · easy run",
+"gfD": "Optional · easy run",
+"gfM": "Optional · easy run",
+"sess": {
+"kind": "indep",
+"title": "Optional · easy run",
+"wk": "JH Development Week 3",
+"obj": "Acceleration progression, coordination + upright running"
+}
+},
+{
+"date": "2027-01-21",
+"D": [
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"Drills (if approved; otherwise general mobility): A-march 2 × 15m, low dribbles 2 × 15m",
+"Strides (if approved; otherwise skip): 4 × 60m relaxed, walk back",
+"[A] Easy run: 15–25 min Easy",
+"[B] Easy run: 15–20 min Easy",
+"[C] Easy run: 10–15 min Easy, or run/walk",
+"Elastic foundations (Phase 2): bilateral pogos 2 × 8, forward line hops 2 × 6, single-leg balance 2 × 20 sec/leg (about 28 contacts)",
+"Lower leg: wall-supported tibialis raises 2 × 12 + calf raises 2 × 10 (bodyweight)",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"M": [
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"Drills (if approved; otherwise general mobility): A-march 2 × 15m, low dribbles 2 × 15m",
+"Strides (if approved; otherwise skip): 4 × 60m relaxed, walk back",
+"[A] Easy run: 15–25 min Easy",
+"[B] Easy run: 15–20 min Easy",
+"[C] Easy run: 10–15 min Easy, or run/walk",
+"Elastic foundations (Phase 2): bilateral pogos 2 × 8, forward line hops 2 × 6, single-leg balance 2 × 20 sec/leg (about 28 contacts)",
+"Lower leg: wall-supported tibialis raises 2 × 12 + calf raises 2 × 10 (bodyweight)",
+"400/800 runners who also train with the sprinters: ONE session today (your coach assigns it). Never the full sprint session plus this one.",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"focus": "Athletic development + easy run",
+"gfD": "Athletic development + easy run",
+"gfM": "Athletic development + easy run",
+"sess": {
+"kind": "coach",
+"title": "Athletic development + easy run",
+"wk": "JH Development Week 3",
+"obj": "Acceleration progression, coordination + upright running",
+"cls": "Voluntary general conditioning (confirm JH rules with the AD)",
+"flag": "JH winter conditioning: voluntary, open to all JH students, no attendance requirement, no selection advantage. Confirm JH rules and district supervision requirements with the AD.",
+"equip": "Mats, light dumbbells, mini-bands, cones, low wickets"
+}
+},
+{
+"date": "2027-01-22",
+"D": [
+"Rest, or an active game, walk or bike ride. Nothing assigned."
+],
+"M": [
+"Rest, or an active game, walk or bike ride. Nothing assigned."
+],
+"focus": "Rest or play",
+"gfD": "Rest or play",
+"gfM": "Rest or play",
+"sess": {
+"kind": "indep",
+"title": "Rest or play",
+"wk": "JH Development Week 3",
+"obj": "Acceleration progression, coordination + upright running"
+}
+},
+{
+"date": "2027-01-23",
+"D": [
+"[A] Optional longer easy run: 30–40 min Easy",
+"[B] Optional longer easy run: 25–30 min Easy",
+"[C] Optional easy run: 15–20 min Easy, or run/walk",
+"Only if you feel good. Longer runs are earned through consistency and recovery, not the calendar."
+],
+"M": [
+"[A] Optional longer easy run: 30–40 min Easy",
+"[B] Optional longer easy run: 25–30 min Easy",
+"[C] Optional easy run: 15–20 min Easy, or run/walk",
+"Only if you feel good. Longer runs are earned through consistency and recovery, not the calendar."
+],
+"focus": "Optional · longer easy run",
+"gfD": "Optional · longer easy run",
+"gfM": "Optional · longer easy run",
+"sess": {
+"kind": "indep",
+"title": "Optional · longer easy run",
+"wk": "JH Development Week 3",
+"obj": "Acceleration progression, coordination + upright running"
+}
+},
+{
+"date": "2027-01-24",
+"D": [
+"Rest"
+],
+"M": [
+"Rest"
+],
+"focus": "Rest",
+"gfD": "Rest",
+"gfM": "Rest",
+"sess": {
+"kind": "rest",
+"title": "Rest",
+"wk": "JH Development Week 3",
+"obj": "Acceleration progression, coordination + upright running"
+}
+},
+{
+"date": "2027-01-25",
+"D": [
+"[A] Optional: 25–30 min Easy (conversational), or rest",
+"[B] Optional: 20–25 min Easy, or rest",
+"[C] Rest, or easy play or a walk",
+"[A] Experienced runners who already train more than this can keep their established volume. Check with Coach Witt first."
+],
+"M": [
+"[A] Optional: 25–30 min Easy (conversational), or rest",
+"[B] Optional: 20–25 min Easy, or rest",
+"[C] Rest, or easy play or a walk",
+"[A] Experienced runners who already train more than this can keep their established volume. Check with Coach Witt first."
+],
+"focus": "Optional · easy run or rest",
+"gfD": "Optional · easy run or rest",
+"gfM": "Optional · easy run or rest",
+"sess": {
+"kind": "indep",
+"title": "Optional · easy run or rest",
+"wk": "JH Development Week 4",
+"obj": "Introductory speed development + optional baseline assessments"
+}
+},
+{
+"date": "2027-01-26",
+"D": [
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"[A] Aerobic run: 25–30 min Easy (conversational)",
+"[B] Aerobic run: 20–25 min Easy (conversational)",
+"[C] Aerobic run: 12–15 min Easy",
+"Weight room (shared station with HS, JH reps): JH Strength B · Progression (15 min) · Strength A if you're still learning the lifts",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"M": [
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"[A] Aerobic run: 25–30 min Easy (conversational)",
+"[B] Aerobic run: 20–25 min Easy (conversational)",
+"[C] Aerobic run: 12–15 min Easy",
+"Weight room (shared station with HS, JH reps): JH Strength B · Progression (15 min) · Strength A if you're still learning the lifts",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"focus": "Aerobic run + strength",
+"gfD": "Aerobic run + strength",
+"gfM": "Aerobic run + strength",
+"sess": {
+"kind": "coach",
+"title": "Aerobic run + strength",
+"wk": "JH Development Week 4",
+"obj": "Introductory speed development + optional baseline assessments",
+"cls": "Voluntary general conditioning (confirm JH rules with the AD)",
+"flag": "JH winter conditioning: voluntary, open to all JH students, no attendance requirement, no selection advantage. Confirm JH rules and district supervision requirements with the AD.",
+"equip": "Mats, light dumbbells, mini-bands, cones, low wickets"
+}
+},
+{
+"date": "2027-01-27",
+"D": [
+"[A] Optional: 25–30 min Easy",
+"[B] Optional: 20–25 min Easy, or rest",
+"[C] Optional: 12–15 min Easy, or rest"
+],
+"M": [
+"[A] Optional: 25–30 min Easy",
+"[B] Optional: 20–25 min Easy, or rest",
+"[C] Optional: 12–15 min Easy, or rest"
+],
+"focus": "Optional · easy run",
+"gfD": "Optional · easy run",
+"gfM": "Optional · easy run",
+"sess": {
+"kind": "indep",
+"title": "Optional · easy run",
+"wk": "JH Development Week 4",
+"obj": "Introductory speed development + optional baseline assessments"
+}
+},
+{
+"date": "2027-01-28",
+"D": [
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"Drills (if approved; otherwise general mobility): A-skip 2 × 15m, low dribbles 2 × 15m",
+"Strides (if approved; otherwise skip): 4 × 60m relaxed, walk back",
+"[A] Easy run: 20–25 min Easy",
+"[B] Easy run: 15–20 min Easy",
+"[C] Easy run: 10–15 min Easy, or run/walk",
+"Elastic foundations (Phase 2): bilateral pogos 2 × 8, lateral line hops 2 × 6, skipping for rhythm 2 × 20m (about 28 contacts)",
+"Lower leg: wall-supported tibialis raises 2 × 12 + calf raises 2 × 10 (bodyweight)",
+"Optional baseline (if you want one): standing broad jump, 2 tries. A personal starting point, never compared with anyone.",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"M": [
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"Drills (if approved; otherwise general mobility): A-skip 2 × 15m, low dribbles 2 × 15m",
+"Strides (if approved; otherwise skip): 4 × 60m relaxed, walk back",
+"[A] Easy run: 20–25 min Easy",
+"[B] Easy run: 15–20 min Easy",
+"[C] Easy run: 10–15 min Easy, or run/walk",
+"Elastic foundations (Phase 2): bilateral pogos 2 × 8, lateral line hops 2 × 6, skipping for rhythm 2 × 20m (about 28 contacts)",
+"Lower leg: wall-supported tibialis raises 2 × 12 + calf raises 2 × 10 (bodyweight)",
+"Optional baseline (if you want one): standing broad jump, 2 tries. A personal starting point, never compared with anyone.",
+"400/800 runners who also train with the sprinters: ONE session today (your coach assigns it). Never the full sprint session plus this one.",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"focus": "Athletic development + easy run",
+"gfD": "Athletic development + easy run",
+"gfM": "Athletic development + easy run",
+"sess": {
+"kind": "coach",
+"title": "Athletic development + easy run",
+"wk": "JH Development Week 4",
+"obj": "Introductory speed development + optional baseline assessments",
+"cls": "Voluntary general conditioning (confirm JH rules with the AD)",
+"flag": "JH winter conditioning: voluntary, open to all JH students, no attendance requirement, no selection advantage. Confirm JH rules and district supervision requirements with the AD.",
+"equip": "Mats, light dumbbells, mini-bands, cones, low wickets"
+}
+},
+{
+"date": "2027-01-29",
+"D": [
+"Rest, or an active game, walk or bike ride. Nothing assigned."
+],
+"M": [
+"Rest, or an active game, walk or bike ride. Nothing assigned."
+],
+"focus": "Rest or play",
+"gfD": "Rest or play",
+"gfM": "Rest or play",
+"sess": {
+"kind": "indep",
+"title": "Rest or play",
+"wk": "JH Development Week 4",
+"obj": "Introductory speed development + optional baseline assessments"
+}
+},
+{
+"date": "2027-01-30",
+"D": [
+"[A] Optional longer easy run: 30–40 min Easy",
+"[B] Optional longer easy run: 25–30 min Easy",
+"[C] Optional easy run: 15–20 min Easy, or run/walk",
+"Only if you feel good. Longer runs are earned through consistency and recovery, not the calendar."
+],
+"M": [
+"[A] Optional longer easy run: 30–40 min Easy",
+"[B] Optional longer easy run: 25–30 min Easy",
+"[C] Optional easy run: 15–20 min Easy, or run/walk",
+"Only if you feel good. Longer runs are earned through consistency and recovery, not the calendar."
+],
+"focus": "Optional · longer easy run",
+"gfD": "Optional · longer easy run",
+"gfM": "Optional · longer easy run",
+"sess": {
+"kind": "indep",
+"title": "Optional · longer easy run",
+"wk": "JH Development Week 4",
+"obj": "Introductory speed development + optional baseline assessments"
+}
+},
+{
+"date": "2027-01-31",
+"D": [
+"Rest"
+],
+"M": [
+"Rest"
+],
+"focus": "Rest",
+"gfD": "Rest",
+"gfM": "Rest",
+"sess": {
+"kind": "rest",
+"title": "Rest",
+"wk": "JH Development Week 4",
+"obj": "Introductory speed development + optional baseline assessments"
+}
+},
+{
+"date": "2027-02-01",
+"D": [
+"[A] Optional: 25–30 min Easy (conversational), or rest",
+"[B] Optional: 20–25 min Easy, or rest",
+"[C] Rest, or easy play or a walk",
+"[A] Experienced runners who already train more than this can keep their established volume. Check with Coach Witt first."
+],
+"M": [
+"[A] Optional: 25–30 min Easy (conversational), or rest",
+"[B] Optional: 20–25 min Easy, or rest",
+"[C] Rest, or easy play or a walk",
+"[A] Experienced runners who already train more than this can keep their established volume. Check with Coach Witt first."
+],
+"focus": "Optional · easy run or rest",
+"gfD": "Optional · easy run or rest",
+"gfM": "Optional · easy run or rest",
+"sess": {
+"kind": "indep",
+"title": "Optional · easy run or rest",
+"wk": "JH Development Week 5",
+"obj": "Reactive athleticism, event exploration + speed progression"
+}
+},
+{
+"date": "2027-02-02",
+"D": [
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"[A] Aerobic run: 25–30 min Easy (conversational)",
+"[B] Aerobic run: 20–25 min Easy (conversational)",
+"[C] Aerobic run: 15 min Easy",
+"Weight room (shared station with HS, JH reps): JH Strength B · Progression (15 min) · Strength A if you're still learning the lifts",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"M": [
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"[A] Aerobic run: 25–30 min Easy (conversational)",
+"[B] Aerobic run: 20–25 min Easy (conversational)",
+"[C] Aerobic run: 15 min Easy",
+"Weight room (shared station with HS, JH reps): JH Strength B · Progression (15 min) · Strength A if you're still learning the lifts",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"focus": "Aerobic run + strength",
+"gfD": "Aerobic run + strength",
+"gfM": "Aerobic run + strength",
+"sess": {
+"kind": "coach",
+"title": "Aerobic run + strength",
+"wk": "JH Development Week 5",
+"obj": "Reactive athleticism, event exploration + speed progression",
+"cls": "Voluntary general conditioning (confirm JH rules with the AD)",
+"flag": "JH winter conditioning: voluntary, open to all JH students, no attendance requirement, no selection advantage. Confirm JH rules and district supervision requirements with the AD.",
+"equip": "Mats, light dumbbells, mini-bands, cones, low wickets"
+}
+},
+{
+"date": "2027-02-03",
+"D": [
+"[A] Optional: 25–30 min Easy",
+"[B] Optional: 20–25 min Easy, or rest",
+"[C] Optional: 15 min Easy, or rest"
+],
+"M": [
+"[A] Optional: 25–30 min Easy",
+"[B] Optional: 20–25 min Easy, or rest",
+"[C] Optional: 15 min Easy, or rest"
+],
+"focus": "Optional · easy run",
+"gfD": "Optional · easy run",
+"gfM": "Optional · easy run",
+"sess": {
+"kind": "indep",
+"title": "Optional · easy run",
+"wk": "JH Development Week 5",
+"obj": "Reactive athleticism, event exploration + speed progression"
+}
+},
+{
+"date": "2027-02-04",
+"D": [
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"Drills (if approved; otherwise general mobility): Wicket marches 2 × 10m (low wickets), A-skip 2 × 15m",
+"Strides (if approved; otherwise skip): 4 × 60–80m progressive (relaxed → fast, never strained), walk back",
+"[A] Easy run: 20–25 min Easy",
+"[B] Easy run: 15–20 min Easy",
+"[C] Easy run: 10–15 min Easy, or run/walk",
+"Phase 2 (everyone): bilateral pogos 2 × 8 + line hops 2 × 6 (28 contacts). Coach-approved, ready athletes may swap the line hops for low hurdle hops 2 × 4 (Phase 3).",
+"Lower leg: wall-supported tibialis raises 2 × 12 + calf raises 2 × 10 (bodyweight)",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"M": [
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"Drills (if approved; otherwise general mobility): Wicket marches 2 × 10m (low wickets), A-skip 2 × 15m",
+"Strides (if approved; otherwise skip): 4 × 60–80m progressive (relaxed → fast, never strained), walk back",
+"[A] Easy run: 20–25 min Easy",
+"[B] Easy run: 15–20 min Easy",
+"[C] Easy run: 10–15 min Easy, or run/walk",
+"Phase 2 (everyone): bilateral pogos 2 × 8 + line hops 2 × 6 (28 contacts). Coach-approved, ready athletes may swap the line hops for low hurdle hops 2 × 4 (Phase 3).",
+"Lower leg: wall-supported tibialis raises 2 × 12 + calf raises 2 × 10 (bodyweight)",
+"400/800 runners who also train with the sprinters: ONE session today (your coach assigns it). Never the full sprint session plus this one.",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"focus": "Athletic development + easy run",
+"gfD": "Athletic development + easy run",
+"gfM": "Athletic development + easy run",
+"sess": {
+"kind": "coach",
+"title": "Athletic development + easy run",
+"wk": "JH Development Week 5",
+"obj": "Reactive athleticism, event exploration + speed progression",
+"cls": "Voluntary general conditioning (confirm JH rules with the AD)",
+"flag": "JH winter conditioning: voluntary, open to all JH students, no attendance requirement, no selection advantage. Confirm JH rules and district supervision requirements with the AD.",
+"equip": "Mats, light dumbbells, mini-bands, cones, low wickets"
+}
+},
+{
+"date": "2027-02-05",
+"D": [
+"Rest, or an active game, walk or bike ride. Nothing assigned."
+],
+"M": [
+"Rest, or an active game, walk or bike ride. Nothing assigned."
+],
+"focus": "Rest or play",
+"gfD": "Rest or play",
+"gfM": "Rest or play",
+"sess": {
+"kind": "indep",
+"title": "Rest or play",
+"wk": "JH Development Week 5",
+"obj": "Reactive athleticism, event exploration + speed progression"
+}
+},
+{
+"date": "2027-02-06",
+"D": [
+"[A] Optional longer easy run: 35–40 min Easy",
+"[B] Optional longer easy run: 25–30 min Easy",
+"[C] Optional easy run: 15–20 min Easy, or run/walk",
+"Only if you feel good. Longer runs are earned through consistency and recovery, not the calendar."
+],
+"M": [
+"[A] Optional longer easy run: 35–40 min Easy",
+"[B] Optional longer easy run: 25–30 min Easy",
+"[C] Optional easy run: 15–20 min Easy, or run/walk",
+"Only if you feel good. Longer runs are earned through consistency and recovery, not the calendar."
+],
+"focus": "Optional · longer easy run",
+"gfD": "Optional · longer easy run",
+"gfM": "Optional · longer easy run",
+"sess": {
+"kind": "indep",
+"title": "Optional · longer easy run",
+"wk": "JH Development Week 5",
+"obj": "Reactive athleticism, event exploration + speed progression"
+}
+},
+{
+"date": "2027-02-07",
+"D": [
+"Rest"
+],
+"M": [
+"Rest"
+],
+"focus": "Rest",
+"gfD": "Rest",
+"gfM": "Rest",
+"sess": {
+"kind": "rest",
+"title": "Rest",
+"wk": "JH Development Week 5",
+"obj": "Reactive athleticism, event exploration + speed progression"
+}
+},
+{
+"date": "2027-02-08",
+"D": [
+"[A] Optional: 20–30 min Easy (conversational), or rest",
+"[B] Optional: 15–25 min Easy, or rest",
+"[C] Rest, or easy play or a walk",
+"[A] Experienced runners who already train more than this can keep their established volume. Check with Coach Witt first."
+],
+"M": [
+"[A] Optional: 20–30 min Easy (conversational), or rest",
+"[B] Optional: 15–25 min Easy, or rest",
+"[C] Rest, or easy play or a walk",
+"[A] Experienced runners who already train more than this can keep their established volume. Check with Coach Witt first."
+],
+"focus": "Optional · easy run or rest",
+"gfD": "Optional · easy run or rest",
+"gfM": "Optional · easy run or rest",
+"sess": {
+"kind": "indep",
+"title": "Optional · easy run or rest",
+"wk": "JH Development Week 6",
+"obj": "Consolidation, technical competency + preparation for the season"
+}
+},
+{
+"date": "2027-02-09",
+"D": [
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"[A] Aerobic run: 20–30 min Easy (conversational)",
+"[B] Aerobic run: 15–25 min Easy (conversational)",
+"[C] Aerobic run: 10–15 min Easy",
+"Ready runners (coach call) can turn the middle of the run into controlled aerobic intervals, 90 sec easy jog between: [C] 2 × 3 min Steady · [B] 3 × 3 min · [A] 3–4 × 3 min. Not a race; finish able to do one more.",
+"Weight room (shared station with HS, JH reps): JH Strength B · Progression (15 min) · Strength A if you're still learning the lifts",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"M": [
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"[A] Aerobic run: 20–30 min Easy (conversational)",
+"[B] Aerobic run: 15–25 min Easy (conversational)",
+"[C] Aerobic run: 10–15 min Easy",
+"Ready runners (coach call) can turn the middle of the run into controlled aerobic intervals, 90 sec easy jog between: [C] 2 × 3 min Steady · [B] 3 × 3 min · [A] 3–4 × 3 min. Not a race; finish able to do one more.",
+"Weight room (shared station with HS, JH reps): JH Strength B · Progression (15 min) · Strength A if you're still learning the lifts",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"focus": "Aerobic run + strength",
+"gfD": "Aerobic run + strength",
+"gfM": "Aerobic run + strength",
+"sess": {
+"kind": "coach",
+"title": "Aerobic run + strength",
+"wk": "JH Development Week 6",
+"obj": "Consolidation, technical competency + preparation for the season",
+"cls": "Voluntary general conditioning (confirm JH rules with the AD)",
+"flag": "JH winter conditioning: voluntary, open to all JH students, no attendance requirement, no selection advantage. Confirm JH rules and district supervision requirements with the AD.",
+"equip": "Mats, light dumbbells, mini-bands, cones, low wickets"
+}
+},
+{
+"date": "2027-02-10",
+"D": [
+"[A] Optional: 20–30 min Easy",
+"[B] Optional: 15–25 min Easy, or rest",
+"[C] Optional: 10–15 min Easy, or rest"
+],
+"M": [
+"[A] Optional: 20–30 min Easy",
+"[B] Optional: 15–25 min Easy, or rest",
+"[C] Optional: 10–15 min Easy, or rest"
+],
+"focus": "Optional · easy run",
+"gfD": "Optional · easy run",
+"gfM": "Optional · easy run",
+"sess": {
+"kind": "indep",
+"title": "Optional · easy run",
+"wk": "JH Development Week 6",
+"obj": "Consolidation, technical competency + preparation for the season"
+}
+},
+{
+"date": "2027-02-11",
+"D": [
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"Drills (if approved; otherwise general mobility): A-march 2 × 15m, A-skip 2 × 15m",
+"Strides (if approved; otherwise skip): 3–4 × 60m relaxed, walk back",
+"[A] Easy run: 15–20 min Easy",
+"[B] Easy run: 15 min Easy",
+"[C] Easy run: 10 min Easy, or run/walk",
+"Elastic review (Phase 2, lighter): bilateral pogos 2 × 8, line hops 2 × 6 (about 28 contacts)",
+"Lower leg: wall-supported tibialis raises 2 × 12 + calf raises 2 × 10 (bodyweight)",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"M": [
+"Shared warm-up with HS: 8–10 min (general movement, dynamic mobility, coordination)",
+"Drills (if approved; otherwise general mobility): A-march 2 × 15m, A-skip 2 × 15m",
+"Strides (if approved; otherwise skip): 3–4 × 60m relaxed, walk back",
+"[A] Easy run: 15–20 min Easy",
+"[B] Easy run: 15 min Easy",
+"[C] Easy run: 10 min Easy, or run/walk",
+"Elastic review (Phase 2, lighter): bilateral pogos 2 × 8, line hops 2 × 6 (about 28 contacts)",
+"Lower leg: wall-supported tibialis raises 2 × 12 + calf raises 2 × 10 (bodyweight)",
+"400/800 runners who also train with the sprinters: ONE session today (your coach assigns it). Never the full sprint session plus this one.",
+"Cool-down (end of session): 3–5 min easy walk + calf and hip stretch"
+],
+"focus": "Athletic development + easy run",
+"gfD": "Athletic development + easy run",
+"gfM": "Athletic development + easy run",
+"sess": {
+"kind": "coach",
+"title": "Athletic development + easy run",
+"wk": "JH Development Week 6",
+"obj": "Consolidation, technical competency + preparation for the season",
+"cls": "Voluntary general conditioning (confirm JH rules with the AD)",
+"flag": "JH winter conditioning: voluntary, open to all JH students, no attendance requirement, no selection advantage. Confirm JH rules and district supervision requirements with the AD.",
+"equip": "Mats, light dumbbells, mini-bands, cones, low wickets"
+}
+},
+{
+"date": "2027-02-12",
+"D": [
+"Rest, or an active game, walk or bike ride. Nothing assigned."
+],
+"M": [
+"Rest, or an active game, walk or bike ride. Nothing assigned."
+],
+"focus": "Rest or play",
+"gfD": "Rest or play",
+"gfM": "Rest or play",
+"sess": {
+"kind": "indep",
+"title": "Rest or play",
+"wk": "JH Development Week 6",
+"obj": "Consolidation, technical competency + preparation for the season"
+}
+},
+{
+"date": "2027-02-13",
+"D": [
+"[A] Optional longer easy run: 30–35 min Easy",
+"[B] Optional longer easy run: 20–30 min Easy",
+"[C] Optional easy run: 15–20 min Easy, or run/walk",
+"Only if you feel good. Longer runs are earned through consistency and recovery, not the calendar."
+],
+"M": [
+"[A] Optional longer easy run: 30–35 min Easy",
+"[B] Optional longer easy run: 20–30 min Easy",
+"[C] Optional easy run: 15–20 min Easy, or run/walk",
+"Only if you feel good. Longer runs are earned through consistency and recovery, not the calendar."
+],
+"focus": "Optional · longer easy run",
+"gfD": "Optional · longer easy run",
+"gfM": "Optional · longer easy run",
+"sess": {
+"kind": "indep",
+"title": "Optional · longer easy run",
+"wk": "JH Development Week 6",
+"obj": "Consolidation, technical competency + preparation for the season"
+}
+},
+{
+"date": "2027-02-14",
+"D": [
+"Rest"
+],
+"M": [
+"Rest"
+],
+"focus": "Rest",
+"gfD": "Rest",
+"gfM": "Rest",
+"sess": {
+"kind": "rest",
+"title": "Rest",
+"wk": "JH Development Week 6",
+"obj": "Consolidation, technical competency + preparation for the season"
+}
+}
+],
+"ops": [
+{
+"date": "2027-02-20",
+"g": "D",
+"op": "replace",
+"match": "[A] Optional long easy run:",
+"new": "[A] Optional longer easy run: 30–40 min Easy. Up to 45–55 min only with Coach Witt's OK (training history + recovering well)."
+},
+{
+"date": "2027-02-20",
+"g": "M",
+"op": "replace",
+"match": "[A] Optional easy run:",
+"new": "[A] Optional easy run: 30–35 min Easy (up to 40 min with coach OK)."
+},
+{
+"date": "2027-02-27",
+"g": "D",
+"op": "replace",
+"match": "[A] Optional long easy run:",
+"new": "[A] Optional longer easy run: 30–40 min Easy. Up to 45–55 min only with Coach Witt's OK (training history + recovering well)."
+},
+{
+"date": "2027-02-27",
+"g": "M",
+"op": "replace",
+"match": "[A] Optional easy run:",
+"new": "[A] Optional easy run: 30–35 min Easy (up to 40 min with coach OK)."
+},
+{
+"date": "2027-03-06",
+"g": "D",
+"op": "replace",
+"match": "[A] Optional long easy run:",
+"new": "[A] Optional longer easy run: 30–40 min Easy. Up to 45–55 min only with Coach Witt's OK (training history + recovering well)."
+},
+{
+"date": "2027-03-06",
+"g": "M",
+"op": "replace",
+"match": "[A] Optional easy run:",
+"new": "[A] Optional easy run: 30–35 min Easy (up to 40 min with coach OK)."
+},
+{
+"date": "2027-03-13",
+"g": "D",
+"op": "replace",
+"match": "[A] Optional long easy run:",
+"new": "[A] Optional longer easy run: 30–40 min Easy. Up to 45–55 min only with Coach Witt's OK (training history + recovering well)."
+},
+{
+"date": "2027-03-13",
+"g": "M",
+"op": "replace",
+"match": "[A] Optional easy run:",
+"new": "[A] Optional easy run: 30–35 min Easy (up to 40 min with coach OK)."
+},
+{
+"date": "2027-03-20",
+"g": "D",
+"op": "replace",
+"match": "[A] Optional long easy run:",
+"new": "[A] Optional longer easy run: 30–40 min Easy. Up to 45–55 min only with Coach Witt's OK (training history + recovering well)."
+},
+{
+"date": "2027-03-20",
+"g": "M",
+"op": "replace",
+"match": "[A] Optional easy run:",
+"new": "[A] Optional easy run: 30–35 min Easy (up to 40 min with coach OK)."
+},
+{
+"date": "2027-04-03",
+"g": "D",
+"op": "replace",
+"match": "[A] Optional long easy run:",
+"new": "[A] Optional longer easy run: 30–40 min Easy. Up to 45–55 min only with Coach Witt's OK (training history + recovering well)."
+},
+{
+"date": "2027-04-03",
+"g": "M",
+"op": "replace",
+"match": "[A] Optional easy run:",
+"new": "[A] Optional easy run: 30–35 min Easy (up to 40 min with coach OK)."
+},
+{
+"date": "2027-03-09",
+"g": "D",
+"op": "replace",
+"match": "[A] BC 7-Minute Ladder",
+"new": "[A] BC 7-Minute Ladder: surges of 15 – 30 – 45 – 60 – 45 – 30 – 15 sec (4:00) with six 30-sec float jogs between (3:00) = 7:00 total, same as HS."
+},
+{
+"date": "2027-03-09",
+"g": "D",
+"op": "replace",
+"match": "[B] 5-minute ladder",
+"new": "[B] BC 5-Minute Ladder: surges of 15 – 30 – 45 – 30 – 15 sec (2:15) with four 40-sec float jogs between (2:40) = about 5:00 total."
+},
+{
+"date": "2027-03-09",
+"g": "D",
+"op": "replace",
+"match": "[C] 5-minute ladder",
+"new": "[C] BC 5-Minute Ladder at Steady effort: 15 – 30 – 45 – 30 – 15 sec surges, 40–60 sec floats (5–6 min total)."
+},
+{
+"date": "2027-03-09",
+"g": "D",
+"op": "after",
+"match": "Surges are comfortably hard",
+"new": "Ladder names = total elapsed time, surges plus floats. Purpose: changing rhythm and effort, not racing."
+},
+{
+"date": "2027-03-09",
+"g": "M",
+"op": "replace",
+"match": "[A] BC 7-Minute Ladder",
+"new": "[A] BC 7-Minute Ladder: surges of 15 – 30 – 45 – 60 – 45 – 30 – 15 sec (4:00) with six 30-sec float jogs between (3:00) = 7:00 total, same as HS."
+},
+{
+"date": "2027-03-09",
+"g": "M",
+"op": "replace",
+"match": "[B] 5-minute ladder",
+"new": "[B] BC 5-Minute Ladder: surges of 15 – 30 – 45 – 30 – 15 sec (2:15) with four 40-sec float jogs between (2:40) = about 5:00 total."
+},
+{
+"date": "2027-03-09",
+"g": "M",
+"op": "replace",
+"match": "[C] 5-minute ladder",
+"new": "[C] BC 5-Minute Ladder at Steady effort: 15 – 30 – 45 – 30 – 15 sec surges, 40–60 sec floats (5–6 min total)."
+},
+{
+"date": "2027-03-09",
+"g": "M",
+"op": "after",
+"match": "Surges are comfortably hard",
+"new": "Ladder names = total elapsed time, surges plus floats. Purpose: changing rhythm and effort, not racing."
+},
+{
+"date": "2027-03-16",
+"g": "D",
+"op": "replace",
+"match": "[A] BC 1000s:",
+"new": "[A] BC 1000s: 3 × 1000m at controlled Tempo (or 3 × 4 min), 90 sec–2 min easy jog"
+},
+{
+"date": "2027-03-16",
+"g": "D",
+"op": "replace",
+"match": "[B] 3 × 800m",
+"new": "[B] BC 1000s (JH): 3 × 800m or 3 × 3 min at Steady to Tempo effort, 90 sec–2 min jog (take what you need)"
+},
+{
+"date": "2027-03-16",
+"g": "D",
+"op": "replace",
+"match": "[C] 2–3 × 600m",
+"new": "[C] BC 1000s (JH): 2–3 × 600m or 2–3 × 2–3 min at Steady effort, 2 min jog"
+},
+{
+"date": "2027-03-16",
+"g": "M",
+"op": "replace",
+"match": "[A] BC 1000s:",
+"new": "[A] BC 1000s: 3 × 1000m at controlled Tempo (or 3 × 4 min), 90 sec–2 min easy jog"
+},
+{
+"date": "2027-03-16",
+"g": "M",
+"op": "replace",
+"match": "[B] 3 × 800m",
+"new": "[B] BC 1000s (JH): 3 × 800m or 3 × 3 min at Steady to Tempo effort, 90 sec–2 min jog (take what you need)"
+},
+{
+"date": "2027-03-16",
+"g": "M",
+"op": "replace",
+"match": "[C] 2–3 × 600m",
+"new": "[C] BC 1000s (JH): 2–3 × 600m or 2–3 × 2–3 min at Steady effort, 2 min jog"
+},
+{
+"date": "2027-03-30",
+"g": "D",
+"op": "after",
+"match": "JH Michigan",
+"new": "BC Michigan (JH): the point is feeling the change from steady to race rhythm to relaxed fast. It isn't the HS Michigan, and Developing runners never do the long version."
+},
+{
+"date": "2027-03-30",
+"g": "M",
+"op": "after",
+"match": "JH Michigan",
+"new": "BC Michigan (JH): the point is feeling the change from steady to race rhythm to relaxed fast. It isn't the HS Michigan, and Developing runners never do the long version."
+},
+{
+"date": "2027-03-30",
+"g": "D",
+"op": "replace",
+"match": "[C] 400 Steady",
+"new": "[C] Simplified Michigan: 400 Steady · 2 min jog · 300 at a controlled 1600 rhythm · 3 min walk/jog · 150 relaxed fast"
+},
+{
+"date": "2027-03-30",
+"g": "M",
+"op": "replace",
+"match": "[C] 400 Steady",
+"new": "[C] Simplified Michigan: 400 Steady · 3 min jog · 200 at a controlled 800 rhythm · 3 min walk · 150 relaxed fast"
+},
+{
+"date": "2027-04-08",
+"g": "M",
+"op": "replace",
+"match": "BC Broken 800 for prepared runners",
+"new": "BC Broken 800 is for experienced runners who've shown they're ready (coach OK). Everyone else gets the shorter rhythm session. No all-out efforts, no forced goal paces."
+},
+{
+"date": "2027-04-08",
+"g": "M",
+"op": "replace",
+"match": "[A] 200–400–200",
+"new": "[A] Experienced + ready (coach OK): BC Broken 800 · 200–400–200 at current 800 rhythm, 2 min between segments"
+},
+{
+"date": "2027-04-08",
+"g": "M",
+"op": "replace",
+"match": "[B] 200–400–200",
+"new": "[B] 3 × 200m at 800 rhythm, 3 min recovery"
+},
+{
+"date": "2027-04-08",
+"g": "M",
+"op": "replace",
+"match": "[C] 3 × 200m",
+"new": "[C] 3 × 150m at 800 rhythm, full recovery (walk back)"
+}
+],
+"combo": [
+{
+"from": "[S3] Do today's Mid-Distance workout instead.",
+"to": "[S3] One workout today: the Mid-Distance session takes precedence. Don't add this sprint session on top."
+},
+{
+"from": "[Regional qualifiers] [S3] Do today's Mid-Distance workout instead.",
+"to": "[Regional qualifiers] [S3] One workout today: the Mid-Distance session takes precedence. Don't add this sprint session on top."
+},
+{
+"from": "[State qualifiers] [S3] Do today's Mid-Distance workout instead.",
+"to": "[State qualifiers] [S3] One workout today: the Mid-Distance session takes precedence. Don't add this sprint session on top."
+}
+],
+"swap": [
+[
+"2027-03-02",
+"2027-03-09"
+],
+[
+"2027-03-16",
+"2027-03-30"
+]
+],
+"gfdel": [
+"JH Pole Vault"
+]
+}
