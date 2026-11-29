@@ -1619,6 +1619,27 @@ const GEAR = {
   rules:["Wear the school-issued uniform at meets.","No jewelry in competition. Take it off before you get to the clerk.","Check your spike length with a coach. Many tracks set a maximum.","Put your name on everything."],
 };
 
+// Benton County Elementary Track & Field Meet records (from the 2026 meet program). sc = elementary school.
+const R4 = (...n) => n.join(", ");
+const ELEM_COUNTY = {
+  G:[{ev:"Softball throw", mk:"156'10\"", who:"Christine Burton", sc:"Oxford", yr:1977},{ev:"Long jump", mk:"15'1\"", who:"Kierstin Doyle", sc:"Sacred Heart", yr:1988},
+     {ev:"Shot put", mk:"31'8\"", who:"Crystal Synesal", sc:"Otterbein", yr:1980},{ev:"High jump", mk:"4'7\"", who:"Crystal Synesal", sc:"Otterbein", yr:1980},
+     {ev:"High jump", mk:"4'7\"", who:"Lauren Budreau", sc:"Sacred Heart", yr:1997, tie:true},{ev:"55m dash", mk:"7.9", who:"Lauren Gretencord", sc:"Sacred Heart", yr:1993},
+     {ev:"65m hurdles", mk:"11.6", who:"Libby Widmer", sc:"Otterbein", yr:2024},{ev:"75m hurdles", mk:"11.3", who:"Kierstin Doyle", sc:"Sacred Heart", yr:1988},
+     {ev:"100m dash", mk:"13.8", who:"Teri Gick", sc:"Oxford", yr:1984},{ev:"200m dash", mk:"29.7", who:"Amber Miller", sc:"Fowler", yr:1995},
+     {ev:"400m dash", mk:"1:08.17", who:"Lillian Weigle", sc:"Otterbein", yr:2024},{ev:"800m run", mk:"2:35.34", who:"Lillian Weigle", sc:"Otterbein", yr:2024},
+     {ev:"400m relay", mk:"1:03.3", who:R4("Jessie Morris","Kym Brooks","Courtney Rathert","Valerie Copas"), sc:"Otterbein", yr:1990},
+     {ev:"800m relay", mk:"2:11.0", who:R4("Ashley Holder","Kyle Benson","Kelli Christy","Katie Freeland"), sc:"Otterbein", yr:1995},
+     {ev:"400m mixed relay", mk:"58.0", who:R4("Jason Dexter","Amanda Foster","Christy Smith","Jeff Smith"), sc:"Otterbein", yr:1988}],
+  B:[{ev:"Softball throw", mk:"222'7\"", who:"Andrew Womble", sc:"Otterbein", yr:1999},{ev:"Long jump", mk:"15'9½\"", who:"Steven Ade", sc:"Otterbein", yr:1981},
+     {ev:"Shot put", mk:"35'6\"", who:"Cody Studebaker", sc:"Otterbein", yr:2000},{ev:"High jump", mk:"5'1\"", who:"Andrew Womble", sc:"Otterbein", yr:1999},
+     {ev:"55m dash", mk:"7.3", who:"Gavin Gobel", sc:"Prairie Crossing", yr:2025},{ev:"65m hurdles", mk:"11.8", who:"Clayton Musser", sc:"Otterbein", yr:2024},
+     {ev:"75m hurdles", mk:"11.2", who:"Adam Hardebeck", sc:"Sacred Heart", yr:1993},{ev:"75m hurdles", mk:"11.2", who:"Kevin Steiner", sc:"Otterbein", yr:1999, tie:true},
+     {ev:"100m dash", mk:"13.3", who:"Hudson Gretencord", sc:"Sacred Heart", yr:2023},{ev:"200m dash", mk:"28.7", who:"Roger Fry", sc:"Boswell", yr:1986},
+     {ev:"400m dash", mk:"1:02.9", who:"Ben Fisher", sc:"Boswell", yr:1990},{ev:"800m run", mk:"2:26.0", who:"Ben Fisher", sc:"Boswell", yr:1990},
+     {ev:"400m relay", mk:"58.0", who:R4("Nathan Bowers","Scott Brooks","Eric Couts","Beau Schofield"), sc:"Otterbein", yr:1993},
+     {ev:"800m relay", mk:"1:59.5", who:R4("David Brown","Steven Ade","Tom Boehm","Ron Charlesworth"), sc:"Otterbein", yr:1981}]
+};
 // Elementary school records. Add rows like {ev:"100m", mk:"14.2", who:"Name", yr:2024}
 const ELEM_SCHOOLS = ["Sacred Heart","Otterbein","Prairie Crossing"];
 const ELEM_RECORDS = {
@@ -5873,6 +5894,12 @@ const views = {
     if (rset==="elem") {
       return `${back}<div class="stack"><div class="bar"><div><div class="eyebrow">Benton Central feeder schools</div><h1>Records</h1></div>
         <div class="bar">${segBtns(gsel,[["B","Boys"],["G","Girls"]],"setG")}</div></div>${setTabs}
+        ${(()=>{ const link = n => { const a = ATHLETES.find(x=>x.name===n); return a ? `<a href="#a-${a.id}">${esc(n)}</a> <span class="tchip">${a.level} now</span>` : esc(n); };
+          const rows = ELEM_COUNTY[gsel]||[];
+          return `<div class="panel"><h2>Benton County Elementary Meet records</h2><div class="mlabel">${GN[gsel]}${gsel==="G" ? " · the 400m mixed relay is listed with the girls" : ""}</div>
+          <div class="tbl" style="border:0"><table><thead><tr><th>Event</th><th>Mark</th><th>Holder</th><th>School</th><th>Year</th></tr></thead><tbody>
+          ${rows.map(r=>`<tr><td>${esc(r.ev)}${r.tie?' <span class="muted">(tie)</span>':""}</td><td class="mono">${esc(r.mk)}</td><td>${r.who.includes(", ") ? esc(r.who) : link(r.who)}</td><td>${esc(r.sc)}</td><td class="mono">${r.yr}</td></tr>`).join("")}</tbody></table></div>
+          <p class="note" style="margin:6px 0 0">Hand times shown as listed in the meet program.</p></div>`; })()}
         <div class="elem">${ELEM_SCHOOLS.map(sc=>{ const recs = (ELEM_RECORDS[sc]||{})[gsel]||[];
           return `<div class="panel"><h2>${esc(sc)}</h2><div class="mlabel">${GN[gsel]}</div>
           ${recs.length?`<div class="tbl" style="border:0"><table><thead><tr><th>Event</th><th>Mark</th><th>Holder</th><th>Year</th></tr></thead><tbody>
@@ -6530,7 +6557,7 @@ if (SB) {
 <script src="intelligence.js?v=11-10i"></script>
 <script src="sprints.js?v=11-29j"></script>
 <script src="sprint2.js?v=11-27e"></script>
-<script src="exlib.js?v=11-29j"></script>
+<script src="exlib.js?v=11-29k"></script>
 <script src="jh.js?v=11-29j"></script>
 </body>
 </html>
