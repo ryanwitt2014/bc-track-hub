@@ -47,8 +47,7 @@ EA = {
  "2026-12-10": ("7th–8th · easy run + landing + strength",
     [WHO78b, WU, "Landing basics (short): snap-downs 2 × 4, squat jump and stick 2 × 3 (about 14 low contacts)", *RUN("20–25","15–20","10–15"),
      "Weight room (shared station, JH reps): JH General Strength A2 · Movement Circuit (15 min)", COOL],
-    [WHO78b, WU, "Landing basics: snap-downs 2 × 4, squat jump and stick 2 × 3, single-leg balance 2 × 15 sec/leg (about 14 low contacts)",
-     "Coordination games: reaction starts to a clap, partner mirror, line hops (5 min)", *MRUN("10–15","10"),
+    [WHO78b, WU, "Landing basics: snap-downs 2 × 4, squat jump and stick 2 × 3, single-leg balance 2 × 15 sec/leg (about 14 low contacts)", *MRUN("10–15","10"),
      "Weight room (shared station, JH reps): JH General Strength A2 · Movement Circuit (15 min)", COOL]),
  "2026-12-15": ("7th–8th · easy run + strength",
     [WHO78b, WU, DR("A-march 2 × 15m, ankling 2 × 15m"), *RUN("20–30","15–20","10–15"),
@@ -58,8 +57,7 @@ EA = {
  "2026-12-17": ("7th–8th · easy run + landing + strength",
     [WHO78b, WU, "Landing basics (short): snap-downs 2 × 4, low forward hop and stick 2 × 4 (about 16 low contacts)", *RUN("20–25","15–20","10–15"),
      "Weight room (shared station, JH reps): JH General Strength A2 · Movement Circuit (15 min)", COOL],
-    [WHO78b, WU, "Landing basics: snap-downs 2 × 4, low forward hop and stick 2 × 4, single-leg balance 2 × 15 sec/leg (about 16 low contacts)",
-     "Coordination games: reaction starts, partner mirror, small-box tag (5 min)", *MRUN("10–15","10"),
+    [WHO78b, WU, "Landing basics: snap-downs 2 × 4, low forward hop and stick 2 × 4, single-leg balance 2 × 15 sec/leg (about 16 low contacts)", *MRUN("10–15","10"),
      "Weight room (shared station, JH reps): JH General Strength A2 · Movement Circuit (15 min)", COOL]),
 }
 for i in range(7, 21):
@@ -116,7 +114,7 @@ def week(n):
              "[A] Easy run: 20–25 min, conversational (7th–8th who trained in December)", "[B] Easy run: 15–20 min, conversational",
              "[C] Easy run: 10–15 min, or run/walk (all 6th graders start here)",
              "Weight room (shared station with HS, JH reps): JH Strength A · Foundation (15 min)", COOL]
-        M = [W1, "General warm-up + movement games: 8–10 min", "Dynamic mobility + coordination: 5 min", "A-march, ankling and posture drills: 5–8 min",
+        M = [W1, "General warm-up: 8–10 min", "Dynamic mobility + coordination: 5 min", "A-march, ankling and posture drills: 5–8 min",
              "Introductory acceleration: 3–4 × 10m relaxed and controlled, walk back", "Easy run: 10–15 min, conversational (10 min or run/walk for 6th graders)",
              "Foundational strength circuit: JH Strength A · Foundation (15 min)", "No maximal sprinting, time trials, advanced plyometrics or testing today.", COOL]
         S(ds(1), L, M=M, focus="Dev Week 1 · 6th graders start", gfD="Easy run + strength", gfM="Movement + easy run + strength", sess=sess(1, "tent", "6th graders start · easy run + strength", tent=True))
@@ -144,7 +142,7 @@ def week(n):
              f"[A] Easy run: {ta} min Easy", f"[B] Easy run: {tb} min Easy", f"[C] Easy run: {tc} min Easy, or run/walk", PLYO[n], LEG, COOL]
         if n == 4: L.insert(-1, "Optional baseline (if you want one): standing broad jump, 2 tries. A personal starting point, never compared with anyone.")
         S(ds(3), L, M=L[:-1] + [ONE, COOL], focus="Athletic development + easy run", sess=sess(n, "coach", "Athletic development + easy run"))
-    S(ds(4), ["Rest, or an active game, walk or bike ride. Nothing assigned."], focus="Rest or play", sess=sess(n, "indep", "Rest or play"))
+    S(ds(4), ["Rest, or a walk or bike ride. Nothing assigned."], focus="Rest or play", sess=sess(n, "indep", "Rest or play"))
     S(ds(5), [f"[A] Optional longer easy run: {la} min Easy", f"[B] Optional longer easy run: {lb} min Easy", f"[C] Optional easy run: {lc} min Easy, or run/walk",
               "Only if you feel good. Longer runs are earned through consistency and recovery, not the calendar."],
       focus="Optional · longer easy run", sess=sess(n, "indep", "Optional · longer easy run"))

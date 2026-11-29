@@ -321,7 +321,7 @@ Object.assign(IND, {
   W1FRI:{n:"Optional · Easy Walk, Cycle, or Mobility", dur:"15–25 min", rpe:"2–3/10 · easy", equip:"None (bike if you have one)", obj:"Easy movement after Thursday's session.",
     choose:[["Easy walk","15–25 min"],["Easy bike (stationary or outdoors where safe)","15–25 min"],["Mobility: Recovery C · Mobility Reset","12–18 min"]], end:"Nothing hard. You should feel better when you're done."},
   W1SAT:{n:"Optional · Recreational Activity or General Fitness", dur:"20–30 min", rpe:"3–4/10 · comfortable", equip:"Whatever the activity needs", obj:"Move for fun. Enjoy it.",
-    choose:[["Shoot hoops, play catch, or a pickup game","20–30 min"],["Bike ride, hike, or swim","20–30 min"],["General Fitness B · Core + Stability","15–20 min"]], end:"Pick ONE. Tired or sore? Rest instead."},
+    choose:[["Shoot hoops or play catch","20–30 min"],["Bike ride, hike, or swim","20–30 min"],["General Fitness B · Core + Stability","15–20 min"]], end:"Pick ONE. Tired or sore? Rest instead."},
 });
 const IND_KIND = {RA:"rec", RB:"rec", RC:"rec", GFA:"gf", GFB:"gf", TA:"opt"};
 // Standard independent days
@@ -443,12 +443,11 @@ const LEVELS_JH = {
   3:{n:"Level 3 · Advanced", typ:"Experienced, physically prepared athletes who show the movement competency", focus:["More precise acceleration mechanics","Introductory block starts","Timed sprinting","Event-specific technical progression","Individualized sprint volume","Preparation for high school training"]},
 };
 const WARMUP_JH = [
-  ["Easy movement","2–3 min","Jog, skips, shuffles, carioca, follow-the-leader."],
+  ["Easy movement","2–3 min","Jog, skips, shuffles, carioca."],
   ["Dynamic mobility","2–3 min","Leg swings, walking lunges, arm circles, inchworms."],
   ["A-march + basic skipping","2 min","A-march 2×10m, skips 2×15m. One cue for the day: tall and quick."],
   ["Ankling","1 min","2×10m, quiet quick feet."],
   ["Build-ups","1–2 min","2×20–30m at 70% then 80%. Indoors 2×10m easy, or skip them if stopping room is short."],
-  ["Coordination game","1–2 min","Reaction starts (coach claps or drops a ball), mirror drill, or partner tag in a small box. Short and fun."],
 ];
 const WU_TIME = {HS:"12–15 min", JH:"8–12 min"};
 const DUR_JH = {Mon:"35–45 min", Tue:"45–65 min", Wed:"35–45 min", Thu:"45–65 min", Fri:"45–60 min"};
@@ -496,7 +495,7 @@ Object.assign(IND, {
   JRC:{n:"Mobility · 10 minutes", dur:"10–15 min", rpe:"1–2/10 · very easy", equip:"None", obj:"Loosen up and feel good for Tuesday.",
     steps:[["Cat-cow","8 reps","On hands and knees: round your back, then let it sag."],["World's greatest stretch","3 each side","Big lunge, elbow toward the front foot, then reach that arm to the sky."],["Ankle rocks","8 each side","Half-kneeling, push the front knee over the toes, heel down."],["Leg swings","8 each way, each leg","Hold a wall, smooth swings."],["Calf stretch","20–30 s each side","Hands on a wall, back heel down."],["Relaxed breathing","1 min","In through the nose for 4, out for 6."]], end:"Should feel easy. If something hurts, skip it and tell your coach."},
   JEA:{n:"Easy Activity", dur:"15–25 min", rpe:"2–3/10 · easy", equip:"None", obj:"Move for fun between practices.",
-    choose:[["Walk with family, friends, or the dog","15–25 min"],["Easy bike ride (where it's safe)","15–25 min"],["Shoot hoops, play catch, or a backyard game","15–25 min"]], end:"Pick ONE. Nothing hard today."},
+    choose:[["Walk with family, friends, or the dog","15–25 min"],["Easy bike ride (where it's safe)","15–25 min"],["Shoot hoops or play catch","15–25 min"]], end:"Pick ONE. Nothing hard today."},
   JRA:{n:"Recovery · Walk + Stretch", dur:"15–20 min", rpe:"1–2/10 · very easy", equip:"None", obj:"Easy movement after Thursday's practice.",
     steps:[["Easy walk","10–15 min","Chat-level pace."],["Ankle circles","10 each direction, each ankle",""],["Bodyweight squats","8","Slow and smooth."],["Hip-flexor stretch","20–30 s each side","Half-kneeling, squeeze the glute of the down knee."],["Calf stretch","20–30 s each side",""]], end:"You should finish feeling better than when you started."},
   JGF:{n:"Optional Fitness or Play", dur:"15–25 min", rpe:"3–4/10 · comfortable", equip:"None", obj:"Optional: something active you enjoy.",
@@ -530,17 +529,14 @@ const SP_WEEKS_JH = [
  {n:2, start:"2026-12-07", focus:"7th–8th start · movement + strength", st:"ea", mo:"dec", ea:true,
   note:"7th and 8th graders start Tue Dec 8 (Tue/Thu with the HS group). Sprint/jump kids do this session; distance kids follow the Distance plan (easy run + strength). 6th graders start Tue Jan 5.",
   days:{Mon:{k:"none"},Wed:{k:"none"},Fri:{k:"none"},Sat:{k:"none"},Sun:{k:"none"}},
-  tue:{out:[WUJ,row("Movement stations: A-march, skips, wall drives, single-leg balance","8–10 min",{d:"amarch",i:"tech"}),row("Coordination games","5 min",{d:"coord",i:"tech"}),
-       row("Introductory standing starts","3×10m",{d:"stand",r:RJ.acc,i:"near",n:"Only if JH sport-specific work is permitted. If not: more coordination games."}),JLIFT("JGA1","15 min"),COOL], in:null},
-  thu:{out:[WUJ,row("Landing basics: snap-downs + squat jump and stick","2×4 / 2×3",{i:"tech",n:"Quiet landings, knees over toes. About 14 low contacts."}),row("Single-leg balance","2×15 s each leg",{i:"tech"}),
-       row("Coordination games","5–8 min",{d:"coord",i:"tech"}),JLIFT("JGA2","15 min"),COOL], in:null}},
+  tue:{out:[WUJ,row("Movement stations: A-march, skips, wall drives, single-leg balance","8–10 min",{d:"amarch",i:"tech"}),       row("Introductory standing starts","3×10m",{d:"stand",r:RJ.acc,i:"near",n:"Only if JH sport-specific work is permitted. If not: extra movement stations."}),JLIFT("JGA1","15 min"),COOL], in:null},
+  thu:{out:[WUJ,row("Landing basics: snap-downs + squat jump and stick","2×4 / 2×3",{i:"tech",n:"Quiet landings, knees over toes. About 14 low contacts."}),row("Single-leg balance","2×15 s each leg",{i:"tech"}),JLIFT("JGA2","15 min"),COOL], in:null}},
  {n:3, start:"2026-12-14", focus:"7th–8th · movement + landing", st:"ea", mo:"dec", ea:true,
   note:"7th–8th graders (Tue Dec 15, Thu Dec 17). Last sessions before winter break.",
   days:{Mon:{k:"none"},Wed:{k:"none"},Fri:{k:"none"},Sat:{k:"none"},Sun:{k:"none"}},
-  tue:{out:[WUJ,row("Movement stations: A-march, ankling, wall drives, balance reach","8–10 min",{d:"amarch",i:"tech"}),row("Falling starts","3×10m",{d:"fall",r:RJ.fall,i:"near",n:"Only if JH sport-specific work is permitted. If not: coordination games."}),
-       row("Coordination games","5 min",{d:"coord",i:"tech"}),JLIFT("JGA1","15 min"),COOL], in:null},
-  thu:{out:[WUJ,row("Landing basics: snap-downs + low forward hop and stick","2×4 / 2×4",{i:"tech",n:"About 16 low contacts."}),row("Single-leg balance","2×15 s each leg",{i:"tech"}),
-       row("Coordination games","5–8 min",{d:"coord",i:"tech"}),JLIFT("JGA2","15 min"),COOL], in:null}},
+  tue:{out:[WUJ,row("Movement stations: A-march, ankling, wall drives, balance reach","8–10 min",{d:"amarch",i:"tech"}),row("Falling starts","3×10m",{d:"fall",r:RJ.fall,i:"near",n:"Only if JH sport-specific work is permitted. If not: extra movement stations."}),
+       JLIFT("JGA1","15 min"),COOL], in:null},
+  thu:{out:[WUJ,row("Landing basics: snap-downs + low forward hop and stick","2×4 / 2×4",{i:"tech",n:"About 16 low contacts."}),row("Single-leg balance","2×15 s each leg",{i:"tech"}),JLIFT("JGA2","15 min"),COOL], in:null}},
  {n:4, start:"2026-12-21", focus:"Winter break", st:"break", mo:"dec",
   days:{Mon:{k:"opt", tpl:"JBRK", total:"Optional", obj:"Winter break. Nothing assigned, nothing to report."},Tue:{k:"none"},Wed:{k:"none"},Thu:{k:"none"},Fri:{k:"none"},Sat:{k:"none"},Sun:{k:"none"}}},
  {n:5, start:"2026-12-28", focus:"Winter break", st:"break", mo:"dec",
@@ -548,17 +544,17 @@ const SP_WEEKS_JH = [
  {n:6, dev:1, start:"2027-01-04", focus:"Dev Week 1 · movement foundations + onboarding", st:"tent", mo:"dec",
   note:"JH Development Week 1 (tentative: pending school approval and facility availability). 6th graders start here; 7th–8th graders who started in December keep going with slightly harder variations.",
   days:{Mon:{k:"none"}},
-  tue:{out:[row("General warm-up + movement games","8–10 min",{d:"coord",i:"tech"}),row("Dynamic mobility + coordination","5 min",{i:"tech"}),row("A-march, ankling + posture drills","5–8 min",{d:"amarch",i:"tech"}),
+  tue:{out:[row("General warm-up","8–10 min",{i:"tech"}),row("Dynamic mobility + coordination","5 min",{i:"tech"}),row("A-march, ankling + posture drills","5–8 min",{d:"amarch",i:"tech"}),
        row("Introductory acceleration","3–4 × 10m",{d:"stand",r:RJ.acc,i:"near",n:"Relaxed and controlled, if permitted and space allows. Not timed."}),JLIFT("JA","15 min"),
-       row("Event exploration or team-building","5–10 min",{d:"coord",i:"tech",n:"Hurdle walkovers, a standing long jump onto a mat, or a relay handoff walk-through."}),COOL],
-       in:[row("General warm-up + movement games","8–10 min",{d:"coord",i:"tech"}),row("Dynamic mobility + coordination","5 min",{i:"tech"}),row("A-march, ankling + posture drills","5–8 min",{d:"amarch",i:"tech"}),
-       row("Introductory acceleration","3 × 5–10m",{d:"stand",r:RJ.acc,i:"near",n:"Only with traction, a clear lane, stopping room and no hallway traffic."}),JLIFT("JA","15 min"),row("Team-building game","5–10 min",{d:"coord",i:"tech"}),COOL]},
+       row("Event exploration","5–10 min",{i:"tech",n:"Hurdle walkovers, a standing long jump onto a mat, or a relay handoff walk-through."}),COOL],
+       in:[row("General warm-up","8–10 min",{i:"tech"}),row("Dynamic mobility + coordination","5 min",{i:"tech"}),row("A-march, ankling + posture drills","5–8 min",{d:"amarch",i:"tech"}),
+       row("Introductory acceleration","3 × 5–10m",{d:"stand",r:RJ.acc,i:"near",n:"Only with traction, a clear lane, stopping room and no hallway traffic."}),JLIFT("JA","15 min"),COOL]},
   thu:{out:[WUJ,row("Basic skipping + coordination","5 min",{d:"amarch",i:"tech"}),row("Landing mechanics: snap-downs + squat jump and stick","2×4 / 2×3",{i:"tech",n:"Phase 1 landing competency. Stick every landing."}),
        row("Low pogos + single-leg balance","1×8 / 2×15 s each leg",{d:"pogo",i:"tech",n:"Low-level ankle stiffness. About 22 contacts today."}),row("Short accelerations (if appropriate)","2–3 × 10m",{d:"stand",r:RJ.acc,i:"near"}),
        JLIFT("JA","15 min"),Object.assign({}, HJTJ, {x:"Safe event exploration (where permitted)"}),COOL], in:null}},
  {n:7, dev:2, start:"2027-01-11", focus:"Dev Week 2 · acceleration mechanics + landing", st:"vol", mo:"dec",
   tue:{out:[WUJ,row("Wall marches → wall drives","2×5 / 2×4 each leg",{d:"wall",r:RJ.wall,i:"tech"}),row("Falling starts","3×10m",{d:"fall",r:RJ.fall,i:"near"}),row("Standing starts","3×15m",{d:"stand",r:RJ.acc,i:"near"}),
-       row("Fun reaction starts: clap or ball drop","2×10m",{d:"coord",i:"tech",n:"Replaces 2 starts. Not timed."}),COOL],
+       row("Reaction starts: clap or ball drop","2×10m",{i:"tech",n:"Replaces 2 starts. Not timed."}),COOL],
        in:[WUJ,row("Wall marches → wall drives","2×5 / 2×4 each leg",{d:"wall",r:RJ.wall,i:"tech"}),row("Falling starts","3×5m",{d:"fall",r:RJ.fall,i:"near"}),
        row("Standing starts","3×10m",{d:"stand",r:RJ.acc,i:"near",n:"Only with traction, a clear lane and stopping room."}),row("Dribble marching","2×10m",{d:"dribble",i:"tech"}),COOL]},
   thu:{out:[WUJ,row("Landing competency (Phase 1)","snap-downs 2×4 · squat jump + stick 2×3 · low forward hop + stick 2×4",{i:"tech",n:"About 22 contacts. Stick every landing 2 seconds."}),
@@ -599,15 +595,15 @@ const SP_WEEKS_JH = [
        row("Relay basics: stationary → walking exchanges","3 each",{i:"tech",n:"Push-pass, receiver hand back, the 'Stick!' call: same words as HS."}),
        row("Technical review","5 min",{i:"tech",n:"One thing to keep, one thing to fix."}),TECHJ,JLIFT("JB","15 min"),COOL], in:null}},
  {n:12, start:"2027-02-15", focus:"Technical consolidation", st:"off", mo:"feb", note:"JH official practice start date isn't confirmed (Feb 15 is the HS date). Mon/Wed/Fri sessions only run once JH practice officially starts. New to the team? Start with Dev Week 1 work: standing starts, no flying sprints, Strength A.",
-  days:{Mon:{k:"power", dfocus:"Recovery + technique", sess:{out:[row("Easy movement","5–8 min, or a coordination game",{i:"tech"}),row("Recovery core","ankle rocks, dead bug, side plank · 2 sets",{i:"tech"}),TECHJ,COOL], in:null}},
-    Wed:{k:"power", dfocus:"Recovery + relay basics", sess:{out:[row("Easy movement","5–8 min, or a coordination game",{i:"tech"}),row("Recovery core","ankle rocks, dead bug, side plank · 2 sets",{i:"tech"}),row("Relay basics","handoff walk-throughs, 3 each",{i:"tech"}),TECHJ,COOL], in:null}},
+  days:{Mon:{k:"power", dfocus:"Recovery + technique", sess:{out:[row("Easy movement","5–8 min",{i:"tech"}),row("Recovery core","ankle rocks, dead bug, side plank · 2 sets",{i:"tech"}),TECHJ,COOL], in:null}},
+    Wed:{k:"power", dfocus:"Recovery + relay basics", sess:{out:[row("Easy movement","5–8 min",{i:"tech"}),row("Recovery core","ankle rocks, dead bug, side plank · 2 sets",{i:"tech"}),row("Relay basics","handoff walk-throughs, 3 each",{i:"tech"}),TECHJ,COOL], in:null}},
     Fri:{k:"power", dfocus:"Starts + relays", sess:{out:[WUJ,row("Starts","3×10–15m",{d:"stand",r:RJ.acc,i:"max"}),row("Relay exchanges","3 each, walking → jogging",{i:"tech"}),row("Finish through the line","2×20m relaxed fast",{i:"near"}),COOL], in:null}}},
   tue:{out:[WUJ,row("Accelerations","2×20m",{d:"accel",r:RJ.acc,i:"max"}),row("Flying 10m","2 reps",{d:"fly10",r:RJ.fly,i:"max",jl:[2,3],cut:true}),COOL],
        in:[WUJ,row("Accelerations","3×10m",{d:"accel",r:RJ.acc,i:"near"}),row("Technical drills","5–8 min",{d:"dribble",i:"tech"}),COOL]},
   thu:{out:[WUJ,row("Event skill review","15 min",{i:"tech"}),TECHJ,JLIFT("JL","10–15 min"),COOL], in:null}},
  {n:13, start:"2027-02-22", focus:"Preseason transition", st:"off", mo:"feb", note:"JH official practice start date: confirm. Late joiners start at the foundation level, not this week's hardest work.",
-  days:{Mon:{k:"power", dfocus:"Recovery + technique", sess:{out:[row("Easy movement","5–8 min, or a coordination game",{i:"tech"}),row("Recovery core","ankle rocks, dead bug, side plank · 2 sets",{i:"tech"}),TECHJ,COOL], in:null}},
-    Wed:{k:"power", dfocus:"Recovery + relay basics", sess:{out:[row("Easy movement","5–8 min, or a coordination game",{i:"tech"}),row("Recovery core","ankle rocks, dead bug, side plank · 2 sets",{i:"tech"}),row("Relay basics","handoff walk-throughs, 3 each",{i:"tech"}),TECHJ,COOL], in:null}},
+  days:{Mon:{k:"power", dfocus:"Recovery + technique", sess:{out:[row("Easy movement","5–8 min",{i:"tech"}),row("Recovery core","ankle rocks, dead bug, side plank · 2 sets",{i:"tech"}),TECHJ,COOL], in:null}},
+    Wed:{k:"power", dfocus:"Recovery + relay basics", sess:{out:[row("Easy movement","5–8 min",{i:"tech"}),row("Recovery core","ankle rocks, dead bug, side plank · 2 sets",{i:"tech"}),row("Relay basics","handoff walk-throughs, 3 each",{i:"tech"}),TECHJ,COOL], in:null}},
     Fri:{k:"power", dfocus:"Starts + relays", sess:{out:[WUJ,row("Starts","3×10–15m",{d:"stand",r:RJ.acc,i:"max"}),row("Relay exchanges","3 each, jogging → controlled",{i:"tech"}),row("Finish through the line","2×20m relaxed fast",{i:"near"}),COOL], in:null}}},
   tue:{out:[WUJ,row("Accelerations","3×20m",{d:"accel",r:RJ.acc,i:"max"}),row("Controlled runs","2×40–60m",{d:"sefast",r:RJ.full,i:"cf",jl:[2,3],cut:true}),COOL],
        in:[WUJ,row("Starts","3×10–15m",{d:"stand",r:RJ.acc,i:"max"}),row("Mechanics","5–8 min",{d:"dribble",i:"tech"}),COOL]},
@@ -637,9 +633,6 @@ const JH_DRILL = {
   hjcurve:{dose:"4 runs", note:"", safe:""}, hjscissor:{dose:"4 jumps", note:"Low bungee only.", safe:"Never without a pit."},
 };
 const JH_NO = new Set(["fly20","pvcarry","pvplant","tjbound","tjhsj"]);   // not used in junior high (no pole vault in JH)
-DRILLS.coord = {n:"Coordination games", cat:"Warm-up & mechanics", env:"both", desc:"Short, fun reaction and coordination games: reaction starts to a clap or ball drop, partner mirror, small-box tag, ladder or line hops.",
-  why:"Coordination, reaction and enjoyment. Great for junior high and as a warm-up finisher.", setup:"Cones, a ball, a small marked box. Indoors: short lanes only.", dose:"5–8 min",
-  cues:["React fast, stay in control","Tall posture","Have fun"], errs:["Turning it into conditioning","Long sprints indoors"], prog:["Reaction starts into a 10m acceleration (outdoors)"], reg:["Walk-through versions"]};
 
 
 /* ---------- Exercise education integration (Nov 27): supplemental drills rotate in, replacing reps rather than adding volume ---------- */
@@ -804,7 +797,7 @@ function strBlock(r){
 function rowsHTML(rows, mo, env, g, a){
   const isHJ = g==="H" || g==="J" || (a && groupOf(a) && ["H","J"].includes(groupOf(a).p));
   return `<table class="sp-rows"><tbody>${rows.filter(r=>r.tech||r.str||r.lift||r.wu||(rowFor(r,g) && levelOK(r))).map(r=>{
-    if (r.wu) return `<tr><td class="nm" colspan="3"><a href="#sprints" onclick="SP.tab='warm';render();return false">${CUR_LV==="JH"?"JH warm-up":"Standard warm-up"}</a> <span class="mono">${WU_TIME[CUR_LV]}</span><span class="sub">${CUR_LV==="JH" ? "Easy movement, dynamic mobility, A-march + skipping, ankling, build-ups, a short coordination game." : "Easy movement, dynamic mobility, A-skips / ankling / dribbles, build-ups, event prep."}</span></td></tr>`;
+    if (r.wu) return `<tr><td class="nm" colspan="3"><a href="#sprints" onclick="SP.tab='warm';render();return false">${CUR_LV==="JH"?"JH warm-up":"Standard warm-up"}</a> <span class="mono">${WU_TIME[CUR_LV]}</span><span class="sub">${CUR_LV==="JH" ? "Easy movement, dynamic mobility, A-march + skipping, ankling, build-ups." : "Easy movement, dynamic mobility, A-skips / ankling / dribbles, build-ups, event prep."}</span></td></tr>`;
     if (r.str) return `<tr><td colspan="3">${strBlock(r)}</td></tr>`;
     if (r.lift) return `<tr><td colspan="3"><span class="nm">${esc(r.x)}: ${esc((typeof LIFTS!=="undefined" && LIFTS[r.lift] ? LIFTS[r.lift].name : r.lift))}</span> <span class="mono">${esc(r.p)}</span>${typeof liftHTML==="function" ? liftHTML(r.lift) : ""}</td></tr>`;
     if (r.tech) return `<tr><td colspan="3"><span class="nm">${esc(r.x)}</span> <span class="mono">${esc(r.p)}</span>${techBlocks(mo, env, g, a)}</td></tr>`;
@@ -1065,7 +1058,7 @@ function warmView(){
   return `<div class="panel"><h2>${CUR_LV==="JH" ? "Junior high warm-up · 8–12 min" : "Standard warm-up · 12–15 min"}</h2><div class="tbl"><table><thead><tr><th>Part</th><th>Time</th><th>What</th></tr></thead><tbody>
     ${WARMUP.map(([a,b,c])=>`<tr><td><b>${esc(a)}</b></td><td class="mono">${esc(b)}</td><td>${esc(c)}</td></tr>`).join("")}</tbody></table></div>
     <p class="note" style="margin:8px 0 0">${CUR_LV==="JH" ? "Keep it short and fun. Avoid long, exhausting warm-ups." : "Form drills take 8–12 minutes and focus on one or two meaningful cues. Avoid long static stretching before max sprinting."}</p></div>
-    <div class="sp-drills">${(CUR_LV==="JH" ? ["amarch","ankling","buildup","coord"] : ["amarch","ankling","dribble","buildup"]).map(drillCard).join("")}</div>`;
+    <div class="sp-drills">${(CUR_LV==="JH" ? ["amarch","ankling","buildup"] : ["amarch","ankling","dribble","buildup"]).map(drillCard).join("")}</div>`;
 }
 function blocksView(){
   return `<div class="panel"><h2>${CUR_LV==="JH" ? "Starting-position pathway (junior high)" : "Starting-block pathway"}</h2><p style="margin:0">${CUR_LV==="JH" ? "Junior high builds the foundations: posture, falling and standing starts, then three-point starts. Blocks are for Level 3 only, after the fundamentals look solid. High school picks up from here." : "Four stages, one per phase of the season. Starts happen early in the session when athletes are fresh."}</p></div>
@@ -1229,7 +1222,7 @@ const liftLine = r => { const L = typeof LIFTS!=="undefined" && LIFTS[r.lift]; r
 const plain = r => r.wu ? `Standard ${CUR_LV==="JH"?"junior high":"sprint"} warm-up: ${WU_TIME[CUR_LV]}` : r.lift ? liftLine(r) : r.str ? `Weight room (${STR[r.str].n}, 30–35 min${r.mod?"; "+STR_MOD[r.mod].replace(/\.$/,"").replace(/:/g," ·"):""}): ${STR[r.str].ex.map(e=>e[0]+" "+e[1]).join(", ")}` : `${r.x}${r.p?": "+r.p:""}${r.r?" · rest "+r.r:""}${r.i&&INT[r.i]?" · "+INT[r.i][0]:""}${r.g?" ("+r.g.join("/")+")":""}${jlTag(r)}`;
 const SG = ["Sprints","Hurdles","Long Jump","High Jump","Pole Vault"];
 function printLine(r){
-  if (r.wu) return CUR_LV==="JH" ? "Junior high warm-up (8–12 min): easy movement → dynamic mobility → A-march / skips / ankling → build-ups → coordination game" : "Standard sprint warm-up (12–15 min): easy movement → dynamic mobility → A-skips / ankling / dribbles → build-ups → event prep";
+  if (r.wu) return CUR_LV==="JH" ? "Junior high warm-up (8–12 min): easy movement → dynamic mobility → A-march / skips / ankling → build-ups" : "Standard sprint warm-up (12–15 min): easy movement → dynamic mobility → A-skips / ankling / dribbles → build-ups → event prep";
   if (r.lift) return liftLine(r) + ". Technique first, never to failure.";
   if (r.str) { const s = STR[r.str]; return `Weight room · ${s.n} (30–35 min): ${s.ex.map(e=>e[0]+" "+e[1]).join(" · ")}. Rest 60–90 s on the first two lifts, 30–45 s on the rest. ${r.mod?STR_MOD[r.mod]+" ":""}${s.note}`; }
   let p = r.p || "", m, q;

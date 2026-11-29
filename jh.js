@@ -17,13 +17,13 @@ const LV3 = [["1","Level 1 · Foundation"],["2","Level 2 · Development"],["3","
 const DIST = [["C","Developing"],["B","Intermediate"],["A","Advanced"]];
 const DESIG = {hs:"HS only", jh:"JH only", warm:"Shared warm-up", tech:"Shared technical station", str:"Shared strength station", ev:"Shared event development", mentor:"Mentorship opportunity", cond:"Conditional crossover"};
 const DEV = [
-  [1,"Jan 4","Movement foundations, onboarding + introductory acceleration","Tue: warm-up games, A-march/ankling, 3–4 × 10m relaxed starts, Strength A, event exploration · Thu: landing (Phase 1), short starts, Strength A","No testing, no max sprints"],
+  [1,"Jan 4","Movement foundations, onboarding + introductory acceleration","Tue: warm-up, A-march/ankling, 3–4 × 10m relaxed starts, Strength A, event exploration · Thu: landing (Phase 1), short starts, Strength A","No testing, no max sprints"],
   [2,"Jan 11","Acceleration mechanics, landing competency + strength foundations","Wall marches → drives, falling + standing starts, reaction starts · landing Phase 1 · Strength A","Level 1 acceleration"],
   [3,"Jan 18","Acceleration progression, coordination + upright running","Three-point starts (Level 2+), build-ups, wicket marches, dribbles · Phase 2 pogos + line hops","Upright running starts"],
   [4,"Jan 25","Introductory speed development + optional baseline assessments","Optional timed 10m (ready Level 2+), optional standing broad jump, movement check · Strength B","First optional tests"],
   [5,"Feb 1","Reactive athleticism, event exploration + speed progression","Low wickets + intro flying 10m (Level 2+, outdoors) · Phase 3 for ready athletes · event exploration","Speed progression"],
   [6,"Feb 8","Consolidation, technical competency + preparation","Three-point starts, block setup (Level 3), relaxed fast runs · relay basics · first controlled 3-min intervals for ready distance runners","No speed endurance"]];
-const BREAK_MENU = [["Play outside: sledding, tag, shooting hoops, frisbee","as long as it's fun"],["Walk, hike or bike with family or friends","15–45 min"],["Another sport, rec league or open gym","any"],
+const BREAK_MENU = [["Play outside: sledding, shooting hoops, frisbee","as long as it's fun"],["Walk, hike or bike with family or friends","15–45 min"],["Another sport, rec league or open gym","any"],
   ["Mini circuit ×1–2: 8 squats, 6 lunges each leg, 6 push-ups, 10 glute bridges, 20 s plank","10 min"],["Easy run, for kids who like to run","10–30 min, conversational"]];
 
 const tbl = (head, rows) => `<div class="tbl"><table>${head?`<thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead>`:""}<tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?`<b>${c}</b>`:c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;

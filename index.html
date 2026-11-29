@@ -944,7 +944,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "11-29i";
+const HUB_VERSION = "11-29j";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -4228,7 +4228,7 @@ applyWinterDecisions();
 // Coach decisions are saved to the live roster automatically the first time a coach is signed in after they're added.
 // JH 6–12 alignment: the JH Distance/Mid plan (plans/jh_align/patch.json) goes live by itself the first time a coach is signed in.
 // JH lines only. If anything on the HS side would change, it stops and saves nothing. Runs once per version (hub_data "jh_align").
-const JH_ALIGN_V = "2026-11-29b"; let jhaBusy = false, jhaMsg = "";
+const JH_ALIGN_V = "2026-11-29c"; let jhaBusy = false, jhaMsg = "";
 async function persistJhAlign(){
   const bk = window.HUB_BYKEY;
   if (jhaBusy || !canPost || !SB || !wLoaded || !bk || !Array.isArray(bk.workouts) || !bk.workouts.length) return;
