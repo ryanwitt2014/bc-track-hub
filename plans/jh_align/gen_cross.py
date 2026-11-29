@@ -47,9 +47,9 @@ def cat(s):
     if re.search(r"technique|strength|relay|rehearsal|recovery|easy|premeet|pre-meet|shakeout|mobility|low ·", s): return "easy"
     return "other"
 MENTOR = {"2027-02-16":"HS distance runners explain easy vs hard effort (Tuesday warm-up)", "2027-02-18":"HS sprinters demonstrate acceleration positions",
-  "2027-03-05":"HS relay athletes help demonstrate exchanges (JH Session C · starts + relays)", "2027-03-08":"HS hurdlers demonstrate lead/trail-leg drills",
+  "2027-03-19":"HS relay athletes help demonstrate exchanges (JH Session C · starts + relays)", "2027-03-08":"HS hurdlers demonstrate lead/trail-leg drills",
   "2027-03-10":"HS jumpers demonstrate approach mechanics and takeoff positions", "2027-03-12":"HS throwers demonstrate safe standing-throw progressions (throws coaches lead)",
-  "2027-04-13":"Experienced HS athletes explain how they get ready for a meet (before the first JH meet)", "2027-04-28":"HS relay athletes help with exchanges before the Bison Invitational"}
+  "2027-04-14":"Experienced HS athletes explain how they get ready for a meet (before the first JH meet)", "2027-04-28":"HS relay athletes help with exchanges before the Bison Invitational"}
 d0, d1 = dt.date(2027, 2, 15), dt.date(2027, 5, 22)
 while d0 <= d1:
     ds = d0.isoformat(); d = DAYS.get(ds); d0 += dt.timedelta(1)

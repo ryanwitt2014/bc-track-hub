@@ -524,7 +524,7 @@
 "fac": "Track lanes and pits split by group; confirm JH practice times",
 "coach": "One coach per group; HS athletes help only under a coach",
 "x": "None",
-"mentor": "HS relay athletes help demonstrate exchanges (JH Session C · starts + relays)",
+"mentor": "",
 "note": ""
 },
 {
@@ -684,7 +684,7 @@
 "fac": "Track lanes and pits split by group; confirm JH practice times",
 "coach": "One coach per group; HS athletes help only under a coach",
 "x": "Partial",
-"mentor": "",
+"mentor": "HS relay athletes help demonstrate exchanges (JH Session C · starts + relays)",
 "note": ""
 },
 {
@@ -956,7 +956,7 @@
 "fac": "Track lanes and pits split by group; confirm JH practice times",
 "coach": "One coach per group; HS athletes help only under a coach",
 "x": "None",
-"mentor": "Experienced HS athletes explain how they get ready for a meet (before the first JH meet)",
+"mentor": "",
 "note": ""
 },
 {
@@ -972,7 +972,7 @@
 "fac": "Track lanes and pits split by group; confirm JH practice times",
 "coach": "One coach per group; HS athletes help only under a coach",
 "x": "Full",
-"mentor": "",
+"mentor": "Experienced HS athletes explain how they get ready for a meet (before the first JH meet)",
 "note": ""
 },
 {
