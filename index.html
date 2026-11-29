@@ -944,7 +944,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "11-27i";
+const HUB_VERSION = "11-29a";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -1957,6 +1957,7 @@ const SECTIONS = [
   {id:"records", g:"results", name:"Records", blurb:"HS, JH and elementary school records"},
   {id:"conference", g:"results", name:"Conference", blurb:"WCJC and Hoosier Conference team scores by year"},
   {id:"postseason", g:"results", name:"Postseason", blurb:"HS sectional and regional team scores by year"},
+  {id:"halloffame", g:"results", name:"Hall of Fame", blurb:"Our legacy: girls state runner-ups, boys and girls sectional titles (under construction)"},
   {id:"letters", g:"results", name:"Letters", blurb:"Varsity letter points: 30 to letter"},
   {id:"coverage", g:"coach", coach:true, name:"Coverage", blurb:"Two athletes in every event"},
   {id:"data", g:"coach", coach:true, name:"Data Log", blurb:"Workout logs, splits, PRs and goals per athlete"},
@@ -5792,6 +5793,26 @@ const views = {
         <a class="btn sm" href="https://www.jconline.com/story/sports/2022/05/10/benton-central-snaps-west-lafayette-hoosier-conference-track-streak/9712839002/" target="_blank" rel="noopener">Read the J&amp;C story →</a></div>` : ""}
       <div><h2 style="margin-bottom:10px">Benton Central's finish</h2><div class="cols">${K.trend("G",4)}${K.trend("B",4)}</div></div>
       ${K.years(4)}${K.legend}</div>`;
+  },
+  halloffame(){
+    return `${back}<div class="stack"><div class="bar"><div><div class="eyebrow">Benton Central Track &amp; Field</div><h1>Hall of Fame</h1></div></div>
+      <div class="panel" style="border:2px dashed var(--gold,#c9a227);text-align:center"><div class="eyebrow">🚧 Under construction</div><p style="margin:6px 0 0">We're building this out: honorees, record holders, state qualifiers and team history are coming soon.</p></div>
+      <div class="panel"><div class="eyebrow">Girls history</div><h2>Our Legacy. Our Future.</h2>
+        <p>Benton Central Track &amp; Field has a history of competing with the very best in Indiana, regardless of school size.</p>
+        <p>In <b>1993 and 1994</b>, under the leadership of <b>Coach Pat Doyle</b>, the Lady Bison earned back-to-back <b>IHSAA State Runner-Up</b> finishes in Indiana's single-class state championship. In 1994, Benton Central entered the final event leading the entire state, ultimately finishing just five points shy of a state championship.</p>
+        <p>The program also captured <b>10 consecutive sectional championships from 1992–2001</b> and produced one of Indiana's most accomplished athletes in <b>Kierstin Doyle, a seven-time individual state champion</b>.</p>
+        <p><b>Our history proves that enrollment does not have to define excellence.</b></p>
+        <p>As we enter a new era of Benton Central Track &amp; Field, our mission is not to build a tradition from scratch, but to reignite one. Through intentional athlete development, a unified 6–12 program, competitive excellence, and a culture of accountability, we aim to return Benton Central to statewide prominence.</p>
+        <p style="margin-bottom:0"><b>The foundation has already been laid. It's our turn to build upon it.</b></p></div>
+      <div class="panel"><div class="eyebrow">Boys history</div><h2>A Tradition of Championship Excellence</h2>
+        <p>The Benton Central boys track and field program has captured <b>12 IHSAA sectional championships</b>, dating back to its first title in <b>1973</b>.</p>
+        <p>The program experienced a remarkable era of success between <b>1997 and 2004</b>, winning <b>seven sectional championships in eight seasons</b>, including <b>four consecutive titles from 2001–2004</b>. The Bison returned to championship form with consecutive titles in <b>2012 and 2013</b>, followed by their most recent sectional championship in <b>2022</b>.</p>
+        <p>Together with the historic accomplishments of the girls program, these achievements reflect decades of competitive excellence and establish the foundation for the next generation of Benton Central Track &amp; Field athletes.</p>
+        <p style="margin-bottom:0"><b>We aren't chasing something that has never been accomplished. We're working to reclaim a standard established by the generations of Bison who came before us.</b></p></div>
+      <div class="cols">
+        <div class="panel"><div class="eyebrow">Highlights</div><ul style="margin:6px 0 0;padding-left:18px"><li>1993 IHSAA State Runner-Up (girls)</li><li>1994 IHSAA State Runner-Up (girls), 5 points from the title</li><li>10 straight sectional titles, 1992–2001 (girls)</li><li>Kierstin Doyle: 7× individual state champion</li><li>12 boys sectional titles since 1973</li><li>7 boys sectional titles in 8 seasons, 1997–2004 (4 straight, 2001–04)</li><li>Boys sectional champs 2012, 2013 and 2022</li></ul></div>
+        <div class="panel"><div class="eyebrow">Coming soon</div><ul style="margin:6px 0 0;padding-left:18px"><li>Hall of Fame honorees</li><li>State champions &amp; state qualifiers</li><li>Great teams by year</li></ul><p class="note" style="margin:8px 0 0"><a href="#records">School records →</a></p></div>
+      </div></div>`;
   },
   letters(){
     const pool = ATHLETES.filter(a=>a.level==="HS" && a.g===gsel).map(a=>({a, L:ltOf(a.id)})).sort((x,y)=>(y.L.done-x.L.done)||(y.L.pts-x.L.pts)||x.a.name.localeCompare(y.a.name));
