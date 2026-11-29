@@ -127,7 +127,7 @@ function comboLines(d, lv){ const c = d && (d.combos||[]).find(c => (c.groups||[
 function desigOf(r){ const out = [];
   if (!r) return out;
   if (/^Yes/.test(r.warm)) out.push("warm"); if (r.tech && !/^Separate|^—|^JH does NOT/.test(r.tech)) out.push(/event/i.test(r.tech) ? "ev" : "tech");
-  if (/^Shared/.test(r.str)) out.push("str"); if (r.mentor) out.push("mentor"); if (/conditional/i.test(r.x)) out.push("cond"); if (r.x==="None") out.push(/No JH/.test(r.jh) ? "hs" : "jh");
+  if (r.str && r.str!=="—") out.push("str"); if (r.mentor) out.push("mentor"); if (/conditional/i.test(r.x)) out.push("cond"); if (r.x==="None") out.push(/No JH/.test(r.jh) ? "hs" : "jh");
   return out; }
 function dayView(){
   const ds = cx.d || iso(today), d = dayOf(ds), r = (CROSS||[]).find(x => x.date===ds), ph = phaseOf(ds);
