@@ -946,7 +946,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "11-30g";
+const HUB_VERSION = "11-30h";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -1114,7 +1114,10 @@ const ATHLETES = [
   {"id": "hs-tristan-landis", "name": "Tristan Landis", "level": "HS", "g": "B", "grade": 10, "cats": ["Sprints", "Long Jump"], "events": [], "prs": {}, "goals": {}, "log": [], "meets": [], "pri": {}, "isNew": true},
   {"id": "hs-gavin-ellis", "name": "Gavin Ellis", "level": "HS", "g": "B", "grade": 9, "cats": ["Sprints"], "events": [], "prs": {}, "goals": {}, "log": [], "meets": [], "pri": {}, "isNew": true},
   {"id": "hs-jose", "name": "Jose", "level": "HS", "g": "B", "grade": 12, "cats": ["Mid Distance", "Sprints", "Hurdles", "Long Jump", "High Jump", "Pole Vault", "Shot Put", "Discus"], "events": [], "prs": {}, "goals": {}, "log": [], "meets": [], "pri": {}, "isNew": true},
-  {"id": "jh-kayden-siddens", "name": "Kayden Siddens", "level": "JH", "g": "B", "grade": 7, "cats": ["Mid Distance", "Sprints", "Hurdles", "Long Jump", "High Jump", "Pole Vault", "Shot Put", "Discus"], "events": [], "prs": {}, "goals": {}, "log": [], "meets": [], "pri": {}, "isNew": true}
+  {"id": "jh-kayden-siddens", "name": "Kayden Siddens", "level": "JH", "g": "B", "grade": 7, "cats": ["Mid Distance", "Sprints", "Hurdles", "Long Jump", "High Jump", "Pole Vault", "Shot Put", "Discus"], "events": [], "prs": {}, "goals": {}, "log": [], "meets": [], "pri": {}, "isNew": true},
+  // Nov 30, 2026: joining (told Coach Witt directly); Google Form still to come
+  {"id": "hs-aldrin-castro-montero", "name": "Aldrin Castro-Montero", "level": "HS", "g": "B", "grade": 9, "cats": [], "events": [], "prs": {}, "goals": {}, "log": [], "meets": [], "pri": {}, "isNew": true, "aka": ["Aldrin Montero"]},
+  {"id": "hs-sydney-groves", "name": "Sydney Groves", "level": "HS", "g": "G", "grade": 10, "cats": [], "events": [], "prs": {}, "goals": {}, "log": [], "meets": [], "pri": {}, "isNew": true}
 ];
 
 // Set to true to show athletes as "First L." to people who aren't signed in as a coach.
@@ -2907,6 +2910,19 @@ async function rcAdd(){
 async function rcStatus(id, st){
   const next = recCopy(); const r = next.list.find(x=>x.id===id); r.status = st;
   await saveRec(next, `${r.name}: ${st==="joined"?"marked as joined":st==="closed"?"marked not this year":"reopened"}.`);
+}
+// Recruits who've joined (sent to Claude): marked "Joined" the first time a coach is signed in, so recruiters get credit.
+const REC_JOINED = ["aldrin-castro-montero", "sydney-groves"];
+let rjBusy = false;
+async function persistRecJoined(){
+  if (rjBusy || !canPost || !SB || !window.HUB_BYKEY) return;
+  const todo = REC.list.filter(r => REC_JOINED.includes(r.id) && r.status === "open");
+  if (!todo.length) return;
+  rjBusy = true;
+  try { const next = recCopy(); next.list.forEach(r => { if (REC_JOINED.includes(r.id) && r.status === "open") r.status = "joined"; });
+    await saveRec(next, `Marked joined: ${todo.map(r=>r.name).join(", ")}.`); }
+  catch(e) { console.warn("rec joined", e); }
+  finally { rjBusy = false; }
 }
 async function rcRemoveContact(i){ const next = recCopy(); next.contacts.splice(i,1); rcDel=null; await saveRec(next, "Contact removed."); }
 async function rcNewRecruit(){
@@ -6680,7 +6696,7 @@ async function loadAll(){
   if (byKey.drills && typeof byKey.drills === "object" && Array.isArray(byKey.drills.lib)) { DRILLS = Object.assign({lib:[], sets:[], assign:[]}, byKey.drills); drDraft = null; }
   if (byKey.sptests && typeof byKey.sptests === "object") { SPT = byKey.sptests; spt.draft = null; }
   window.HUB_BYKEY = byKey; if (window.SP && SP.onData) SP.onData(byKey);
-  persistJhAlign(); persistFormRows();
+  persistJhAlign(); persistFormRows(); persistRecJoined();
   render();
 }
 applySelfSignups(); render();
@@ -6695,7 +6711,7 @@ async function checkCoach(session){
   let data = null, error = null;
   try { ({data, error} = await withTimeout(SB.from("coaches").select("email").eq("email", coachEmail).maybeSingle(), 10000)); } catch(e) { error = e; }
   canPost = !!data && !error;
-  persistWinterDecisions(); persistJhAlign(); persistFormRows();
+  persistWinterDecisions(); persistJhAlign(); persistFormRows(); persistRecJoined();
   // Just came back from a sign-in link: go straight to the Coaches tab
   if (AUTH_RETURN && !checking) { checking = true; if (!/^#(coaches|post)$/.test(location.hash)) location.hash = "#coaches"; }
   render();
