@@ -556,7 +556,7 @@ tr.ck-low td{background:#fff7e0}
 .att-t td.att-c{min-width:62px}.att-t th.att-d{min-width:62px;white-space:normal}.att-t .sh-notes{min-width:160px}
 .bus-t .bus-c{width:58px;white-space:normal}.bus-t .bus-sig{min-width:170px}.bus-t .bus-t2{width:60px}
 .sheet thead{display:table-header-group}.sheet tr{break-inside:avoid}
-.rl-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:8px}.rl-t td{height:21px}.rl-t td.rl-box{width:16px}.rl-t td.rl-who{min-width:120px}.rl-t tr.rl-sec td{height:auto;font-weight:700;background:#eee;padding:3px 6px}.rl-h{font-weight:700;margin:4px 0 2px}
+.rl-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:8px}.rl-t td{height:21px}.rl-t td.rl-box{width:16px}.rl-t td.rl-who{min-width:120px}.rl-t .rl-ask{max-width:150px;font-style:italic}.rl-t tr.rl-sec td{height:auto;font-weight:700;background:#eee;padding:3px 6px}.rl-h{font-weight:700;margin:4px 0 2px}
 @media print{.sh-table.rl-t{font-size:10px}.sh-table.rl-t td{height:19px;padding:0 4px}.sh-table.rl-t th{padding:2px 4px}.sh-table.rl-t tr.rl-sec td{padding:1px 6px}.rl-grid{margin-top:4px;gap:12px}.rl-h{margin:2px 0 1px}}
 @media print{
   @page{size:letter landscape;margin:0.35in}
@@ -946,7 +946,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "11-30f";
+const HUB_VERSION = "11-30g";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -4580,22 +4580,27 @@ function rlData(){
 }
 function buildRecruitList(){
   const {rec, ret} = rlData();
+  // Who named each kid as a friend on the interest form (coach-only answers + names already noted on the recruit)
+  const askRec = {}, askAth = {}, add = (m, id, n) => { if (!id || !n) return; (m[id] ||= new Set()).add(n); };
+  try { friendLinks().forEach(x => x.by.forEach(b => { if (x.rec) add(askRec, x.rec.id, b); else if (x.ath) add(askAth, x.ath.id, b); })); } catch(e) {}
+  REC.list.forEach(r => { const m = /^Interest form: named by (.+)$/.exec(r.src||""); if (m) m[1].split(/,\s*| & /).forEach(b => add(askRec, r.id, b.trim())); });
+  const ask = (m, id) => m[id] ? [...m[id]].sort().join(", ") : "";
   const SP = ["Football","Soccer","JV Soccer","Volleyball","Tennis","Softball","Baseball","Basketball","Wrestling","Swimming","Cheer"];
   const spOf = r => r.sport==="JV Soccer" ? "Soccer" : (r.sport && r.sport!=="Other" ? r.sport : "Other / no sport listed");
   const spRank = x => { const i = SP.indexOf(x); return i<0 ? 99 : i; };
   const today_ = new Date().toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
   const head = (title, sub) => `<div class="sh-head"><div><div class="sh-brand">Benton Central Track &amp; Field · Recruiting</div><div class="sh-title">${title}</div>${sub?`<div>${sub}</div>`:""}</div>
     <div class="sh-meta"><div><b>${esc(today_)}</b></div><div>Talk to someone? Write your name on their line.</div></div></div>`;
-  const row = (i, name, gr, extra) => `<tr><td>${i}</td><td class="rl-box">☐</td><td class="sh-name">${esc(name)}</td><td>${gr??""}</td><td>${esc(extra||"")}</td><td class="rl-who"></td></tr>`;
-  const thead = lastCol => `<thead><tr><th>#</th><th></th><th class="sh-name">Name</th><th>Gr</th><th>${lastCol}</th><th class="rl-who">Who's talking to them</th></tr></thead>`;
+  const row = (i, name, gr, extra, who) => `<tr><td>${i}</td><td class="rl-box">☐</td><td class="sh-name">${esc(name)}</td><td>${gr??""}</td>${extra===null?"":`<td>${esc(extra||"")}</td>`}<td class="rl-ask">${esc(who||"")}</td><td class="rl-who"></td></tr>`;
+  const thead = lastCol => `<thead><tr><th>#</th><th></th><th class="sh-name">Name</th><th>Gr</th>${lastCol?`<th>${lastCol}</th>`:""}<th class="rl-ask">Friend who named them</th><th class="rl-who">Who's talking to them</th></tr></thead>`;
   const recSort = L => [...L].sort((a,b)=>spRank(spOf(a))-spRank(spOf(b)) || spOf(a).localeCompare(spOf(b)) || (b.grade||0)-(a.grade||0) || a.name.localeCompare(b.name));
   const recTable = (list, label, start, prev) => {
     if (!list.length) return `<div><div class="rl-h">${label}</div><p class="note">No one on the list.</p></div>`;
     let n = start||0, cur = null, body = "";
     list.forEach(r => { const sp = spOf(r);
       if (sp !== cur) { body += `<tr class="rl-sec"><td colspan="6">${esc(sp)}${sp===(prev&&spOf(prev))?" (cont.)":""}</td></tr>`; cur = sp; }
-      body += row(++n, r.name, r.grade, /^Interest form: named by /.test(r.src||"") ? "Friend of " + r.src.replace(/^Interest form: named by /,"") : ""); });
-    return `<div><div class="rl-h">${label}</div><table class="sh-table rl-t">${thead("Note")}<tbody>${body}</tbody></table></div>`;
+      body += row(++n, r.name, r.grade, null, ask(askRec, r.id)); });
+    return `<div><div class="rl-h">${label}</div><table class="sh-table rl-t">${thead("")}<tbody>${body}</tbody></table></div>`;
   };
   const recSplit = (L, title) => { const S = recSort(L), h = Math.ceil(S.length/2);
     if (S.length <= 24) return [recTable(S, `${title} · ${S.length}`), "<div></div>"];
@@ -4603,7 +4608,7 @@ function buildRecruitList(){
   const retTable = (list, label) => {
     if (!list.length) return `<div><div class="rl-h">${label}</div><p class="note">Everyone's done it. 🎉</p></div>`;
     const L = [...list].sort((a,b)=>(b.grade||0)-(a.grade||0) || a.name.localeCompare(b.name));
-    return `<div><div class="rl-h">${label} · ${L.length}</div><table class="sh-table rl-t">${thead("Events")}<tbody>${L.map((a,i)=>row(i+1, a.name, a.grade, (a.cats||[]).join(", "))).join("")}</tbody></table></div>`;
+    return `<div><div class="rl-h">${label} · ${L.length}</div><table class="sh-table rl-t">${thead("Events")}<tbody>${L.map((a,i)=>row(i+1, a.name, a.grade, (a.cats||[]).join(", "), ask(askAth, a.id))).join("")}</tbody></table></div>`;
   };
   const pick = (L, lv, g) => L.filter(x => (x.lvl||x.level)===lv && x.g===g);
   const page = (title, sub, left, right) => `<section class="sheet">${head(title, sub)}<div class="rl-grid">${left}${right}</div>
@@ -5590,7 +5595,7 @@ const views = {
     if (sh.mode==="recruit") {
       const c = rlData();
       return `<div class="panel ed no-print">${modeRow}
-        <p style="margin:0">For the team: who we're recruiting, plus kids who ran track last year but haven't done the interest form yet. Each name has a box and a line for whoever talks to them. Only names, grades and sports print (no coach notes or ratings). Kids already on the roster or marked <b>Joined</b> in Recruiting are left off.</p>
+        <p style="margin:0">For the team: who we're recruiting, plus kids who ran track last year but haven't done the interest form yet. Each name has a box, the teammate who named them on the interest form (if anyone did), and a line for whoever talks to them. Only names, grades and sports print (no coach notes or ratings). Kids already on the roster or marked <b>Joined</b> in Recruiting are left off.</p>
         <p class="note" style="margin:6px 0 0">${c.rec.length} open recruits · ${c.ret.length} returners without the form.</p>
         ${printRow("Print recruit list")}</div>` + wrap(buildRecruitList());
     }
