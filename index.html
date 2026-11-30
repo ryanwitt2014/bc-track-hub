@@ -944,7 +944,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "11-30d";
+const HUB_VERSION = "11-30e";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -4216,7 +4216,7 @@ let WINTER = {ids:[], maybe:{}, follow:{}, done:[]}, wQueue = Promise.resolve(),
 const isWinter = a => WINTER.ids.includes(a.id) || !!WINTER.maybe[a.id];
 const isWinterMaybe = a => !WINTER.ids.includes(a.id) && !!WINTER.maybe[a.id];
 // Coach decisions made in chat, applied once (they become permanent the next time the winter roster is saved; un-starring later sticks).
-const WINTER_DECISIONS = [{key:"2026-11-05-form", star:["hs-maya-morales"], maybe:{"hs-elizabeth-widmer":"Can do some sessions; mornings work best"}, follow:{"hs-kayden-wade":"Said no to winter conditioning without a reason. Check in."}}, {"key": "2026-11-05-form-all", "star": ["hs-landon-dennis", "hs-gabe-holt", "hs-kian-yeary", "jh-kaci-howard", "jh-wesley-weigle", "jh-claire-bauer", "jh-noah-akins", "hs-adler-payne", "hs-dominic-dean", "jh-tripp-johnson", "hs-cailey-jones", "jh-deklan-wisniewski", "jh-oakley-sparks", "hs-ethan-hood", "jh-lexi-dennis", "hs-harlo-holder", "jh-levis-juarez-fuentes", "hs-michael-williams", "jh-destiny-barrera", "hs-loralei-rayman", "hs-veda-duttlinger", "hs-laila-stewart", "hs-zoe-butzke", "hs-sam-fleming", "jh-mia-zimmerman", "jh-eva-morales", "jh-gabe-devers", "hs-sarah-lambeck", "hs-elijah-justice", "hs-addison-hopkins", "jh-noah-ellis", "hs-ella-stacy", "hs-donald-adams", "hs-parker-vanallen", "jh-luke-rayman", "jh-olivia-crowder", "jh-jorge-marcial", "jh-annabelle-thomas", "jh-celie-bush", "jh-adella-walker", "hs-delilah-fuller", "hs-lillian-weigle", "jh-aiden-budreau"], "maybe": {"jh-corinn-hughes": "Yes if it works with the wrestling schedule", "hs-bryce-floyd": "Said yes, potentially", "hs-riley-sowders": "Club volleyball Tue/Thu, so can't make coach-led days", "hs-jacob-pitstick": "In basketball; will come when he can", "hs-brianna-mendoza": "When her other winter sport allows", "hs-ezreall-roberson": "Will come if able", "jh-rocklyn-crisp": "Maybe, if no basketball", "jh-tynlee-becker": "Maybe; basketball may conflict"}}, {"key": "2026-11-09-form", "star": ["hs-matthew-mckinnis", "hs-dietrich-payne", "hs-chris-ingram", "hs-gabe-ingram", "hs-olive-budreau", "hs-carson-brost", "jh-logan-pyke", "hs-gavin-ellis"], "maybe": {"hs-kenzie-oswald": "Cheer practice Tue/Wed may conflict", "jh-gavin-gobel": "Might be able to", "hs-morgan-chapman": "Indoor soccer may conflict", "hs-scarlet-duttlinger": "Science Olympiad may conflict"}, "follow": {"hs-jose": "Said no to winter conditioning; no last name on the form. Check in.", "jh-kayden-siddens": "Said no to winter conditioning without a reason. Check in."}}, {"key": "2026-11-29-form", "star": ["jh-olivia-crowder", "hs-elijah-justice", "jh-alyza-kelp", "jh-jordan-hands"], "maybe": {"hs-riley-sowders": "Club volleyball Tue/Thu; Mon/Wed preferred", "hs-emily-mullendore": "Not sure yet if she's free"}, "follow": {}}];
+const WINTER_DECISIONS = [{key:"2026-11-05-form", star:["hs-maya-morales"], maybe:{"hs-elizabeth-widmer":"Can do some sessions; mornings work best"}, follow:{"hs-kayden-wade":"Said no to winter conditioning without a reason. Check in."}}, {"key": "2026-11-05-form-all", "star": ["hs-landon-dennis", "hs-gabe-holt", "hs-kian-yeary", "jh-kaci-howard", "jh-wesley-weigle", "jh-claire-bauer", "jh-noah-akins", "hs-adler-payne", "hs-dominic-dean", "jh-tripp-johnson", "hs-cailey-jones", "jh-deklan-wisniewski", "jh-oakley-sparks", "hs-ethan-hood", "jh-lexi-dennis", "hs-harlo-holder", "jh-levis-juarez-fuentes", "hs-michael-williams", "jh-destiny-barrera", "hs-loralei-rayman", "hs-veda-duttlinger", "hs-laila-stewart", "hs-zoe-butzke", "hs-sam-fleming", "jh-mia-zimmerman", "jh-eva-morales", "jh-gabe-devers", "hs-sarah-lambeck", "hs-elijah-justice", "hs-addison-hopkins", "jh-noah-ellis", "hs-ella-stacy", "hs-donald-adams", "hs-parker-vanallen", "jh-luke-rayman", "jh-olivia-crowder", "jh-jorge-marcial", "jh-annabelle-thomas", "jh-celie-bush", "jh-adella-walker", "hs-delilah-fuller", "hs-lillian-weigle", "jh-aiden-budreau"], "maybe": {"jh-corinn-hughes": "Yes if it works with the wrestling schedule", "hs-bryce-floyd": "Said yes, potentially", "hs-riley-sowders": "Club volleyball Tue/Thu, so can't make coach-led days", "hs-jacob-pitstick": "In basketball; will come when he can", "hs-brianna-mendoza": "When her other winter sport allows", "hs-ezreall-roberson": "Will come if able", "jh-rocklyn-crisp": "Maybe, if no basketball", "jh-tynlee-becker": "Maybe; basketball may conflict"}}, {"key": "2026-11-09-form", "star": ["hs-matthew-mckinnis", "hs-dietrich-payne", "hs-chris-ingram", "hs-gabe-ingram", "hs-olive-budreau", "hs-carson-brost", "jh-logan-pyke", "hs-gavin-ellis"], "maybe": {"hs-kenzie-oswald": "Cheer practice Tue/Wed may conflict", "jh-gavin-gobel": "Might be able to", "hs-morgan-chapman": "Indoor soccer may conflict", "hs-scarlet-duttlinger": "Science Olympiad may conflict"}, "follow": {"hs-jose": "Said no to winter conditioning; no last name on the form. Check in.", "jh-kayden-siddens": "Said no to winter conditioning without a reason. Check in."}}, {"key": "2026-11-29-form", "star": ["jh-olivia-crowder", "hs-elijah-justice", "jh-alyza-kelp", "jh-jordan-hands"], "maybe": {"hs-riley-sowders": "Club volleyball Tue/Thu; Mon/Wed preferred", "hs-emily-mullendore": "Not sure yet if she's free"}, "follow": {}}, {"key": "2026-11-30-form", "star": ["hs-paige-renfrow"], "maybe": {}, "follow": {"hs-maggie-rayman": "Has swimming during winter conditioning times. Check in."}}];
 let wDirty = false, wLoaded = false;
 function applyWinterDecisions(){
   WINTER.maybe = WINTER.maybe || {}; WINTER.follow = WINTER.follow || {}; WINTER.done = WINTER.done || [];
@@ -4954,8 +4954,8 @@ function ifEvents(v){ const out = []; let depth = 0, cur = "";
 const IF_HEAD = ["Timestamp","Score","Name","Grade","Ran track before","Events","Winter sport","Other spring sport","Travel / AAU during track","Winter conditioning","Physical on file","Friends"];
 const IF_SHORT = [[/participated in track before/i,"Ran track before"],[/winter sport/i,"Winter sport"],[/other spring sports/i,"Other spring sport"],[/travel sports/i,"Travel / AAU during track"],[/winter track conditioning/i,"Winter conditioning"],[/physical/i,"Physical on file"],[/friends or classmates/i,"Friends"],[/events i am interested/i,"Events"]];
 const ifShort = h => { const m = IF_SHORT.find(([rx])=>rx.test(h)); return m ? m[1] : String(h).replace(/[:?].*$/,"").trim(); };
-function ifParse(){
-  const rows = parseTSV(ifx.text); ifx.rows = null;
+function ifParse(text){
+  const rows = parseTSV(text != null ? text : ifx.text); ifx.rows = null;
   if (!rows.length) { ifx.msg = {kind:"err", text:"Paste the rows from the response sheet first."}; render(); return; }
   const hasHead = /timestamp/i.test(rows[0][0]||"");
   const body0 = hasHead ? rows.slice(1) : rows;
@@ -5074,6 +5074,30 @@ async function ifSave(){
     ifx = {open:false, text:"", rows:null, msg:{kind:"ok", text:`Saved ${ifx.rows.length} responses. ${n} Google Form box${n===1?"":"es"} checked.`}}; applySelfSignups(); }
   catch(e){ SIGN = beforeS; ifx.msg = {kind:"err", text:saveErr(e)}; }
   render();
+}
+// Form rows sent to Claude: saved into the coach-only "interest" key (and the Google Form box checked) the first time a coach is signed in.
+// Each batch runs once (tracked in interest._imports). Re-sending a kid just refreshes their answers.
+const FORM_BATCHES = [{key:"2026-11-30-form", tsv:"11/29/2026 20:25:25\t\tPaige Renfrow\t11th\tYes\tSprints (200m, 100m)\tNo\tNo\tNo\tYes\tYes\tIdk\n11/30/2026 8:36:43\t\tlogan.hansen\t10th\tNo- this will be my first year\tNot sure yet\tNo\tNo\tNo\tsure\tYes\ttristan\n11/29/2026 17:17:05\t\tJordan Hands\t8th\tYes\tSprints (200m, 100m)\tNo\tNo\tNo\tyes\tYes\tDarby Reynolds\n11/29/2026 17:26:05\t\tEmily Mullendore\t10th\tYes\tThrows (Shot Put) (Discus)\tNo\tNo\tNo\tI might or might not be busy then not sure\tYes\tn/a\n11/29/2026 15:17:35\t\tOlivia Crowder\t8th\tYes\tThrows (Shot Put) (Discus), Not sure yet\tYes\tNo\tNo\tYes\tYes\tGraysson Freeman\n11/29/2026 15:18:21\t\tMargaret rayman\t10th\tYes\tDistance (3200m, 1600m), Mid Distance (800m, 400m)\tYes\tNo\tNo\tI have swimming during the times\tYes\tN/A"}];
+let frBusy = false;
+async function persistFormRows(){
+  const bk = window.HUB_BYKEY;
+  if (frBusy || !canPost || !SB || !bk || !bk.interest || typeof bk.interest !== "object") return; // interest only loads for signed-in coaches
+  const todo = FORM_BATCHES.filter(b => !((INTEREST._imports||[]).includes(b.key)));
+  if (!todo.length) return;
+  frBusy = true; const keep = ifx;
+  try {
+    const nextI = JSON.parse(JSON.stringify(INTEREST)), nextS = JSON.parse(JSON.stringify(SIGN));
+    todo.forEach(b => { ifx = {open:false, text:"", rows:null, msg:{kind:"",text:""}}; ifParse(b.tsv);
+      (ifx.rows||[]).forEach(x => { const key = x.a ? x.a.id : "new:" + ifNorm(x.name).replace(/ /g,"-");
+        nextI[key] = {name: x.a ? x.a.name : x.name.replace(/[._]+/g," ").replace(/\b\w/g, c=>c.toUpperCase()), ts: x.ts, grade: x.grade, events: x.events, answers: x.answers, friends: x.friends};
+        if (x.a) nextS[x.a.id] = Object.assign({}, nextS[x.a.id], {gf: true}); });
+      nextI._imports = [...(nextI._imports||[]), b.key]; });
+    ifx = keep;
+    await saveKey("interest", nextI); await saveKey("signups", nextS);
+    INTEREST = nextI; SIGN = nextS; bk.interest = nextI; applySelfSignups();
+    ifx = Object.assign({}, ifx, {msg:{kind:"ok", text:"New interest form responses added."}});
+  } catch(e) { ifx = keep; console.warn("form rows", e); }
+  finally { frBusy = false; render(); }
 }
 const ifLine = f => `<div class="su-form"><span>📝 Form ${esc((f.ts||"").split(" ")[0])}</span>${f.grade?`<span>Gr <b>${esc(f.grade)}</b></span>`:""}${f.events&&f.events.length?`<span>Interested in <b>${esc(f.events.join(", "))}</b></span>`:""}${(f.answers||[]).map(([q,v])=>`<span${(q==="Physical on file" && /^no/i.test(v)) || (q==="Winter conditioning" && /^yes/i.test(v)) || (q==="Travel / AAU during track" && /^yes/i.test(v)) ? ' style="color:var(--fg);font-weight:600"' : ""}>${q==="Physical on file" && /^no/i.test(v) ? "⚠️ " : q==="Winter conditioning" && /^yes/i.test(v) ? "❄️ " : q==="Travel / AAU during track" && /^yes/i.test(v) ? "🗓️ " : ""}${esc(q)}: <b>${esc(v)}</b></span>`).join("")}${f.friends&&f.friends.length?`<span>Friends to recruit: <b>${esc(f.friends.join(", "))}</b></span>`:""}</div>`;
 function ifAddHTML(){
@@ -6596,7 +6620,7 @@ async function loadAll(){
   if (byKey.drills && typeof byKey.drills === "object" && Array.isArray(byKey.drills.lib)) { DRILLS = Object.assign({lib:[], sets:[], assign:[]}, byKey.drills); drDraft = null; }
   if (byKey.sptests && typeof byKey.sptests === "object") { SPT = byKey.sptests; spt.draft = null; }
   window.HUB_BYKEY = byKey; if (window.SP && SP.onData) SP.onData(byKey);
-  persistJhAlign();
+  persistJhAlign(); persistFormRows();
   render();
 }
 applySelfSignups(); render();
@@ -6611,7 +6635,7 @@ async function checkCoach(session){
   let data = null, error = null;
   try { ({data, error} = await withTimeout(SB.from("coaches").select("email").eq("email", coachEmail).maybeSingle(), 10000)); } catch(e) { error = e; }
   canPost = !!data && !error;
-  persistWinterDecisions(); persistJhAlign();
+  persistWinterDecisions(); persistJhAlign(); persistFormRows();
   // Just came back from a sign-in link: go straight to the Coaches tab
   if (AUTH_RETURN && !checking) { checking = true; if (!/^#(coaches|post)$/.test(location.hash)) location.hash = "#coaches"; }
   render();
