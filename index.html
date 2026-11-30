@@ -944,7 +944,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "11-29j";
+const HUB_VERSION = "11-29l";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -2843,7 +2843,7 @@ const COACH_PW_HASH = "f6a72b1b147533649aba05df061639e45e3f33b6a291840d10731deda
 const coachOK = () => { if (canPost) return true; try { return localStorage.getItem("hub-coach-ok") === COACH_PW_HASH; } catch(e) { return false; } };
 const setMe = v => {
   if (/^(coach:|c:)/.test(v || "") && !coachOK()) { coachPwAsk(v); return; }
-  me = v; try { localStorage.setItem("hub-me", v); } catch(e) {} render(); };
+  me = v; try { localStorage.setItem("hub-me", v); } catch(e) {} render(); setTimeout(logVisit, 300); };
 function coachPwAsk(v){
   let d = document.getElementById("abbrDlg");
   if (!d) { d = document.createElement("dialog"); d.id = "abbrDlg"; d.className = "ab-dlg"; document.body.appendChild(d); }
@@ -5410,10 +5410,10 @@ const views = {
           <p class="ed-msg err" role="status" style="margin:0">${esc(login.msg)}</p>
           <p class="note" style="margin:0">Stays signed in on this device until you sign out. · v${HUB_VERSION}</p>`}
       </div></div>`;
-    const tabs = [["workouts","Post Workouts"],["warmups","Edit Warm-ups"],["data","Data Logging"],["sheets","Practice Sheets"],["assign","Event Assignments"],["tgroups","Training Groups"],["tags","Groups & Tags"],["liftvid","Lift Videos"],["sptest","Speed Tests"],["sgroups","Sprints"],["recruit","Recruiting"],["intel","Scouting"]];
+    const tabs = [["workouts","Post Workouts"],["warmups","Edit Warm-ups"],["data","Data Logging"],["sheets","Practice Sheets"],["assign","Event Assignments"],["tgroups","Training Groups"],["tags","Groups & Tags"],["liftvid","Lift Videos"],["sptest","Speed Tests"],["sgroups","Sprints"],["recruit","Recruiting"],["intel","Scouting"],["logins","Hub Logins"]];
     const head = `${back}<div class="stack"><div><div class="eyebrow">Coaches only · <a href="#coaches" onclick="signOut();return false">Sign out</a></div><h1>Coaches</h1></div>
       <div class="seg" role="group" aria-label="Coach tools">${tabs.map(([k,l])=>`<button type="button" aria-pressed="${ctab===k}" onclick="ctab='${k}';render()">${l}</button>`).join("")}</div>`;
-    const body = ctab==="sptest" ? views._sptEdit() : ctab==="liftvid" ? views._liftVid() : ctab==="warmups" ? views._warmEdit() : ctab==="data" ? views._import() + views._dataEdit() : ctab==="sheets" ? views._sheets() : ctab==="recruit" ? views._recEdit() : ctab==="assign" ? views._asgEdit() : ctab==="tgroups" ? tgView() : ctab==="tags" ? views._tagEdit() : ctab==="sgroups" ? (window.SP ? SP.coachTab() : `<p class="note">Loading…</p>`) : ctab==="intel" ? (window.IX ? IX.view() : `<p class="note">Loading scouting…</p>`) : views._post();
+    const body = ctab==="sptest" ? views._sptEdit() : ctab==="liftvid" ? views._liftVid() : ctab==="warmups" ? views._warmEdit() : ctab==="data" ? views._import() + views._dataEdit() : ctab==="sheets" ? views._sheets() : ctab==="recruit" ? views._recEdit() : ctab==="assign" ? views._asgEdit() : ctab==="tgroups" ? tgView() : ctab==="logins" ? loginsView() : ctab==="tags" ? views._tagEdit() : ctab==="sgroups" ? (window.SP ? SP.coachTab() : `<p class="note">Loading…</p>`) : ctab==="intel" ? (window.IX ? IX.view() : `<p class="note">Loading scouting…</p>`) : views._post();
     return head + body + `</div>`;
   },
   _sptEdit(){
@@ -6459,6 +6459,97 @@ function render(){
   const bn = document.getElementById("botnav"); if (bn) bn.innerHTML = botnavHTML(key, isAth);
   thmIcon(); LI_ATH = null;
   try { enhanceAbbr(document.getElementById("view")); } catch(e) { console.warn("abbr", e); }
+}
+// ---- Hub Logins: log when a runner who picked their name opens the hub (coaches excluded) ----
+// Honor system: there's no athlete login, so this shows whose name was picked on a device.
+const VLOG_GAP = 20 * 60 * 1000; // same runner + same page logs at most once every 20 min
+function visitPage(){
+  const h = (location.hash || "#hub").slice(1);
+  if (!h || h === "hub") return "hub";
+  if (h.startsWith("a-")) return h.slice(2) === me ? "my-page" : "athlete";
+  if (h.startsWith("m-")) return "meet";
+  return (h.split(/[/?&]/)[0] || "hub").slice(0, 40);
+}
+function logVisit(){
+  try {
+    if (!SB || !me || /^(coach:|c:)/.test(me) || coachOK()) return;
+    if (!ATHLETES.some(a => a.id === me)) return;
+    const page = visitPage(), key = me + "|" + page, now = Date.now();
+    let seen = {}; try { seen = JSON.parse(localStorage.getItem("hub-vlog") || "{}") || {}; } catch(e) {}
+    if (seen[key] && now - seen[key] < VLOG_GAP) return;
+    for (const k in seen) if (now - seen[k] > 86400000) delete seen[k];
+    seen[key] = now; try { localStorage.setItem("hub-vlog", JSON.stringify(seen)); } catch(e) {}
+    SB.from("hub_visits").insert({ath: me, page}).then(r => { if (r && r.error) console.warn("visit log", r.error.message); }, () => {});
+  } catch(e) {}
+}
+setTimeout(logVisit, 4000); // wait for coach sign-in to settle so coaches aren't counted
+window.addEventListener("hashchange", () => setTimeout(logVisit, 300));
+const VIS = {state:"idle", rows:[], recent:[], err:"", at:0, lv:"JH", sort:"last"};
+try { VIS.lv = localStorage.getItem("hub-vis-lv") || "JH"; } catch(e) {}
+async function loadVisits(){
+  if (!SB || !canPost) return;
+  VIS.state = "loading"; VIS.err = "";
+  try {
+    const [s, r] = await Promise.all([
+      withTimeout(SB.rpc("hub_visit_summary"), 15000),
+      withTimeout(SB.from("hub_visits").select("ath,page,at").order("at", {ascending:false}).limit(40), 15000)]);
+    if (s.error || r.error) throw (s.error || r.error);
+    VIS.rows = s.data || []; VIS.recent = r.data || []; VIS.state = "ok"; VIS.at = Date.now();
+  } catch(e) { VIS.state = "err"; VIS.err = (e && e.message) || String(e); }
+  if (location.hash === "#coaches" && ctab === "logins") render();
+}
+const visSet = (k, v) => { VIS[k] = v; if (k === "lv") { try { localStorage.setItem("hub-vis-lv", v); } catch(e) {} } render(); };
+function visAgo(t){
+  if (!t) return "";
+  const d = new Date(t), s = (Date.now() - d) / 1000;
+  if (s < 90) return "Just now";
+  if (s < 3600) return Math.round(s / 60) + " min ago";
+  const day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const dd = Math.round((day(new Date()) - day(d)) / 86400000);
+  const tm = d.toLocaleTimeString("en-US", {hour:"numeric", minute:"2-digit"});
+  if (dd === 0) return "Today " + tm;
+  if (dd === 1) return "Yesterday " + tm;
+  if (dd < 7) return d.toLocaleDateString("en-US", {weekday:"short"}) + " " + tm;
+  return d.toLocaleDateString("en-US", {month:"short", day:"numeric"});
+}
+function visPageName(p){
+  if (p === "hub") return "Home"; if (p === "my-page") return "Their own page"; if (p === "athlete") return "Another athlete"; if (p === "meet") return "A meet";
+  const s = SECTIONS.find(x => x.id === p); return s ? s.name : p;
+}
+function loginsView(){
+  if (VIS.state === "idle" || (VIS.state === "ok" && Date.now() - VIS.at > 300000)) { setTimeout(loadVisits, 0); if (VIS.state === "idle") VIS.state = "loading"; }
+  const wrap = inner => `<div class="panel"><div class="eyebrow">Who's opening the hub</div><h2>Hub Logins</h2>${inner}</div>`;
+  if (VIS.state === "loading" && !VIS.at) return wrap(`<p class="note" style="margin:0">Loading…</p>`);
+  if (VIS.state === "err") {
+    const setup = /hub_visit|function|relation|schema cache|does not exist/i.test(VIS.err);
+    return wrap(setup ? `<p style="margin:0">One-time setup: in Supabase, open <b>SQL Editor</b>, paste <code>supabase/hub_visits.sql</code>, and click <b>Run</b>. Then come back and tap Refresh.</p><div class="ed-save" style="border:0;padding-top:8px"><button type="button" class="btn" onclick="loadVisits()">Refresh</button></div>`
+      : `<p class="ed-msg err" style="margin:0">Couldn't load: ${esc(VIS.err)}</p><div class="ed-save" style="border:0;padding-top:8px"><button type="button" class="btn" onclick="loadVisits()">Try again</button></div>`);
+  }
+  const by = {}; VIS.rows.forEach(r => by[r.ath] = r);
+  const list = ATHLETES.filter(a => VIS.lv === "All" || a.level === VIS.lv).map(a => ({a, v: by[a.id] || null}));
+  const lastT = x => x.v ? new Date(x.v.last_at).getTime() : 0;
+  list.sort(VIS.sort === "name" ? (x, y) => x.a.name.localeCompare(y.a.name)
+    : VIS.sort === "never" ? (x, y) => (!!x.v - !!y.v) || (x.a.grade - y.a.grade) || x.a.name.localeCompare(y.a.name)
+    : VIS.sort === "grade" ? (x, y) => (x.a.grade - y.a.grade) || (lastT(y) - lastT(x)) || x.a.name.localeCompare(y.a.name)
+    : (x, y) => (lastT(y) - lastT(x)) || x.a.name.localeCompare(y.a.name));
+  const ever = list.filter(x => x.v).length, wk = list.filter(x => x.v && x.v.visits_7d > 0).length, never = list.length - ever;
+  const lvLabel = VIS.lv === "JH" ? "JH athletes" : VIS.lv === "HS" ? "HS athletes" : "athletes";
+  const seg = (k, opts) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button type="button" aria-pressed="${VIS[k] === v}" onclick="visSet('${k}','${v}')">${l}</button>`).join("")}</div>`;
+  const rows = list.map(({a, v}) => `<tr${v ? "" : ` style="opacity:.6"`}>
+      <td><a href="#a-${esc(a.id)}"><b>${esc(a.name)}</b></a></td>
+      <td>${esc(a.level)} ${a.grade}</td>
+      <td title="${v ? esc(new Date(v.last_at).toLocaleString("en-US")) : ""}">${v ? esc(visAgo(v.last_at)) : `<span class="muted">Never</span>`}</td>
+      <td>${v ? `${v.days_7d} of 7` : ""}</td>
+      <td>${v ? v.visits_total : ""}</td>
+      <td>${v ? esc(visPageName(v.last_page)) : ""}</td></tr>`).join("");
+  const nm = id => (ATHLETES.find(a => a.id === id) || {}).name || id;
+  const recent = VIS.recent.filter(r => { const a = ATHLETES.find(x => x.id === r.ath); return a && (VIS.lv === "All" || a.level === VIS.lv); }).slice(0, 25);
+  return wrap(`<p class="lede" style="margin:0 0 10px"><b>${ever}</b> of ${list.length} ${lvLabel} have opened the hub · <b>${wk}</b> in the last 7 days · <b>${never}</b> never.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">${seg("lv", [["JH","Junior High"],["HS","High School"],["All","Everyone"]])}${seg("sort", [["last","Last seen"],["never","Never opened"],["grade","Grade"],["name","Name"]])}
+        <button type="button" class="btn sm" onclick="loadVisits()">${VIS.state === "loading" ? "Refreshing…" : "Refresh"}</button></div>
+      <div class="tbl" style="margin-top:10px"><table><thead><tr><th>Athlete</th><th>Grade</th><th>Last seen</th><th>Days, last 7</th><th>Visits</th><th>Last page</th></tr></thead><tbody>${rows}</tbody></table></div>
+      ${recent.length ? `<h3 style="margin:16px 0 6px">Recent activity</h3><ul class="steps" style="margin:0">${recent.map(r => `<li><span><b>${esc(nm(r.ath))}</b> · ${esc(visPageName(r.page))} <span class="muted">· ${esc(visAgo(r.at))}</span></span></li>`).join("")}</ul>` : ""}
+      <p class="note" style="margin:12px 0 0">Counts once a runner picks their name on a device (the hub remembers it after that). It's the honor system: it shows whose name was picked, not proof it was them. Coaches aren't counted.</p>`);
 }
 let lastHash = location.hash;
 window.addEventListener("hashchange", () => { if(location.hash!==lastHash){ lastHash=location.hash; awIdx=null; fmp=false; window.scrollTo(0,0); lk={id:null,msg:{kind:"",text:""}}; } render(); });
