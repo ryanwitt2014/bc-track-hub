@@ -556,6 +556,8 @@ tr.ck-low td{background:#fff7e0}
 .att-t td.att-c{min-width:62px}.att-t th.att-d{min-width:62px;white-space:normal}.att-t .sh-notes{min-width:160px}
 .bus-t .bus-c{width:58px;white-space:normal}.bus-t .bus-sig{min-width:170px}.bus-t .bus-t2{width:60px}
 .sheet thead{display:table-header-group}.sheet tr{break-inside:avoid}
+.rl-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:8px}.rl-t td{height:21px}.rl-t td.rl-box{width:16px}.rl-t td.rl-who{min-width:120px}.rl-t tr.rl-sec td{height:auto;font-weight:700;background:#eee;padding:3px 6px}.rl-h{font-weight:700;margin:4px 0 2px}
+@media print{.sh-table.rl-t{font-size:10px}.sh-table.rl-t td{height:19px;padding:0 4px}.sh-table.rl-t th{padding:2px 4px}.sh-table.rl-t tr.rl-sec td{padding:1px 6px}.rl-grid{margin-top:4px;gap:12px}.rl-h{margin:2px 0 1px}}
 @media print{
   @page{size:letter landscape;margin:0.35in}
   html,body{background:#fff!important}
@@ -944,7 +946,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "11-30e";
+const HUB_VERSION = "11-30f";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -4568,6 +4570,52 @@ function attSheet(mon, lv){
       ${Array.from({length:blanks},(_,i)=>`<tr><td>${kids.length+i+1}</td><td class="sh-name"></td><td></td>${days.map(()=>`<td class="att-c"></td>`).join("")}<td></td></tr>`).join("")}</tbody></table>
     <div class="sh-foot">✓ here &nbsp;·&nbsp; A = absent &nbsp;·&nbsp; E = excused &nbsp;·&nbsp; L = late &nbsp;·&nbsp; I = injured / modified. ${winter?(WINTER.ids.length?"Listed: kids starred for winter conditioning.":"Listed: everyone who filled out the interest form (no one is starred for winter yet)."):"Listed: everyone who filled out the interest form."} Write walk-ons in the blank rows.</div></section>`;
 }
+/* ---- Printable recruit list (for the kids): open recruits + last year's track kids without the interest form ---- */
+function rlData(){
+  const nk = x => String(x||"").replace(/\([^)]*\)/g,"").toLowerCase().replace(/[^a-z]/g,"");
+  const onRoster = new Set(ATHLETES.flatMap(a => [a.fullName||a.name, ...(a.aka||[])].map(nk)));
+  const rec = REC.list.filter(r => r.status==="open" && !r.auto && !onRoster.has(nk(r.fullName||r.name)));
+  const ret = ATHLETES.filter(a => suStatus(a).k==="ret" && !(SIGN[a.id]||{}).gf);
+  return {rec, ret};
+}
+function buildRecruitList(){
+  const {rec, ret} = rlData();
+  const SP = ["Football","Soccer","JV Soccer","Volleyball","Tennis","Softball","Baseball","Basketball","Wrestling","Swimming","Cheer"];
+  const spOf = r => r.sport==="JV Soccer" ? "Soccer" : (r.sport && r.sport!=="Other" ? r.sport : "Other / no sport listed");
+  const spRank = x => { const i = SP.indexOf(x); return i<0 ? 99 : i; };
+  const today_ = new Date().toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+  const head = (title, sub) => `<div class="sh-head"><div><div class="sh-brand">Benton Central Track &amp; Field · Recruiting</div><div class="sh-title">${title}</div>${sub?`<div>${sub}</div>`:""}</div>
+    <div class="sh-meta"><div><b>${esc(today_)}</b></div><div>Talk to someone? Write your name on their line.</div></div></div>`;
+  const row = (i, name, gr, extra) => `<tr><td>${i}</td><td class="rl-box">☐</td><td class="sh-name">${esc(name)}</td><td>${gr??""}</td><td>${esc(extra||"")}</td><td class="rl-who"></td></tr>`;
+  const thead = lastCol => `<thead><tr><th>#</th><th></th><th class="sh-name">Name</th><th>Gr</th><th>${lastCol}</th><th class="rl-who">Who's talking to them</th></tr></thead>`;
+  const recSort = L => [...L].sort((a,b)=>spRank(spOf(a))-spRank(spOf(b)) || spOf(a).localeCompare(spOf(b)) || (b.grade||0)-(a.grade||0) || a.name.localeCompare(b.name));
+  const recTable = (list, label, start, prev) => {
+    if (!list.length) return `<div><div class="rl-h">${label}</div><p class="note">No one on the list.</p></div>`;
+    let n = start||0, cur = null, body = "";
+    list.forEach(r => { const sp = spOf(r);
+      if (sp !== cur) { body += `<tr class="rl-sec"><td colspan="6">${esc(sp)}${sp===(prev&&spOf(prev))?" (cont.)":""}</td></tr>`; cur = sp; }
+      body += row(++n, r.name, r.grade, /^Interest form: named by /.test(r.src||"") ? "Friend of " + r.src.replace(/^Interest form: named by /,"") : ""); });
+    return `<div><div class="rl-h">${label}</div><table class="sh-table rl-t">${thead("Note")}<tbody>${body}</tbody></table></div>`;
+  };
+  const recSplit = (L, title) => { const S = recSort(L), h = Math.ceil(S.length/2);
+    if (S.length <= 24) return [recTable(S, `${title} · ${S.length}`), "<div></div>"];
+    return [recTable(S.slice(0,h), `${title} · ${S.length}`), recTable(S.slice(h), "&nbsp;", h, S[h-1])]; };
+  const retTable = (list, label) => {
+    if (!list.length) return `<div><div class="rl-h">${label}</div><p class="note">Everyone's done it. 🎉</p></div>`;
+    const L = [...list].sort((a,b)=>(b.grade||0)-(a.grade||0) || a.name.localeCompare(b.name));
+    return `<div><div class="rl-h">${label} · ${L.length}</div><table class="sh-table rl-t">${thead("Events")}<tbody>${L.map((a,i)=>row(i+1, a.name, a.grade, (a.cats||[]).join(", "))).join("")}</tbody></table></div>`;
+  };
+  const pick = (L, lv, g) => L.filter(x => (x.lvl||x.level)===lv && x.g===g);
+  const page = (title, sub, left, right) => `<section class="sheet">${head(title, sub)}<div class="rl-grid">${left}${right}</div>
+    <div class="sh-foot">Bring a friend: tell them about winter conditioning (Tue/Thu) and have them fill out the interest form. Tell a coach when someone says yes.</div></section>`;
+  return [
+    page("Ran track last year: still need the interest form", "Remind them to fill out the Google Form", retTable(pick(ret,"HS","B"),"High School Boys"), retTable(pick(ret,"HS","G"),"High School Girls")),
+    page("Ran track last year: still need the interest form", "Junior High", retTable(pick(ret,"JH","B"),"Junior High Boys"), retTable(pick(ret,"JH","G"),"Junior High Girls")),
+    page("Recruits · High School Boys", "", ...recSplit(pick(rec,"HS","B"), "High School Boys")),
+    page("Recruits · High School Girls", "", ...recSplit(pick(rec,"HS","G"), "High School Girls")),
+    page("Recruits · Junior High", "", recTable(recSort(pick(rec,"JH","B")), `Junior High Boys · ${pick(rec,"JH","B").length}`), recTable(recSort(pick(rec,"JH","G")), `Junior High Girls · ${pick(rec,"JH","G").length}`)),
+  ].join("");
+}
 function buildAttendance(){
   const lvs = sh.alv==="Both" ? ["HS","JH"] : [sh.alv];
   const wks = sh.aall ? attWeeks().filter(w => sh.aall==="winter" ? parseD(w) < parseD(OFFICIAL_START) : parseD(w) >= parseD(OFFICIAL_START) || parseD(w).getTime()+4*864e5 >= parseD(OFFICIAL_START).getTime()) : [sh.aweek];
@@ -5501,7 +5549,7 @@ const views = {
     const w = printWeek(weeks.find(x=>x.start===sh.week));
     const toggleG = g => `sh.groups = sh.groups.includes('${g}') ? sh.groups.filter(x=>x!=='${g}') : CATEGORIES.filter(c=>c==='${g}'||sh.groups.includes(c)); render()`;
     const packet = sh.mode==="packet";
-    const modeRow = `<div class="ed-row"><span>Print</span>${segBtns(sh.mode,[["day","Day sheets"],["master","Master sheet"],["season","Season list"],["packet","Week packet"],["attend","Attendance"],["bus","Bus sheet"]],"(v=>{sh.mode=v;render()})")}</div>`;
+    const modeRow = `<div class="ed-row"><span>Print</span>${segBtns(sh.mode,[["day","Day sheets"],["master","Master sheet"],["season","Season list"],["packet","Week packet"],["attend","Attendance"],["bus","Bus sheet"],["recruit","Recruit list"]],"(v=>{sh.mode=v;render()})")}</div>`;
     const printRow = lbl => `<div class="ed-save"><button type="button" class="btn primary" onclick="window.print()">${lbl}</button><span class="note" style="margin:0">To save a PDF, choose <b>Save as PDF</b> as the printer.</span></div>`;
     const wrap = s => `<div class="sheets-wrap"><div class="no-print mlabel" style="margin:0">Preview · ${(s.match(/<section class="sheet/g)||[]).length} page${(s.match(/<section class="sheet/g)||[]).length===1?"":"s"} (long lists run onto extra pages)</div>${s}</div>`;
     if (sh.mode==="attend") {
@@ -5538,6 +5586,13 @@ const views = {
         <div class="ed-row"><span>Level</span>${segBtns(sh.mlv,[["Both","HS and JH"],["HS","HS"],["JH","JH"]],"(v=>{sh.mlv=v;render()})")}</div>
         <div class="ed-row" style="align-items:start"><span>Groups</span><div class="combo-picks">${CATEGORIES.map(g=>`<button type="button" class="pick" aria-pressed="${mg.includes(g)}" onclick="${togM(g)}">${g}</button>`).join("")}</div></div>
         ${printRow("Print master sheet")}</div>` + wrap(wk ? buildMasterWeek() : buildMaster());
+    }
+    if (sh.mode==="recruit") {
+      const c = rlData();
+      return `<div class="panel ed no-print">${modeRow}
+        <p style="margin:0">For the team: who we're recruiting, plus kids who ran track last year but haven't done the interest form yet. Each name has a box and a line for whoever talks to them. Only names, grades and sports print (no coach notes or ratings). Kids already on the roster or marked <b>Joined</b> in Recruiting are left off.</p>
+        <p class="note" style="margin:6px 0 0">${c.rec.length} open recruits · ${c.ret.length} returners without the form.</p>
+        ${printRow("Print recruit list")}</div>` + wrap(buildRecruitList());
     }
     if (sh.mode==="bus") {
       const ms = SCHEDULE.filter(m=>sh.blv==="Both"||m.level===sh.blv).sort((a,b)=>a.date.localeCompare(b.date));
