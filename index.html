@@ -944,7 +944,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "11-30c";
+const HUB_VERSION = "11-30d";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -5925,7 +5925,12 @@ const views = {
     if (rset==="elem") {
       return `${back}<div class="stack"><div class="bar"><div><div class="eyebrow">Benton Central feeder schools</div><h1>Records</h1></div>
         <div class="bar">${segBtns(gsel,[["B","Boys"],["G","Girls"]],"setG")}</div></div>${setTabs}
-        ${(()=>{ const link = n => { const a = ATHLETES.find(x=>x.name===n); return a ? `<a href="#a-${a.id}">${esc(n)}</a> <span class="tchip">${a.level} now</span>` : esc(n); };
+        ${(()=>{ const nk = n => String(n||"").toLowerCase().replace(/\(.*?\)/g," ").replace(/[^a-z ]/g,"").replace(/\s+/g," ").trim();
+          const keysOf = x => { const out = [x.name, ...(x.aka||[])]; const m = /^(\S+) \((\S+)\) (.+)$/.exec(x.name||""); if (m) out.push(m[2]+" "+m[3]); return out.map(nk); };
+          const link = n => { const k = nk(n); const a = ATHLETES.find(x=>keysOf(x).includes(k));
+            if (a) return `<a href="#a-${a.id}">${esc(n)}</a> <span class="tchip">${a.level} now</span>`;
+            const r = canPost && (REC.list||[]).find(x=>keysOf(x).includes(k));
+            return r ? `${esc(n)} <span class="tchip">Recruit · ${esc(r.lvl)}${r.grade?" "+r.grade:""}${r.sport&&r.sport!=="Other"?" · "+esc(r.sport):""}</span>` : esc(n); };
           const rows = ELEM_COUNTY[gsel]||[];
           return `<div class="panel"><h2>Benton County Elementary Meet records</h2><div class="mlabel">${GN[gsel]}${gsel==="G" ? " · the 400m mixed relay is listed with the girls" : ""}</div>
           <div class="tbl" style="border:0"><table><thead><tr><th>Event</th><th>Mark</th><th>Holder</th><th>School</th><th>Year</th></tr></thead><tbody>
