@@ -947,7 +947,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-01c";
+const HUB_VERSION = "12-01d";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -1041,7 +1041,7 @@ const ATHLETES = [
   {"id": "jh-clark-tyson", "name": "Clark Tyson", "level": "JH", "g": "B", "grade": 7, "cats": ["High Jump"], "events": ["HJ"], "prs": {"HJ": "4' 0\""}, "goals": {}, "log": [], "meets": [], "pri": {"HJ": "Apr 16, 2026 · Tecumseh Dual"}},
   {"id": "jh-wesley-weigle", "name": "Wesley Weigle", "level": "JH", "g": "B", "grade": 7, "cats": ["Distance", "Mid Distance", "High Jump"], "events": ["800", "1600", "HJ"], "prs": {"800": "2:55.14", "1600": "6:03.98", "HJ": "4' 4\"", "XC 3K": "11:15.3"}, "goals": {}, "log": [], "meets": [], "pri": {"800": "May 7, 2026 · Benton Central", "1600": "May 11, 2026 · WCJC Championships", "HJ": "May 4, 2026 · Seeger Dual", "XC 3K": "Sep 29, 2026 · Fountain C…"}},
   {"id": "jh-wyatt-kelp", "name": "Wyatt Kelp", "level": "JH", "g": "B", "grade": 7, "cats": ["Distance"], "events": ["XC"], "prs": {"XC 3K": "14:45.6"}, "goals": {}, "log": [], "meets": [], "pri": {"XC 3K": "Sep 26, 2026 · WCJC Conference"}},
-  {"id": "jh-wyatt-weigle", "name": "Wyatt Weigle", "level": "JH", "g": "B", "grade": 6, "cats": ["Distance"], "events": ["XC"], "prs": {"XC 3K": "10:41.4"}, "goals": {}, "log": [], "meets": [], "pri": {"XC 3K": "Sep 29, 2026 · Fountain C…"}},
+  {"id": "jh-wyatt-weigle", "name": "Wyatt Weigle", "level": "JH", "g": "B", "grade": 6, "cats": ["Distance"], "events": ["XC"], "prs": {"XC 3K": "10:41.4"}, "goals": {}, "log": [], "meets": [], "pri": {"XC 3K": "Sep 29, 2026 · Fountain C…"}, "youth": [{"yr": 2026, "gr": "5th", "d": "2026-06-06", "m": "Mudsock Invitational", "ev": "800", "mk": "2:42.68", "pl": 3, "div": "11-12", "tag": "SB"}, {"yr": 2026, "gr": "5th", "d": "2026-06-06", "m": "Mudsock Invitational", "ev": "LJ", "mk": "14' 6.75\"", "pl": 2, "div": "11-12", "tag": "PB"}, {"yr": 2026, "gr": "5th", "d": "2026-06-13", "m": "USATF Indiana Junior Olympic Championships", "ev": "LJ", "mk": "13' 9\"", "pl": 2, "div": "11-12"}, {"yr": 2026, "gr": "5th", "d": "2026-06-20", "m": "Westfield Youth Track Meet", "ev": "LJ", "mk": "14' 2.5\"", "pl": 1, "div": "11-12"}, {"yr": 2026, "gr": "5th", "d": "2026-07-12", "m": "USATF Region 7 Junior Olympic Championships", "ev": "LJ", "mk": "13' 11.5\"", "pl": 2, "div": "11-12"}, {"yr": 2025, "gr": "4th", "d": "2025-06-07", "m": "IYTA Championships", "ev": "200", "mk": "30.81", "pl": 4, "div": "9-10", "tag": "PB"}, {"yr": 2025, "gr": "4th", "d": "2025-06-07", "m": "IYTA Championships", "ev": "800", "mk": "2:40.53", "pl": 1, "div": "9-10", "tag": "PB"}, {"yr": 2025, "gr": "4th", "d": "2025-06-14", "m": "Mudsock Invitational", "ev": "800", "mk": "2:42.42", "pl": 1, "div": "9-10"}, {"yr": 2025, "gr": "4th", "d": "2025-06-07", "m": "IYTA Championships", "ev": "LJ", "mk": "13' 3\"", "pl": 2, "div": "9-10"}, {"yr": 2025, "gr": "4th", "d": "2025-06-14", "m": "Mudsock Invitational", "ev": "LJ", "mk": "13' 11.25\"", "pl": 1, "div": "9-10", "tag": "SB"}], "youthSrc": "https://www.athletic.net/athlete/29221239/track-and-field/all"},
   {"id": "jh-tripp-johnson", "name": "Tripp Johnson", "level": "JH", "g": "B", "grade": 6, "cats": ["Distance"], "events": ["XC"], "prs": {"XC 3K": "14:04.8"}, "goals": {}, "log": [], "meets": [], "pri": {"XC 3K": "Sep 29, 2026 · Fountain C…"}},
   {"id": "jh-noah-ellis", "name": "Noah Ellis", "level": "JH", "g": "B", "grade": 6, "cats": ["Distance"], "events": ["XC"], "prs": {"XC 3K": "14:15.0"}, "goals": {}, "log": [], "meets": [], "pri": {"XC 3K": "Sep 29, 2026 · Fountain C…"}},
   {"id": "jh-charlie-biddle", "name": "Charlie Biddle", "level": "JH", "g": "B", "grade": 6, "cats": ["Distance"], "events": ["XC"], "prs": {"XC 3K": "14:29.9"}, "goals": {}, "log": [], "meets": [], "pri": {"XC 3K": "Sep 26, 2026 · WCJC Conference"}},
@@ -6580,6 +6580,7 @@ const views = {
           <div class="prgrid">${[["Easy","/mi",`${p.easy[0]}–${p.easy[1]}`],["Tempo","/mi",p.tempo],["Tempo","/400",p.tempo400],["Interval","/400",p.int400],["Interval","/800",p.int800],["Rep","/200",p.rep200],["Rep","/400",p.rep400]]
             .map(([l,u,v])=>`<div class="pr"><div class="ev">${l} ${u}</div><div class="mk">${v}</div></div>`).join("")}</div>
           <p class="note" style="margin:8px 0 0">${a.level==="HS"?(()=>{ const t = DTAGS[a.id]||{}; return (t.lv?`<span class="tchip">${esc(TAG_CHIP[t.lv])}</span>`:"")+(t.path?`<span class="tchip">${esc(TAG_CHIP[t.path])}</span>`:"")+``; })():""}<a href="#paces">What each pace means →</a></p></div>`; })()}
+      ${youthHTML(a)}
       ${mAthleteHTML(a)}
       ${ltAthleteHTML(a)}
       ${myWeekHTML(a)}
@@ -6599,6 +6600,22 @@ const views = {
   },
 };
 
+// Youth / club track before BC (USATF, IYTA, summer meets). Kept apart from BC best marks, rankings and records.
+function youthHTML(a){
+  const Y = a.youth || []; if (!Y.length) return "";
+  const better = (e, x, y) => /LJ|HJ|TJ|PV|SP|DT|Shot|Discus/i.test(e) ? toInches(x) > toInches(y) : toSec(x) < toSec(y);
+  const toInches = m => { const r = /(\d+)'\s*([\d.]+)?/.exec(m||""); return r ? +r[1]*12 + (+r[2]||0) : 0; };
+  const toSec = m => String(m||"").split(":").reduce((t,v)=>t*60 + parseFloat(v), 0);
+  const best = {}; Y.forEach(r => { if (!best[r.ev] || better(r.ev, r.mk, best[r.ev].mk)) best[r.ev] = r; });
+  const ord = n => n + (["th","st","nd","rd"][(n%100>10&&n%100<14)?0:Math.min(n%10,4)%4] || "th");
+  const fd = d => parseD(d).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+  const seasons = [...new Set(Y.map(r=>r.yr))].sort((x,y)=>y-x);
+  return `<div class="panel"><div class="bar"><div><div class="eyebrow">Before BC · youth &amp; club track</div><h2>Youth track</h2></div>${a.youthSrc?`<a class="anet" href="${esc(a.youthSrc)}" target="_blank" rel="noopener"><b>Athletic.net</b> results ↗</a>`:""}</div>
+    <div class="prgrid">${Object.values(best).map(r=>`<div class="pr"><div class="ev">${esc(evn(r.ev))}</div><div class="mk">${esc(r.mk)}</div><div class="note" style="margin:0">${r.gr} grade · ${esc(r.m)}</div></div>`).join("")}</div>
+    ${seasons.map(yr => { const L = Y.filter(r=>r.yr===yr).sort((x,y)=>x.d.localeCompare(y.d) || x.ev.localeCompare(y.ev)); return `<h3 style="margin:12px 0 4px">${yr} · ${esc(L[0].gr)} grade${L[0].div?` <span class="muted" style="font-weight:400">(${esc(L[0].div)} age group)</span>`:""}</h3>
+      <div class="tbl"><table><thead><tr><th>Date</th><th>Meet</th><th>Event</th><th>Mark</th><th>Place</th></tr></thead><tbody>${L.map(r=>`<tr><td class="mono">${fd(r.d)}</td><td>${esc(r.m)}</td><td>${esc(evn(r.ev))}</td><td class="mono">${esc(r.mk)}${r.tag?` <span class="muted">${esc(r.tag)}</span>`:""}</td><td>${r.pl?ord(r.pl):"—"}</td></tr>`).join("")}</tbody></table></div>`; }).join("")}
+    <p class="note" style="margin:8px 0 0">Youth meets aren't BC meets, so these marks don't count toward BC bests, rankings or records.</p></div>`;
+}
 function applyNameMode(){
   const short = PUBLIC_INITIALS && !canPost;
   ATHLETES.forEach(a=>{ a.fullName = a.fullName || a.name; a.name = short ? shortName(a.fullName) : a.fullName; });
