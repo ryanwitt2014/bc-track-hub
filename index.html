@@ -947,7 +947,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-01h";
+const HUB_VERSION = "12-01i";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -3191,8 +3191,11 @@ function tagsFit(tags, a){
   if (!a || !tags.length) return true;
   const t = DTAGS[a.id] || {};
   const lv = tags.filter(x=>TAG_LV.includes(x)), pa = tags.filter(x=>TAG_PATH.includes(x)), g = tags.filter(x=>x==="Girls"||x==="Boys");
-  if (lv.length && t.lv && !lv.includes(t.lv)) return false;   // level not set yet = see every version
-  if (pa.length && t.path && !pa.includes(t.path)) return false;
+  // One version per kid. No level set yet → the Intermediate (B) version, same as the Workouts view.
+  // No path set yet → Distance if they run distance, otherwise Mid (same as printed sheets).
+  const myLv = t.lv || "B", myPath = t.path || ((a.cats||[]).includes("Distance") ? "Distance" : (a.cats||[]).includes("Mid Distance") ? "Mid" : "");
+  if (lv.length && !lv.includes(myLv)) return false;
+  if (pa.length && myPath && !pa.includes(myPath)) return false;
   if (g.length && !g.includes(a.g==="G"?"Girls":"Boys")) return false;
   if (tags.includes("HS-ready") && !t.hs) return false;
   const sg = tags.filter(x=>/^S[123]$/.test(x));   // sprint groups: only once a coach has assigned one (Coaches → Sprints)
