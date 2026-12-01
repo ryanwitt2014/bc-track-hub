@@ -178,10 +178,11 @@ window.exAdd = function(rows){
   window.EX_RE = new RegExp("\\b(?:" + nm.join("|") + ")\\b", "gi");
 };
 window.exGet = slug => get(slug);
+window.exSlug = name => ALIAS[String(name||"").toLowerCase()] || "";
 window.exEditVideo = async function(slug, url){ const next = JSON.parse(JSON.stringify(EDITS)); next[slug] = Object.assign({}, next[slug], {video:url, verified: !!url});
   try { await saveKey("exlib_edits", next); EDITS = next; } catch(e){} };
 function thBody(x, line){
-  const T = x.th, thv = x.own==="th" ? (isThrowsViewer() || !T.gen) : true, vid = x.video || "";
+  const T = x.th, thv = x.own==="th" ? (isThrowsViewer() || !T.gen) : true, vid = x.video || (window.vidFor ? vidFor(x.name, x.slug) : "") || "";
   const li = a => a && a.length ? a.map(esc).join(" · ") : "";
   return {eye: "Throws · " + T.grp, title: x.name, html: `<p class="lede" style="margin:0 0 8px"><b>How does this help me?</b> ${esc(thv ? T.help : T.gen)}</p>
     ${T.gate ? `<p class="note" style="margin:0 0 6px"><b>Coach-approved only:</b> needs solid technique and your coach's OK first.</p>` : ""}

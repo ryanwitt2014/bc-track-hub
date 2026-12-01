@@ -298,7 +298,7 @@ const liftKey = (lv, n, dn) => "T" + (lv==="JH" ? "J" : "") + "W" + n + dn;
 const homeKey = (tpl) => "TH" + tpl;
 function regLifts(){
   if (typeof LIFTS==="undefined") return;
-  const addEx = name => { if (typeof EX==="undefined" || EX[name]) return; const x = libFind(name); if (x) EX[name] = {cue: x.cues.split("|").join(". ") + ".", eq: x.eq, alt: x.beg || ""}; };
+  const addEx = name => { if (typeof EX==="undefined" || EX[name]) return; const x = libFind(name); if (x) EX[name] = {cue: x.cues.split("|").join(". ") + ".", eq: x.eq, alt: x.beg || "", th:1}; };
   ["HS","JH"].forEach(lv => ["tue","thu"].forEach(dn => Object.entries((lv==="JH"?JH:HS)[dn]).forEach(([n, src]) => {
     const w = WEEKS.find(x=>x.n===+n), D = dn==="tue" ? "Tue" : "Thu";
     const rows = [...src.s.map(r=>[r[0], r[1], true]), ...(src.a||[]).map(r=>[r[0], r[1]])]; rows.forEach(r=>addEx(r[0]));
@@ -323,7 +323,8 @@ const outOf = a => a && TMODS[a.id] && TMODS[a.id].out ? String(TMODS[a.id].out)
    VIEWS
    ===================================================================================================== */
 const rowsTbl = (rows, out) => `<table class="th-rows">${rows.map(([x,p,n]) => { const o = out && out.some(t => x.toLowerCase().includes(t)); const L = libFind(x);
-  return `<tr class="${o?"out":""}"><td><b>${esc(x)}</b>${L && L.gate ? `<span class="th-pill gate" title="Needs demonstrated competency and a coach's OK">coach-approved</span>` : ""}${n?`<span class="sub">${esc(n)}</span>`:""}${o?`<span class="sub">Coach removed this for you.</span>`:""}</td><td class="rx">${esc(p)}</td></tr>`; }).join("")}</table>`;
+  const vu = window.vidFor ? vidFor(x) : "";
+  return `<tr class="${o?"out":""}"><td><b>${esc(x)}</b>${vu ? ` <a class="vid" href="${esc(vu)}" target="_blank" rel="noopener"><i>▶</i>Video</a>` : ""}${L && L.gate ? `<span class="th-pill gate" title="Needs demonstrated competency and a coach's OK">coach-approved</span>` : ""}${n?`<span class="sub">${esc(n)}</span>`:""}${o?`<span class="sub">Coach removed this for you.</span>`:""}</td><td class="rx">${esc(p)}</td></tr>`; }).join("")}</table>`;
 function noThrowHTML(rows){
   const alts = rows.map(r => libFind(r[0])).filter(x => x && x.alt);
   return alts.length ? `<details><summary class="note">No throwing space or supervision? Swap these</summary><ul style="margin:4px 0 0">${alts.map(x=>`<li><b>${esc(x.name)}</b> → ${esc(x.alt)}</li>`).join("")}</ul></details>` : "";
@@ -469,13 +470,13 @@ function libView(){
       <p class="note" style="margin:0">Being in the library doesn't mean you're ready for it. Exercises marked <span class="th-pill gate">coach-approved</span> need demonstrated technique and a coach's OK. Exercises shared with the sprint program are the same entries, with a throws explanation added.</p></div>
     <div class="panel ed"><div class="ed-row" style="flex-wrap:wrap;gap:6px"><input type="search" placeholder="Search" value="${esc(TH.lib.q)}" oninput="TH.lib.q=this.value" onchange="render()">
       <select onchange="TH.lib.g=this.value;render()"><option value="">All categories</option>${Object.entries(GRP).map(([k,l])=>`<option value="${k}" ${g===k?"selected":""}>${esc(l)}</option>`).join("")}</select></div></div>
-    <div class="th-lib">${list.map(x => { const e = get(x.share || x.slug), vid = e.video || "";
+    <div class="th-lib">${list.map(x => { const e = get(x.share || x.slug), vid = e.video || (window.vidFor ? vidFor(x.name, x.share || x.slug) : "") || "";
       return `<div class="panel"><h3 style="margin:0">${esc(x.name)}${x.gate?` <span class="th-pill gate">coach-approved</span>`:""}</h3><p class="muted" style="margin:0">${esc(GRP[x.grp])}</p>
         <p style="margin:2px 0"><b>How does this help me?</b> ${esc(x.help)}</p>
         <dl><dt>How</dt><dd>${esc(x.how)}</dd><dt>Equipment</dt><dd>${esc(x.eq)}</dd><dt>Sets × reps</dt><dd class="mono">${esc(x.dose)}</dd>${x.rest?`<dt>Rest</dt><dd>${esc(x.rest)}</dd>`:""}
           <dt>Cues</dt><dd>${ul(x.cues)}</dd><dt>Mistakes</dt><dd>${ul(x.err)}</dd>${x.beg?`<dt>Beginner</dt><dd>${esc(x.beg)}</dd>`:""}${x.adv?`<dt>Next step</dt><dd>${esc(x.adv)}</dd>`:""}
           ${x.safe?`<dt>Safety</dt><dd>${esc(x.safe)}</dd>`:""}${x.alt?`<dt>No-throw swap</dt><dd>${esc(x.alt)}</dd>`:""}<dt>Junior high</dt><dd>${esc(x.jh||"Same")}</dd>
-          <dt>Video</dt><dd>${vid ? `<a href="${esc(vid)}" target="_blank" rel="noopener">▶ Watch (coach-verified)</a>` : `<a href="${esc(ytFind(x.name))}" target="_blank" rel="noopener">Search for a demo ↗</a> <span class="note">not verified yet</span>`}</dd></dl>
+          <dt>Video</dt><dd>${vid ? `<a href="${esc(vid)}" target="_blank" rel="noopener">▶ Watch</a>` : `<a href="${esc(ytFind(x.name))}" target="_blank" rel="noopener">Search for a demo ↗</a> <span class="note">not verified yet</span>`}</dd></dl>
         ${canPost ? `<details><summary class="note">Coach: add a verified video</summary><div class="ed-row"><input id="thv-${x.slug}" value="${esc(vid)}" placeholder="Paste a video link you've watched"><button type="button" class="btn sm" onclick="TH.saveVid('${x.share||x.slug}','thv-${x.slug}')">Save</button></div></details>` : ""}</div>`; }).join("")}</div>`;
 }
 function jhView(){

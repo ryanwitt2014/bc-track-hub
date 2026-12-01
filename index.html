@@ -947,7 +947,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-01b";
+const HUB_VERSION = "12-01c";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -2219,9 +2219,22 @@ function sptPanel(a){
 }
 // ---- Lift videos: coaches paste a link per exercise (Coaches → Lift Videos); a ▶ Video button shows in every lift table ----
 let EXV = {}, exvDraft = null, exvMsg = {kind:"", text:""};
-const exVid = n => { const u = (EXV[n] || (EX[n]||{}).url || "").trim(); return u ? ` <a class="vid" href="${esc(u)}" target="_blank" rel="noopener"><i>▶</i>Video</a>` : ""; };
-const exUsed = () => { const s = new Set(); Object.values(LIFTS).forEach(L => L.ex.forEach(([n]) => s.add(n)));
-  const lifts = [...s].sort((a,b)=>a.localeCompare(b)), more = Object.keys(EX).filter(n => !s.has(n)).sort((a,b)=>a.localeCompare(b)); return [...lifts, ...more]; };
+// Find a saved video for any exercise name: Lift Videos (EXV), built-in lift links, or the exercise library.
+// Matches plurals and the throws library's other names, so "Goblet squats" in a throws workout uses the "Goblet squat" video.
+window.vidFor = function(n, slug){
+  const tries = [], add = t => { t = String(t||"").trim().toLowerCase(); if (t) [t, t.replace(/es$/,""), t.replace(/s$/,"")].forEach(v => { if (!tries.includes(v)) tries.push(v); }); };
+  add(n); const x = window.TH && TH.libFind ? TH.libFind(n) : null; if (x) { add(x.name); x.al.forEach(add); }
+  const low = o => { const m = {}; Object.entries(o||{}).forEach(([k,v]) => { if (v) m[k.toLowerCase()] = v; }); return m; };
+  const V1 = low(EXV), V2 = low(Object.fromEntries(Object.entries(EX).map(([k,e]) => [k, e && e.url])));
+  for (const t of tries) if (V1[t]) return String(V1[t]).trim();
+  for (const t of tries) if (V2[t]) return String(V2[t]).trim();
+  const sl = slug || (x && (x.share || x.slug)); if (sl && window.exGet) { const e = exGet(sl); if (e && e.video) return e.video; }
+  if (window.exGet && window.exSlug) for (const t of tries) { const k = exSlug(t); const e = k && exGet(k); if (e && e.video) return e.video; }
+  return "";
+};
+const exVid = n => { const u = (EXV[n] || (EX[n]||{}).url || (window.vidFor ? vidFor(n) : "") || "").trim(); return u ? ` <a class="vid" href="${esc(u)}" target="_blank" rel="noopener"><i>▶</i>Video</a>` : ""; };
+const exUsed = () => { const s = new Set(); Object.values(LIFTS).filter(L => !L.th).forEach(L => L.ex.forEach(([n]) => s.add(n)));  // throws lifts reuse these videos automatically
+  const lifts = [...s].sort((a,b)=>a.localeCompare(b)), more = Object.keys(EX).filter(n => !s.has(n) && !(EX[n]||{}).th).sort((a,b)=>a.localeCompare(b)); return [...lifts, ...more]; };
 async function exvSave(){
   const next = {}; Object.entries(exvDraft||{}).forEach(([k,v]) => { v = String(v||"").trim(); if (v) next[k] = v; });
   const err = await publishFiles({"exvideos.json": JSON.stringify(next)});
@@ -6837,9 +6850,9 @@ if (SB) {
 <script src="intelligence.js?v=11-10i"></script>
 <script src="sprints.js?v=11-29j"></script>
 <script src="sprint2.js?v=11-27e"></script>
-<script src="exlib.js?v=11-30m"></script>
+<script src="exlib.js?v=12-01c"></script>
 <script src="jh.js?v=12-01b"></script>
-<script src="throws.js?v=11-30n"></script>
+<script src="throws.js?v=12-01c"></script>
 <script src="legacy.js?v=11-30p"></script>
 </body>
 </html>
