@@ -76,12 +76,15 @@ const LAC = [
   {d:"2027-03-24", lv:"HS", k:"23", t:"23-Second Drill (once this season)", why:"Holler runs it once, near the competitive season. 3 days before HSR Finals (qualifiers only)."},
   {d:"2027-04-15", lv:"HS", k:"600", t:"600m 4×4 Predictor", why:"The hardest one. Between the Apr 13 and Apr 20 meets, 5 days before the next meet."},
   {d:"2027-04-22", lv:"HS", k:"450", t:"450m 4×4 Predictor #2 (optional)", why:"Check progress before the May championship meets. Skip it if legs are flat; meets already count."},
-  {d:"2027-04-21", lv:"JH", k:"450", t:"JH 450m 4×4 Predictor (prepared 4×4 kids only)", why:"The only JH lactate day: 48 hours after the Apr 19 meet, 9 days before the Bison Invitational."}];
+  {d:"2027-04-08", lv:"JH", k:"450", t:"JH 450m 4×4 Predictor", why:"First JH lactate day: past the 3-week mark (Mar 25), a week before the first meet (Apr 15)."},
+  {d:"2027-04-21", lv:"JH", k:"23", t:"JH 27-Second Drill (once this season)", why:"48 hours after the Apr 19 meet, 9 days before the Bison Invitational."},
+  {d:"2027-04-26", lv:"JH", k:"600", t:"JH 600m 4×4 Predictor", why:"The hardest one, 5 days after the drill and 4 days before the Bison Invitational. Prepared 4×4 kids only."}];
 const LACX = {
   "450": {how:"3 × 150m from a flying start, in spikes, with the wind. Groups of 3, walk back (3–4 min). Even pace: fast and loose, but definitely fast.", pred:"Add the three 150 times = predicted 4×4 split (16.0 + 16.0 + 16.0 → 48.0)."},
   "600": {how:"3 × 200m from a flying start, with the wind, 3 min rest. Run each like the first 200 of the 4×4: don't blast the first, don't fade the last.", pred:"Add the three 200 times × 0.67, + 2 sec = predicted 4×4 split."},
   "23":  {how:"Run as far as you can in 23 seconds (girls: 27 seconds, or 20 sec from the 300H start mark). Cones every 5m; a coach marks where you are at 23. Rest 10 min (8–12), then run again: goal = 5m less than run 1.", pred:"No formula: record, rank and publish the distances. Boys over 200m = elite."}};
 const lacLine = (x, P) => { const X = LACX[x.k];
+  if (x.k==="23" && x.lv==="JH") return [`[S2] Lactate · 27-Second Drill (JH): 2 × 27 sec, 10 min rest. Run 2 goal = 5m less than run 1${P?". "+X.pred:""}`];
   return x.k==="23"
     ? [`[S2,Boys] Lactate · 23-Second Drill: 2 × 23 sec, 10 min rest. Run 2 goal = 5m less than run 1${P?". "+X.pred:""}`, `[S2,Girls] Lactate · 27-Second Drill: 2 × 27 sec, 10 min rest. Run 2 goal = 5m less than run 1${P?". "+X.pred:""}`]
     : [`[S2] Lactate · ${x.t}: ${x.k==="450" ? "3 × 150m fly, spikes, walk back 3–4 min" : "3 × 200m fly, 3 min rest"}. ${X.pred}`]; };
@@ -90,11 +93,11 @@ function lactateHTML(){
   const nextMeet = (d, lv) => (typeof SCHEDULE!=="undefined" ? SCHEDULE : []).filter(m => m.level===lv && m.date > d).sort((a,b)=>a.date.localeCompare(b.date))[0];
   const prevMeet = (d, lv) => (typeof SCHEDULE!=="undefined" ? SCHEDULE : []).filter(m => m.level===lv && m.date < d).sort((a,b)=>b.date.localeCompare(a.date))[0];
   const gap = (a, b) => Math.round((parseD(b) - parseD(a))/864e5);
-  return P("In-season lactate workouts (Holler)", `<p style="margin:0 0 6px">Few, fast and far from meets. Lactate work happens in season only, never in winter. Meets with a 400 or 4×4 count as lactate days too, so these four are all we add.</p>
+  return P("In-season lactate workouts (Holler)", `<p style="margin:0 0 6px">Few, fast and far from meets. Lactate work happens in season only, never in winter. Meets with a 400 or 4×4 count as lactate days too, so these are all we add.</p>
       ${tbl(["Date","Level","Workout","Why this day","Nearest meets"], LAC.map(x => { const n = nextMeet(x.d, x.lv), p = prevMeet(x.d, x.lv);
         return [fd(x.d), x.lv, esc(x.t), esc(x.why), `${p ? esc(fd(p.date)) + " (" + gap(p.date, x.d) + " days before)" : "—"}<br>${n ? esc(fd(n.date)) + " (" + gap(x.d, n.date) + " days after)" : "—"}`]; }))}
       ${tbl(["Workout","How","Prediction"], Object.entries({"450m 4×4 Predictor":"450","600m 4×4 Predictor":"600","23-Second Drill":"23"}).map(([n,k]) => [n, esc(LACX[k].how), esc(LACX[k].pred)]))}
-      ${ul(["<b>Who:</b> the 400/4×4 group (S2), plus short sprinters who are 4×4 candidates. Junior high: one 450 Predictor, prepared 4×4 kids only. No 600 or 23-Second Drill for JH.",
+      ${ul(["<b>Who:</b> the 400/4×4 group (S2), plus short sprinters who are 4×4 candidates. Junior high: same three workouts for prepared JH 400/4×4 kids (S2), with a 27-second drill for everyone (JH 200 times are about 27 seconds or slower, and Holler matches the drill to the 200).",
         "<b>3-week rule:</b> no lactate workouts earlier than 3 weeks before the first meet." + (() => { const bad = LAC.filter(x => { const f = (typeof SCHEDULE!=="undefined" ? SCHEDULE : []).filter(m => m.level===x.lv).map(m=>m.date).sort()[0]; return f && gap(x.d, f) > 21; }); return bad.length ? ` <b style="color:#b4472b">Check: ${bad.map(x=>esc(fd(x.d))).join(", ")} ${bad.length>1?"are":"is"} too early for the current meet schedule.</b>` : " Every date above passes for the current schedule."; })(),
         "<b>48-hour rule:</b> no lactate workout within 48 hours before a meet. The day after is easy: warm-up, drills, mobility. No speed or lactate work.",
         "<b>Err on less:</b> legs flat, bad weather, or a big meet coming? Skip it. Meets already do the job.",
