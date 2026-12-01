@@ -49,7 +49,7 @@ function sp2ResearchHTML(){
 
 /* ---------------- Speed + long-sprint libraries ---------------- */
 const SPEED_LIB = [["Flying 10m","Max-velocity measurement","Build-up 20–30m, timed 10m zone, 4–6 min rest, 2–3 reps"],["Flying 20m","Max-velocity development","Build-up 20–30m, 3 reps, 4–6 min"],["Flying 30m","Sustaining high velocity","Prepared athletes, 2 reps, 6 min"],["Timed 10m acceleration","Initial acceleration","Blocks or 3-point, 3 reps, 2–3 min"],["Timed 20m acceleration","Early acceleration","3 reps, 3 min"],["Timed 30m acceleration","Acceleration development","3 reps, 3–4 min"],["Timed 40–60m","Acceleration-to-upright transition","2 reps, 5–6 min"],["BC Wicket Development","Upright mechanics and rhythm","3–4 passes, individual spacing, progress approach speed and spacing; never reach; film when practical"],["BC Sprint-Float-Sprint","Relaxation at speed","20m accel + 20m fast + 20m float (don't brake) + 20m fast · 2–3 reps · 6–8 min · prepared athletes"],["Curve Flying 20m","Max velocity on the bend","Build up on the curve, 2–3 reps, 5 min"],["BC Resisted Acceleration","Horizontal force","3×15m light sled + 3×20m unresisted (+ optional 2×flying 10m if fresh) · full recovery · replaces an acceleration day · only with sleds, supervision and prepared athletes; light enough that mechanics don't change. No sled: normal acceleration work."]];
-const LONG_LIB = [["BC Speed Endurance","2×120m","10–12 min","S1, S2","Intermediate+","95% speed","240m"],["BC Extended Speed","2×150m","12–15 min","S1, S2","Intermediate+","92–95% speed","300m"],["BC Special Endurance I","2×200m","12–15 min","S2","Intermediate+","90–92% speed","400m"],["BC Special Endurance II","1×250–300m","Full recovery after","S2 (prepared 400s)","Advanced","90–92% speed or race-model split","250–300m"],["BC Broken 350","200m + 150m","90 s between","S2","Advanced","Race-model splits","350m"],["BC Broken 400","200m + 200m","60–90 s between","S2","Advanced","Race-model splits","400m"],["BC 400 Rhythm","2×120m","5–8 min","S2, S3","Intermediate+","Prescribed 400 rhythm","240m"],["BC Finish Strong","250m + 100m","12–15 min","S2","Advanced","92% then fast and relaxed","350m"]];
+const LONG_LIB = [["BC Speed Endurance","2×120m","10–12 min","S1, S2","Intermediate+","95% speed","240m"],["BC Extended Speed","2×150m","12–15 min","S1, S2","Intermediate+","92–95% speed","300m"],["BC Special Endurance I","2×200m","12–15 min","S2","Intermediate+","90–92% speed","400m"],["BC Special Endurance II","1×250–300m","Full recovery after","S2 (prepared 400s)","Advanced","90–92% speed or race-model split","250–300m"],["BC Broken 350","200m + 150m","90 s between","S2","Advanced","Race-model splits","350m"],["BC Broken 400","200m + 200m","60–90 s between","S2","Advanced","Race-model splits","400m"],["BC 400 Rhythm","2×120m","5–8 min","S2, S3","Intermediate+","Prescribed 400 rhythm","240m"],["BC Finish Strong","250m + 100m","12–15 min","S2","Advanced","92% then fast and relaxed","350m"],["Holler 450m 4×4 Predictor · lactate","3×150m fly, spikes, groups of 3","Walk back, 3–4 min","S2 (+ S1 4×4 kids)","All 400/4×4 candidates","Fast and loose, even pace","450m"],["Holler 23-Second Drill · lactate","2 × 23 sec (girls: 27 sec)","10 min (8–12)","S2 (+ S1 4×4 kids)","All 400/4×4 candidates","Max distance; 2nd run goal = 5m less","≈400m"],["Holler 600m 4×4 Predictor · lactate","3×200m fly, groups of 3","3 min","S2","Intermediate+","Like the first 200 of the 4×4","600m"]];
 window.sp2LibHTML = function(){
   return P("Speed library", `${tbl(["Workout","Purpose","Prescription"], SPEED_LIB.map(r=>r.map(esc)))}<p class="note" style="margin:6px 0 0">Rotated on purpose, never for novelty. Do these fresh, right after the warm-up.</p>`)
   + P("200m development", `${tbl(["Workout","Objective"],[["3×30m curve starts","Curve acceleration"],["2×50–60m curve sprints","High-speed curve mechanics"],["2×80m curve-to-straight","Transition mechanics"],["1–2×120m","Relaxation at high velocity"],["1×150m from the 200 start","Event execution"],["Curve Flying 20m","Max velocity on the bend"]])}
@@ -57,7 +57,8 @@ window.sp2LibHTML = function(){
   + P("Long-sprint library (S2)", `${tbl(["Workout","Reps","Recovery","Groups","Readiness","Intensity","Volume"], LONG_LIB.map(r=>r.map(esc)))}
       ${ul(["<b>Stimulus:</b> 120–150 = speed endurance; 200–300 and broken runs = special endurance / 400-specific.","<b>Cues:</b> fast and relaxed, posture up, arms drive late. Never a race in practice.","<b>Modify:</b> one rep only if legs are flat or a meet is within 48 hours; Developing athletes cap at 2×100–120m.","<b>Stop:</b> mechanics break, target split missed by a lot, pain.","<b>Indoor/weather:</b> no 150m+ reps in a hallway; swap for starts + technique."])}
       <h3 style="margin:8px 0 4px">Season progression</h3>${tbl(null,[["Dec–Jan","Acceleration, max velocity where permitted, athletic development, short controlled reps, strength foundations"],["February","80–150m controlled sprint endurance, toward 150–180m; max velocity continues"],["March","150–200m, controlled 250m for prepared athletes, first split runs, race rhythm"],["April","Selective 250–300m, Broken 350/400 when appropriate, more event-specific, meet-driven load"],["May","Less volume; keep max velocity and race rhythm; no extra fatigue"]])}
-      <p class="note" style="margin:6px 0 0">Alternatives inside the schedule, never extra weekly assignments. No repeated all-out 300s or 400s for the whole group.</p>`);
+      <p class="note" style="margin:6px 0 0">Alternatives inside the schedule, never extra weekly assignments. No repeated all-out 300s or 400s for the whole group.</p>`)
+  + lactateHTML();
 };
 
 /* ---------------- Hurdle + relay pathways ---------------- */
@@ -67,6 +68,65 @@ window.sp2HurdleRelayHTML = function(){
   + P("4×100 progression", `${tbl(["Step","Exchange"],[["1","Walking"],["2","Jogging"],["3","Controlled speed"],["4","Individual check marks"],["5","High speed"],["6","Race speed"],["7","Alternates integrated"],["8","Championship lineup consistency"]])}<p class="note" style="margin:6px 0 0">Log each pairing: incoming, outgoing, check-mark distance, where the exchange happened, success/miss, video notes. Time a standard zone segment when practical. No repeated max exchanges on LOW days.</p>`)
   + P("4×400 progression", ul(["Incoming runner calls; outgoing positions and takes a visual exchange","Controlled acceleration out of the zone","Awareness of other teams; race positioning","Leg-specific race plans","Know the rules: zones, lane breaks, positioning by the incoming runner"]));
 };
+
+/* ---------------- In-season lactate workouts (Tony Holler / Feed the Cats) ----------------
+   Only in season, few of them, far from meets. Meets count as lactate work. Shown on Workouts for S2 (and anyone a coach tags S2). */
+const LAC = [
+  {d:"2027-03-17", lv:"HS", k:"450", t:"450m 4×4 Predictor #1", why:"First lactate day of the season, after the early indoor meets and before HSR Finals."},
+  {d:"2027-03-24", lv:"HS", k:"23", t:"23-Second Drill (once this season)", why:"Holler runs it once, near the competitive season. 3 days before HSR Finals (qualifiers only)."},
+  {d:"2027-04-15", lv:"HS", k:"600", t:"600m 4×4 Predictor", why:"The hardest one. Between the Apr 13 and Apr 20 meets, 5 days before the next meet."},
+  {d:"2027-04-22", lv:"HS", k:"450", t:"450m 4×4 Predictor #2 (optional)", why:"Check progress before the May championship meets. Skip it if legs are flat; meets already count."},
+  {d:"2027-04-21", lv:"JH", k:"450", t:"JH 450m 4×4 Predictor (prepared 4×4 kids only)", why:"The only JH lactate day: 48 hours after the Apr 19 meet, 9 days before the Bison Invitational."}];
+const LACX = {
+  "450": {how:"3 × 150m from a flying start, in spikes, with the wind. Groups of 3, walk back (3–4 min). Even pace: fast and loose, but definitely fast.", pred:"Add the three 150 times = predicted 4×4 split (16.0 + 16.0 + 16.0 → 48.0)."},
+  "600": {how:"3 × 200m from a flying start, with the wind, 3 min rest. Run each like the first 200 of the 4×4: don't blast the first, don't fade the last.", pred:"Add the three 200 times × 0.67, + 2 sec = predicted 4×4 split."},
+  "23":  {how:"Run as far as you can in 23 seconds (girls: 27 seconds, or 20 sec from the 300H start mark). Cones every 5m; a coach marks where you are at 23. Rest 10 min (8–12), then run again: goal = 5m less than run 1.", pred:"No formula: record, rank and publish the distances. Boys over 200m = elite."}};
+const lacLine = (x, P) => { const X = LACX[x.k];
+  return x.k==="23"
+    ? [`[S2,Boys] Lactate · 23-Second Drill: 2 × 23 sec, 10 min rest. Run 2 goal = 5m less than run 1${P?". "+X.pred:""}`, `[S2,Girls] Lactate · 27-Second Drill: 2 × 27 sec, 10 min rest. Run 2 goal = 5m less than run 1${P?". "+X.pred:""}`]
+    : [`[S2] Lactate · ${x.t}: ${x.k==="450" ? "3 × 150m fly, spikes, walk back 3–4 min" : "3 × 200m fly, 3 min rest"}. ${X.pred}`]; };
+function lactateHTML(){
+  const fd = d => parseD(d).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+  const nextMeet = (d, lv) => (typeof SCHEDULE!=="undefined" ? SCHEDULE : []).filter(m => m.level===lv && m.date > d).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  const prevMeet = (d, lv) => (typeof SCHEDULE!=="undefined" ? SCHEDULE : []).filter(m => m.level===lv && m.date < d).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  const gap = (a, b) => Math.round((parseD(b) - parseD(a))/864e5);
+  return P("In-season lactate workouts (Holler)", `<p style="margin:0 0 6px">Few, fast and far from meets. Lactate work happens in season only, never in winter. Meets with a 400 or 4×4 count as lactate days too, so these four are all we add.</p>
+      ${tbl(["Date","Level","Workout","Why this day","Nearest meets"], LAC.map(x => { const n = nextMeet(x.d, x.lv), p = prevMeet(x.d, x.lv);
+        return [fd(x.d), x.lv, esc(x.t), esc(x.why), `${p ? esc(fd(p.date)) + " (" + gap(p.date, x.d) + " days before)" : "—"}<br>${n ? esc(fd(n.date)) + " (" + gap(x.d, n.date) + " days after)" : "—"}`]; }))}
+      ${tbl(["Workout","How","Prediction"], Object.entries({"450m 4×4 Predictor":"450","600m 4×4 Predictor":"600","23-Second Drill":"23"}).map(([n,k]) => [n, esc(LACX[k].how), esc(LACX[k].pred)]))}
+      ${ul(["<b>Who:</b> the 400/4×4 group (S2), plus short sprinters who are 4×4 candidates. Junior high: one 450 Predictor, prepared 4×4 kids only. No 600 or 23-Second Drill for JH.",
+        "<b>3-week rule:</b> no lactate workouts earlier than 3 weeks before the first meet." + (() => { const bad = LAC.filter(x => { const f = (typeof SCHEDULE!=="undefined" ? SCHEDULE : []).filter(m => m.level===x.lv).map(m=>m.date).sort()[0]; return f && gap(x.d, f) > 21; }); return bad.length ? ` <b style="color:#b4472b">Check: ${bad.map(x=>esc(fd(x.d))).join(", ")} ${bad.length>1?"are":"is"} too early for the current meet schedule.</b>` : " Every date above passes for the current schedule."; })(),
+        "<b>48-hour rule:</b> no lactate workout within 48 hours before a meet. The day after is easy: warm-up, drills, mobility. No speed or lactate work.",
+        "<b>Err on less:</b> legs flat, bad weather, or a big meet coming? Skip it. Meets already do the job.",
+        "<b>Record, rank, publish:</b> post predictor times and 23-second distances. That's what makes them mean something to the kids."])}
+      <h3 style="margin:10px 0 4px">Predictor calculator</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><select id="lac-k" style="width:auto" onchange="lacCalc()"><option value="450">450 (3 × 150)</option><option value="600">600 (3 × 200)</option></select>
+        <input id="lac-1" placeholder="Rep 1" style="width:80px" oninput="lacCalc()"><input id="lac-2" placeholder="Rep 2" style="width:80px" oninput="lacCalc()"><input id="lac-3" placeholder="Rep 3" style="width:80px" oninput="lacCalc()"><b id="lac-out" class="mono" style="white-space:nowrap"></b></div>
+      <p class="note" style="margin:6px 0 0">Source: Tony Holler, Track Football Consortium ("Logistics of the 23-Second Drill", "The 4×4 Predictor"). He's open that the predictor formulas aren't perfect.</p>`);
+}
+window.lacCalc = function(){
+  const k = (document.getElementById("lac-k")||{}).value, v = [1,2,3].map(i => parseFloat((document.getElementById("lac-"+i)||{}).value)), o = document.getElementById("lac-out");
+  if (!o) return; if (v.some(x => !isFinite(x))) { o.textContent = ""; return; }
+  const sum = v[0]+v[1]+v[2], pr = k==="600" ? sum*0.67 + 2 : sum;
+  o.textContent = "→ 4×4 split ≈ " + pr.toFixed(1) + " sec";
+};
+// put the lactate days on Workouts (display only), plus the easy day after
+if (window.SP) { const prevI = SP.inject, prevW = SP.weeksWith;
+  const DN = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], mon = d => { const x = parseD(d); x.setDate(x.getDate() - ((x.getDay()+6)%7)); return iso(x); };
+  SP.inject = function(w, opt){
+    const c = prevI ? prevI(w, opt) : w; if (!c || !c.start) return c;
+    const P = !!(opt && opt.print);
+    LAC.forEach(x => { [[x.d, lacLine(x, P)], [iso((()=>{ const t = parseD(x.d); t.setDate(t.getDate()+1); return t; })()), ["[S2] Day after lactate: easy. Warm-up, drills, mobility. No speed or lactate work."]]].forEach(([ds, lines]) => {
+      const k = Math.round((parseD(ds) - parseD(c.start))/864e5); if (k < 0 || k > 6) return;
+      let d = c.days.find(y => y.day===DN[k]); if (!d) { d = {day:DN[k], focus:"", all:[], groups:{}, combos:[], gfocus:{}}; c.days.push(d); }
+      d.combos = (d.combos||[]).concat([{groups:["Sprints"], items: lines.map(t => ({t, lv:x.lv})), lac:true}]); }); });
+    c.days.sort((a,b)=>DN.indexOf(a.day)-DN.indexOf(b.day));
+    return c;
+  };
+  SP.weeksWith = function(list){ const base = prevW ? prevW(list) : list, have = new Set((base||[]).map(w=>w.start));
+    const extra = [...new Set(LAC.map(x => mon(x.d)))].filter(s => !have.has(s)).map(s => ({start:s, days:[], spOnly:true}));
+    return extra.length ? (base||[]).concat(extra).sort((a,b)=>a.start.localeCompare(b.start)) : base; };
+}
 
 /* ---------------- 400 race model (Hart-inspired) ---------------- */
 let RM = {id:"", p200:"", p400:"", tgt:"", diff:"", hist:""};
