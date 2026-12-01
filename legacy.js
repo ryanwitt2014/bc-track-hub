@@ -112,7 +112,7 @@ function suggest(hs, d){
 }
 function pairsView(){
   const d = D(), P = d.pub.pairs, M = d.priv.mentors || {};
-  const ids = [...new Set([...Object.keys(P), ...Object.entries(M).filter(([,m])=>m.st==="yes"||m.st==="info").map(([k])=>k)])].filter(A).sort((x,y)=>A(x).name.localeCompare(A(y).name));
+  const ids = Object.keys(P).filter(A).sort((x,y)=>A(x).name.localeCompare(A(y).name));
   const jhAll = ATHLETES.filter(a=>a.level==="JH").sort((x,y)=>x.name.localeCompare(y.name));
   const pairedJH = new Set(Object.values(P).flatMap(p=>p.jh||[])), pairedEL = new Set(Object.values(P).flatMap(p=>p.el||[]));
   const unJH = jhAll.filter(a => !pairedJH.has(a.id)), elAll = Object.entries(d.pub.elem).sort((x,y)=>x[1].name.localeCompare(y[1].name));
@@ -120,15 +120,15 @@ function pairsView(){
   const others = ATHLETES.filter(a => a.level==="HS" && !ids.includes(a.id)).sort((x,y)=>x.name.localeCompare(y.name));
   const card = hs => { const a = A(hs), p = P[hs] || {jh:[], el:[]}, m = M[hs] || {}, sg = suggest(hs, d);
     const chip = (id, el) => `<span class="lg-chip ${el?"el":""}">${el ? "★ " : ""}${esc(nm(id))}${el ? "" : ` · ${(A(id)||{}).grade||""}th`}<button type="button" aria-label="Remove ${esc(nm(id))}" onclick="LG.unpair('${hs}','${id}')">×</button></span>`;
-    return `<div class="lg-card"><h3>${esc(a.name)} <span class="muted" style="font-size:13px;font-weight:400">${a.grade}th · ${esc((a.cats||[]).slice(0,2).join(", "))}</span>${m.st?` <span class="lg-tag ${ST[m.st][1]}">${esc(ST[m.st][0])}</span>`:""}</h3>
+    return `<div class="lg-card"><h3>${esc(a.name)} <span class="muted" style="font-size:13px;font-weight:400">${a.grade}th · ${esc((a.cats||[]).slice(0,2).join(", "))}</span><button type="button" class="btn sm" style="margin-left:auto" onclick="LG.rmMentor('${hs}')">Remove mentor</button></h3>
       <div class="lg-chips">${(p.jh||[]).map(id=>chip(id)).join("")}${(p.el||[]).map(id=>chip(id, true)).join("")}${!(p.jh||[]).length && !(p.el||[]).length ? `<span class="note">No mentees yet.</span>` : ""}</div>
-      <div class="ed-row" style="flex-wrap:wrap;gap:6px"><select aria-label="Add junior high mentee" onchange="if(this.value)LG.pair('${hs}',this.value)"><option value="">+ Junior high…</option>${jhAll.map(x=>{ const o = owner(x.id); return `<option value="${x.id}" ${(p.jh||[]).includes(x.id)?"disabled":""}>${esc(x.name)} (${x.grade}th)${o && o!==hs ? " · with " + esc(first(A(o).name)) : ""}</option>`; }).join("")}</select>
+      <div class="ed-row" style="flex-wrap:wrap;gap:6px"><select style="min-width:240px" aria-label="Add junior high mentee" onchange="if(this.value)LG.pair('${hs}',this.value)"><option value="">+ Add a junior high mentee…</option>${jhAll.map(x=>{ const o = owner(x.id); return `<option value="${x.id}" ${(p.jh||[]).includes(x.id)?"disabled":""}>${esc(x.name)} (${x.grade}th)${o && o!==hs ? " · with " + esc(first(A(o).name)) : ""}</option>`; }).join("")}</select>
 </div>
       ${sg.length ? `<div class="lg-sug">Suggested (same event area, not paired yet): ${sg.map(x=>`<button type="button" class="pick" onclick="LG.pair('${hs}','${x.id}')">${esc(x.name)} (${x.grade}th)</button>`).join(" ")}</div>` : ""}
       ${[...(p.jh||[]), ...(p.el||[])].length ? `<details><summary class="note">Goals they set together</summary>${[...(p.jh||[]), ...(p.el||[])].map(id=>`<label class="ed-row"><span>${esc(first(nm(id)))}</span><input value="${esc(d.pub.goals[gKey(hs,id)]||"")}" placeholder="e.g. Break 6:00 in the 1600 by the conference meet" onchange="LG.gset('${hs}','${id}',this.value)"></label>`).join("")}</details>` : ""}</div>`; };
   return `<div class="panel"><h2>Pairings</h2><p class="note" style="margin:0">Each high school mentor gets one or more junior high athletes. Elementary buddies are matched at the Elementary Benton County Meet. Mentors and mentees see each other's progress and goals on their athlete pages and the Hub home. ${pairedJH.size} of ${jhAll.length} junior high athletes paired.</p></div>
-    <div class="lg-grid">${ids.map(card).join("") || `<div class="panel"><p class="note" style="margin:0">No mentors yet. Mark form responses on the Mentor Interest tab, or add a mentor below.</p></div>`}</div>
-    <div class="panel ed"><div class="ed-row" style="flex-wrap:wrap;gap:6px"><select id="lg-addm" style="min-width:240px;flex:0 1 auto"><option value="">Add a mentor…</option>${others.map(a=>`<option value="${a.id}">${esc(a.name)} (${a.grade}th)</option>`).join("")}</select><button type="button" class="btn sm" style="flex:0 0 auto" onclick="const v=document.getElementById('lg-addm').value;if(v)LG.addMentor(v)">Add mentor</button>
+    <div class="lg-grid">${ids.map(card).join("") || `<div class="panel"><p class="note" style="margin:0">No mentors yet. Add the high schoolers who said yes on the paper form below.</p></div>`}</div>
+    <div class="panel ed"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><select id="lg-addm" style="min-width:240px;flex:0 1 auto"><option value="">Add a mentor (said yes on the form)…</option>${others.map(a=>`<option value="${a.id}">${esc(a.name)} (${a.grade}th)</option>`).join("")}</select><button type="button" class="btn sm" style="flex:0 0 auto" onclick="const v=document.getElementById('lg-addm').value;if(v)LG.addMentor(v)">Add mentor</button>
       <button type="button" class="btn sm" style="flex:0 0 auto;margin-left:auto" onclick="LG.print()">Print pairing list</button></div>
       ${unJH.length ? `<p class="note" style="margin:6px 0 0"><b>Junior high not paired yet (${unJH.length}):</b> ${unJH.map(a=>esc(shortName(a.name))).join(", ")}</p>` : ""}
       ${saveBar()}</div>`;
@@ -161,16 +161,17 @@ function momentsView(){
       ${saveBar()}</div>`;
 }
 const saveBar = () => `<div class="ed-save"><button type="button" class="btn primary" onclick="LG.save()" ${saving||!LG.draft?"disabled":""}>${saving?"Saving…":"Save Bison Legacy"}</button><span class="ed-msg ${LG.msg.kind}" role="status">${esc(LG.msg.text)}</span></div>`;
-const TABS = [["pairs","Pairings"],["mentors","Mentor Interest"],["moments","Legacy Moments"]];
+const TABS = [];
 LG.coachTab = function(){
-  const body = LG.tab==="mentors" ? mentorsView() : LG.tab==="moments" ? momentsView() : pairsView();
+  const body = pairsView();
   return `<div class="panel"><div class="eyebrow">Mentorship</div><h2>The Bison Legacy Program</h2><p style="margin:0">High school athletes lead, encourage and invest in the next generation: each mentor is paired with junior high athletes now, and meets their elementary buddy at the Elementary Benton County Meet.</p></div>
-    <div class="seg mdtabs" role="group" aria-label="Bison Legacy">${TABS.map(([k,l])=>`<button type="button" aria-pressed="${LG.tab===k}" onclick="LG.tab='${k}';render()">${l}</button>`).join("")}</div>${body}`;
+    ${body}`;
 };
 
 /* ---- actions ---- */
 const dirty = t => { LG.msg = {kind:"", text: t || "Changed. Hit Save Bison Legacy."}; };
 LG.mset = (id, k, v) => { const d = D(); d.priv.mentors[id] = Object.assign({}, d.priv.mentors[id], {[k]: String(v).trim()}); if (k==="st" && v && !d.priv.mentors[id].d) d.priv.mentors[id].d = todayIso(); dirty(); render(); };
+LG.rmMentor = id => { const d = D(); const p = d.pub.pairs[id]; if (p) [...(p.jh||[]), ...(p.el||[])].forEach(m => delete d.pub.goals[gKey(id,m)]); delete d.pub.pairs[id]; dirty(); render(); };
 LG.addMentor = id => { const d = D(); d.pub.pairs[id] = d.pub.pairs[id] || {jh:[], el:[]}; dirty(); render(); };
 LG.pair = (hs, id) => { const d = D(), p = d.pub.pairs[hs] = d.pub.pairs[hs] || {jh:[], el:[]}, k = String(id).startsWith("el-") ? "el" : "jh"; p[k] = p[k] || []; if (!p[k].includes(id)) p[k].push(id); dirty(); render(); };
 LG.unpair = (hs, id) => { const d = D(), p = d.pub.pairs[hs]; if (!p) return; p.jh = (p.jh||[]).filter(x=>x!==id); p.el = (p.el||[]).filter(x=>x!==id); delete d.pub.goals[gKey(hs,id)]; dirty(); render(); };
@@ -186,7 +187,7 @@ LG.rmMoment = id => { const d = D(); d.pub.moments = (d.pub.moments||[]).filter(
 LG.save = async function(){
   if (!LG.draft) return;
   const P = LG.draft.pub; Object.keys(P.pairs).forEach(h => { if (!A(h)) delete P.pairs[h]; });
-  const err = await publishFiles({"legacy.json": JSON.stringify(LG.draft.pub), "legacy_private.json": JSON.stringify(LG.draft.priv)});
+  const err = await publishFiles({"legacy.json": JSON.stringify(LG.draft.pub)});
   if (err) LG.msg = {kind:"err", text: err};
   else { LG_PUB = clone(LG.draft.pub); LG_PRIV = clone(LG.draft.priv); LG.draft = null; LG.msg = {kind:"ok", text:"Saved. Mentors and mentees now see each other on their pages."}; }
   render();
