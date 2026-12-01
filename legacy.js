@@ -71,7 +71,7 @@ LG.panel = function(a, compact){
   const goal = (hs, m) => (LG_PUB.goals||{})[gKey(hs, m)];
   let body = "";
   if (mine && (mine.jh.length || mine.el.length)) {
-    body += `<p style="margin:0 0 6px">You're a <b>Bison Legacy mentor</b>. Check in, celebrate their progress, and show up for them.</p><div class="lg-grid">`
+    body += `<p style="margin:0 0 6px">You're a <b>Bison Legacy mentor</b>. Check in, celebrate their progress, and show up for them. You'll meet your elementary buddy at the Elementary Benton County Meet.</p><div class="lg-grid">`
       + mine.jh.map(id => { const m = A(id); return `<div class="lg-card"><h3><a href="#a-${m.id}">${esc(m.name)}</a> <span class="lg-tag jh">JH · ${m.grade}th</span></h3>${goal(a.id, id)?`<div class="lg-m"><b>Goal you set together:</b> ${esc(goal(a.id, id))}</div>`:""}${snapshot(m, {short:compact})}</div>`; }).join("")
       + mine.el.map(id => { const e = EL(id); return `<div class="lg-card"><h3>${esc(e.name)} <span class="lg-tag el">Elementary</span></h3>${goal(a.id, id)?`<div class="lg-m"><b>Goal you set together:</b> ${esc(goal(a.id, id))}</div>`:""}${elSnapshot(e)}</div>`; }).join("") + `</div>`;
   }
@@ -123,10 +123,10 @@ function pairsView(){
     return `<div class="lg-card"><h3>${esc(a.name)} <span class="muted" style="font-size:13px;font-weight:400">${a.grade}th · ${esc((a.cats||[]).slice(0,2).join(", "))}</span>${m.st?` <span class="lg-tag ${ST[m.st][1]}">${esc(ST[m.st][0])}</span>`:""}</h3>
       <div class="lg-chips">${(p.jh||[]).map(id=>chip(id)).join("")}${(p.el||[]).map(id=>chip(id, true)).join("")}${!(p.jh||[]).length && !(p.el||[]).length ? `<span class="note">No mentees yet.</span>` : ""}</div>
       <div class="ed-row" style="flex-wrap:wrap;gap:6px"><select aria-label="Add junior high mentee" onchange="if(this.value)LG.pair('${hs}',this.value)"><option value="">+ Junior high…</option>${jhAll.map(x=>{ const o = owner(x.id); return `<option value="${x.id}" ${(p.jh||[]).includes(x.id)?"disabled":""}>${esc(x.name)} (${x.grade}th)${o && o!==hs ? " · with " + esc(first(A(o).name)) : ""}</option>`; }).join("")}</select>
-        <select aria-label="Add elementary mentee" onchange="if(this.value)LG.pair('${hs}',this.value)"><option value="">+ Elementary…</option>${elAll.map(([k,e])=>{ const o = owner(k); return `<option value="${k}" ${(p.el||[]).includes(k)?"disabled":""}>${esc(e.name)}${e.school?" · "+esc(e.school):""}${o && o!==hs ? " · with " + esc(first(A(o).name)) : ""}</option>`; }).join("")}</select></div>
+</div>
       ${sg.length ? `<div class="lg-sug">Suggested (same event area, not paired yet): ${sg.map(x=>`<button type="button" class="pick" onclick="LG.pair('${hs}','${x.id}')">${esc(x.name)} (${x.grade}th)</button>`).join(" ")}</div>` : ""}
       ${[...(p.jh||[]), ...(p.el||[])].length ? `<details><summary class="note">Goals they set together</summary>${[...(p.jh||[]), ...(p.el||[])].map(id=>`<label class="ed-row"><span>${esc(first(nm(id)))}</span><input value="${esc(d.pub.goals[gKey(hs,id)]||"")}" placeholder="e.g. Break 6:00 in the 1600 by the conference meet" onchange="LG.gset('${hs}','${id}',this.value)"></label>`).join("")}</details>` : ""}</div>`; };
-  return `<div class="panel"><h2>Pairings</h2><p class="note" style="margin:0">Each high school mentor gets one or more junior high athletes and at least one elementary athlete. Mentors and mentees see each other's progress and goals on their athlete pages and the Hub home. ${pairedJH.size} of ${jhAll.length} junior high athletes paired · ${pairedEL.size} of ${elAll.length} elementary athletes paired.</p></div>
+  return `<div class="panel"><h2>Pairings</h2><p class="note" style="margin:0">Each high school mentor gets one or more junior high athletes. Elementary buddies are matched at the Elementary Benton County Meet. Mentors and mentees see each other's progress and goals on their athlete pages and the Hub home. ${pairedJH.size} of ${jhAll.length} junior high athletes paired.</p></div>
     <div class="lg-grid">${ids.map(card).join("") || `<div class="panel"><p class="note" style="margin:0">No mentors yet. Mark form responses on the Mentor Interest tab, or add a mentor below.</p></div>`}</div>
     <div class="panel ed"><div class="ed-row" style="flex-wrap:wrap;gap:6px"><select id="lg-addm" style="min-width:240px;flex:0 1 auto"><option value="">Add a mentor…</option>${others.map(a=>`<option value="${a.id}">${esc(a.name)} (${a.grade}th)</option>`).join("")}</select><button type="button" class="btn sm" style="flex:0 0 auto" onclick="const v=document.getElementById('lg-addm').value;if(v)LG.addMentor(v)">Add mentor</button>
       <button type="button" class="btn sm" style="flex:0 0 auto;margin-left:auto" onclick="LG.print()">Print pairing list</button></div>
@@ -161,10 +161,10 @@ function momentsView(){
       ${saveBar()}</div>`;
 }
 const saveBar = () => `<div class="ed-save"><button type="button" class="btn primary" onclick="LG.save()" ${saving||!LG.draft?"disabled":""}>${saving?"Saving…":"Save Bison Legacy"}</button><span class="ed-msg ${LG.msg.kind}" role="status">${esc(LG.msg.text)}</span></div>`;
-const TABS = [["pairs","Pairings"],["mentors","Mentor Interest"],["elem","Elementary Athletes"],["moments","Legacy Moments"]];
+const TABS = [["pairs","Pairings"],["mentors","Mentor Interest"],["moments","Legacy Moments"]];
 LG.coachTab = function(){
-  const body = LG.tab==="mentors" ? mentorsView() : LG.tab==="elem" ? elemView() : LG.tab==="moments" ? momentsView() : pairsView();
-  return `<div class="panel"><div class="eyebrow">Mentorship</div><h2>The Bison Legacy Program</h2><p style="margin:0">High school athletes lead, encourage and invest in the next generation: each mentor is paired with junior high athletes and at least one elementary athlete for the Elementary Benton County Meet.</p></div>
+  const body = LG.tab==="mentors" ? mentorsView() : LG.tab==="moments" ? momentsView() : pairsView();
+  return `<div class="panel"><div class="eyebrow">Mentorship</div><h2>The Bison Legacy Program</h2><p style="margin:0">High school athletes lead, encourage and invest in the next generation: each mentor is paired with junior high athletes now, and meets their elementary buddy at the Elementary Benton County Meet.</p></div>
     <div class="seg mdtabs" role="group" aria-label="Bison Legacy">${TABS.map(([k,l])=>`<button type="button" aria-pressed="${LG.tab===k}" onclick="LG.tab='${k}';render()">${l}</button>`).join("")}</div>${body}`;
 };
 
