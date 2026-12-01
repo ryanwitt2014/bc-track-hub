@@ -19,6 +19,7 @@ const CAT = {
   wick: ["Wicket development","Rhythm, upright posture, foot placement","Fresh, before or as the max-velocity work","Winter onward; individualized spacing","Relaxed upright sprinting"],
   str:  ["Strength & power","Force production, durability","Weight room after sprinting","Foundation Dec → progressive Jan–Feb → maintenance in season","Technique on bodyweight version"],
   leg:  ["Tibialis & lower leg","Shin, calf, Achilles capacity","End of practice or in the weight room","All year; build gradually","None"],
+  thr:  ["Throws development","Explosive, strong, rotational athletes","Throws program (Tue/Thu)","Winter foundation","See the throws library"],
   cool: ["Cool-down mobility","Recovery and range of motion","End of practice: quick 4–5, standard 6–8","All year","None; never force a painful range"]};
 // [slug, name, aliases, cat, tier, benefit, how, cues, equipment, dose, JH, safety, src, extra coach note, progression, regression]
 const RAW = [
@@ -167,10 +168,35 @@ RAW.forEach(r => { const [slug,name,al,cat,tier,ben,how,cues,eq,dose,jh,safe,src
 const get = slug => { const b = LIB[slug]; if (!b) return null; const e = EDITS[slug] || {}; return Object.assign({}, b, e, e.cues ? {cues: String(e.cues).split("|")} : {}); };
 const names = Object.keys(ALIAS).sort((a,b)=>b.length-a.length).map(a => a.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&"));
 window.EX_RE = new RegExp("\\b(?:" + names.join("|") + ")\\b", "gi");
+// Throws program (throws.js) adds its entries here. Shared exercises keep one entry and get a throws section (x.th).
+const isThrowsViewer = () => !!(window.TH && TH.isThrowerViewer && TH.isThrowerViewer());
+window.exAdd = function(rows){
+  rows.forEach(r => { if (LIB[r.slug]) LIB[r.slug].th = r.th;
+    else LIB[r.slug] = {slug:r.slug, name:r.name, cat:"thr", tier:1, benefit:r.th.gen || r.th.help, how:r.th.how, cues:r.th.cues, equip:r.th.eq, dose:r.th.dose, jh:r.th.jh, safety:r.th.safe, src:"", note:"", verified:true, own:"th", th:r.th};
+    [r.name, ...(r.aliases||[])].forEach(a => { const k = a.toLowerCase(); if (!ALIAS[k]) ALIAS[k] = r.slug; }); });
+  const nm = Object.keys(ALIAS).sort((a,b)=>b.length-a.length).map(a => a.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&"));
+  window.EX_RE = new RegExp("\\b(?:" + nm.join("|") + ")\\b", "gi");
+};
+window.exGet = slug => get(slug);
+window.exEditVideo = async function(slug, url){ const next = JSON.parse(JSON.stringify(EDITS)); next[slug] = Object.assign({}, next[slug], {video:url, verified: !!url});
+  try { await saveKey("exlib_edits", next); EDITS = next; } catch(e){} };
+function thBody(x, line){
+  const T = x.th, thv = x.own==="th" ? (isThrowsViewer() || !T.gen) : true, vid = x.video || "";
+  const li = a => a && a.length ? a.map(esc).join(" · ") : "";
+  return {eye: "Throws · " + T.grp, title: x.name, html: `<p class="lede" style="margin:0 0 8px"><b>How does this help me?</b> ${esc(thv ? T.help : T.gen)}</p>
+    ${T.gate ? `<p class="note" style="margin:0 0 6px"><b>Coach-approved only:</b> needs solid technique and your coach's OK first.</p>` : ""}
+    <dl class="ab-dl"><dt>How to do it</dt><dd>${esc(T.how)}</dd><dt>Cues</dt><dd>${li(T.cues)}</dd><dt>Equipment</dt><dd>${esc(T.eq)}</dd>
+    <dt>Today's workout</dt><dd>${esc(line || T.dose)}</dd>${T.rest?`<dt>Rest</dt><dd>${esc(T.rest)}</dd>`:""}<dt>Common mistakes</dt><dd>${li(T.err)}</dd>
+    ${T.beg?`<dt>Easier version</dt><dd>${esc(T.beg)}</dd>`:""}${T.adv?`<dt>Next step</dt><dd>${esc(T.adv)}</dd>`:""}${T.alt?`<dt>No throwing space?</dt><dd>${esc(T.alt)}</dd>`:""}
+    ${T.safe?`<dt>Safety</dt><dd>${esc(T.safe)}</dd>`:""}${T.jh?`<dt>Junior high</dt><dd>${esc(T.jh)}</dd>`:""}</dl>
+    <p style="margin:8px 0 0">${vid ? `<a class="btn sm" href="${esc(vid)}" target="_blank" rel="noopener">Watch the video ↗</a>` : `<a class="btn sm" href="${esc(T.find)}" target="_blank" rel="noopener">Search for a demo ↗</a> <span class="note">not coach-verified yet</span>`}</p>
+    <p class="note" style="margin:8px 0 0">Anything hurts? Stop and tell a coach or the athletic trainer.</p>`};
+}
 window.exKey = s => { const k = ALIAS[String(s).toLowerCase()]; return k ? "ex:" + k : ""; };
-window.exTip = k => { const x = get(k.slice(3)); return x ? x.benefit : ""; };
+window.exTip = k => { const x = get(k.slice(3)); if (!x) return ""; if (x.th && (x.own==="th" || isThrowsViewer())) return (x.own==="th" && x.th.gen && !isThrowsViewer()) ? x.th.gen : x.th.help; return x.benefit; };
 window.exBody = function(slug, line){
   const x = get(slug); if (!x) return null;
+  if (x.th && (x.own==="th" || isThrowsViewer())) return thBody(x, line);
   const c = CAT[x.cat], vid = x.video || "", J = JHX[slug], jhv = isJHViewer() && J;
   if (jhv) return {eye: c[0] + " · junior high", title: x.name, html: `<p class="lede" style="margin:0 0 8px"><b>How does this help me?</b> ${esc(x.benefit)}</p>
     <dl class="ab-dl">${J[0]!=="f" ? `<dt>Your version</dt><dd><b>${esc(J[1])}</b>${J[0]==="a" ? " (the full version is only for athletes your coach approves)" : ""}</dd>` : J[1]!=="Same" ? `<dt>Your version</dt><dd>${esc(J[1])}</dd>` : ""}
@@ -214,12 +240,12 @@ function wicketCalc(){
     ${saved.length ? `<p class="note" style="margin:6px 0 0">Saved: ${saved.map(([k,s])=>`<button type="button" class="pick" onclick='EXF.wk=${JSON.stringify(s)};render()'>${esc(k)} (${s.n} @ ${s.sp}m)</button>`).join(" ")}</p>` : ""}</div>`;
 }
 window.exLibHTML = function(){
-  const all = Object.keys(LIB).map(get), q = EXF.q.toLowerCase();
+  const all = Object.keys(LIB).filter(k => LIB[k].own!=="th").map(get), q = EXF.q.toLowerCase();
   const list = all.filter(x => (!EXF.cat || x.cat===EXF.cat) && (!EXF.tier || String(x.tier)===EXF.tier) && (!EXF.jh || (JHX[x.slug]||[])[0]===EXF.jh) && (!q || (x.name+" "+x.benefit).toLowerCase().includes(q)));
   const eq = Object.assign(Object.fromEntries(EQUIP), EDITS._equip||{});
   const need = x => Object.entries(EQ_NEED).filter(([k]) => x.equip.includes(k)).map(([,v]) => v);
   const tierN = {1:"Tier 1 · staple", 2:"Tier 2 · rotating priority", 3:"Tier 3 · supplemental"};
-  return `<div class="panel"><h2>Exercise library</h2><p style="margin:0 0 6px">${Object.keys(LIB).length} exercises. In any workout, tap an underlined exercise name (or hover on a computer) to see how it helps, how to do it, cues, equipment and today's prescription.</p>
+  return `<div class="panel"><h2>Exercise library</h2><p style="margin:0 0 6px">${all.length} exercises. In any workout, tap an underlined exercise name (or hover on a computer) to see how it helps, how to do it, cues, equipment and today's prescription.</p>
       <p class="note" style="margin:0">Supplemental exercises support sprinting; they never replace it. Social-media sources are coach observations, not research, and their descriptions are marked unverified until a coach watches the video.</p></div>
     ${wicketCalc()}
     <div class="panel"><h2>Equipment</h2>${tbl2(["Item","Status"], EQUIP.map(([n])=>[esc(n), canPost ? `<select aria-label="${esc(n)} status" onchange="exEquip('${esc(n)}',this.value)">${["Have","Ordering","Confirm","Future","Don't have"].map(s=>`<option ${eq[n]===s?"selected":""}>${s}</option>`).join("")}</select>` : esc(eq[n])]))}

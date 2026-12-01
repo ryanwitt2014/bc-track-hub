@@ -946,7 +946,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "11-30l";
+const HUB_VERSION = "11-30m";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -1963,7 +1963,7 @@ const RECRUITS_SEED = [
 // Pages that share one menu item (the page shows tabs for its siblings)
 const PAGE_GROUPS = [
   {name:"Schedule", kids:[["schedule","Meets"],["track101","Meet Day 101"]]},
-  {name:"Programs", kids:[["middistance","Distance & Mid"],["sprints","Sprints, Hurdles & Jumps"]]},
+  {name:"Programs", kids:[["middistance","Distance & Mid"],["sprints","Sprints, Hurdles & Jumps"],["throws","Throws"]]},
   {name:"Athlete Guide", kids:[["warmups","Warm-ups & Care"],["form","Form"],["mindset","Mindset"],["fuel","Nutrition"]]}
 ];
 const SECTIONS = [
@@ -2163,7 +2163,7 @@ const LIFTS = {
   H2:{name:"Home strength H2", when:"Winter break, week 2", home:1, ex:[["Bodyweight squat","2 × 10"],["Single-leg hip bridge","2 × 8/leg"],["Step-up","2 × 8/leg"],["Bent-knee calf raise","2 × 12"],["Push-up","2 × 8"],["Dead bug","2 × 8/side"]]},
 };
 const LIFT_ORDER = ["A1","A2","B1","Deload","B2","M"], LIFT_ORDER_JH = ["JA","JB","JL","JM"];
-const liftCode = t => { if (/\bSprint Lower-Leg & Hip circuit\b/i.test(String(t))) return "SL"; const sp = String(t).match(/\b(JH )?Sprint Strength (A|B)\b/i); if (sp) return (sp[1] ? "MS" : "S") + sp[2].toUpperCase();
+const liftCode = t => { if (window.TH_LIFT) { const tc = TH_LIFT(t); if (tc) return tc; } if (/\bSprint Lower-Leg & Hip circuit\b/i.test(String(t))) return "SL"; const sp = String(t).match(/\b(JH )?Sprint Strength (A|B)\b/i); if (sp) return (sp[1] ? "MS" : "S") + sp[2].toUpperCase();
   const sw = String(t).match(/\bSprint Weight Room \((\w+)/i); if (sw && LIFTS["SW"+sw[1].toLowerCase()]) return "SW"+sw[1].toLowerCase();
   const jg = String(t).match(/\bJH General Strength\s*(A1|A2)\b/i); if (jg) return "JG" + jg[1].toUpperCase();
   const g = String(t).match(/\bGeneral Strength\s*(A1|A2)\b/i); if (g) return "G" + g[1].toUpperCase();
@@ -2347,17 +2347,17 @@ function liSimple(arr, o){
   });
   const main = out.join("");
   const wt = S.warm.map(it => splitTags(it.t).text).join(" | ");
-  const hasS = /sprint warm-up|junior high warm-up|fast-day warm-up/i.test(wt), hasD = /check-in|min easy|easy \+ drills|easy jog \d|jog.*strides/i.test(wt) && !/arm circles|general movement/i.test(wt);
+  const hasT = /throws warm-up/i.test(wt), hasS = /sprint warm-up|junior high warm-up|fast-day warm-up/i.test(wt), hasD = /check-in|min easy|easy \+ drills|easy jog \d|jog.*strides/i.test(wt) && !/arm circles|general movement/i.test(wt);
   const wk = hasS && hasD ? (["Distance","Mid Distance"].includes(LI_CTX) ? "d" : SPR_CATS.includes(LI_CTX) ? "s" : "d") : hasS ? "s" : hasD ? "d"
     : SPR_CATS.includes(LI_CTX) ? "s" : "d";
-  const wk2 = wk;
+  const wk2 = hasT && !hasS && !hasD ? "t" : wk;
   const wkF = o.wu ? (o.wu==="s" && arr.some(it=>it.lv==="JH") && !arr.some(it=>it.lv==="HS") ? "j" : o.wu) : wk2;
   const hasWork = !!main || mainS.length || S.str.length;   // something to actually do (not just notes)
   const showWU = (S.warm.length && (hasWork || !o.wu)) || (o.wu && hasWork), showCD = (S.cool.length && (hasWork || !o.wu)) || (o.wu && hasWork);
   return (showWU || DR.length ? `<li class="s-wu"><button type="button" class="abbr s-pill" data-k="wu:${wkF}">Warm-up</button></li>` : "") + drP
     + main + [...mainS, ...S.str].map(strHTML).join("")
     + S.opt.map(it => { const s = sText(splitTags(it.t).text, true); return s ? `<li class="s-opt">${itemHTML(rebuild(it, s))}</li>` : ""; }).join("")
-    + (showCD ? `<li class="s-wu"><button type="button" class="abbr s-pill" data-k="cd:p">Cool-down</button></li>` : "");
+    + (showCD ? `<li class="s-wu"><button type="button" class="abbr s-pill" data-k="cd:${wkF==="t" ? "t" : "p"}">Cool-down</button></li>` : "");
 }
 const liFull = arr => { const s = arr.map(secOf), k = new Set(s);
   if (k.size < 2) return arr.map(it=>`<li>${itemHTML(it)}</li>`).join("");
@@ -3273,7 +3273,8 @@ function fmpHTML(key){
 let hubWk = 0;   // weeks from the current/next week
 function myTitle(a, d){
   const ag = athGroups(a), pg = planGroup(a), sp = (!ag.length || ag.includes("Sprints")) && (a.cats||[]).find(c=>SPR_CATS.includes(c));
-  return (pg && gFocus(d, pg, a.level)) || (sp && gFocus(d, "Sprints", a.level)) || focusFor(d, a.level) || "";
+  const th = (!ag.length || ag.includes("Throws")) && (ag.includes("Throws") || (a.cats||[]).some(c=>c==="Shot Put"||c==="Discus")) && !pg && !sp;
+  return (pg && gFocus(d, pg, a.level)) || (sp && gFocus(d, "Sprints", a.level)) || (th && gFocus(d, "Shot Put", a.level)) || focusFor(d, a.level) || "";
 }
 // Training groups a coach assigned (Runner Tags pathway, Sprints group). Empty = not assigned yet (kid sees all their events).
 function athGroups(a){
@@ -3292,7 +3293,7 @@ function athCats(a){
 }
 const athMode = () => meA() || null;   // a kid who picked their name (a signed-in coach who picks a kid previews what that kid sees)
 const previewHTML = () => { const a = canPost && meA(); return a ? `<div class="pv-bar no-print"><span>👀 Previewing as <b>${esc(a.name)}</b>: this is what they see.</span><button type="button" class="btn sm" onclick="setMe('')">Back to coach view</button></div>` : ""; };
-const ctxOf = a => planGroup(a) || ((a.cats||[]).some(c=>SPR_CATS.includes(c)) ? "Sprints" : "");
+const ctxOf = a => planGroup(a) || ((a.cats||[]).some(c=>SPR_CATS.includes(c)) ? "Sprints" : (THROW[a.id] || (a.cats||[]).some(c=>c==="Shot Put"||c==="Discus")) ? "Shot Put" : "");
 function hubWeekHTML(a){
   LI_CTX = ctxOf(a); LI_ATH = a;
   const vw = window.SP && SP.weeksWith ? SP.weeksWith(visibleWeeks()) : visibleWeeks();
@@ -3387,9 +3388,11 @@ function abbrBody(k, line){
   if (kind==="dr") { const S = drillSet(id); if (!S) return null; return {eye:`${S.group} drills`, title:S.name, html:drillSetHTML(S)}; }
   if (kind==="prog") { const lv = (athMode()||{}).level || (wlv==="JH" ? "JH" : "HS");
     return id==="sp" ? {eye:"Sprints, Hurdles & Jumps", title:"Our philosophy", html:(window.SP && SP.phil ? SP.phil(lv) : "").replace(/class="panel"/g,'class="ab-sec"')}
+      : id==="th" ? {eye:"Throws", title:"Our philosophy", html:(window.TH && TH.phil ? TH.phil(lv) : "")}
       : {eye:"Distance & Mid-Distance", title:"Our philosophy", html:mdPhilHTML().replace(/class="panel"/g,'class="ab-sec"')}; }
   if (kind==="lift") { const L = LIFTS[id]; if (!L) return null;
     return {eye: L.jh ? "Junior high strength" : L.home ? "Home strength" : "Strength", title: L.name, html: (L.when?`<p class="lede" style="margin:0 0 10px">${esc(L.when)}</p>`:"") + liftHTML(id).replace('<details class="lift">','<details class="lift" open>') }; }
+  if ((kind==="wu" || kind==="cd") && id==="t" && window.TH && TH.wu) return TH.wu(kind);
   if (kind==="wu" || kind==="cd") { const SPW = [WARMUPS.sprint,"Sprints, hurdles & jumps · HS and JH"], DW = [WARMUPS.distance,"Distance & mid-distance · HS and JH"];
     const WU = {d:DW, s:SPW, j:SPW, p: SPR_CATS.includes(LI_CTX) ? SPW : DW}[id] || DW;   // two warm-ups for everyone
     const L = kind==="wu" ? WU[0] : WARMUPS.cooldown;
@@ -3864,8 +3867,8 @@ function h2SpeedHTML(){
 const PROG = {md:["Distance & Mid-Distance","Build the engine with easy running and controlled tempo (Jack Daniels). Keep speed with short, fast, fully rested reps (Tony Holler).","middistance"],
   sp:["Sprints, Hurdles & Jumps","Feed the Cats: sprint fast while fresh, full recovery, time it, no junk conditioning. Hurdle and jump work replaces sprint volume.","sprints"]};
 function progHTML(ax){
-  let ks = ["md","sp"];
-  if (ax) { const c = athCats(ax); ks = ks.filter(k => k==="md" ? c.some(x=>x==="Distance"||x==="Mid Distance") : c.some(x=>SPR_CATS.includes(x))); }
+  let ks = ["md","sp", ...(PROG.th ? ["th"] : [])];
+  if (ax) { const c = athCats(ax); ks = ks.filter(k => k==="md" ? c.some(x=>x==="Distance"||x==="Mid Distance") : k==="th" ? c.some(x=>x==="Shot Put"||x==="Discus") : c.some(x=>SPR_CATS.includes(x))); }
   if (!ks.length) return "";
   return `<div class="prog">${ks.map(k=>`<div class="panel prog-c"><div><div class="eyebrow">Our program · ${esc(PROG[k][0])}</div><p style="margin:4px 0 0">${esc(PROG[k][1])}</p></div>
     <div class="prog-b"><button type="button" class="abbr s-pill" data-k="prog:${k}">Our philosophy</button>${canPost ? `<a class="btn sm" href="#${PROG[k][2]}">Full program →</a>` : ""}</div></div>`).join("")}</div>`;
@@ -3874,7 +3877,7 @@ function progHTML(ax){
 const CAL_GROUPS = {HS:[["Distance","Distance"],["Mid Distance","Mid-Distance"],["Sprints","Sprints, Hurdles & Jumps"]], JH:[["Distance","Distance (800/1600)"],["Mid Distance","Mid-Distance (400/800)"],["Sprints","Sprints, Hurdles & Jumps"]]};
 const SPR_CATS = ["Sprints","Hurdles","Long Jump","High Jump","Pole Vault"];
 let calS = null;
-const calGroupsFor = a => { const c = athCats(a); return CAL_GROUPS[a.level].filter(([g]) => g==="Sprints" ? c.some(x=>SPR_CATS.includes(x)) : c.includes(g)); };
+const calGroupsFor = a => { const c = athCats(a); return CAL_GROUPS[a.level].filter(([g]) => g==="Sprints" ? c.some(x=>SPR_CATS.includes(x)) : g==="Shot Put" ? c.some(x=>x==="Shot Put"||x==="Discus") : c.includes(g)); };
 function calInit(){
   const ax = athMode();
   if (calS && ax) { calS.lv = ax.level; const ok = calGroupsFor(ax); if (ok.length && !ok.some(([g])=>g===calS.g)) calS.g = ok[0][0]; }
@@ -3903,7 +3906,7 @@ function calDays(lv, g){
         const m = /^Coach-Led [^·]+·\s*(.+?)\s*·\s*([\d–-]+ min)$/.exec(text); if (m) { hdr = m[2]; return; }
         if (/^(MEET:|Meet:)/i.test(text)) return; raw.push(it);
         if (CAL_DROP.test(text)) return; (sec[s]||sec.main).push({tags, text}); });
-      const title = g==="Sprints" ? gFocus(d, g, lv) : (gFocus(d, g, lv) || focusFor(d, lv) || "");
+      const title = g==="Sprints" || g==="Shot Put" ? gFocus(d, g, lv) : (gFocus(d, g, lv) || focusFor(d, lv) || "");
       const ss = typeof sessOf==="function" ? sessOf(d, lv) : null;
       map[isoD(dt)] = {title, sess: ss && ss.kind ? ss.kind : "", hdr, sec, raw, wi, day:d.day};
     }); });
@@ -3923,7 +3926,7 @@ function calCell(dt, x, meets, inMonth){
   const brk = x.sess==="spring" && !x.sec.str.length && !x.raw.some(it=>/\d\s*(×|x)\s*\d/.test(splitTags(it.t).text));
   LI_CTX = g; const saveAth = LI_ATH; LI_ATH = athMode();
   const home = /^optional\b/i.test(x.title) || x.raw.some(it=>/^At home\b/.test(splitTags(it.t).text));   // optional at-home days: no warm-up/cool-down
-  const body = liSimple(x.raw, {wu: rest || brk || home || mt.length && !x.sec.main.length ? "" : g==="Sprints" ? "s" : "d"});
+  const body = liSimple(x.raw, {wu: rest || brk || home || mt.length && !x.sec.main.length ? "" : g==="Sprints" ? "s" : g==="Shot Put" ? "t" : "d"});
   LI_ATH = saveAth;
   const lines = [];
   return `<div class="cal-d ${inMonth?"":"out"}${mt.length?" meet":""}${rest?" rest":""}${isToday?" today":""}">${dn}
@@ -6521,6 +6524,7 @@ const views = {
       ${ltAthleteHTML(a)}
       ${myWeekHTML(a)}
       ${sptPanel(a)}
+      ${window.TH && TH.panel ? TH.panel(a) : ""}
       ${checkHTML(a)}
       <div><h2 style="margin-bottom:10px">Workout log</h2>
         ${a.log.length?`<div class="tbl"><table><thead><tr><th>Date</th><th>Workout</th><th>Splits / marks</th><th>Notes</th></tr></thead><tbody>
@@ -6785,7 +6789,8 @@ if (SB) {
 <script src="intelligence.js?v=11-10i"></script>
 <script src="sprints.js?v=11-29j"></script>
 <script src="sprint2.js?v=11-27e"></script>
-<script src="exlib.js?v=11-29k"></script>
+<script src="exlib.js?v=11-30m"></script>
 <script src="jh.js?v=11-29j"></script>
+<script src="throws.js?v=11-30m"></script>
 </body>
 </html>
