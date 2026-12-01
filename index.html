@@ -572,6 +572,7 @@ tr.ck-low td{background:#fff7e0}
   .sh-table{font-size:11px}
   .sh-table td{height:30px}
   .sheet.dense .sh-table td{height:23px}.sheet.dense .sh-work{font-size:11px}
+  .sheet.signin .sh-table td{height:26px;padding:0 4px}
   .sheet.dense2 .sh-table td{height:18px;padding:0 3px}.sheet.dense2 .sh-table{font-size:10px}.sheet.dense2 .sh-work{font-size:10.5px}.sheet.dense2 .sh-table td.sh-pace{font-size:9px}
 }
 .hub-week{display:grid;gap:10px}
@@ -946,7 +947,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "11-30p";
+const HUB_VERSION = "11-30q";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -4640,7 +4641,18 @@ function buildRecruitList(){
     page("Recruits · Junior High", "", recTable(recSort(pick(rec,"JH","B")), `Junior High Boys · ${pick(rec,"JH","B").length}`), recTable(recSort(pick(rec,"JH","G")), `Junior High Girls · ${pick(rec,"JH","G").length}`)),
   ].join("");
 }
+// Blank sign-in: kids print their own names (no roster). Each page has numbered lines.
+function blankSignIn(pg, of){
+  const rows = 22;
+  return `<section class="sheet bus signin"><div class="sh-head">
+      <div><div class="sh-brand">Benton Central Track &amp; Field · Sign-in</div><div class="sh-title">Practice sign-in</div><div>HS &nbsp;☐ &nbsp; JH &nbsp;☐ &nbsp;&nbsp; Conditioning &nbsp;☐ &nbsp; Practice &nbsp;☐ &nbsp; Other: __________</div></div>
+      <div class="sh-meta"><div><b>Date: ____________________</b></div><div>Coach: ____________________</div>${of>1?`<div>Page ${pg} of ${of}</div>`:""}</div></div>
+    <table class="sh-table bus-t"><thead><tr><th>#</th><th class="sh-name">Name (print first and last)</th><th>Grade</th><th class="bus-sig">Event group</th><th class="bus-c">Time in</th><th class="bus-sig">Coach notes</th></tr></thead>
+      <tbody>${Array.from({length:rows},(_,i)=>`<tr><td>${(pg-1)*rows+i+1}</td><td class="sh-name"></td><td></td><td></td><td></td><td></td></tr>`).join("")}</tbody></table>
+    <div class="sh-foot">Print your first and last name neatly so a coach can read it. One line per athlete.</div></section>`;
+}
 function buildAttendance(){
+  if (sh.ablank) { const n = +sh.apages || 1; return Array.from({length:n}, (_,i) => blankSignIn(i+1, n)).join(""); }
   const lvs = sh.alv==="Both" ? ["HS","JH"] : [sh.alv];
   const wks = sh.aall ? attWeeks().filter(w => sh.aall==="winter" ? parseD(w) < parseD(OFFICIAL_START) : parseD(w) >= parseD(OFFICIAL_START) || parseD(w).getTime()+4*864e5 >= parseD(OFFICIAL_START).getTime()) : [sh.aweek];
   return wks.flatMap(w=>lvs.map(l=>attSheet(w,l))).join("");
@@ -5584,8 +5596,9 @@ const views = {
         <p style="margin:0">A check-off sheet for each week. Before official practice (${parseD(OFFICIAL_START).toLocaleDateString("en-US",{month:"short",day:"numeric"})}) it has Tuesday and Thursday conditioning; after, Monday to Friday. Before then it lists ★ winter kids (${WINTER.ids.length} starred); after, everyone on the Athletes page.</p>
         <div class="ed-grid2"><label class="ed-row" for="at-wk"><span>Week</span><select id="at-wk" onchange="sh.aweek=this.value;render()" ${sh.aall?"disabled":""}>${wk.map(w=>`<option value="${w}" ${w===sh.aweek?"selected":""}>${esc(wl(w))}</option>`).join("")}</select></label>
           <div class="ed-row"><span>Level</span>${segBtns(sh.alv,[["HS","HS"],["JH","JH"],["Both","HS and JH"]],"(v=>{sh.alv=v;render()})")}</div></div>
-        <div class="ed-row"><span>Weeks</span>${segBtns(sh.aall,[["","Just this week"],["winter","Every conditioning week"],["season","Every practice week"]],"(v=>{sh.aall=v;render()})")}</div>
-        ${printRow("Print attendance")}</div>` + wrap(buildAttendance());
+        <div class="ed-row"><span>Type</span>${segBtns(sh.ablank||"",[["","Roster check-off"],["blank","Blank sign-in (kids write their names)"]],"(v=>{sh.ablank=v;render()})")}</div>
+        ${sh.ablank ? `<div class="ed-row"><span>Pages</span>${segBtns(String(sh.apages||1),[["1","1 (22 lines)"],["2","2 (44)"],["3","3 (66)"],["4","4 (88)"]],"(v=>{sh.apages=v;render()})")}</div>` : `<div class="ed-row"><span>Weeks</span>${segBtns(sh.aall,[["","Just this week"],["winter","Every conditioning week"],["season","Every practice week"]],"(v=>{sh.aall=v;render()})")}</div>`}
+        ${printRow(sh.ablank ? "Print blank sign-in" : "Print attendance")}</div>` + wrap(buildAttendance());
     }
     if (sh.mode==="season") {
       const lv = sh.slv||"HS", sg = sh.sgroups||["Distance","Mid Distance"];
