@@ -947,7 +947,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "11-30q";
+const HUB_VERSION = "11-30r";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -4647,8 +4647,8 @@ function blankSignIn(pg, of){
   return `<section class="sheet bus signin"><div class="sh-head">
       <div><div class="sh-brand">Benton Central Track &amp; Field · Sign-in</div><div class="sh-title">Practice sign-in</div><div>HS &nbsp;☐ &nbsp; JH &nbsp;☐ &nbsp;&nbsp; Conditioning &nbsp;☐ &nbsp; Practice &nbsp;☐ &nbsp; Other: __________</div></div>
       <div class="sh-meta"><div><b>Date: ____________________</b></div><div>Coach: ____________________</div>${of>1?`<div>Page ${pg} of ${of}</div>`:""}</div></div>
-    <table class="sh-table bus-t"><thead><tr><th>#</th><th class="sh-name">Name (print first and last)</th><th>Grade</th><th class="bus-sig">Event group</th><th class="bus-c">Time in</th><th class="bus-sig">Coach notes</th></tr></thead>
-      <tbody>${Array.from({length:rows},(_,i)=>`<tr><td>${(pg-1)*rows+i+1}</td><td class="sh-name"></td><td></td><td></td><td></td><td></td></tr>`).join("")}</tbody></table>
+    <table class="sh-table bus-t"><thead><tr><th style="width:36px">#</th><th class="sh-name">Name (print first and last)</th><th style="width:22%">Grade</th></tr></thead>
+      <tbody>${Array.from({length:rows},(_,i)=>`<tr><td>${(pg-1)*rows+i+1}</td><td class="sh-name"></td><td></td></tr>`).join("")}</tbody></table>
     <div class="sh-foot">Print your first and last name neatly so a coach can read it. One line per athlete.</div></section>`;
 }
 function buildAttendance(){
