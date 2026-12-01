@@ -47,7 +47,7 @@ let jtab = "overview";
 const TABS = [["overview","Overview"],["weeks","Development weeks"],["speed","Speed, hurdles, jumps"],["dist","Distance & mid"],["strength","Strength & plyos"],["test","Testing"],["break","Winter break menu"]];
 function overview(){
   const t = iso(today), ph = phaseOf(t);
-  return P("One program. One philosophy. Six grades.", `<p style="margin:0 0 6px"><b>Same philosophy. Same language. Different dosage.</b> Junior high uses the high school's warm-up, drill names, workout names, lifts and exercise library, with its own progression, training dose and competition calendar. JH never just does the HS workout with fewer reps.</p>
+  return P("One program. One philosophy. Every grade.", `<p style="margin:0 0 6px"><b>Same philosophy. Same language. Different dosage.</b> Junior high uses the high school's warm-up, drill names, workout names, lifts and exercise library, with its own progression, training dose and competition calendar. JH never just does the HS workout with fewer reps.</p>
       <p style="margin:0">By the time a Benton Central 8th grader gets to high school, they already know how we warm up, sprint, recover, train at different intensities, lift, learn technique, compete, and support teammates.</p>
       <p class="sp-banner" style="margin:8px 0 0"><b>Today:</b> ${esc(ph[1])}</p>`)
    + P("2026–27 junior high calendar", tbl(["Dates","What happens","Expectations"], [
