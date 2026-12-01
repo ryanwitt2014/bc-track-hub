@@ -946,7 +946,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "11-30m";
+const HUB_VERSION = "11-30n";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -5356,6 +5356,7 @@ const views = {
       ${todayHTML()}
       ${goalHTML()}
       ${meX ? hubWeekHTML(meX) : ""}
+      ${meX && window.LG ? LG.hubCard(meX) : ""}
       ${meX || coachM ? "" : `<div>
       <div class="anetrow">${["JH","HS"].map(l=>`<a class="anet" href="${anetTeam(l)}" target="_blank" rel="noopener"><b>Athletic.net</b> ${ANET_TEAMS[l].name} ↗</a>`).join("")}</div></div>`}
       ${meX || coachM ? "" : `<div class="hero">
@@ -5506,10 +5507,10 @@ const views = {
           <p class="ed-msg err" role="status" style="margin:0">${esc(login.msg)}</p>
           <p class="note" style="margin:0">Stays signed in on this device until you sign out. · v${HUB_VERSION}</p>`}
       </div></div>`;
-    const tabs = [["workouts","Post Workouts"],["warmups","Edit Warm-ups"],["data","Data Logging"],["sheets","Practice Sheets"],["assign","Event Assignments"],["tgroups","Training Groups"],["tags","Groups & Tags"],["liftvid","Lift Videos"],["sptest","Speed Tests"],["sgroups","Sprints"],["recruit","Recruiting"],["intel","Scouting"],["logins","Hub Logins"]];
+    const tabs = [["workouts","Post Workouts"],["warmups","Edit Warm-ups"],["data","Data Logging"],["sheets","Practice Sheets"],["assign","Event Assignments"],["tgroups","Training Groups"],["tags","Groups & Tags"],["liftvid","Lift Videos"],["sptest","Speed Tests"],["sgroups","Sprints"],["recruit","Recruiting"],["intel","Scouting"],["legacy","Bison Legacy"],["logins","Hub Logins"]];
     const head = `${back}<div class="stack"><div><div class="eyebrow">Coaches only · <a href="#coaches" onclick="signOut();return false">Sign out</a></div><h1>Coaches</h1></div>
       <div class="seg" role="group" aria-label="Coach tools">${tabs.map(([k,l])=>`<button type="button" aria-pressed="${ctab===k}" onclick="ctab='${k}';render()">${l}</button>`).join("")}</div>`;
-    const body = ctab==="sptest" ? views._sptEdit() : ctab==="liftvid" ? views._liftVid() : ctab==="warmups" ? views._warmEdit() : ctab==="data" ? views._import() + views._dataEdit() : ctab==="sheets" ? views._sheets() : ctab==="recruit" ? views._recEdit() : ctab==="assign" ? views._asgEdit() : ctab==="tgroups" ? tgView() : ctab==="logins" ? loginsView() : ctab==="tags" ? views._tagEdit() : ctab==="sgroups" ? (window.SP ? SP.coachTab() : `<p class="note">Loading…</p>`) : ctab==="intel" ? (window.IX ? IX.view() : `<p class="note">Loading scouting…</p>`) : views._post();
+    const body = ctab==="sptest" ? views._sptEdit() : ctab==="liftvid" ? views._liftVid() : ctab==="warmups" ? views._warmEdit() : ctab==="data" ? views._import() + views._dataEdit() : ctab==="sheets" ? views._sheets() : ctab==="recruit" ? views._recEdit() : ctab==="assign" ? views._asgEdit() : ctab==="tgroups" ? tgView() : ctab==="logins" ? loginsView() : ctab==="legacy" ? (window.LG ? LG.coachTab() : `<p class="note">Loading…</p>`) : ctab==="tags" ? views._tagEdit() : ctab==="sgroups" ? (window.SP ? SP.coachTab() : `<p class="note">Loading…</p>`) : ctab==="intel" ? (window.IX ? IX.view() : `<p class="note">Loading scouting…</p>`) : views._post();
     return head + body + `</div>`;
   },
   _sptEdit(){
@@ -6525,6 +6526,7 @@ const views = {
       ${myWeekHTML(a)}
       ${sptPanel(a)}
       ${window.TH && TH.panel ? TH.panel(a) : ""}
+      ${window.LG ? LG.panel(a) : ""}
       ${checkHTML(a)}
       <div><h2 style="margin-bottom:10px">Workout log</h2>
         ${a.log.length?`<div class="tbl"><table><thead><tr><th>Date</th><th>Workout</th><th>Splits / marks</th><th>Notes</th></tr></thead><tbody>
@@ -6791,6 +6793,7 @@ if (SB) {
 <script src="sprint2.js?v=11-27e"></script>
 <script src="exlib.js?v=11-30m"></script>
 <script src="jh.js?v=11-29j"></script>
-<script src="throws.js?v=11-30m"></script>
+<script src="throws.js?v=11-30n"></script>
+<script src="legacy.js?v=11-30n"></script>
 </body>
 </html>
