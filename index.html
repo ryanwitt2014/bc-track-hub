@@ -947,7 +947,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "11-30r";
+const HUB_VERSION = "11-30s";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -5418,7 +5418,7 @@ const views = {
     const G = [["team","Team"],["train","Train"],["results","Results"],["more","More"]].concat(canPost ? [["coach","Coaches"]] : []);
     return `<div class="stack"><div><div class="eyebrow">Benton Central Track &amp; Field</div><h1>Everything</h1></div>
       ${G.map(([g,l])=>`<section class="menu-g"><h2>${l}</h2><div class="menu-list">${SECTIONS.filter(x=>x.g===g && navOK(x)).map(x=>`<a href="#${x.id}"><b>${esc(x.name)}</b><span>${esc(x.blurb||"")}</span></a>`).join("")}</div></section>`).join("")}
-      ${canPost ? "" : `<section class="menu-g"><h2>Coaches</h2><div class="menu-list"><a href="#coaches"><b>Coach login</b><span>Post workouts, practice sheets, groups and more</span></a></div></section>`}
+      ${canPost || meA() ? "" : `<section class="menu-g"><h2>Coaches</h2><div class="menu-list"><a href="#coaches"><b>Coach login</b><span>Post workouts, practice sheets, groups and more</span></a></div></section>`}
     </div>`;
   },
   schedule(){
@@ -6567,7 +6567,7 @@ function render(){
   let curG = (SECTIONS.find(x=>x.id===key)||{}).g || ""; if (curG==="coach" && !canPost) curG = "";
   const top = [`<a href="#hub" ${key==="hub"?'aria-current="page"':""}>Hub</a>`,
     ...NAV_GROUPS.map(([g,l])=>{ const first = SECTIONS.find(x=>x.g===g); return `<a href="#${first.id}" ${curG===g?'aria-current="page"':""}>${l}</a>`; }),
-    `<a href="#coaches" ${key==="coaches"?'aria-current="page"':""}>${canPost?"Coaches":"Coach login"}</a>`].join("");
+    ...(canPost || !meA() || key==="coaches" ? [`<a href="#coaches" ${key==="coaches"?'aria-current="page"':""}>${canPost?"Coaches":"Coach login"}</a>`] : [])].join("");
   document.getElementById("tabs").innerHTML = top;
   const sub = document.getElementById("subnav");
   if (curG) { sub.hidden = false; const seen = new Set();
