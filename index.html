@@ -947,7 +947,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-01j";
+const HUB_VERSION = "12-01k";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -2884,6 +2884,8 @@ async function coachPwTry(e, v){
   if (h !== COACH_PW_HASH) { const m = document.getElementById("cpw-msg"); if (m) m.textContent = "That's not it. Try again."; return; }
   try { localStorage.setItem("hub-coach-ok", h); } catch(err) {}
   document.getElementById("abbrDlg").close(); setMe(v);
+  // Same password also signs in to coach tools, so coaches only type it once
+  if (SB && !canPost) { try { const r = await withTimeout(SB.auth.signInWithPassword({email: COACH_ACCOUNT, password: val.trim()}), 20000); if (!r.error) await checkCoach(r.data.session); } catch(err) {} }
 }
 let talk = null; // {rid, heat, by, done}
 const meName = () => !me ? "" : me.startsWith("c:") ? me.slice(2) : (ATHLETES.find(a=>a.id===me)||{}).name||"";
@@ -5599,6 +5601,7 @@ const views = {
     if(!canPost) return `${back}<div class="stack"><div><div class="eyebrow">Coaches only</div><h1>Coach Sign-in</h1></div>
       <div class="panel ed" style="max-width:520px">
         ${!SB ? `<p style="margin:0">Sign-in isn't set up yet. Add the Supabase details to config.js.</p>`
+        : coachEmail && coachCheckErr ? `<p style="margin:0">You're signed in, but the Hub couldn't reach Supabase to confirm coach access (usually a slow connection). Your password is fine.</p><div class="ed-save"><button type="button" class="btn primary" onclick="this.disabled=true;this.textContent='Checking…';checkCoach()">Retry</button><button type="button" class="btn" onclick="signOut()">Sign out</button></div>`
         : coachEmail ? `<p style="margin:0">You're signed in as <b>${esc(coachEmail)}</b>, which isn't on the coaches list. Sign out and use the coaches password.</p><div class="ed-save"><button type="button" class="btn" onclick="signOut()">Sign out</button></div>`
         : `<p style="margin:0">Enter the coaches password.</p>
           <label class="ed-row" for="lg-pw"><span>Password</span><input id="lg-pw" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')pwLogin()"></label>
@@ -6827,14 +6830,22 @@ applySelfSignups(); render();
 loadAll();
 /* ---- Coach sign-in (email link) ---- */
 let checking = false;
+let coachCheckErr = false;
 async function checkCoach(session){
   if (!SB) return;
   if (session === undefined) { try { const r = await withTimeout(SB.auth.getSession(), 8000); session = r.data.session; } catch(e) { session = null; } }
   coachEmail = session && session.user ? (session.user.email||"").toLowerCase() : "";
   if (!coachEmail) { canPost = false; render(); return; }
   let data = null, error = null;
-  try { ({data, error} = await withTimeout(SB.from("coaches").select("email").eq("email", coachEmail).maybeSingle(), 10000)); } catch(e) { error = e; }
+  // Slow school Wi-Fi / phone signal: try up to 3 times before giving up
+  for (let i = 0; i < 3; i++) {
+    data = null; error = null;
+    try { ({data, error} = await withTimeout(SB.from("coaches").select("email").eq("email", coachEmail).maybeSingle(), 12000 + i*6000)); } catch(e) { error = e; }
+    if (data || !error) break;
+    await new Promise(r => setTimeout(r, 1500));
+  }
   canPost = !!data && !error;
+  coachCheckErr = !!error;
   persistWinterDecisions(); persistJhAlign(); persistFormRows(); persistRecJoined();
   // Just came back from a sign-in link: go straight to the Coaches tab
   if (AUTH_RETURN && !checking) { checking = true; if (!/^#(coaches|post)$/.test(location.hash)) location.hash = "#coaches"; }
@@ -6867,7 +6878,7 @@ function clearLocalSession(){
 // One shared coaches account. The email isn't secret; the password is checked by Supabase, never stored in this page.
 const COACH_ACCOUNT = (window.HUB_CONFIG && window.HUB_CONFIG.coachAccount) || "coaches@bctrackhub.com";
 async function pwLogin(){
-  const pw = (document.getElementById("lg-pw")||{}).value || "";
+  const pw = ((document.getElementById("lg-pw")||{}).value || "").trim();
   if (!pw) { login.msg = "Enter the password."; render(); return; }
   if (login.busy) return;
   login.busy = true;
@@ -6879,15 +6890,19 @@ async function pwLogin(){
     // Clear any half-finished old sign-in first so it can't block the new one
     clearLocalSession();
     try { await withTimeout(SB.auth.signOut({scope:"local"}), 3000); } catch(e) {}
-    const res = await withTimeout(SB.auth.signInWithPassword({email: COACH_ACCOUNT, password: pw}), 15000, "Supabase didn't answer after 15 seconds. Check your connection and try again.");
+    let res;
+    try { res = await withTimeout(SB.auth.signInWithPassword({email: COACH_ACCOUNT, password: pw}), 20000, "slow"); }
+    catch(e) { // one more try on a slow connection
+      if (btn) btn.textContent = "Still trying…";
+      res = await withTimeout(SB.auth.signInWithPassword({email: COACH_ACCOUNT, password: pw}), 30000, "The Hub's sign-in server didn't answer. This is a connection problem, not your password: try again, or switch between Wi-Fi and cell data."); }
     if (res.error) {
       const m = res.error.message || "";
       login.msg = /invalid/i.test(m) ? "Wrong password. Try again." : "Sign-in didn't work: " + m;
       return;
     }
     login.msg = "";
-    try { await withTimeout(checkCoach(res.data.session), 10000); } catch(e) {}
-    if (!canPost) login.msg = "Signed in, but " + COACH_ACCOUNT + " isn't on the coaches list in Supabase.";
+    try { await withTimeout(checkCoach(res.data.session), 60000); } catch(e) { coachCheckErr = true; }
+    if (!canPost) login.msg = coachCheckErr ? "Your password worked, but the connection dropped while checking coach access. Tap Retry below (no need to retype the password)." : "Signed in, but " + COACH_ACCOUNT + " isn't on the coaches list in Supabase.";
     if (!/^#(coaches|post)$/.test(location.hash)) location.hash = "#coaches";
   } catch (e) {
     login.msg = "Sign-in didn't work: " + ((e && e.message) || e);
