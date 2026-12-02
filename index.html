@@ -301,6 +301,7 @@ td.ok{color:var(--accent);font-weight:700}td.warn{color:#b4472b;font-weight:700}
 .rstat{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:grid;gap:2px}
 .rstat b{font-family:var(--display);font-size:34px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
 .rstat span{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rec-marks{font-size:13px;margin-top:3px;color:var(--fg)}
 .toprec{margin:10px 0 0;padding-left:22px;display:grid;gap:6px 20px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 .toprec li span{display:block;font-size:13px;color:var(--muted)}
 .heat{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:13px}
@@ -918,6 +919,8 @@ body:has(.sheets-wrap) .botnav{display:none!important}
   .brand{font-size:22px}
 }
 @media print{.botnav{display:none!important}}
+.rec-free{color:var(--muted,#555);font-weight:600;font-size:.8em;white-space:nowrap}
+.rec-star{color:var(--accent);font-weight:700;font-size:.85em;white-space:nowrap}
 </style>
 
 </head>
@@ -949,7 +952,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-01l";
+const HUB_VERSION = "12-02n";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -1114,7 +1117,7 @@ const ATHLETES = [
   {"id": "hs-donald-adams", "name": "Donald Adams", "level": "HS", "g": "B", "grade": 9, "cats": ["Shot Put", "Discus"], "events": [], "prs": {}, "goals": {}, "log": [], "meets": [], "pri": {}, "isNew": true},
   {"id": "hs-addison-hopkins", "name": "Addison Hopkins", "level": "HS", "g": "G", "grade": 10, "cats": ["Sprints", "High Jump", "Shot Put", "Discus", "Hurdles"], "events": [], "prs": {}, "goals": {}, "log": [], "meets": [], "pri": {}, "isNew": true},
   {"id": "hs-michael-williams", "name": "Michael Williams", "level": "HS", "g": "B", "grade": 11, "cats": ["Mid Distance", "Sprints"], "events": [], "prs": {}, "goals": {}, "log": [], "meets": [], "pri": {}, "isNew": true},
-  {"id": "hs-elizabeth-widmer", "name": "Elizabeth (Libby) Widmer", "level": "HS", "g": "G", "grade": 9, "cats": ["Sprints", "Hurdles"], "events": [], "prs": {}, "goals": {}, "log": [], "meets": [], "pri": {}, "isNew": true, "aka": ["Libby Widmer", "Elizabeth Widmer"]},
+  {"id": "hs-elizabeth-widmer", "name": "Elizabeth (Libby) Widmer", "level": "HS", "g": "G", "grade": 9, "cats": ["Sprints", "Hurdles", "High Jump"], "events": ["200", "100H", "HJ"], "prs": {"200": "30.77", "100H": "19.14", "HJ": "4' 4\""}, "goals": {}, "log": [], "meets": [{"m": "Tecumseh vs Benton Central, Klondike, Faith, St.James, Lafayette Christian (JH, Apr 22, 2024)", "ev": "200", "mk": "32.71", "pl": "6th (JV)"}, {"m": "Tecumseh vs Benton Central, Klondike, Faith, St.James, Lafayette Christian (JH, Apr 22, 2024)", "ev": "100H", "mk": "19.46", "pl": "1st"}, {"m": "Tecumseh vs Benton Central, Klondike, Faith, St.James, Lafayette Christian (JH, Apr 22, 2024)", "ev": "HJ", "mk": "4' 4\"", "pl": "2nd"}, {"m": "Tecumseh vs Benton Central, Klondike, Faith, St.James, Lafayette Christian (JH, Apr 22, 2024)", "ev": "4x100", "mk": "1:00.29", "pl": "5th (with Leora Walter, Maya Morales, Leighton Heim)"}, {"m": "WCJC Championships (JH, May 6, 2024)", "ev": "200", "mk": "30.77", "pl": "7th"}, {"m": "WCJC Championships (JH, May 6, 2024)", "ev": "100H", "mk": "19.14", "pl": "4th"}, {"m": "WCJC Championships (JH, May 6, 2024)", "ev": "4x100", "mk": "1:01.25", "pl": "6th (with Leora Walter, Hannah Wetli, Leighton Heim)"}, {"m": "Klondike v Tecumseh/LCS/Faith/Benton Central (JH, Apr 28, 2025)", "ev": "4x100", "mk": "59.90", "pl": "3rd (with Olivia Hall, Millie Heim, Leighton Heim)"}], "pri": {"200": "May 6, 2024 · WCJC Championships (junior high)", "100H": "May 6, 2024 · WCJC Championships (junior high, 30\" hurdles)", "HJ": "Apr 22, 2024 · Tecumseh vs Benton Central (junior high)"}, "isNew": true, "aka": ["Libby Widmer", "Elizabeth Widmer"], "note": "Junior high marks from spring 2024; didn't run spring 2026. JH hurdles are 30\" (HS girls run 33\"), so her HS 100H will be slower at first."},
   {"id": "hs-tristan-landis", "name": "Tristan Landis", "level": "HS", "g": "B", "grade": 10, "cats": ["Sprints", "Long Jump"], "events": [], "prs": {}, "goals": {}, "log": [], "meets": [], "pri": {}, "isNew": true},
   {"id": "hs-gavin-ellis", "name": "Gavin Ellis", "level": "HS", "g": "B", "grade": 9, "cats": ["Sprints"], "events": [], "prs": {}, "goals": {}, "log": [], "meets": [], "pri": {}, "isNew": true},
   {"id": "hs-jose", "name": "Jose", "level": "HS", "g": "B", "grade": 12, "cats": ["Mid Distance", "Sprints", "Hurdles", "Long Jump", "High Jump", "Pole Vault", "Shot Put", "Discus"], "events": [], "prs": {}, "goals": {}, "log": [], "meets": [], "pri": {}, "isNew": true},
@@ -1187,13 +1190,7 @@ let WARMUPS = {
     {t:"Strides", d:"4 x 80m @ 80%"},
   ],
   sprint:[
-    {t:"Easy jog or walk", d:"3 min"},
-    {t:"Ankle rocks", d:"10 each side"},{t:"Leg swings, forward/back + side to side", d:"10 each", url:V("leg swings warm up sprinters")},
-    {t:"Walking lunge", d:"1 x 10m"},
-    {t:"A-march", d:"2 x 15m", url:V("A march drill")},{t:"A-skip", d:"2 x 15m", url:V("A skip drill")},
-    {t:"Low dribbles", d:"2 x 15m", url:V("dribble drill sprinters")},
-    {t:"Build-ups at about 60%, 75%, 85%", d:"3 x 30m, walk back"},
-    {t:"One more build-up if you need it before max work", d:"optional"},
+    {t:"Easy jog", d:"400m"},{t:"Leg swings", d:"", url:V("leg swings warm up sprinters")},{t:"A-march", d:"", url:V("A march drill")},{t:"A-skips", d:"", url:V("A skip drill")},{t:"A-switch / double taps", d:""},{t:"B-skips", d:"", url:V("B skip drill")},{t:"Straight-leg bound", d:"", url:V("straight leg bound drill")},{t:"Mario bound", d:""},{t:"Single-leg jumps", d:""},{t:"Broad jumps", d:"", url:V("standing broad jump")},{t:"Fish / pogo, forward and reverse", d:"", url:V("pogo hops drill")},{t:"Carioca", d:"", url:V("carioca drill")},{t:"High knees", d:"", url:V("high knees drill")},{t:"Butt kicks", d:""},{t:"Scoops", d:""},{t:"Ankle circles", d:""},{t:"Toes", d:""},{t:"Heels", d:""},{t:"Heel-toe glide", d:""},{t:"Strides", d:"x 4"},{t:"Jumpers: add your event warm-up from the Warm-ups page", d:"", link:"#warmups"},
   ],
   sprintjh:[
     {t:"Easy movement", d:"3 min"},
@@ -1826,6 +1823,7 @@ const MIND = {
 // RECRUIT_NAME, ATHLETE_NAME and 3 (the scale answer) typed into those questions.
 const RECRUIT_FORM = "";
 const RECRUITS_SEED = [
+  {"id": "hannah-wetli", "name": "Hannah Wetli", "lvl": "HS", "g": "G", "grade": 10, "sport": "", "status": "open", "src": "Ran for BC: JH 2023–24, HS 2025 as a freshman"},
   {"id": "darby-reynolds", "name": "Darby Reynolds", "lvl": "JH", "g": "G", "grade": 8, "sport": "", "status": "open", "src": "Interest form: named by Jordan Hands"},
   {"id": "jaylin-gonzalez", "name": "Jaylin Gonzalez", "lvl": "HS", "g": "B", "grade": 9, "sport": "Soccer", "status": "open"},
   {"id": "josh-amador", "name": "Josh Amador", "lvl": "HS", "g": "B", "grade": 10, "sport": "Soccer", "status": "open"},
@@ -2802,10 +2800,13 @@ const wuToText = arr => (arr||[]).map(s=>[s.t, s.d||"", s.url||s.link||""].filte
 const wuFromText = txt => String(txt||"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{
   const [t,d,u] = l.split("|").map(x=>(x||"").trim()); const it = {t:t||"Step", d:d||""};
   if(u){ if(u.startsWith("#")) it.link=u; else it.url=u; } return it; });
+const WARMUPS_DEFAULT_SPRINT = JSON.parse(JSON.stringify(WARMUPS.sprint)), WARMUPS_DEFAULT_FIELD = JSON.parse(JSON.stringify(WARMUPS.field));
 function wuStart(){ wu = {practice:wuToText(WARMUPS.practice), distance:wuToText(WARMUPS.distance), sprint:wuToText(WARMUPS.sprint), sprintjh:wuToText(WARMUPS.sprintjh), cooldown:wuToText(WARMUPS.cooldown), field:Object.entries(WARMUPS.field).map(([ev,arr])=>({ev, txt:wuToText(arr)})),
   stretch:(WARMUPS.stretch||STRETCH_DEFAULT).map(g=>({m:g.m, why:g.why||"", s:wuToText(g.s), x:wuToText(g.x)}))}; }
 async function wuSave(){
-  const next = {distance:wuFromText(wu.distance), sprint:wuFromText(wu.sprint), cooldown:wuFromText(wu.cooldown), field:{}};
+  const next = {practice:wuFromText(wu.practice), distance:wuFromText(wu.distance), sprint:wuFromText(wu.sprint), sprintjh:wuFromText(wu.sprintjh), cooldown:wuFromText(wu.cooldown),
+    field:Object.fromEntries((wu.field||[]).filter(f=>f.ev && f.txt && f.txt.trim()).map(f=>[f.ev, wuFromText(f.txt)]))};
+  if (!Object.keys(next.field).length) next.field = WARMUPS.field;
   next.stretch = wu.stretch.filter(g=>g.m.trim()).map(g=>({m:g.m.trim(), why:g.why.trim(), s:wuFromText(g.s), x:wuFromText(g.x)}));
   const err = await publishFiles({"warmups.json": JSON.stringify(next, null, 1)});
   if(err){ wuMsg={kind:"err",text:err}; render(); return; }
@@ -2931,11 +2932,27 @@ async function rcStatus(id, st){
   const next = recCopy(); const r = next.list.find(x=>x.id===id); r.status = st;
   await saveRec(next, `${r.name}: ${st==="joined"?"marked as joined":st==="closed"?"marked not this year":"reopened"}.`);
 }
+// Recruits who've run track before (marks sent to Claude): shown on their row, and they sort to the top of the list.
+// id: [[event, mark, "where/when"], ...]
+// ★ = coach note on another sport (shown next to the name on Recruiting)
+const REC_STAR = {"leighton-heim":"Softball","hannah-wetli":"Golf"};
+// Marked recruits with nothing else in the spring (coach, Dec 2)
+const REC_SPRING_FREE = ["adalynn-keller","leora-walter","millie-heim","aiden-zimmerman","hudson-gretencord"];
+const REC_MARKS = {
+  "hannah-wetli": [["100","14.85","HS 2025"],["200","31.05","HS 2025"],["HJ","4' 2\"","JH 2024"]],
+  "adalynn-keller": [["100H","19.55","JH 2024, 30\" hurdles"]],
+  "leora-walter": [["100","15.76","JH 2024"],["200","33.27","JH 2024"],["4x100","1:00.29","JH 2024 relay leg"]],
+  "hudson-gretencord": [["100","14.17","JH 2024"],["200","29.63","JH 2024"],["HJ","4' 2\"","JH 2024"],["4x100","51.62","JH 2024 relay leg"]],
+  "aiden-zimmerman": [["100","13.09","JH 2024"],["110H","19.87","JH 2024, 33\" hurdles"],["4x100","51.62","JH 2024 relay leg"],["4x400","4:22.08","JH 2024 relay leg"]],
+  "millie-heim": [["100H","19.24","JH 2025, 30\" hurdles"],["100","15.55","JH 2025"],["4x100","59.90","JH 2025 relay leg"]],
+  "leighton-heim": [["100","14.77","JH 2024"],["200","31.88","JH 2024"],["LJ","12' 6\"","JH 2025"],["4x100","59.90","JH 2025 relay leg"]],
+};
+const recMarksHTML = r => { const M = REC_MARKS[r.id]; return M && M.length ? `<div class="rec-marks">🏃 Ran before: ${M.map(([e,m,w])=>`<b>${esc(EV_NAME[e]||e)} ${esc(m)}</b>${w?` <span class="muted">(${esc(w)})</span>`:""}`).join(" · ")}</div>` : ""; };
 // Recruits who've joined (sent to Claude): marked "Joined" the first time a coach is signed in, so recruiters get credit.
 const REC_JOINED = ["aldrin-castro-montero", "sydney-groves"];
 let rjBusy = false;
 // New recruits named on interest forms after the saved recruit list existed (added once, on coach sign-in)
-const REC_ADD = ["carlie-johnson"];
+const REC_ADD = ["carlie-johnson", "hannah-wetli"];
 async function persistRecJoined(){
   if (rjBusy || !canPost || !SB || !window.HUB_BYKEY) return;
   const todo = REC.list.filter(r => REC_JOINED.includes(r.id) && r.status === "open");
@@ -4060,6 +4077,7 @@ function coachTodayHTML(s){
       ${canPost ? "" : tile("#coaches", "Coach sign-in", "Needed to post, tag kids, or see recruiting and data")}
       ${tile("#coaches", "Post workouts", "Plan, edit and publish weeks", go("workouts"))}
       ${tile("#coaches", "Attendance", "Tap who's at practice", go("attend"))}
+      ${tile("#coaches", "Timed Thursday", "Record, rank, publish flies", go("tthu"))}
       ${tile("#coaches", "Practice sheets", "Print today's groups", go("sheets"))}
       ${tile("#coaches", "Runner tags", "Distance / Mid pathway + A/B/C", go("tags"))}
       ${tile("#coaches", "Sprint groups", "S1 / S2 / S3 / Hurdles / Jumps", go("sgroups"))}
@@ -4187,7 +4205,7 @@ function myWeekHTML(a){
   const vw = visibleWeeks(); if(!vw.length) return "";
   const cw = currentWeek(), nw = nextWeek(), home = cw ? vw.indexOf(cw) : (nw ? vw.indexOf(nw) : vw.length-1);
   const i = awIdx===null ? home : Math.min(Math.max(awIdx,0), vw.length-1), w = vw[i];
-  const days = w.days.map(d=>({d, items:myItems(a,d)})).filter(x=>x.items.length);
+  const days = w.days.map(d=>({d, items:myItems(a,d)})).filter(x=>x.items.length || (window.RC && RC.hasLog(a, iso(dayDate(w, x.d.day)))));
   const t = DTAGS[a.id] || {};
   const line = it => {
     const {text} = splitTags(it.t);
@@ -4200,7 +4218,7 @@ function myWeekHTML(a){
       <button type="button" aria-label="Next week" ${i===vw.length-1?"disabled":""} onclick="awIdx=${i+1};render()">›</button></div></div>
     ${weekObj(w, a.level)}
     ${t.note ? `<p class="wkobj"><b>Coach note:</b> ${esc(t.note)}</p>` : ""}
-    ${days.length ? `<div class="days">${days.map(({d,items})=>{ curDay = d.day; return `<div class="day${isCoachLed(d, a.level) ? " d-coach" : ""}"><div class="when">${d.day}<small>${esc(gFocus(d, planGroup(a), a.level) || focusFor(d,a.level))}</small>${sessBadge(d, a.level)}</div><div class="evlist"><ul class="mylist">${items.map(line).join("")}</ul></div></div>`; }).join("")}</div>`
+    ${days.length ? `<div class="days">${days.map(({d,items})=>{ curDay = d.day; return `<div class="day${isCoachLed(d, a.level) ? " d-coach" : ""}"><div class="when">${d.day}<small>${esc(gFocus(d, planGroup(a), a.level) || focusFor(d,a.level))}</small>${sessBadge(d, a.level)}</div><div class="evlist"><ul class="mylist">${items.map(line).join("")}</ul>${window.RC ? RC.dayHTML(a, iso(dayDate(w, d.day))) : ""}</div></div>`; }).join("")}</div>`
       : `<p class="note" style="margin:0">No workouts posted for this week yet.</p>`}
     <p class="note" style="margin:8px 0 0">Paces come from your best race, same as the <a href="#paces">Paces</a> page. Effort matters more than hitting the exact number.</p></div>`;
 }   // "Find my pace" picker open on the Workouts page
@@ -4265,11 +4283,12 @@ let WINTER = {ids:[], maybe:{}, follow:{}, done:[]}, wQueue = Promise.resolve(),
 const isWinter = a => WINTER.ids.includes(a.id) || !!WINTER.maybe[a.id];
 const isWinterMaybe = a => !WINTER.ids.includes(a.id) && !!WINTER.maybe[a.id];
 // Coach decisions made in chat, applied once (they become permanent the next time the winter roster is saved; un-starring later sticks).
-const WINTER_DECISIONS = [{key:"2026-11-05-form", star:["hs-maya-morales"], maybe:{"hs-elizabeth-widmer":"Can do some sessions; mornings work best"}, follow:{"hs-kayden-wade":"Said no to winter conditioning without a reason. Check in."}}, {"key": "2026-11-05-form-all", "star": ["hs-landon-dennis", "hs-gabe-holt", "hs-kian-yeary", "jh-kaci-howard", "jh-wesley-weigle", "jh-claire-bauer", "jh-noah-akins", "hs-adler-payne", "hs-dominic-dean", "jh-tripp-johnson", "hs-cailey-jones", "jh-deklan-wisniewski", "jh-oakley-sparks", "hs-ethan-hood", "jh-lexi-dennis", "hs-harlo-holder", "jh-levis-juarez-fuentes", "hs-michael-williams", "jh-destiny-barrera", "hs-loralei-rayman", "hs-veda-duttlinger", "hs-laila-stewart", "hs-zoe-butzke", "hs-sam-fleming", "jh-mia-zimmerman", "jh-eva-morales", "jh-gabe-devers", "hs-sarah-lambeck", "hs-elijah-justice", "hs-addison-hopkins", "jh-noah-ellis", "hs-ella-stacy", "hs-donald-adams", "hs-parker-vanallen", "jh-luke-rayman", "jh-olivia-crowder", "jh-jorge-marcial", "jh-annabelle-thomas", "jh-celie-bush", "jh-adella-walker", "hs-delilah-fuller", "hs-lillian-weigle", "jh-aiden-budreau"], "maybe": {"jh-corinn-hughes": "Yes if it works with the wrestling schedule", "hs-bryce-floyd": "Said yes, potentially", "hs-riley-sowders": "Club volleyball Tue/Thu, so can't make coach-led days", "hs-jacob-pitstick": "In basketball; will come when he can", "hs-brianna-mendoza": "When her other winter sport allows", "hs-ezreall-roberson": "Will come if able", "jh-rocklyn-crisp": "Maybe, if no basketball", "jh-tynlee-becker": "Maybe; basketball may conflict"}}, {"key": "2026-11-09-form", "star": ["hs-matthew-mckinnis", "hs-dietrich-payne", "hs-chris-ingram", "hs-gabe-ingram", "hs-olive-budreau", "hs-carson-brost", "jh-logan-pyke", "hs-gavin-ellis"], "maybe": {"hs-kenzie-oswald": "Cheer practice Tue/Wed may conflict", "jh-gavin-gobel": "Might be able to", "hs-morgan-chapman": "Indoor soccer may conflict", "hs-scarlet-duttlinger": "Science Olympiad may conflict"}, "follow": {"hs-jose": "Said no to winter conditioning; no last name on the form. Check in.", "jh-kayden-siddens": "Said no to winter conditioning without a reason. Check in."}}, {"key": "2026-11-29-form", "star": ["jh-olivia-crowder", "hs-elijah-justice", "jh-alyza-kelp", "jh-jordan-hands"], "maybe": {"hs-riley-sowders": "Club volleyball Tue/Thu; Mon/Wed preferred", "hs-emily-mullendore": "Not sure yet if she's free"}, "follow": {}}, {"key": "2026-11-30-form", "star": ["hs-paige-renfrow"], "maybe": {}, "follow": {"hs-maggie-rayman": "Has swimming during winter conditioning times. Check in."}}, {"key": "2026-11-30b-form", "star": [], "maybe": {"hs-kendall-gephart": "Works; employer is strict on her schedule"}, "follow": {}}, {"key": "2026-11-30c-form", "star": ["hs-aldrin-castro-montero", "hs-louie-pyke"], "maybe": {}, "follow": {}}, {"key": "2026-12-01-form", "star": [], "maybe": {}, "follow": {"hs-cecelia-fisher": "In wrestling season during winter conditioning. Check in when wrestling ends."}}, {"key": "2026-12-01c-form", "star": [], "maybe": {"jh-hunter-mikeworth": "Said idk to winter conditioning. First year, throws. No physical yet. 7th/8th start Tue Dec 8."}, "follow": {}}, {"key": "2026-12-01b-form", "star": [], "maybe": {"jh-maddux-ziembo": "Depending on schedule. 6th grade starts Tue Jan 5. Sacred Heart; no physical yet."}, "follow": {}}];
+const WINTER_DECISIONS = [{key:"2026-12-02-coach", out:["hs-zoe-butzke","hs-delilah-fuller","hs-elizabeth-widmer"], star:[], maybe:{"hs-elizabeth-widmer":"Starting in January, not December."}, follow:{"hs-zoe-butzke":"No for now: cheer. Check in when cheer season ends.", "hs-delilah-fuller":"No for now: cheer. Check in when cheer season ends."}}, {key:"2026-11-05-form", star:["hs-maya-morales"], maybe:{"hs-elizabeth-widmer":"Can do some sessions; mornings work best"}, follow:{"hs-kayden-wade":"Said no to winter conditioning without a reason. Check in."}}, {"key": "2026-11-05-form-all", "star": ["hs-landon-dennis", "hs-gabe-holt", "hs-kian-yeary", "jh-kaci-howard", "jh-wesley-weigle", "jh-claire-bauer", "jh-noah-akins", "hs-adler-payne", "hs-dominic-dean", "jh-tripp-johnson", "hs-cailey-jones", "jh-deklan-wisniewski", "jh-oakley-sparks", "hs-ethan-hood", "jh-lexi-dennis", "hs-harlo-holder", "jh-levis-juarez-fuentes", "hs-michael-williams", "jh-destiny-barrera", "hs-loralei-rayman", "hs-veda-duttlinger", "hs-laila-stewart", "hs-zoe-butzke", "hs-sam-fleming", "jh-mia-zimmerman", "jh-eva-morales", "jh-gabe-devers", "hs-sarah-lambeck", "hs-elijah-justice", "hs-addison-hopkins", "jh-noah-ellis", "hs-ella-stacy", "hs-donald-adams", "hs-parker-vanallen", "jh-luke-rayman", "jh-olivia-crowder", "jh-jorge-marcial", "jh-annabelle-thomas", "jh-celie-bush", "jh-adella-walker", "hs-delilah-fuller", "hs-lillian-weigle", "jh-aiden-budreau"], "maybe": {"jh-corinn-hughes": "Yes if it works with the wrestling schedule", "hs-bryce-floyd": "Said yes, potentially", "hs-riley-sowders": "Club volleyball Tue/Thu, so can't make coach-led days", "hs-jacob-pitstick": "In basketball; will come when he can", "hs-brianna-mendoza": "When her other winter sport allows", "hs-ezreall-roberson": "Will come if able", "jh-rocklyn-crisp": "Maybe, if no basketball", "jh-tynlee-becker": "Maybe; basketball may conflict"}}, {"key": "2026-11-09-form", "star": ["hs-matthew-mckinnis", "hs-dietrich-payne", "hs-chris-ingram", "hs-gabe-ingram", "hs-olive-budreau", "hs-carson-brost", "jh-logan-pyke", "hs-gavin-ellis"], "maybe": {"hs-kenzie-oswald": "Cheer practice Tue/Wed may conflict", "jh-gavin-gobel": "Might be able to", "hs-morgan-chapman": "Indoor soccer may conflict", "hs-scarlet-duttlinger": "Science Olympiad may conflict"}, "follow": {"hs-jose": "Said no to winter conditioning; no last name on the form. Check in.", "jh-kayden-siddens": "Said no to winter conditioning without a reason. Check in."}}, {"key": "2026-11-29-form", "star": ["jh-olivia-crowder", "hs-elijah-justice", "jh-alyza-kelp", "jh-jordan-hands"], "maybe": {"hs-riley-sowders": "Club volleyball Tue/Thu; Mon/Wed preferred", "hs-emily-mullendore": "Not sure yet if she's free"}, "follow": {}}, {"key": "2026-11-30-form", "star": ["hs-paige-renfrow"], "maybe": {}, "follow": {"hs-maggie-rayman": "Has swimming during winter conditioning times. Check in."}}, {"key": "2026-11-30b-form", "star": [], "maybe": {"hs-kendall-gephart": "Works; employer is strict on her schedule"}, "follow": {}}, {"key": "2026-11-30c-form", "star": ["hs-aldrin-castro-montero", "hs-louie-pyke"], "maybe": {}, "follow": {}}, {"key": "2026-12-01-form", "star": [], "maybe": {}, "follow": {"hs-cecelia-fisher": "In wrestling season during winter conditioning. Check in when wrestling ends."}}, {"key": "2026-12-01c-form", "star": [], "maybe": {"jh-hunter-mikeworth": "Said idk to winter conditioning. First year, throws. No physical yet. 7th/8th start Tue Dec 8."}, "follow": {}}, {"key": "2026-12-01b-form", "star": [], "maybe": {"jh-maddux-ziembo": "Depending on schedule. 6th grade starts Tue Jan 5. Sacred Heart; no physical yet."}, "follow": {}}];
 let wDirty = false, wLoaded = false;
 function applyWinterDecisions(){
   WINTER.maybe = WINTER.maybe || {}; WINTER.follow = WINTER.follow || {}; WINTER.done = WINTER.done || [];
   WINTER_DECISIONS.forEach(d => { if (WINTER.done.includes(d.key)) return; wDirty = true;
+    (d.out||[]).forEach(id => { WINTER.ids = WINTER.ids.filter(x=>x!==id); delete WINTER.maybe[id]; });   // coach: not doing winter right now
     (d.star||[]).forEach(id => { if (!WINTER.ids.includes(id)) WINTER.ids.push(id); delete WINTER.maybe[id]; });
     Object.assign(WINTER.maybe, d.maybe||{}); Object.assign(WINTER.follow, d.follow||{}); WINTER.done.push(d.key); });
 }
@@ -5611,10 +5630,10 @@ const views = {
           <p class="ed-msg err" role="status" style="margin:0">${esc(login.msg)}</p>
           <p class="note" style="margin:0">Stays signed in on this device until you sign out. · v${HUB_VERSION}</p>`}
       </div></div>`;
-    const tabs = [["workouts","Post Workouts"],["attend","Attendance"],["warmups","Edit Warm-ups"],["data","Data Logging"],["sheets","Practice Sheets"],["assign","Event Assignments"],["tgroups","Training Groups"],["tags","Groups & Tags"],["liftvid","Lift Videos"],["sptest","Speed Tests"],["sgroups","Sprints"],["recruit","Recruiting"],["intel","Scouting"],["legacy","Bison Legacy"],["logins","Hub Logins"]];
+    const tabs = [["workouts","Post Workouts"],["attend","Attendance"],["tthu","Timed Thursday"],["warmups","Edit Warm-ups"],["data","Data Logging"],["sheets","Practice Sheets"],["assign","Event Assignments"],["tgroups","Training Groups"],["tags","Groups & Tags"],["liftvid","Lift Videos"],["sptest","Speed Tests"],["sgroups","Sprints"],["recruit","Recruiting"],["intel","Scouting"],["legacy","Bison Legacy"],["logins","Hub Logins"]];
     const head = `${back}<div class="stack"><div><div class="eyebrow">Coaches only · <a href="#coaches" onclick="signOut();return false">Sign out</a></div><h1>Coaches</h1></div>
       <div class="seg" role="group" aria-label="Coach tools">${tabs.map(([k,l])=>`<button type="button" aria-pressed="${ctab===k}" onclick="ctab='${k}';render()">${l}</button>`).join("")}</div>`;
-    const body = ctab==="attend" ? (window.AT ? AT.coachTab() : `<p class="note">Loading…</p>`) : ctab==="sptest" ? views._sptEdit() : ctab==="liftvid" ? views._liftVid() : ctab==="warmups" ? views._warmEdit() : ctab==="data" ? views._import() + views._dataEdit() : ctab==="sheets" ? views._sheets() : ctab==="recruit" ? views._recEdit() : ctab==="assign" ? views._asgEdit() : ctab==="tgroups" ? tgView() : ctab==="logins" ? loginsView() : ctab==="legacy" ? (window.LG ? LG.coachTab() : `<p class="note">Loading…</p>`) : ctab==="tags" ? views._tagEdit() : ctab==="sgroups" ? (window.SP ? SP.coachTab() : `<p class="note">Loading…</p>`) : ctab==="intel" ? (window.IX ? IX.view() : `<p class="note">Loading scouting…</p>`) : views._post();
+    const body = ctab==="tthu" ? (window.TT ? TT.coachTab() : `<p class="note">Loading…</p>`) : ctab==="attend" ? (window.AT ? AT.coachTab() : `<p class="note">Loading…</p>`) : ctab==="sptest" ? views._sptEdit() : ctab==="liftvid" ? views._liftVid() : ctab==="warmups" ? views._warmEdit() : ctab==="data" ? views._import() + views._dataEdit() : ctab==="sheets" ? views._sheets() : ctab==="recruit" ? views._recEdit() : ctab==="assign" ? views._asgEdit() : ctab==="tgroups" ? tgView() : ctab==="logins" ? loginsView() : ctab==="legacy" ? (window.LG ? LG.coachTab() : `<p class="note">Loading…</p>`) : ctab==="tags" ? views._tagEdit() : ctab==="sgroups" ? (window.SP ? SP.coachTab() : `<p class="note">Loading…</p>`) : ctab==="intel" ? (window.IX ? IX.view() : `<p class="note">Loading scouting…</p>`) : views._post();
     return head + body + `</div>`;
   },
   _sptEdit(){
@@ -5678,9 +5697,10 @@ const views = {
     const w = printWeek(weeks.find(x=>x.start===sh.week));
     const toggleG = g => `sh.groups = sh.groups.includes('${g}') ? sh.groups.filter(x=>x!=='${g}') : CATEGORIES.filter(c=>c==='${g}'||sh.groups.includes(c)); render()`;
     const packet = sh.mode==="packet";
-    const modeRow = `<div class="ed-row"><span>Print</span>${segBtns(sh.mode,[["day","Day sheets"],["master","Master sheet"],["season","Season list"],["packet","Week packet"],["attend","Attendance"],["bus","Bus sheet"],["recruit","Recruit list"]],"(v=>{sh.mode=v;render()})")}</div>`;
+    const modeRow = `<div class="ed-row"><span>Print</span>${segBtns(sh.mode,[["day","Day sheets"],["master","Master sheet"],["season","Season list"],["packet","Week packet"],["run","Run sheets"],["attend","Attendance"],["bus","Bus sheet"],["recruit","Recruit list"]],"(v=>{sh.mode=v;render()})")}</div>`;
     const printRow = lbl => `<div class="ed-save"><button type="button" class="btn primary" onclick="window.print()">${lbl}</button><span class="note" style="margin:0">To save a PDF, choose <b>Save as PDF</b> as the printer.</span></div>`;
     const wrap = s => `<div class="sheets-wrap"><div class="no-print mlabel" style="margin:0">Preview · ${(s.match(/<section class="sheet/g)||[]).length} page${(s.match(/<section class="sheet/g)||[]).length===1?"":"s"} (long lists run onto extra pages)</div>${s}</div>`;
+    if (sh.mode==="run") return window.RS ? RS.view(modeRow) : `<p class="note">Loading…</p>`;
     if (sh.mode==="attend") {
       const wk = attWeeks(); if (!sh.aweek) { const now = iso(today); sh.aweek = [...wk].reverse().find(w=>w<=now) || wk[0]; }
       const wl = w => { const d = parseD(w), win = d < parseD(OFFICIAL_START); return `Week of ${d.toLocaleDateString("en-US",{month:"short",day:"numeric"})} · ${win?"Tue/Thu conditioning":"Mon–Fri practice"}`; };
@@ -6202,7 +6222,8 @@ const views = {
     const rows = list.map(r=>({r, h:heat(r), cs:REC.contacts.filter(c=>c.rid===r.id)}));
     const ORDER = {joined:6,hot:5,warm:4,warming:3,cool:2,cold:1,none:0,closed:-1};
     const pub = !canPost;   // ratings and contact notes are coach-only
-    rows.sort((a,b)=> (rf.sort==="name" || pub) ? a.r.name.localeCompare(b.r.name) : (ORDER[b.h.k]-ORDER[a.h.k]) || (b.h.score||0)-(a.h.score||0) || a.r.name.localeCompare(b.r.name));
+    const ran = r => REC_MARKS[r.id] && REC_MARKS[r.id].length && r.status!=="closed" ? 1 : 0;   // kids who've run track before go first
+    rows.sort((a,b)=> (ran(b.r)-ran(a.r)) || ((rf.sort==="name" || pub) ? a.r.name.localeCompare(b.r.name) : (ORDER[b.h.k]-ORDER[a.h.k]) || (b.h.score||0)-(a.h.score||0) || a.r.name.localeCompare(b.r.name)));
     const all = RL.map(heat);
     const stat = (n,l) => `<div class="rstat"><b>${n}</b><span>${l}</span></div>`;
     const credit = {};
@@ -6234,7 +6255,7 @@ const views = {
       ${pub ? "" : `<div class="legend">${["none","cold","cool","warming","warm","hot","joined"].map(k=>meter({k,l:HEAT_NAMES[k],lvl:{none:0,cold:1,cool:2,warming:3,warm:4,hot:5,joined:5}[k]})).join("")}</div>`}
       <div class="tbl"><table class="rtable"><thead><tr><th>Name</th>${pub?"":"<th>Heat</th>"}<th>Talked to</th>${pub?"":"<th>Last contact</th>"}<th></th></tr></thead><tbody>
         ${rows.map(({r,h,cs})=>{ const last = cs[cs.length-1]; const by = [...new Set(cs.filter(c=>!c.self).map(c=>c.by))];
-          return `<tr class="${r.status==="closed"?"dim":""}"><td><b>${esc(r.name)}</b><div class="muted">${r.lvl} ${r.g==="B"?"Boys":"Girls"}${recGr(r)?" · "+recGr(r):""}${r.sport&&r.sport!=="Other"?" · "+esc(r.sport):""}</div></td>
+          return `<tr class="${r.status==="closed"?"dim":""}"><td><b>${esc(r.name)}</b>${REC_STAR[r.id]?` <span class="rec-star" title="Also plays ${esc(REC_STAR[r.id])}">★ ${esc(REC_STAR[r.id])}</span>`:""}${REC_SPRING_FREE.includes(r.id)?` <span class="rec-free" title="No other spring sport">✓ Free in spring</span>`:""}<div class="muted">${r.lvl} ${r.g==="B"?"Boys":"Girls"}${recGr(r)?" · "+recGr(r):""}${r.sport&&r.sport!=="Other"?" · "+esc(r.sport):""}</div>${recMarksHTML(r)}</td>
             ${pub ? "" : `<td>${meter(h)}</td>`}
             <td>${by.length?by.map(b=>`<span class="chip">${esc(b)}</span>`).join(""):(helpersFor(r).length?"":`<span class="muted">Nobody yet</span>`)}${helpersFor(r).map(b=>`<span class="chip home" title="Named them on the interest form">🤝 ${esc(b)} will help</span>`).join("")}</td>
             ${pub ? "" : `<td>${last?(last.self?`<span class="resp sc-warm">${esc(last.by)}</span>`:`${esc(last.by)} · ${scaleTag(last)}`)+`<div class="muted">${shortD(last.d)}</div>`:"—"}</td>`}
@@ -6615,7 +6636,7 @@ const views = {
     const evs = [...new Set([...Object.keys(a.prs), ...assignedEvents(a), ...Object.keys(a.goals||{}), ...a.events.filter(e=>e!=="XC" && !e.startsWith("4x"))])].sort((x,y)=>Object.keys(EV_NAME).indexOf(x)-Object.keys(EV_NAME).indexOf(y));
     return `<a class="backlink" href="#athletes">← Athletes</a>
       <div class="stack"><div><div class="eyebrow">${a.level} · ${a.g==="B"?"Boys":"Girls"} · Grade ${a.grade??"—"}${a.cats.length?" · "+a.cats.map(esc).join(" · "):""}</div><h1>${esc(a.name)}</h1>
-        <p class="lede">${a.isNew?"New this season. Events to be decided.":a.events[0]==="XC"?"Cross country runner, no track marks yet":`Events: ${a.events.map(e=>`<span class="chip">${esc(evn(e))}</span>`).join("")}`}</p>
+        <p class="lede">${a.isNew && !a.events.length?"New this season. Events to be decided.":a.events[0]==="XC"?"Cross country runner, no track marks yet":`Events: ${a.events.map(e=>`<span class="chip">${esc(evn(e))}</span>`).join("")}`}</p>
         <div class="anetrow"><a class="anet" href="${anetTeam(a.level)}" target="_blank" rel="noopener"><b>Athletic.net</b> ${a.level==="JH"?"Junior High":"High School"} team page ↗</a></div></div>
       <div class="panel"><h2>Best marks &amp; goals</h2>${a.level==="JH"&&evs.some(e=>{const m=markRank(a,e);return m&&m.hs;})?`<p class="hs-note"><span class="hs-tag">★ Top 3 overall</span> = top 3 of all ${a.g==="B"?"boys":"girls"} in the program, high school included.</p>`:""}<div class="prgrid">
         ${evs.map(e=>{ const m = markRank(a,e); return `<div class="pr ${m&&m.hs?"pr-hs":""}"><div class="ev">${esc(evn(e))}</div><div class="mk">${esc(a.prs[e]||"—")}</div>${a.pri&&a.pri[e]?`<div class="when2">${esc(a.pri[e])}</div>`:""}
@@ -6632,13 +6653,14 @@ const views = {
       ${ltAthleteHTML(a)}
       ${myWeekHTML(a)}
       ${sptPanel(a)}
+      ${window.ttAthleteHTML ? ttAthleteHTML(a) : ""}
       ${window.TH && TH.panel ? TH.panel(a) : ""}
       ${window.LG ? LG.panel(a) : ""}
       ${checkHTML(a)}
-      <div><h2 style="margin-bottom:10px">Workout log</h2>
+      ${window.RC ? RC.html(a) : `<div><h2 style="margin-bottom:10px">Workout log</h2>
         ${a.log.length?`<div class="tbl"><table><thead><tr><th>Date</th><th>Workout</th><th>Splits / marks</th><th>Notes</th></tr></thead><tbody>
           ${a.log.map(l=>`<tr><td class="mono">${esc(l.d)}</td><td>${esc(l.w)}</td><td class="split">${esc(splitsText(l))||"—"}</td><td>${esc(l.n)}</td></tr>`).join("")}</tbody></table></div>`
-          :`<p class="note">No workouts logged yet.</p>`}</div>
+          :`<p class="note">No workouts logged yet.</p>`}</div>`}
       <div><h2 style="margin-bottom:10px">Meet results</h2>
         ${a.meets.length?`<div class="tbl"><table><thead><tr><th>Meet</th><th>Event</th><th>Mark</th><th>Place</th></tr></thead><tbody>
           ${a.meets.map(m=>`<tr><td>${esc(m.m)}</td><td>${esc(m.ev)}</td><td class="mono">${esc(m.mk)}</td><td>${esc(m.pl)}</td></tr>`).join("")}</tbody></table></div>`
@@ -6798,7 +6820,7 @@ async function loadAll(){
   if (rj && Array.isArray(rj.list)) REC = {list: rj.list, contacts: (rj.contacts||[]).map(({note, ...c})=>c)};
   approvedFlags = {d: byKey.distance_rev === true, s: byKey.sprint_rev === true};
   if (Array.isArray(w)) { RAW_STARTS = w.filter(x=>x && typeof x.start==="string").map(x=>x.start); WORKOUTS = mergeWeeks(w); applyApproved(); }
-  if (wu0 && (wu0.distance || wu0.sprint)) WARMUPS = Object.assign({}, WARMUPS, wu0);
+  if (wu0 && (wu0.distance || wu0.sprint)) { const keepField = WARMUPS.field; WARMUPS = Object.assign({}, WARMUPS, wu0); if (!WARMUPS.field || !Object.keys(WARMUPS.field).length) WARMUPS.field = keepField; }
   if (lg && typeof lg === "object") LOGS = lg;
   if (byKey.links && typeof byKey.links === "object") LINKS = byKey.links;
   if (byKey.dtags && typeof byKey.dtags === "object") { DTAGS = byKey.dtags; dtDraft = null; }
@@ -6924,14 +6946,17 @@ if (SB) {
 }
 </script>
 <script src="meetflow.js?v=12-01a"></script>
-<script src="relays.js?v=12-01a"></script>
-<script src="attendance.js?v=12-01a"></script>
+<script src="relays.js?v=12-02a"></script>
+<script src="attendance.js?v=12-02a"></script>
+<script src="timedthu.js?v=12-02d"></script>
+<script src="reportcard.js?v=12-02d"></script>
+<script src="runsheet.js?v=12-02e"></script>
 <script src="intelligence.js?v=12-01a"></script>
-<script src="sprints.js?v=11-29j"></script>
+<script src="sprints.js?v=12-02c"></script>
 <script src="sprint2.js?v=12-01h"></script>
 <script src="exlib.js?v=12-01c"></script>
 <script src="jh.js?v=12-01b"></script>
-<script src="throws.js?v=12-01c"></script>
+<script src="throws.js?v=12-02a"></script>
 <script src="legacy.js?v=11-30p"></script>
 </body>
 </html>

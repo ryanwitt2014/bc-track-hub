@@ -71,6 +71,9 @@ function openOrEst(a, d){
       next.push({d:hop[0], f:hop[1], n:x.n+1}); }
     frontier = next;
   }
+  // no race marks nearby: use Timed Thursday top speed (100/200/400 only)
+  const TP = window.TimedThu && window.TimedThu.predFor && window.TimedThu.predFor(a);
+  if (TP && TP.p[d]) return {t: TP.p[d].t, src:"fly", steps:3};
   return null;
 }
 // fresh leg time: split > open (minus running start) > estimate
@@ -182,7 +185,7 @@ RL.addExtra = v => { if (v && !RL.extra.includes(v)) RL.extra.push(v); render();
 RL.dropExtra = v => { RL.extra = RL.extra.filter(x=>x!==v); render(); };
 
 const legName = (R, i) => R.legs.every(d=>d===R.legs[0]) ? ["Leg 1","Leg 2","Leg 3","Anchor"][i] : R.legs[i]+"m";
-const srcPill = p => p.src==="split" ? `<span class="rl-pill" title="From a relay split">split</span>` : p.src==="est" ? `<span class="rl-pill est" title="No ${""}mark at this distance: estimated from their ${p.from}m">est. from ${p.from}</span>` : "";
+const srcPill = p => p.src==="split" ? `<span class="rl-pill" title="From a relay split">split</span>` : p.src==="est" ? `<span class="rl-pill est" title="No ${""}mark at this distance: estimated from their ${p.from}m">est. from ${p.from}</span>` : p.src==="fly" ? `<span class="rl-pill est" title="No race marks yet: estimated from their Timed Thursday 10m fly">est. from fly</span>` : "";
 const s1 = x => (x>=0?"+":"") + x.toFixed(x>=10?0:1) + "s";
 
 // One relay card. ctx: {key, level, indoor, g, pool, evMap, onUse:(relay, ids)=>js string or null}

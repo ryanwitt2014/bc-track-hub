@@ -21,7 +21,7 @@ const st = document.createElement("style"); st.textContent = css; document.head.
 
 const AT = window.AT = {d:null, lv:"HS", q:"", draft:null, msg:{kind:"",text:""}};
 let SRC = null, DATA = {};
-const data = () => { const bk = window.HUB_BYKEY || null; if (bk !== SRC) { SRC = bk; const v = bk && bk.attendance; DATA = (v && typeof v==="object") ? JSON.parse(JSON.stringify(v)) : {}; } return DATA; };
+const data = () => { const bk = window.HUB_BYKEY || null, v = bk && bk.attendance; if (v !== SRC) { SRC = v; DATA = (v && typeof v==="object") ? JSON.parse(JSON.stringify(v)) : {}; } return DATA; };
 const A = id => ATHLETES.find(a=>a.id===id);
 const todayIso = () => iso(today);
 const day = () => AT.d || todayIso();
@@ -39,7 +39,7 @@ AT.save = async () => {
   const next = JSON.parse(JSON.stringify(data())), ids = [...AT.draft].filter(id=>A(id)).sort();
   if (ids.length) next[day()] = ids; else delete next[day()];
   AT.msg = {kind:"", text:"Saving…"}; render();
-  try { await saveKey("attendance", next); DATA = next; if (window.HUB_BYKEY) { window.HUB_BYKEY.attendance = next; SRC = window.HUB_BYKEY; } AT.draft = null;
+  try { await saveKey("attendance", next); DATA = next; if (window.HUB_BYKEY) { window.HUB_BYKEY.attendance = next; SRC = next; } AT.draft = null;
     AT.msg = {kind:"ok", text:`Saved ${ids.length} present for ${fmtDay(day())}.`}; }
   catch(e){ AT.msg = {kind:"err", text: typeof saveErr==="function" ? saveErr(e) : "Couldn't save."}; }
   render();

@@ -151,7 +151,7 @@ const DRILLS = {
     cues:["Every throw is fast","Use the legs and hips","Reset between reps"], errs:["Too heavy (slow throws)","Rushing reps"],
     prog:["Scoop toss for distance","Heavier ball only if speed stays high"], reg:["Lighter ball","Chest pass only"]},
   fly10:{n:"Flying 10m", cat:"Max velocity", env:"out", desc:"Build up over 20–30m, sprint a timed 10m zone at top speed, then slow down gradually.",
-    why:"Max velocity: the 'cat' work. Timed when possible.", setup:"Outdoors: 20–30m build-up zone, 10m timed zone, 20m+ slowing zone. Indoors only if all three zones are verified safe.", dose:"2–3 reps, full recovery (4–6 min)",
+    why:"Max velocity: the 'cat' work. Every Thursday: Record, Rank, Publish.", setup:"Timed Thursday: SKLZ Speed Gates Pro, a consistent 20m run-in, a measured 10m timed zone between the gates, and a clear runout. Indoors only if all three zones are verified safe (indoor marks are ranked separately).", dose:"3 timed reps on Timed Thursday, about 3 min between reps",
     cues:["Fast and relaxed through the zone","Tall, bouncy","Don't strain at the line"], errs:["Starting too fast in the build-up","Straining (tight face/shoulders)","Short rest"],
     prog:["Flying 20m"], reg:["Longer build-up, 2 reps"]},
   fly20:{n:"Flying 20m", cat:"Max velocity", env:"out", desc:"Build up over 20–30m, then a timed 20m zone at top speed.",
@@ -218,12 +218,28 @@ const DRILLS = {
 const CATS_ORDER = ["Warm-up & mechanics","Acceleration","Max velocity","Power","Speed endurance","Hurdles","Jumps"];
 
 /* ---------- standard warm-up ---------- */
-const WARMUP_HS = [
-  ["Easy movement + activation","2–3 min","Jog, skips, side shuffles, carioca, leg swings."],
-  ["Dynamic mobility","3 min","Walking lunge with reach, hip openers/closers, inchworm, world's greatest stretch. No long static holds before sprinting."],
-  ["Coordination drills","4–5 min","A-march → A-skip, ankling, dribbles (ankle → calf → knee). Pick one or two cues for the day."],
-  ["Build-ups","2–3 min","2 × 40m at 70% then 85%. Indoors: 2 × 15m at 70%, or skip if stopping room is short."],
-  ["Event prep","2 min","Sprinters: 2 falling-start rehearsals. Hurdlers: walkovers. Jumpers: 2 short approach rhythm runs."],
+const WARMUP_HS = [   // same list as Coaches → Edit Warm-ups → Sprinters
+  ["Easy jog","400m",""],
+  ["Leg swings","",""],
+  ["A-march","",""],
+  ["A-skips","",""],
+  ["A-switch / double taps","",""],
+  ["B-skips","",""],
+  ["Straight-leg bound","",""],
+  ["Mario bound","",""],
+  ["Single-leg jumps","",""],
+  ["Broad jumps","",""],
+  ["Fish / pogo, forward and reverse","",""],
+  ["Carioca","",""],
+  ["High knees","",""],
+  ["Butt kicks","",""],
+  ["Scoops","",""],
+  ["Ankle circles","",""],
+  ["Toes","",""],
+  ["Heels","",""],
+  ["Heel-toe glide","",""],
+  ["Strides","x 4",""],
+  ["Jumpers","","Add your event warm-up from the Warm-ups page."],
 ];
 
 /* ---------- pathways ---------- */
@@ -291,6 +307,11 @@ const WU = {x:"Standard warm-up", p:"12–15 min", wu:true};
 const TECH = {tech:true, x:"Event-specific technical work", p:"15–20 min"};
 const HJT = Object.assign({}, TECH, {x:"Hurdle / jump technique"});
 const row = (x,p,o) => Object.assign({x,p}, o||{});
+/* Timed Thursday (Feed the Cats "Record, Rank, Publish"): every in-person Thursday, three timed 10m flies per athlete
+   are the main sprint work. Everything else that day is built around them (short power after, then technique and the weight room). */
+const TT = (o) => row("Timed Thursday: flying 10m","3 valid timed reps each",Object.assign({d:"fly10",r:"~3 min between reps",i:"max",tt:true,
+  n:"SKLZ Speed Gates Pro. Consistent 20m run-in, measured 10m timed zone, clear runout. One athlete at a time, same order all 3 rounds. Gate misread = rerun after normal recovery."}, o||{}));
+const TT_IN = TT({p:"3 valid timed reps each, only if safe", n:"Indoors only if the run-in, 10m timed zone and runout are all verified safe. Shorten the run-in to fit and log it as an indoor setup (indoor marks are ranked separately). No safe space = timed 10m starts instead, logged as their own test."});
 
 /* Independent (home) workout library. Every step is written out; no equipment needed. */
 const IND = {
@@ -345,13 +366,13 @@ const SP_WEEKS_HS = [
  {n:1, start:"2026-11-30", focus:"General strength & conditioning", st:"vol", mo:"dec", note:"Dec 1–6: general strength and conditioning only. No sprint-specific training (blocks, timed sprints, sprint technique, hurdle or jump work) until Tue Dec 8: the limited-contact period for sport-specific training starts the week of Dec 7.",
   days:{Mon:{k:"none"},
     Tue:{k:"gsc", lift:"GA1", title:"General Strength A1: Movement Foundation", dur:"45–60 min", obj:"Learn the weight room: safety, equipment, and the squat, hinge, lunge, push and brace.",
-      blocks:[["warm","General dynamic warm-up","8–10 min","Easy jog or march, skips, arm circles, leg swings, walking lunges with reach, inchworms. General movement only, no sprint drills."],
+      blocks:[["warm","Standard sprinter warm-up","15–20 min","The standard sprinter warm-up (same list every day). This week is general conditioning only: if sport-specific drills aren't approved yet, do the jog, leg swings, carioca, high knees, butt kicks and ankle series, and skip the bounds and strides."],
               ["intro","Weight-room safety, lifting technique, and equipment","10 min","How to pick up and rack dumbbells, spacing, spotting and clearing the area, and the cues for each lift below."],
               ["str","Weight room: General Strength A1 · Movement Foundation","20–25 min",""],
               ["cool","General cooldown + mobility","5 min","Easy walk, then calf, hip-flexor and hamstring stretches, 30 s each side."]]},
     Wed:{k:"opt", tpl:"W1WED", total:"10–15 min", obj:"Optional: loosen up after Tuesday's first lift."},
     Thu:{k:"gsc", lift:"GA2", title:"General Strength A2: Stability & Conditioning", dur:"45–60 min", obj:"Hip and trunk stability, general strength, and easy aerobic conditioning.",
-      blocks:[["warm","General warm-up","8–10 min","Easy jog or march, skips, arm circles, leg swings, glute bridges ×10, walking lunges."],
+      blocks:[["warm","Standard sprinter warm-up","15–20 min","The standard sprinter warm-up (same list every day). This week is general conditioning only: if sport-specific drills aren't approved yet, do the jog, leg swings, carioca, high knees, butt kicks and ankle series, and skip the bounds and strides."],
               ["str","Weight room: General Strength A2 · Stability & Conditioning","20–25 min",""],
               ["cond","General aerobic conditioning","10–15 min","Easy cycling, walking, or another low-intensity activity at RPE 2–3/10 (can talk the whole time)."],
               ["cool","Cooldown","5 min","Easy walk + calf, hip-flexor and hamstring stretches."]]},
@@ -360,57 +381,61 @@ const SP_WEEKS_HS = [
  {n:2, start:"2026-12-07", focus:"Acceleration foundations", st:"vol", mo:"dec",
   tue:{out:[WU,row("Welcome to sprints: expectations + your training group","5 min",{i:"tech",n:"How Tue/Thu work, the home days, full recovery, and how to find your workout on the hub."}),row("Wall switches","2×5 each leg",{d:"wall",r:R.wall,i:"tech"}),row("Falling starts","4×10m",{d:"fall",r:R.fall,i:"max"}),row("Standing accelerations","3×20m",{d:"stand",r:R.acc,i:"max"}),row("Progressive accelerations","2×30m",{d:"accel",r:"3 min",i:"near",cut:true}),TECH],
        in:[WU,row("Welcome to sprints: expectations + your training group","5 min",{i:"tech"}),row("Wall switches","2×5 each leg",{d:"wall",r:R.wall,i:"tech"}),row("Falling starts","4×5m",{d:"fall",r:R.fall,i:"max"}),row("Standing accelerations","4×10m",{d:"stand",r:R.acc,i:"max"}),row("Accelerations","2×15m if safe",{d:"accel",r:R.acc,i:"near",cut:true,n:"Only with traction, a clear lane and stopping room."}),TECH]},
-  thu:{out:[WU,row("Starts","3×20m",{d:"stand",r:R.acc,i:"max"}),row("Intro plyometrics: pogo hops","2×10 contacts",{d:"pogo",r:R.bj,i:"tech"}),row("Broad jumps","2×3",{d:"broad",r:R.bj,i:"max"}),HJT,{str:"dec",mod:"intro"}],
-       in:[WU,row("Starts","3×10m",{d:"stand",r:R.acc,i:"max"}),row("Intro plyometrics: pogo hops","2×10 contacts",{d:"pogo",r:R.bj,i:"tech"}),row("Broad jumps","2×3",{d:"broad",r:R.bj,i:"max"}),HJT,{str:"dec",mod:"intro"}]}},
+  thu:{out:[WU,TT({n:"FIRST Timed Thursday = everyone's baseline. Teach the gates and the order, then 3 timed reps each. SKLZ Speed Gates Pro, 20m run-in, 10m timed zone, clear runout; ~3 min between reps; gate misread = rerun."}),row("Intro plyometrics: pogo hops","2×10 contacts",{d:"pogo",r:R.bj,i:"tech"}),row("Broad jumps","2×3",{d:"broad",r:R.bj,i:"max"}),HJT,{str:"dec",mod:"intro"}],
+       in:[WU,TT_IN,row("Intro plyometrics: pogo hops","2×10 contacts",{d:"pogo",r:R.bj,i:"tech"}),row("Broad jumps","2×3",{d:"broad",r:R.bj,i:"max"}),HJT,{str:"dec",mod:"intro"}]}},
  {n:3, start:"2026-12-14", focus:"First-step projection", st:"vol", mo:"dec",
   tue:{out:[WU,row("Falling starts","3×10m",{d:"fall",r:R.fall,i:"max"}),row("Three-point starts","4×20m",{d:"three",r:R.acc,i:"max"}),row("Accelerations","2×30m",{d:"accel",r:"3 min",i:"near",cut:true}),TECH],
        in:[WU,row("Falling starts","3×5m",{d:"fall",r:R.fall,i:"max"}),row("Three-point starts","4×10m",{d:"three",r:R.acc,i:"max"}),row("Accelerations","3×15m if safe",{d:"accel",r:R.acc,i:"near",cut:true}),TECH]},
-  thu:{out:[WU,row("Starts","3×20m",{d:"three",r:R.acc,i:"max"}),row("Broad jumps","3×3",{d:"broad",r:R.bj,i:"max"}),HJT,{str:"dec"}],
-       in:[WU,row("Starts","4×10m",{d:"three",r:R.acc,i:"max"}),row("Broad jumps","3×3",{d:"broad",r:R.bj,i:"max"}),HJT,{str:"dec"}]}},
+  thu:{out:[WU,TT(),row("Broad jumps","3×3",{d:"broad",r:R.bj,i:"max"}),HJT,{str:"dec"}],
+       in:[WU,TT_IN,row("Broad jumps","3×3",{d:"broad",r:R.bj,i:"max"}),HJT,{str:"dec"}]}},
  {n:4, start:"2026-12-21", focus:"Holiday: on your own", st:"break", mo:"dec",
   days:{Tue:{k:"opt", tpl:"TA", alts:["RC"], total:"10–15 min", obj:"Keep the drills you know. No practice this week."}, Thu:{k:"rec", tpl:"RC", alts:["RA"], total:"12–18 min", obj:"Christmas Eve: mobility only if you want it."}, Fri:{k:"rest", note:"Christmas Day."}}},
  {n:5, start:"2026-12-28", focus:"Holiday: on your own", st:"break", mo:"dec",
   days:{Tue:{k:"opt", tpl:"TA", alts:["RC"], total:"10–15 min", obj:"Keep the drills you know. No practice this week."}, Thu:{k:"gf", tpl:"GFA", alts:["GFB","RA","rest"], total:"20–25 min", obj:"New Year's Eve: optional bodyweight strength.", altNote:"Pick ONE or rest."}, Fri:{k:"rest", note:"New Year's Day."}}},
  {n:6, start:"2027-01-04", focus:"Baseline speed testing", st:"vol", mo:"jan", test:true,
-  tue:{out:[WU,row("Accelerations","3×20m",{d:"accel",r:R.acc,i:"max"}),row("Flying 10m, timed","3 reps",{d:"fly10",r:R.fly,i:"max",n:"Baseline test. Record method, surface and conditions."})],
+  tue:{out:[WU,row("Accelerations","3×20m",{d:"accel",r:R.acc,i:"max"}),row("Three-point starts","3×10m",{d:"three",r:R.acc,i:"max",n:"Flies are Thursday's job now (Timed Thursday)."})],
        in:[WU,row("Accelerations","4×10m",{d:"accel",r:R.acc,i:"max"}),row("Timed 10m starts","2 if safe",{d:"stand",r:R.acc,i:"max",n:"Indoor time: keep separate from outdoor times."})]},
-  thu:{out:[WU,row("Short starts","3×10m",{d:"three",r:R.acc,i:"max"}),row("Single-leg pogos + lateral bounds","2×8 each leg / 2×4 each side",{d:"pogo",r:R.bj,i:"max",n:"January = single-leg elasticity. Stick each landing."}),row("Block setup instruction","10 min",{d:"block",i:"tech"}),TECH,{str:"jan"}], in:null}},
+  thu:{out:[WU,TT({n:"First Timed Thursday back from break: compare to your December best on the same setup. SKLZ Speed Gates Pro, 20m run-in, 10m zone, clear runout; ~3 min between reps; misread = rerun."}),row("Single-leg pogos + lateral bounds","2×8 each leg / 2×4 each side",{d:"pogo",r:R.bj,i:"max",n:"January = single-leg elasticity. Stick each landing."}),row("Block setup instruction","10 min",{d:"block",i:"tech"}),TECH,{str:"jan"}],
+       in:[WU,TT_IN,row("Single-leg pogos + lateral bounds","2×8 each leg / 2×4 each side",{d:"pogo",r:R.bj,i:"max"}),row("Block setup instruction","10 min",{d:"block",i:"tech"}),TECH,{str:"jan"}]}},
  {n:7, start:"2027-01-11", focus:"Block clearance", st:"vol", mo:"jan",
-  tue:{out:[WU,row("Starts","3×30m",{d:"block",r:"3 min",i:"max"}),row("Flying 10m","3 reps",{d:"fly10",r:R.fly,i:"max",cut:true})],
+  tue:{out:[WU,row("Starts","3×30m",{d:"block",r:"3 min",i:"max"}),row("Accelerations","2×20m",{d:"accel",r:R.acc,i:"max",cut:true})],
        in:[WU,row("Starts","4×10m",{d:"block",r:R.acc,i:"max"}),row("Starts","2×15m if safe",{d:"block",r:R.acc,i:"max",cut:true}),row("Wicket / dribble passes","3",{d:"wicket",r:R.drill,i:"tech"})]},
-  thu:{out:[WU,row("Short accelerations","3×10–15m",{d:"accel",r:R.acc,i:"max"}),row("Single-leg landings + alternating hops","2×4 each leg / 2×6",{d:"broad",r:R.bj,i:"max",n:"Controlled horizontal force; quiet landings."}),HJT,{str:"jan"}], in:null}},
+  thu:{out:[WU,TT(),row("Single-leg landings + alternating hops","2×4 each leg / 2×6",{d:"broad",r:R.bj,i:"max",n:"Controlled horizontal force; quiet landings."}),HJT,{str:"jan"}],
+       in:[WU,TT_IN,row("Single-leg landings + alternating hops","2×4 each leg / 2×6",{d:"broad",r:R.bj,i:"max"}),HJT,{str:"jan"}]}},
  {n:8, start:"2027-01-18", focus:"Drive-phase development", st:"vol", mo:"jan",
-  tue:{out:[WU,row("Accelerations","3×20m",{d:"accel",r:R.acc,i:"max"}),row("Flying 20m","3 reps",{d:"fly20",r:R.fly,i:"max",cut:true})],
+  tue:{out:[WU,row("Accelerations","3×20m",{d:"accel",r:R.acc,i:"max"}),row("Three-point starts","3×10m",{d:"three",r:R.acc,i:"max",cut:true})],
        in:[WU,row("Starts","4×10–15m",{d:"block",r:R.acc,i:"max"}),row("Wicket / dribble drills","3 passes",{d:"wicket",r:R.drill,i:"tech"})]},
-  thu:{out:[WU,row("Short starts","3×10m",{d:"block",r:R.acc,i:"max"}),row("Controlled explosive jumps","2×3 broad jumps + 2×10 pogos",{d:"broad",r:R.bj,i:"max"}),TECH,{str:"jan",mod:"red",n:"Deload week: one fewer set on every lift, same weights."}], in:null}},
+  thu:{out:[WU,TT(),row("Controlled explosive jumps","2×3 broad jumps + 2×10 pogos",{d:"broad",r:R.bj,i:"max"}),TECH,{str:"jan",mod:"red",n:"Deload week: one fewer set on every lift, same weights."}],
+       in:[WU,TT_IN,row("Controlled explosive jumps","2×3 broad jumps + 2×10 pogos",{d:"broad",r:R.bj,i:"max"}),TECH,{str:"jan",mod:"red",n:"Deload week: one fewer set on every lift, same weights."}]}},
  {n:9, start:"2027-01-25", focus:"Acceleration reassessment", st:"vol", mo:"jan", test:true,
-  tue:{out:[WU,row("Flying 10m, timed","3 reps",{d:"fly10",r:R.fly,i:"max",n:"Reassessment: same protocol as the Jan 5 baseline (same build-up, timing method, surface and footwear). Compare only like with like."}),row("Timed 10m starts","2–3 attempts",{d:"block",r:R.acc,i:"max",n:"New baseline for block starts (not tested Jan 5)."})],
+  tue:{out:[WU,row("Timed 10m starts","2–3 attempts",{d:"block",r:R.acc,i:"max",n:"Block-start test. Fly times are tracked every Thursday on the Timed Thursday board."}),row("Accelerations","2×20m",{d:"accel",r:R.acc,i:"max"})],
        in:[WU,row("Timed 10m starts","2–3 attempts",{d:"block",r:R.acc,i:"max",n:"Indoor time: keep separate from outdoor times."}),row("Technical accelerations","2×10–15m",{d:"accel",r:R.acc,i:"near"})]},
-  thu:{out:[WU,row("Short starts (reduced volume)","2×10m",{d:"block",r:R.acc,i:"max"}),row("Video analysis","10 min",{i:"tech",n:"Review Tuesday's starts with the scorecard."}),TECH,{str:"jan"}], in:null}},
+  thu:{out:[WU,TT(),row("Video analysis","10 min",{i:"tech",n:"Review Tuesday's timed starts with the scorecard."}),TECH,{str:"jan"}],
+       in:[WU,TT_IN,row("Video analysis","10 min",{i:"tech",n:"Review Tuesday's timed starts with the scorecard."}),TECH,{str:"jan"}]}},
  {n:10, start:"2027-02-01", focus:"Maximum velocity", st:"vol", mo:"feb",
-  tue:{out:[WU,row("Starts","3×30m",{d:"block",r:"3 min",i:"max"}),row("Flying 20m","3 reps",{d:"fly20",r:R.fly,i:"max",cut:true})],
+  tue:{out:[WU,row("Starts","3×30m",{d:"block",r:"3 min",i:"max"}),row("Controlled fast efforts","2×60m",{d:"sefast",g:["S1"],r:R.full,i:"cf",n:"Moved from Thursday."}),row("Controlled fast efforts","2×100m",{d:"sefast",g:["S2"],r:R.full,i:"cf"})],
        in:[WU,row("Starts","4×10–15m",{d:"block",r:R.acc,i:"max"}),row("Short wicket passes","3",{d:"wicket",r:R.drill,i:"tech"})]},
-  thu:{out:[WU,row("Controlled fast efforts","2×60m",{d:"sefast",g:["S1"],r:R.full,i:"cf"}),row("Controlled fast efforts","2×100m",{d:"sefast",g:["S2"],r:R.full,i:"cf"}),TECH,{str:"feb",mod:"red"}],
-       in:[WU,row("Starts","3×10m",{d:"block",r:R.acc,i:"max"}),row("Low-volume power","2×3 med-ball throws + 2×3 broad jumps",{d:"medball",r:R.bj,i:"max"}),row("Longer sprints","Deferred: not indoors",{i:"tech",n:"The 60m/100m efforts wait for an outdoor day."}),TECH,{str:"feb"}]}},
+  thu:{out:[WU,TT(),row("Low-volume power","2×3 med-ball throws",{d:"medball",r:R.bj,i:"max"}),TECH,{str:"feb",mod:"red"}],
+       in:[WU,TT_IN,row("Low-volume power","2×3 med-ball throws + 2×3 broad jumps",{d:"medball",r:R.bj,i:"max"}),TECH,{str:"feb"}]}},
  {n:11, start:"2027-02-08", focus:"Speed endurance introduction", st:"vol", mo:"feb",
-  tue:{out:[WU,row("Starts","2×30m",{d:"block",r:"3 min",i:"max"}),row("Flying 20m","3 reps",{d:"fly20",r:R.fly,i:"max",cut:true})],
+  tue:{out:[WU,row("Starts","2×30m",{d:"block",r:"3 min",i:"max"}),row("Speed endurance","2×80m",{d:"sefast",g:["S1"],r:R.se80,i:"9095",n:"Moved from Thursday."}),row("Speed endurance","2×120m",{d:"sefast",g:["S2"],r:R.se120,i:"cf"})],
        in:[WU,row("Starts","3×10–15m",{d:"block",r:R.acc,i:"max"}),row("Technical sprint-drill passes","3",{d:"dribble",r:R.drill,i:"tech"})]},
-  thu:{out:[WU,row("Speed endurance","2×80m",{d:"sefast",g:["S1"],r:R.se80,i:"9095"}),row("Speed endurance","2×120m",{d:"sefast",g:["S2"],r:R.se120,i:"cf"}),TECH,{str:"feb",mod:"red"}],
-       in:[WU,row("Starts","3×10m",{d:"block",r:R.acc,i:"max"}),row("Low-volume jumps","2×3 broad jumps",{d:"broad",r:R.bj,i:"max"}),row("No 80–120m reps in a hallway","",{i:"tech"}),TECH,{str:"feb"}]}},
+  thu:{out:[WU,TT(),row("Low-volume jumps","2×3 broad jumps",{d:"broad",r:R.bj,i:"max"}),TECH,{str:"feb",mod:"red"}],
+       in:[WU,TT_IN,row("Low-volume jumps","2×3 broad jumps",{d:"broad",r:R.bj,i:"max"}),TECH,{str:"feb"}]}},
  {n:12, start:"2027-02-15", focus:"Speed consolidation", st:"off", mo:"feb",
   days:{Mon:{k:"power", dfocus:"Recovery + technique", sess:{out:[row("Easy movement","8–10 min walk or bike",{i:"tech"}),row("Recovery core","ankle rocks, hip switches, dead bug, side plank · 2 sets",{i:"tech"}),row("Low-intensity event technique","10–15 min",{i:"tech",n:"Hurdle walkovers + lead/trail drills, approach run-throughs (no takeoffs), pole carries, block set-up walk-throughs. Nothing at full speed."})], in:null}},
     Wed:{k:"power", dfocus:"Recovery + blocks", sess:{out:[row("Easy movement","8–10 min walk or bike",{i:"tech"}),row("Recovery core","ankle rocks, hip switches, dead bug, side plank · 2 sets",{i:"tech"}),row("Block setup + first steps","3–4 walk-through reps",{d:"block",i:"tech"}),row("Low-intensity event technique","10–15 min",{i:"tech",n:"Hurdle walkovers + lead/trail drills, approach run-throughs (no takeoffs), pole carries, block set-up walk-throughs. Nothing at full speed."})], in:null}},
     Fri:{k:"power", dfocus:"Blocks + relays (low)", sess:{out:[WU,row("Block set-up + first 3 steps","4 reps at a jog, no max starts",{d:"block",i:"tech",n:"LOW day: Thursday was the hard day."}),row("4×100 exchanges","3 each, walking → jogging",{i:"tech",n:"Learn the zone and the call."}),row("4×400 exchanges","2 walk-throughs",{g:["S2"],i:"tech"})], in:null}}},
-  tue:{out:[WU,row("Accelerations","2×20m",{d:"accel",r:R.acc,i:"max"}),row("Flying 20m","2 reps",{d:"fly20",r:R.fly,i:"max",cut:true})],
+  tue:{out:[WU,row("Accelerations","2×20m",{d:"accel",r:R.acc,i:"max"}),row("Accelerations","2×30m",{d:"accel",r:"3 min",i:"max",cut:true})],
        in:[WU,row("Accelerations","3×10m",{d:"accel",r:R.acc,i:"max"}),row("Low-volume technical work","10 min",{d:"dribble",i:"tech"}),row("Video review","10 min",{i:"tech"})]},
-  thu:{out:[WU,row("Short starts","3×10m",{d:"block",r:R.acc,i:"max"}),TECH,{str:"feb",mod:"light"}], in:null}},
+  thu:{out:[WU,TT(),TECH,{str:"feb",mod:"light"}], in:[WU,TT_IN,TECH,{str:"feb",mod:"light"}]}},
  {n:13, start:"2027-02-22", focus:"Preseason transition", st:"off", mo:"feb",
   days:{Mon:{k:"power", dfocus:"Recovery + technique", sess:{out:[row("Easy movement","8–10 min walk or bike",{i:"tech"}),row("Recovery core","ankle rocks, hip switches, dead bug, side plank · 2 sets",{i:"tech"}),row("Low-intensity event technique","10–15 min",{i:"tech",n:"Hurdle walkovers + lead/trail drills, approach run-throughs (no takeoffs), pole carries, block set-up walk-throughs. Nothing at full speed."})], in:null}},
     Wed:{k:"power", dfocus:"Recovery + blocks", sess:{out:[row("Easy movement","8–10 min walk or bike",{i:"tech"}),row("Recovery core","ankle rocks, hip switches, dead bug, side plank · 2 sets",{i:"tech"}),row("Block setup + first steps","3–4 walk-through reps",{d:"block",i:"tech"}),row("Low-intensity event technique","10–15 min",{i:"tech",n:"Hurdle walkovers + lead/trail drills, approach run-throughs (no takeoffs), pole carries, block set-up walk-throughs. Nothing at full speed."})], in:null}},
     Fri:{k:"power", dfocus:"Blocks + relays (low)", sess:{out:[WU,row("Block set-up + first 3 steps","4 reps at a jog, no max starts",{d:"block",i:"tech",n:"LOW day: Thursday was the hard day."}),row("4×100 exchanges","3 each, jogging → controlled",{i:"tech",n:"Learn the zone and the call."}),row("4×400 exchanges","3 at a jog: incoming calls, outgoing looks",{g:["S2"],i:"tech"})], in:null}}},
   tue:{out:[WU,row("Accelerations","3×30m",{d:"accel",r:"3 min",i:"max"}),row("Fast runs","2×60m",{d:"sefast",g:["S1"],r:R.full,i:"cf"}),row("Fast runs","2×80m",{d:"sefast",g:["S2"],r:R.full,i:"cf"})],
        in:[WU,row("Accelerations","4×10–15m",{d:"accel",r:R.acc,i:"max"}),row("Controlled power","2×3 med-ball throws",{d:"medball",r:R.bj,i:"max"}),row("Technical drills","3 passes",{d:"dribble",r:R.drill,i:"tech"})]},
-  thu:{out:[WU,row("Short starts","3×10m",{d:"block",r:R.acc,i:"max"}),TECH,{str:"feb",mod:"mod",n:"Avoid excessive fatigue."}], in:null}},
+  thu:{out:[WU,TT(),TECH,{str:"feb",mod:"mod",n:"Avoid excessive fatigue."}], in:[WU,TT_IN,TECH,{str:"feb",mod:"mod",n:"Avoid excessive fatigue."}]}},
 ];
 const ST_HS = {vol:["Coach-led Tue/Thu are voluntary / out-of-season. Home days are always optional.","sp-banner"], break:["Holiday: no practices. Everything this week is optional; family and travel come first. Missed sprint sessions are never made up.","sp-banner brk"], off:["Official practice season (confirm the IHSAA start date). Your coach may post practice on more days.","sp-banner off"]};
 const INT = {max:["Max","max"], near:["Fast, relaxed",""], cf:["Controlled fast",""], "9095":["~90–95%",""], tech:["Technical","tech"]};
@@ -419,20 +444,19 @@ const DAYN = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 /* ---- Proposed revision (Nov 2026): HS February preparation by pathway. Shown only once a coach posts it
    (hub_data "sprint_rev" = true, set by supabase/spring_sprints.sql) or in the coach preview. ---- */
 const SP_REV = {HS:{
-  "2027-01-21": {sess:{out:[WU,row("Short starts","3×10m",{d:"block",r:R.acc,i:"max"}),row("Controlled explosive jumps","2×3 broad jumps + 2×10 pogos",{d:"broad",r:R.bj,i:"max"}),
+  "2027-01-21": {sess:{out:[WU,TT(),row("Controlled explosive jumps","2×3 broad jumps + 2×10 pogos",{d:"broad",r:R.bj,i:"max"}),
     row("Rhythm runs","2×60m",{d:"sefast",g:["S2"],r:"walk back",i:"near",n:"Relaxed, about 75–80% effort. Learning longer sprint rhythm."}),TECH,{str:"jan",mod:"red",n:"Deload week: one fewer set on every lift, same weights."}]}},
-  "2027-02-16": {focus:"February preparation: speed", sess:{out:[WU,row("Accelerations","4×20m",{d:"accel",r:"2–4 min",i:"max"}),row("Accelerations","2×30m",{d:"accel",r:"3–4 min",i:"max"}),
-    row("Flying 20m","3 reps",{d:"fly20",r:"4–6 min",i:"max",cut:true,n:"Individual build-up, safe run-out."}),row("Joined Feb 15 (intro week)","3×20m standing starts + 2×20m build-ups only",{r:"2–3 min",i:"near"})]}},
-  "2027-02-18": {focus:"February preparation: sprint endurance", sess:{out:[WU,row("Short starts","3×10m",{d:"block",r:R.acc,i:"max"}),
-    row("Sprint endurance","2×100m",{d:"sefast",g:["S1"],r:"8–10 min",i:"9095",n:"Fast and controlled. Stop if the 2nd rep is 3%+ slower."}),
-    row("Longer reps","2×150m",{d:"sefast",g:["S2"],r:"6–8 min",i:"cf",n:"About 90%. Never a race."}),
-    row("Joined Feb 15 (intro week)","2×60m relaxed fast instead of the longer reps",{r:"5 min",i:"near"}),TECH,{str:"feb",mod:"light"}]}},
-  "2027-02-23": {focus:"February preparation: speed", sess:{out:[WU,row("Accelerations","3×30m",{d:"accel",r:"3 min",i:"max"}),row("Flying 20m","3 reps",{d:"fly20",r:"4–6 min",i:"max",cut:true}),
-    row("Joined Feb 15 (week 2)","4×20m starts + 2 × flying 10m",{r:"2–4 min",i:"max"})]}},
-  "2027-02-25": {focus:"February preparation: longer reps", sess:{out:[WU,row("Short starts","3×10m",{d:"block",r:R.acc,i:"max"}),
-    row("Sprint endurance","2×120m",{d:"sefast",g:["S1"],r:"10–12 min",i:"9095",n:"Fast and controlled, about 95%."}),
+  "2027-02-16": {focus:"February preparation: acceleration + sprint endurance", sess:{out:[WU,row("Accelerations","3×20m",{d:"accel",r:"2–4 min",i:"max"}),
+    row("Sprint endurance","2×100m",{d:"sefast",g:["S1"],r:"8–10 min",i:"9095",n:"Moved from Thursday. Fast and controlled. Stop if the 2nd rep is 3%+ slower."}),
+    row("Longer reps","2×150m",{d:"sefast",g:["S2"],r:"6–8 min",i:"cf",n:"About 90%. Never a race."}),row("Joined Feb 15 (intro week)","3×20m standing starts + 2×20m build-ups only",{r:"2–3 min",i:"near"})]}},
+  "2027-02-18": {focus:"Timed Thursday", sess:{out:[WU,TT(),
+    row("Joined Feb 15 (intro week)","3×20m build-ups instead of timed flies",{r:"2–3 min",i:"near",n:"Late-starter rule: no flies in week 1. Your first Timed Thursday (baseline) is Feb 25."}),TECH,{str:"feb",mod:"light"}]}},
+  "2027-02-23": {focus:"February preparation: acceleration + longer reps", sess:{out:[WU,row("Accelerations","3×30m",{d:"accel",r:"3 min",i:"max"}),
+    row("Sprint endurance","2×120m",{d:"sefast",g:["S1"],r:"10–12 min",i:"9095",n:"Moved from Thursday. Fast and controlled, about 95%."}),
     row("Longer reps","2×180m",{d:"sefast",g:["S2"],r:"8–10 min",i:"cf",n:"About 90%. Never a race."}),
-    row("Joined Feb 15 (week 2)","2×80m relaxed fast",{r:"5–6 min",i:"near"}),TECH,{str:"feb",mod:"mod",n:"Avoid excessive fatigue."}]}}
+    row("Joined Feb 15 (week 2)","4×20m starts + 2×80m relaxed fast",{r:"2–6 min",i:"near"})]}},
+  "2027-02-25": {focus:"Timed Thursday", sess:{out:[WU,TT({n:"Joined Feb 15? Today is your first Timed Thursday: your baseline. SKLZ Speed Gates Pro, 20m run-in, 10m zone, clear runout; ~3 min between reps; misread = rerun."}),
+    TECH,{str:"feb",mod:"mod",n:"Avoid excessive fatigue."}]}}
 }, JH:{}};
 /* ======================= JUNIOR HIGH (grades 6–8) =======================
    Same week structure, drill names and philosophy as HS, with JH workloads, levels and progressions.
@@ -449,7 +473,7 @@ const WARMUP_JH = [
   ["Ankling","1 min","2×10m, quiet quick feet."],
   ["Build-ups","1–2 min","2×20–30m at 70% then 80%. Indoors 2×10m easy, or skip them if stopping room is short."],
 ];
-const WU_TIME = {HS:"12–15 min", JH:"8–12 min"};
+const WU_TIME = {HS:"15–20 min", JH:"8–12 min"};
 const DUR_JH = {Mon:"35–45 min", Tue:"45–65 min", Wed:"35–45 min", Thu:"45–65 min", Fri:"45–60 min"};
 const ST_JH = {vol:["Coach-led Tue/Thu assume they're permitted under junior high rules and district policy (confirm with the AD; high school IHSAA rules aren't assumed). Home days are always optional.","sp-banner"],
   break:["Holiday: no required practices. Everything this week is optional; family and travel come first. Missed sessions are never made up.","sp-banner brk"],
@@ -646,21 +670,18 @@ const JH_NO = new Set(["fly20","pvcarry","pvplant","tjbound","tjhsj"]);   // not
   [[6,"sA"],[7,"sB"],[8,"sA"],[9,"sB"],[10,"sA"],[11,"sB"]].forEach(([n,k]) => { const w = W(n); const r = w && w.thu && w.thu.out.find(x => x && x.str); if (r) r.str = k; });
   if (typeof SP_REV!=="undefined") Object.values(SP_REV.HS||{}).forEach(v => (((v.sess||{}).out)||[]).forEach(r => { if (r && r.str==="jan") r.str = "sA"; }));
   // Week 2 · Dec 8/10
-  ins(2,"tue",[T("Active hip mobility: adductor openers + hip flexor raises","1×8 each")]);
   ren(2,"tue","Standing accelerations",{x:"Accelerations from two-point and prone starts (rotate)", n:"Prone starts aren't a timed test."});
-  ins(2,"thu",[T("Wicket marches + wicket dribbles","2×10m each")]);
   ren(2,"thu","Intro plyometrics: pogo hops",{x:"Bilateral pogos", d:null});
   // Week 3 · Dec 15/17
-  ins(2+1,"tue",[T("Hip mobility: adductor openers + 90/90 feet raises","1×6–8 each"), row("Supported band-resisted block drives","2×4 sec each leg",{i:"near",n:"Stable supports only. Head-coach priority."})]);
+  ins(2+1,"tue",[row("Supported band-resisted block drives","2×4 sec each leg",{i:"near",n:"Stable supports only. Head-coach priority."})]);
   ren(3,"tue","Three-point starts",{x:"Half-kneeling + three-point starts (rotate)"});
   ren(3,"thu","Broad jumps",{d:null, x:"Three broad jumps into acceleration", p:"2×(3 jumps + 10m)", n:"Counts as acceleration work."});
   end(3,"thu",[T("Prone elevated banded flutter kicks","2×6 sec")]);
   // Week 6 · Jan 5/7 (testing week: no extra sprinting)
-  ins(6,"tue",[T("Hip mobility: hip flexor raises + 90/90 leg raises","1×8 each")]);
   ren(6,"thu","Single-leg pogos + lateral bounds",{n:"January = single-leg elasticity. Qualified athletes: reactive drop jumps 2×3 off a 6–12 in box instead."});
   end(6,"thu",[T("Supine banded hamstring switches","2×6 sec")]);
   // Week 7 · Jan 12/14
-  ins(7,"tue",[T("Hip flexor raises + banded bridge switches","1×8 each"), row("Band-resisted acceleration march","2×15m",{i:"near"}), row("Backward-to-forward broad jump","2×3",{i:"max",n:"Unresisted first; banded only for qualified athletes."})]);
+  ins(7,"tue",[row("Band-resisted acceleration march","2×15m",{i:"near"}), row("Backward-to-forward broad jump","2×3",{i:"max",n:"Unresisted first; banded only for qualified athletes."})]);
   ren(7,"tue","Starts",{p:"2×30m", n:"One rep fewer: the march and broad jumps replace it."});
   ren(7,"thu","Single-leg landings + alternating hops",{d:null, x:"Tennis ball single-leg pogos", p:"2×8 each leg"});
   end(7,"thu",[T("Standing resisted knee-drive runs","2×5 sec")]);
@@ -669,15 +690,13 @@ const JH_NO = new Set(["fly20","pvcarry","pvplant","tjbound","tjhsj"]);   // not
   ren(8,"tue","Accelerations",{x:"Block starts", n:"Late winter: more block-specific work."});
   ren(8,"thu","Controlled explosive jumps",{d:null, x:"Single-leg wicket hops (intro)", p:"1 pass × 5–10m each leg", n:"Deload week: low volume."});
   // Weeks 9–11 · keep rotating
-  ins(9,"tue",[T("Adductor openers + hip flexor raises","1×8 each")]);
-  ins(10,"tue",[T("Wall leg switches + explosive high skips","2×6 / 2×15 yd")]);
   ins(11,"tue",[T("Standing banded single-leg drive-downs","2×6 each leg")]);
   end(11,"thu",[T("Single-leg glute bridge pogos","2×5 sec each leg")]);
 
   // ---- Round 2 (Nov 27): the other 28 library exercises, placed by purpose ----
   // Low-level activation + mobility: 1–2 in warm-ups, rotating weekly (prepares, doesn't fatigue)
   const WUROT = {2:["Banded seated leg raise","Down-dog walks"],3:["Prone banded leg lift","All-four hip openers"],6:["Banded straight-leg kickback","Down-dog walks"],7:["Banded seated leg raise","All-four hip openers"],8:["Prone banded leg lift","Adductor openers"],9:["Single-leg glute bridge switches","All-four hip openers"],10:["Prone banded leg lift","Down-dog walks"],11:["Banded straight-leg kickback","All-four hip openers"]};
-  Object.entries(WUROT).forEach(([n, [a, b]]) => ins(+n, "thu", [T(`Activation + mobility: ${a} + ${b}`, "1×8–10 each")]));
+  // (Nov 2026 · Coach Witt: the standard sprinter warm-up is the only warm-up. No activation/mobility add-ons in sessions.)
   // Start variety early (more variety builds adaptable acceleration skill), more blocks later: these REPLACE reps
   ren(2,"tue","Falling starts",{d:null, x:"Falling starts + push-up starts (rotate)", n:"Variety early in winter. Push-up starts aren't timed."});
   ren(3,"tue","Falling starts",{d:null, x:"Falling + seated starts (rotate)", n:"Seated starts aren't timed."});
@@ -797,12 +816,12 @@ function strBlock(r){
 function rowsHTML(rows, mo, env, g, a){
   const isHJ = g==="H" || g==="J" || (a && groupOf(a) && ["H","J"].includes(groupOf(a).p));
   return `<table class="sp-rows"><tbody>${rows.filter(r=>r.tech||r.str||r.lift||r.wu||(rowFor(r,g) && levelOK(r))).map(r=>{
-    if (r.wu) return `<tr><td class="nm" colspan="3"><a href="#sprints" onclick="SP.tab='warm';render();return false">${CUR_LV==="JH"?"JH warm-up":"Standard warm-up"}</a> <span class="mono">${WU_TIME[CUR_LV]}</span><span class="sub">${CUR_LV==="JH" ? "Easy movement, dynamic mobility, A-march + skipping, ankling, build-ups." : "Easy movement, dynamic mobility, A-skips / ankling / dribbles, build-ups, event prep."}</span></td></tr>`;
+    if (r.wu) return `<tr><td class="nm" colspan="3"><a href="#sprints" onclick="SP.tab='warm';render();return false">${CUR_LV==="JH"?"JH warm-up":"Standard warm-up"}</a> <span class="mono">${WU_TIME[CUR_LV]}</span><span class="sub">${CUR_LV==="JH" ? "Easy movement, dynamic mobility, A-march + skipping, ankling, build-ups." : "400m jog, leg swings, A-march, A-skips, A-switch, B-skips, bounds, jumps, pogos, carioca, high knees, butt kicks, scoops, ankle series, heel-toe glide, 4 strides. Jumpers add their event warm-up."}</span></td></tr>`;
     if (r.str) return `<tr><td colspan="3">${strBlock(r)}</td></tr>`;
     if (r.lift) return `<tr><td colspan="3"><span class="nm">${esc(r.x)}: ${esc((typeof LIFTS!=="undefined" && LIFTS[r.lift] ? LIFTS[r.lift].name : r.lift))}</span> <span class="mono">${esc(r.p)}</span>${typeof liftHTML==="function" ? liftHTML(r.lift) : ""}</td></tr>`;
     if (r.tech) return `<tr><td colspan="3"><span class="nm">${esc(r.x)}</span> <span class="mono">${esc(r.p)}</span>${techBlocks(mo, env, g, a)}</td></tr>`;
     const it = INT[r.i];
-    return `<tr><td class="nm">${drillLink(r.d, r.x)}${r.g?` ${r.g.map(chip).join("")}`:""}${it?`<span class="sp-int ${it[1]}">${esc(it[0])}</span>`:""}${jlChip(r)}${r.n?`<span class="sub">${esc(r.n)}</span>`:""}${r.cut && (isHJ || g==="All")?`<span class="sp-cut">H/J: skip this set on days with a full hurdle or jump technical session.</span>`:""}</td>
+    return `<tr><td class="nm">${drillLink(r.d, r.x)}${r.g?` ${r.g.map(chip).join("")}`:""}${it?`<span class="sp-int ${it[1]}">${esc(it[0])}</span>`:""}${jlChip(r)}${r.n?`<span class="sub">${esc(r.n)}</span>`:""}${r.tt?`<span class="sub"><a href="#timed">Timed Thursday board →</a></span>`:""}${r.cut && (isHJ || g==="All")?`<span class="sp-cut">H/J: skip this set on days with a full hurdle or jump technical session.</span>`:""}</td>
       <td class="rx">${esc(r.p)}</td><td class="rest">${r.r?esc(r.r):""}</td></tr>`; }).join("")}</tbody></table>`;
 }
 /* ---------- one day: plan + coach changes ---------- */
@@ -952,6 +971,35 @@ SP.print = function(wi, day){
   const win = window.open("", "_blank"); if (!win) return; win.document.write(html); win.document.close();
 };
 
+/* ---- run sheet: this date's coach-led sprint session as timed blocks (Practice Sheets → Run sheets) ---- */
+SP.runBlocks = function(ds, lv, env){ return withLv(lv==="JH" ? "JH" : "HS", () => {
+  const L = locate(ds); if (!L) return {none:"Outside the winter sprint calendar"};
+  const i = dayInfo(L.wi, L.dn); if (!i) return {none:"No sprint session"};
+  const minOf = t => { const m = String(t||"").match(/(\d+)(?:\s*[–-]\s*(\d+))?\s*min/); return m ? Math.round(((+m[1]) + (+(m[2]||m[1])))/2) : 0; };
+  if (isGsc(i)) {
+    const lift = i.lift && typeof LIFTS!=="undefined" && LIFTS[i.lift];
+    return {title: i.title, sub: "General strength & conditioning", obj: i.obj, dur: i.dur, blocks: (i.blocks||[]).map(([k,n,t,d]) => ({name:n, t, rx: k==="str" && lift ? lift.ex.map(e=>e[0]+" "+e[1]) : [d].filter(Boolean), rest: k==="str" && lift ? (lift.rest||"") : "", tip: k==="str" && lift ? (lift.note||"") : ""})),
+      safety: "General conditioning only this week: no sprint-specific work. Light, controlled reps, never to failure."};
+  }
+  if (!isCoach(i)) return {none: "Independent day: no coach-led sprint session", title: dayTitle(i)};
+  const S = i.sess || {}, indoor = env==="in" || i.forceIn, rows = (indoor ? (S.in||S.out) : S.out) || [], w = i.w;
+  const restMin = r => { const m = String(r||"").match(/(\d+)(?:\s*[–-]\s*(\d+))?\s*(min|s)/); if (!m) return 1.5; const v = ((+m[1]) + (+(m[2]||m[1])))/2; return m[3]==="s" ? v/60 : v; };
+  const repsOf = p => { let n = 0; String(p||"").replace(/(\d+)\s*[×x]\s*\d+/g, (_, a) => { n += +a; return _; }); return n || (+(String(p).match(/^(\d+)\s*reps?/)||[])[1] || 0); };
+  const blocks = rows.map(r => {
+    if (r.wu) return {name: CUR_LV==="JH" ? "JH warm-up" : "Standard warm-up", t: WU_TIME[CUR_LV], rx: WARMUP.map(x => x[0] + " (" + x[1] + "): " + x[2])};
+    if (r.str) { const s2 = STR[r.str]; return {name: "Weight room · " + s2.n, t: "30–35 min", rx: s2.ex.map(e=>e[0]+" "+e[1]), tip: [r.mod ? STR_MOD[r.mod] : "", r.n||""].filter(Boolean).join(" ")}; }
+    if (r.lift) { const Lf = (typeof LIFTS!=="undefined" && LIFTS[r.lift]) || {name:r.lift, ex:[]}; return {name: r.x + " · " + Lf.name, t: r.p, rx: Lf.ex.map(e=>e[0]+" "+e[1]), rest: Lf.rest||""}; }
+    if (r.tech) return {name: r.x, t: r.p, rx: [
+      "S1/S2 sprints: " + (SPRINT_TECH[w.mo]||[]).map(x=>x[0]).join("; "),
+      "Hurdles: " + (HURDLE_TECH[w.mo]||[]).map(x=>x[0]+" "+x[1]).join("; "),
+      ...Object.entries(JUMPS||{}).map(([k,v]) => k + ": " + ((v.mo||{})[w.mo]||[]).join("; ")).filter(x => !/: $/.test(x))]};
+    const it = INT[r.i];
+    const min = minOf(r.p) || (r.tt ? 15 : Math.max(3, Math.round(repsOf(r.p) * (restMin(r.r) + 0.3))));
+    return {name: r.x + (it ? " · " + it[0] : ""), t: (minOf(r.p) ? r.p : "~" + min + " min"), rx: [r.p + (r.r ? " · rest " + r.r : "")].concat(r.g ? ["Groups: " + r.g.join("/")] : []), tip: [r.n||"", r.cut ? "Hurdlers/jumpers may skip this set on a full-approach day." : ""].filter(Boolean).join(" ")};
+  });
+  return {title: dayTitle(i), sub: hlOf(i) + " day · " + (indoor ? "Indoor version" : "Outdoor version"), obj: (w && w.focus) || "", dur: DUR[i.dn] || "", blocks,
+    safety: "Max effort with full recovery: 2–3 min after short accelerations, ~3 min between timed flies, 4–6 min after longer flies. Indoors: only with traction, clear lanes and stopping room. Stop a rep if mechanics fall apart."};
+}); };
 /* ---------- views ---------- */
 function defaultSel(){
   const t = iso(today), first = PROGRAM_START, last = iso(addDays(SP_WEEKS[SP_WEEKS.length-1].start, 6));
@@ -1037,17 +1085,18 @@ function philView(){
       <p style="margin:0 0 8px">About <b>80% Tony Holler (Feed the Cats)</b> and <b>20% Jack Daniels</b>-style individual progression and planning. That's a blend of coaching ideas, not an 80/20 easy/hard split.</p>
       <div class="cols"><div><h3 style="margin:0 0 6px">Feed the cats</h3><ul class="exp"><li>Max velocity and acceleration come first</li><li>Sprint fast while fresh, early in the session</li><li>Time sprints whenever we can</li><li>Full recovery between max reps</li><li>No conditioning for conditioning's sake</li><li>Competition is a big part of training</li></ul></div>
         <div><h3 style="margin:0 0 6px">Plan like Daniels</h3><ul class="exp"><li>Progressions fit each athlete's event, training age and readiness</li><li>Volumes are starting points; coaches reduce them when needed</li><li>Strength, plyos, hurdles and jumps are added without overloading</li><li>Peak for championship meets</li></ul></div>
-        <div><h3 style="margin:0 0 6px">Measure it</h3><ul class="exp"><li>Improvement, not just workout completion</li><li>Baseline testing Week 6 (Jan 5), reassessment Week 9 (Jan 26)</li><li>10m, 20m, flying 10/20m, standing broad jump, block-start scores</li></ul></div></div></div>
+        <div><h3 style="margin:0 0 6px">Measure it</h3><ul class="exp"><li>Improvement, not just workout completion</li><li><b>Timed Thursday</b> every in-person Thursday from Dec 10: 3 timed 10m flies, ranked and posted (Dec 10 = baseline)</li><li>Block-start tests Week 9 (Jan 26); 10m, 20m, broad jump and start scores on Speed Tests</li></ul></div></div></div>
     ${sprintWhyHTML(false)}
+    ${window.ttPlanHTML ? ttPlanHTML() : ""}
     <div class="panel sp-stage"><h2>Signature priorities</h2><p style="margin:0">Our biggest team-wide weaknesses: <b>starting-block mechanics, initial acceleration, and explosiveness</b>. Every winter week trains them. See the <a href="#sprints" onclick="SP.tab='blocks';render();return false">block-start pathway</a>.</p></div>
     <div class="panel"><h2>Training groups</h2><div class="tbl"><table><thead><tr><th>Group</th><th>Events</th><th>Emphasis</th></tr></thead><tbody>
       ${GKEYS.map(k=>`<tr><td>${chip(k)} <b>${esc(GROUPS[k].n)}</b></td><td>${esc(GROUPS[k].ev)}</td><td>${esc(GROUPS[k].em)}</td></tr>`).join("")}</tbody></table></div>
       <p class="note" style="margin:8px 0 0">Each athlete has <b>one primary group</b> and optional secondary events. We never stack full workouts from two groups on one athlete: hurdle and jump work <b>replaces</b> sprint volume, it doesn't add to it.</p></div>
     <div class="cols"><div class="panel"><h2>Winter week</h2><div class="tbl"><table><tbody>
         <tr><td><b>Mon</b></td><td>Independent recovery: Mobility Reset</td><td class="mono">12–30 min</td></tr>
-        <tr><td><b>Tue</b></td><td><b>Coach-led speed</b>: acceleration, max velocity, mechanics</td><td class="mono">60–75 min</td></tr>
+        <tr><td><b>Tue</b></td><td><b>Coach-led speed</b>: starts, acceleration, mechanics (and February's longer reps)</td><td class="mono">60–75 min</td></tr>
         <tr><td><b>Wed</b></td><td>Independent recovery: Easy Walk + Mobility</td><td class="mono">12–30 min</td></tr>
-        <tr><td><b>Thu</b></td><td><b>Coach-led power/technique</b>: hurdles/jumps, power, weight room</td><td class="mono">75–90 min</td></tr>
+        <tr><td><b>Thu</b></td><td><b><a href="#timed">Timed Thursday</a></b>: 3 timed 10m flies (main sprint work), short power, hurdles/jumps technique, weight room</td><td class="mono">75–90 min</td></tr>
         <tr><td><b>Fri</b></td><td>Independent recovery: Easy Aerobic</td><td class="mono">15–30 min</td></tr>
         <tr><td><b>Sat</b></td><td>Optional general fitness: Core + Stability</td><td class="mono">15–30 min</td></tr>
         <tr><td><b>Sun</b></td><td>Full rest</td><td class="mono">—</td></tr></tbody></table></div>

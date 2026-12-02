@@ -608,6 +608,15 @@ TH.edSave = async function(){
 };
 TH.saveVid = async function(slug, inputId){ const u = (document.getElementById(inputId)||{}).value || ""; if (window.exEditVideo) { await exEditVideo(slug, u.trim()); } render(); };
 
+/* ---- run sheet: this date's coach-led session as timed blocks (Practice Sheets → Run sheets) ---- */
+TH.runBlocks = function(ds, lv){
+  const p = dayPlan(ds, lv);
+  if (!p || !(p.k==="coach" || p.k==="test")) return {none: p ? (p.title || "No coach-led throws session") : "No throws session this date", title: p && p.title};
+  const s = session(p, lv);
+  return {title: p.title, sub: (s.B ? "Mode B · technical throws with the throwing coach" : "Mode A · general athletic development") + " · RPE " + p.rpe, obj: p.obj, dur: p.dur,
+    blocks: s.blocks.map(b => ({name: b.n.replace(/^[A-E] · /,""), t: b.t, rest: b.rest || "", rx: b.k==="tech" ? [b.tech || "Positions, footwork, supervised throws (one sector, throw and retrieve on command)."] : b.rows.map(r => r[0] + (r[1] ? " " + r[1] : "") + (r[2] ? " (" + r[2] + ")" : "")), tip: BLK_TIP[b.k] || ""})),
+    safety: "Explosive before heavy, technique before fatigue. Never to failure, no maxes. Med ball releases only in the designated area with a coach watching. No unsupervised shot or discus throws."};
+};
 /* ---- print: coach-facing session plan ---- */
 TH.print = function(ds, lv){
   const p = dayPlan(ds, lv); if (!p || !p.src) return; const s = session(p, lv);
