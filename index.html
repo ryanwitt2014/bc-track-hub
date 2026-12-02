@@ -4055,6 +4055,7 @@ function coachTodayHTML(s){
     <div class="cd-grid">
       ${canPost ? "" : tile("#coaches", "Coach sign-in", "Needed to post, tag kids, or see recruiting and data")}
       ${tile("#coaches", "Post workouts", "Plan, edit and publish weeks", go("workouts"))}
+      ${tile("#coaches", "Attendance", "Tap who's at practice", go("attend"))}
       ${tile("#coaches", "Practice sheets", "Print today's groups", go("sheets"))}
       ${tile("#coaches", "Runner tags", "Distance / Mid pathway + A/B/C", go("tags"))}
       ${tile("#coaches", "Sprint groups", "S1 / S2 / S3 / Hurdles / Jumps", go("sgroups"))}
@@ -5605,10 +5606,10 @@ const views = {
           <p class="ed-msg err" role="status" style="margin:0">${esc(login.msg)}</p>
           <p class="note" style="margin:0">Stays signed in on this device until you sign out. · v${HUB_VERSION}</p>`}
       </div></div>`;
-    const tabs = [["workouts","Post Workouts"],["warmups","Edit Warm-ups"],["data","Data Logging"],["sheets","Practice Sheets"],["assign","Event Assignments"],["tgroups","Training Groups"],["tags","Groups & Tags"],["liftvid","Lift Videos"],["sptest","Speed Tests"],["sgroups","Sprints"],["recruit","Recruiting"],["intel","Scouting"],["legacy","Bison Legacy"],["logins","Hub Logins"]];
+    const tabs = [["workouts","Post Workouts"],["attend","Attendance"],["warmups","Edit Warm-ups"],["data","Data Logging"],["sheets","Practice Sheets"],["assign","Event Assignments"],["tgroups","Training Groups"],["tags","Groups & Tags"],["liftvid","Lift Videos"],["sptest","Speed Tests"],["sgroups","Sprints"],["recruit","Recruiting"],["intel","Scouting"],["legacy","Bison Legacy"],["logins","Hub Logins"]];
     const head = `${back}<div class="stack"><div><div class="eyebrow">Coaches only · <a href="#coaches" onclick="signOut();return false">Sign out</a></div><h1>Coaches</h1></div>
       <div class="seg" role="group" aria-label="Coach tools">${tabs.map(([k,l])=>`<button type="button" aria-pressed="${ctab===k}" onclick="ctab='${k}';render()">${l}</button>`).join("")}</div>`;
-    const body = ctab==="sptest" ? views._sptEdit() : ctab==="liftvid" ? views._liftVid() : ctab==="warmups" ? views._warmEdit() : ctab==="data" ? views._import() + views._dataEdit() : ctab==="sheets" ? views._sheets() : ctab==="recruit" ? views._recEdit() : ctab==="assign" ? views._asgEdit() : ctab==="tgroups" ? tgView() : ctab==="logins" ? loginsView() : ctab==="legacy" ? (window.LG ? LG.coachTab() : `<p class="note">Loading…</p>`) : ctab==="tags" ? views._tagEdit() : ctab==="sgroups" ? (window.SP ? SP.coachTab() : `<p class="note">Loading…</p>`) : ctab==="intel" ? (window.IX ? IX.view() : `<p class="note">Loading scouting…</p>`) : views._post();
+    const body = ctab==="attend" ? (window.AT ? AT.coachTab() : `<p class="note">Loading…</p>`) : ctab==="sptest" ? views._sptEdit() : ctab==="liftvid" ? views._liftVid() : ctab==="warmups" ? views._warmEdit() : ctab==="data" ? views._import() + views._dataEdit() : ctab==="sheets" ? views._sheets() : ctab==="recruit" ? views._recEdit() : ctab==="assign" ? views._asgEdit() : ctab==="tgroups" ? tgView() : ctab==="logins" ? loginsView() : ctab==="legacy" ? (window.LG ? LG.coachTab() : `<p class="note">Loading…</p>`) : ctab==="tags" ? views._tagEdit() : ctab==="sgroups" ? (window.SP ? SP.coachTab() : `<p class="note">Loading…</p>`) : ctab==="intel" ? (window.IX ? IX.view() : `<p class="note">Loading scouting…</p>`) : views._post();
     return head + body + `</div>`;
   },
   _sptEdit(){
@@ -6907,6 +6908,7 @@ if (SB) {
 </script>
 <script src="meetflow.js?v=12-01a"></script>
 <script src="relays.js?v=12-01a"></script>
+<script src="attendance.js?v=12-01a"></script>
 <script src="intelligence.js?v=12-01a"></script>
 <script src="sprints.js?v=11-29j"></script>
 <script src="sprint2.js?v=12-01h"></script>
