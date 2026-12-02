@@ -845,7 +845,7 @@ function dashView(){
   if (!m) return `<div class="panel"><p style="margin:0">No HS meets on the schedule.</p></div>`;
   if (m.gOnly) d.g = m.gOnly;
   d.ovKey = m.key + "|" + d.g;
-  const entries = +d.entries || m.entries, perKid = +d.perKid || 3;
+  const entries = +d.entries || m.entries, perKid = +d.perKid || 4;
   const nGoals = ATHLETES.filter(a=>a.level==="HS" && a.g===d.g && a.goals && Object.keys(a.goals).some(k=>a.goals[k])).length;
   USE_GOALS = false; const Onow = optimize(m, d.g, d.grad, entries, perKid), Dnow = analyze(Onow.evs, m);
   USE_GOALS = true;  const Ogoal = nGoals ? optimize(m, d.g, d.grad, entries, perKid) : null, Dgoal = Ogoal ? analyze(Ogoal.evs, m) : null;
@@ -888,8 +888,26 @@ function dashView(){
         ${O.kids.map(k=>`<tr><td><b>${k.id?`<a href="#a-${k.id}">${esc(k.who)}</a>`:esc(k.who)}</b></td><td class="wrap">${k.evs.map(e=>`<span class="lu-ev">${esc(evLabel(e.ev))}${e.est?` <span class="ix-pill new" title="Estimated from their other distance marks">est.</span>`:""}${e.goal?` <span class="ix-pill ok" title="Their goal mark">goal</span>`:""} · ${e.place}${["st","nd","rd"][e.place-1]||"th"}${e.pts?` · <b>${e.pts%1?e.pts.toFixed(1):e.pts}</b>`:""}</span>`).join("")}</td><td class="mono">${k.pts%1?k.pts.toFixed(1):k.pts}</td></tr>`).join("")}</tbody></table></div>` : `<p class="note" style="margin:0">No BC marks for this gender yet.</p>`}
       ${O.benched.length ? `<p class="note" style="margin:8px 0 0">Not in the scoring lineup (they don't change the points here, but could run for experience or as relay legs): ${O.benched.map(b=>`${esc(b.who)} (${b.evs.map(evLabel).map(esc).join(", ")})`).join(" · ")}.</p>` : ""}
       <p class="note" style="margin:6px 0 0"><b>est.</b> = a distance kid placed in a race they haven't run, using a time estimated from their other races. Worth a try at a regular-season meet before trusting it.</p></div>
+    ${window.MeetFlow ? flowHTML(O, d.g, m.key+"|"+d.g) : ""}
     ${goneHTML()}
     <div class="tbl"><table class="ix-tbl"><thead><tr><th>Event</th><th>Projected top places</th><th>Our best</th><th>BC pts</th></tr></thead><tbody>${D.evs.map(evRow).join("")}</tbody></table></div>`;
+}
+
+/* ---------- Meet-day timeline + relay freshness (meetflow.js) ---------- */
+// Relay pool: this gender's HS kids who signed up (everyone, if few have signed up yet)
+function relayPool(g){ const all = ATHLETES.filter(a=>a.level==="HS" && a.g===g), on = typeof onTeam==="function" ? all.filter(onTeam) : all; return on.length >= 8 ? on : all; }
+function flowHTML(O, g, key){
+  const MF = window.MeetFlow;
+  const kids = O.kids.map(k=>({who:k.who, id:k.id, events:k.evs.map(e=>e.ev)})), evMap = {};
+  kids.forEach(k => { if (k.id) evMap[k.id] = k.events; });
+  if (!kids.length) return "";
+  const rows = kids.map(k=>({k, R:MF.rest({level:"HS", g, events:k.events})}))
+    .sort((x,y)=>(x.R.worst ? x.R.worst.gap - x.R.worst.need : 99) - (y.R.worst ? y.R.worst.gap - y.R.worst.need : 99));
+  const tight = rows.filter(r=>r.R.worst && r.R.worst.lvl!=="ok");
+  return `<div class="panel"><div class="bar"><h2 style="margin:0">Meet-day timeline</h2><span class="muted">${g==="G"?"Girls":"Boys"} · tightest turnarounds first</span></div>
+      <p class="note" style="margin:4px 0 8px">Every running event in the usual order, sized by about how long it takes (girls run first, then boys). Gold = in the lineup. Rest: <span class="mf-tag ok">✓ Rested</span> <span class="mf-tag tight">⚠ Tight</span> <span class="mf-tag bad">⛔ Back-to-back</span>, based on how long the last race was. Relay legs are picked in the Relay Lab below.${tight.length?` <b>${tight.length} kid${tight.length===1?" has":"s have"} a tight turnaround</b>: don't count on PRs in every event, or swap one.`:""}</p>
+      ${rows.map(r=>`<div class="mf-kid">${MF.strip({level:"HS", g, events:r.k.events, compact:true, name:r.k.who})}</div>`).join("")}</div>
+    ${window.RelayLab ? RelayLab.labHTML({key, level:"HS", indoor:null, g, pool:relayPool(g), evMap, relays:["4x100","4x400","4x800"]}) : ""}`;
 }
 
 function ixView(){
