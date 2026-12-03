@@ -5569,6 +5569,7 @@ const views = {
             ${fmpHTML("top")}`;
         })()}</div>
       </div>`}
+      ${window.ttFastestHTML ? ttFastestHTML() : ""}
       ${meX || coachM ? "" : (()=>{ const nx = nextWorkout(); const w = (nx && nx.w) || currentWeek() || nextWeek(); if (!w) return "";
         const rest = w.days.filter(d => dayDate(w,d.day) >= today && !(nx && nx.w===w && nx.d===d));
         if (!rest.length) return "";
@@ -7002,7 +7003,7 @@ if (SB) {
 <script src="meetflow.js?v=12-01a"></script>
 <script src="relays.js?v=12-02a"></script>
 <script src="attendance.js?v=12-02a"></script>
-<script src="timedthu.js?v=12-02d"></script>
+<script src="timedthu.js?v=12-03s"></script>
 <script src="reportcard.js?v=12-02d"></script>
 <script src="runsheet.js?v=12-03h"></script>
 <script src="intelligence.js?v=12-01a"></script>

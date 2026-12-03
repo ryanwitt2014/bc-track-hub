@@ -287,6 +287,50 @@ window.ttPlanHTML = function(){
     </tbody></table></div></div>`;
 };
 
+/* ---------- Hub home: fastest Bison (top speed in mph) ---------- */
+// Each athlete's best top-speed mark from published Timed Thursday 10m flies and coach Speed Tests (flying 20m).
+// One leader per group: HS boys, HS girls, JH boys, JH girls.
+const F20K = 44.7388;   // mph = 20 m ÷ time × 2.23694
+function topSpeeds(){
+  const best = {};
+  const add = (id, v, src, d) => { if (!isFinite(v) || v <= 0 || v > 30 || !A(id)) return; if (!best[id] || v > best[id].mph) best[id] = {mph:v, src, d}; };
+  Object.values(data().sessions).filter(x => x.pub && x.test==="fly10").forEach(x =>
+    Object.entries(x.reps||{}).forEach(([id, r]) => { const v = valid(r); if (v.length) add(id, mph("fly10", Math.min(...v)), "10m fly", x.d); }));
+  const spt = (typeof SPT !== "undefined" && SPT) || {};
+  Object.entries(spt).forEach(([id, L]) => (L||[]).forEach(r => { const t = num(r.f20); if (isFinite(t)) add(id, F20K / t, "Flying 20m", r.d); }));
+  return best;
+}
+window.ttFastestHTML = function(){
+  const best = topSpeeds();
+  const G = [["HS","B","High School Boys"],["HS","G","High School Girls"],["JH","B","Junior High Boys"],["JH","G","Junior High Girls"]];
+  const md = d => { const [y,m,dd] = d.split("-").map(Number); return new Date(y,m-1,dd).toLocaleDateString("en-US",{month:"short",day:"numeric"}); };
+  const card = ([lv, g, label]) => {
+    const top = Object.entries(best).map(([id, b]) => ({a:A(id), ...b})).filter(r => r.a.level===lv && r.a.g===g).sort((x,y)=>y.mph-x.mph)[0];
+    if (!top) return `<div class="fb-card empty"><div class="fb-lbl">${label}</div><div class="fb-mph">--<span>mph</span></div>
+      <div class="fb-nm muted">${lv==="HS" ? "First Timed Thursday Dec 10" : "Not tested yet"}</div></div>`;
+    return `<a class="fb-card" href="#a-${esc(top.a.id)}"><div class="fb-lbl">${label}</div><div class="fb-mph">${top.mph.toFixed(1)}<span>mph</span></div>
+      <div class="fb-nm">${esc(top.a.name)}</div><div class="fb-src">${esc(top.src)} · ${esc(md(top.d))}</div></a>`;
+  };
+  return `<section class="fb"><div class="bar"><div><div class="eyebrow">Top speed</div><h2>Fastest Bison</h2></div><a class="anet" href="#timed"><b>Timed Thursday</b> →</a></div>
+    <div class="fb-grid">${G.map(card).join("")}</div>
+    <p class="note" style="margin:6px 0 0">Fastest top speed measured on timing gates this season (10m fly or flying 20m).</p></section>`;
+};
+{ const s = document.createElement("style"); s.textContent = `
+.fb{display:grid;gap:10px}
+.fb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:760px){.fb-grid{grid-template-columns:repeat(2,1fr)}}
+.fb-card{display:block;background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:12px 14px;text-decoration:none;border-bottom:4px solid var(--gold)}
+.fb-card.empty{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-bottom:4px solid var(--line)}
+.fb-lbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.fb-mph{font:800 38px/1.05 var(--mono);margin:6px 0 4px;color:var(--gold)}
+.fb-card.empty .fb-mph{color:var(--muted)}
+.fb-mph span{font-size:14px;font-weight:700;margin-left:4px;opacity:.9}
+.fb-nm{font-weight:700;font-size:15px}
+.fb-src{font-size:12px;opacity:.8;margin-top:2px}
+:root[data-theme="dark"] .fb-card:not(.empty){background:#0d3b2a;color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fb-card:not(.empty){background:#0d3b2a;color:#fff}}
+`; document.head.appendChild(s); }
+
 /* ---------- register the page ---------- */
 if (typeof SECTIONS!=="undefined" && !SECTIONS.some(s=>s.id==="timed")) { const i = SECTIONS.findIndex(s=>s.id==="records"); SECTIONS.splice(i<0 ? SECTIONS.length : i, 0, {id:"timed", g:"results", name:"Timed Thursday", blurb:"Weekly 10m fly rankings and PRs for sprints, hurdles and jumps"}); }
 window.TimedThu = {results, data, num, mph, setupKey, TESTS, COPY, predict, predFor, flyBest, calib};
