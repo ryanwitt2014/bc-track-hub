@@ -4700,12 +4700,13 @@ function attSheet(mon, lv){
 function rlData(){
   const nk = x => String(x||"").replace(/\([^)]*\)/g,"").toLowerCase().replace(/[^a-z]/g,"");
   const onRoster = new Set(ATHLETES.flatMap(a => [a.fullName||a.name, ...(a.aka||[])].map(nk)));
-  const rec = REC.list.filter(r => r.status==="open" && !r.auto && !onRoster.has(nk(r.fullName||r.name)));
+  const open = REC.list.filter(r => r.status==="open" && !r.auto && !onRoster.has(nk(r.fullName||r.name)));
+  const rec = open.filter(r => !r.need), need = open.filter(r => r.need);   // need = "WE NEED THEM" recruits (ran track before / nothing this spring)
   const ret = ATHLETES.filter(a => suStatus(a).k==="ret" && !(SIGN[a.id]||{}).gf);
-  return {rec, ret};
+  return {rec, ret, need};
 }
 function buildRecruitList(master){
-  const {rec, ret} = rlData();
+  const {rec, ret, need} = rlData();
   // Who named each kid as a friend on the interest form (coach-only answers + names already noted on the recruit)
   const askRec = {}, askAth = {}, add = (m, id, n) => { if (!id || !n) return; (m[id] ||= new Set()).add(n); };
   try { friendLinks().forEach(x => x.by.forEach(b => { if (x.rec) add(askRec, x.rec.id, b); else if (x.ath) add(askAth, x.ath.id, b); })); } catch(e) {}
@@ -4717,7 +4718,7 @@ function buildRecruitList(master){
   const today_ = new Date().toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
   const head = (title, sub) => `<div class="sh-head"><div><div class="sh-brand">Benton Central Track &amp; Field · Recruiting</div><div class="sh-title">${title}</div>${sub?`<div>${sub}</div>`:""}</div>
     <div class="sh-meta"><div><b>${esc(today_)}</b></div><div>Talk to someone? Write your name on their line.</div></div></div>`;
-  const row = (i, name, gr, extra, who) => `<tr><td>${i}</td><td class="rl-box">☐</td><td class="sh-name">${esc(name)}</td><td>${gr??""}</td>${extra===null?"":`<td>${esc(extra||"")}</td>`}<td class="rl-ask">${esc(who||"")}</td><td class="rl-who"></td></tr>`;
+  const row = (i, name, gr, extra, who, talk) => `<tr><td>${i}</td><td class="rl-box">☐</td><td class="sh-name">${esc(name)}</td><td>${gr??""}</td>${extra===null?"":`<td>${esc(extra||"")}</td>`}<td class="rl-ask">${esc(who||"")}</td><td class="rl-who">${esc(talk||"")}</td></tr>`;
   const thead = lastCol => `<thead><tr><th>#</th><th></th><th class="sh-name">Name</th><th>Gr</th>${lastCol?`<th>${lastCol}</th>`:""}<th class="rl-ask">Friend who named them</th><th class="rl-who">Who's talking to them</th></tr></thead>`;
   const recSort = L => [...L].sort((a,b)=>spRank(spOf(a))-spRank(spOf(b)) || spOf(a).localeCompare(spOf(b)) || (b.grade||0)-(a.grade||0) || a.name.localeCompare(b.name));
   const recTable = (list, label, start, prev) => {
@@ -4725,7 +4726,7 @@ function buildRecruitList(master){
     let n = start||0, cur = null, body = "";
     list.forEach(r => { const sp = spOf(r);
       if (sp !== cur) { body += `<tr class="rl-sec"><td colspan="6">${esc(sp)}${sp===(prev&&spOf(prev))?" (cont.)":""}</td></tr>`; cur = sp; }
-      body += row(++n, r.name, r.grade, null, ask(askRec, r.id)); });
+      body += row(++n, r.name, r.grade, null, ask(askRec, r.id), r.who); });
     return `<div><div class="rl-h">${label}</div><table class="sh-table rl-t">${thead("")}<tbody>${body}</tbody></table></div>`;
   };
   const recSplit = (L, title) => { const S = recSort(L), h = Math.ceil(S.length/2);
@@ -4734,7 +4735,7 @@ function buildRecruitList(master){
   const retTable = (list, label) => {
     if (!list.length) return `<div><div class="rl-h">${label}</div><p class="note">Everyone's done it. 🎉</p></div>`;
     const L = [...list].sort((a,b)=>(b.grade||0)-(a.grade||0) || a.name.localeCompare(b.name));
-    return `<div><div class="rl-h">${label} · ${L.length}</div><table class="sh-table rl-t">${thead("Events")}<tbody>${L.map((a,i)=>row(i+1, a.name, a.grade, (a.cats||[]).join(", "), ask(askAth, a.id))).join("")}</tbody></table></div>`;
+    return `<div><div class="rl-h">${label} · ${L.length}</div><table class="sh-table rl-t">${thead("Events / note")}<tbody>${L.map((a,i)=>a.lvl ? row(i+1, a.name, a.grade, a.note || "Recruit", ask(askRec, a.id), a.who) : row(i+1, a.name, a.grade, (a.cats||[]).join(", ") || "Ran track last year", ask(askAth, a.id), athWho(a))).join("")}</tbody></table></div>`;
   };
   const pick = (L, lv, g) => L.filter(x => (x.lvl||x.level)===lv && x.g===g);
   if (master) {
@@ -4745,10 +4746,12 @@ function buildRecruitList(master){
     let n = 0;
     GRPS.forEach(([lv, g, lab]) => {
       const rt = [...pick(ret, lv, g)].sort((a,b)=>(b.grade||0)-(a.grade||0) || a.name.localeCompare(b.name)), rc = recSort(pick(rec, lv, g));
-      if (!rt.length && !rc.length) return;
-      out.push({h:1, t:`${lab} · ${rt.length + rc.length}`});
-      if (rt.length) { out.push({s:1, t:"Ran track last year: need the interest form"}); rt.forEach(a => out.push({i:++n, name:a.name, gr:a.grade, x:(a.cats||[]).slice(0,2).join(", "), who:ask(askAth, a.id)})); }
-      let cur = null; rc.forEach(r => { const sp = spOf(r); if (sp!==cur) { out.push({s:1, t:"Recruit · " + sp}); cur = sp; } out.push({i:++n, name:r.name, gr:r.grade, x:"", who:ask(askRec, r.id)}); });
+      if (!rt.length && !rc.length && !pick(need, lv, g).length) return;
+      out.push({h:1, t:`${lab} · ${rt.length + rc.length + pick(need, lv, g).length}`});
+      const nd = [...pick(need, lv, g)].sort((a,b)=>(b.grade||0)-(a.grade||0) || a.name.localeCompare(b.name));
+      if (rt.length || nd.length) { out.push({s:1, t:"WE NEED THEM"}); rt.forEach(a => out.push({i:++n, name:a.name, gr:a.grade, x:(a.cats||[]).slice(0,2).join(", ") || "Ran last year", who:ask(askAth, a.id), talk:athWho(a)}));
+        nd.forEach(r => out.push({i:++n, name:r.name, gr:r.grade, x:r.note||"", who:ask(askRec, r.id), talk:r.who||""})); }
+      let cur = null; rc.forEach(r => { const sp = spOf(r); if (sp!==cur) { out.push({s:1, t:"Recruit · " + sp}); cur = sp; } out.push({i:++n, name:r.name, gr:r.grade, x:r.note||"", who:ask(askRec, r.id), talk:r.who||""}); });
     });
     // split into columns; carry the group/section header onto a new column as "(cont.)"
     const cols = []; let col = [], lastH = null, lastS = null;
@@ -4762,18 +4765,18 @@ function buildRecruitList(master){
     if (col.length) cols.push(col);
     const tbl = C => `<table class="sh-table rl-t rl-m"><thead><tr><th>#</th><th></th><th class="sh-name">Name</th><th>Gr</th><th>Events</th><th class="rl-ask">Friend who named them</th><th class="rl-who">Who's talking to them</th></tr></thead><tbody>${
       C.map(r => r.h ? `<tr class="rl-grp"><td colspan="7">${esc(r.t)}</td></tr>` : r.s ? `<tr class="rl-sec"><td colspan="7">${esc(r.t)}</td></tr>`
-        : `<tr><td>${r.i}</td><td class="rl-box">☐</td><td class="sh-name">${esc(r.name)}</td><td>${r.gr??""}</td><td class="rl-ev">${esc(r.x)}</td><td class="rl-ask">${esc(r.who)}</td><td class="rl-who"></td></tr>`).join("")}</tbody></table>`;
+        : `<tr><td>${r.i}</td><td class="rl-box">☐</td><td class="sh-name">${esc(r.name)}</td><td>${r.gr??""}</td><td class="rl-ev">${esc(r.x)}</td><td class="rl-ask">${esc(r.who)}</td><td class="rl-who">${esc(r.talk||"")}</td></tr>`).join("")}</tbody></table>`;
     const pages = []; for (let i = 0; i < cols.length; i += 2) pages.push([cols[i], cols[i+1]]);
     const tot = n;
-    return pages.map((P, k) => `<section class="sheet">${head(`Master recruiting list${pages.length>1?` · page ${k+1} of ${pages.length}`:""}`, k===0 ? `${tot} kids: everyone who ran last year but still needs the interest form, plus everyone we're recruiting` : "")}
+    return pages.map((P, k) => `<section class="sheet">${head(`Master recruiting list${pages.length>1?` · page ${k+1} of ${pages.length}`:""}`, k===0 ? `${tot} kids: WE NEED THEM first (ran track before, no Google Form yet, or no spring sport), then everyone we're recruiting` : "")}
       <div class="rl-grid">${tbl(P[0])}${P[1] ? tbl(P[1]) : "<div></div>"}</div>
       <div class="sh-foot">Bring a friend: tell them about winter conditioning (Tue/Thu) and have them fill out the interest form. Tell a coach when someone says yes.</div></section>`).join("");
   }
   const page = (title, sub, left, right) => `<section class="sheet">${head(title, sub)}<div class="rl-grid">${left}${right}</div>
     <div class="sh-foot">Bring a friend: tell them about winter conditioning (Tue/Thu) and have them fill out the interest form. Tell a coach when someone says yes.</div></section>`;
   return [
-    page("Ran track last year: still need the interest form", "Remind them to fill out the Google Form", retTable(pick(ret,"HS","B"),"High School Boys"), retTable(pick(ret,"HS","G"),"High School Girls")),
-    page("Ran track last year: still need the interest form", "Junior High", retTable(pick(ret,"JH","B"),"Junior High Boys"), retTable(pick(ret,"JH","G"),"Junior High Girls")),
+    page("WE NEED THEM", "Ran track before but not on the Google Form yet, plus kids with no spring sport", retTable([...pick(ret,"HS","B"), ...pick(need,"HS","B")],"High School Boys"), retTable([...pick(ret,"HS","G"), ...pick(need,"HS","G")],"High School Girls")),
+    page("WE NEED THEM", "Junior High", retTable([...pick(ret,"JH","B"), ...pick(need,"JH","B")],"Junior High Boys"), retTable([...pick(ret,"JH","G"), ...pick(need,"JH","G")],"Junior High Girls")),
     page("Recruits · High School Boys", "", ...recSplit(pick(rec,"HS","B"), "High School Boys")),
     page("Recruits · High School Girls", "", ...recSplit(pick(rec,"HS","G"), "High School Girls")),
     page("Recruits · Junior High", "", recTable(recSort(pick(rec,"JH","B")), `Junior High Boys · ${pick(rec,"JH","B").length}`), recTable(recSort(pick(rec,"JH","G")), `Junior High Girls · ${pick(rec,"JH","G").length}`)),
@@ -5432,6 +5435,28 @@ function meetKit(C){
   const legend = `<p class="note"><span class="cf-d up">▲</span> <span class="cf-d dn">▼</span> = places gained or lost from the year before. <span class="cf-p up">+pts</span> <span class="cf-p dn">−pts</span> = points scored compared to the year before, so a team can drop a place and still have improved. <span class="cf-d new">new</span> = not in that meet the year before.</p>${unscored?`<p class="note">— = listed on the results sheet but not scored.</p>`:""}${C.foot?`<p class="note">${esc(C.foot)}</p>`:""}`;
   return {trend, yrs, years, legend};
 }
+/* ---- Recruiting update (Dec 3, 2026 · Coach Witt). Applied on top of the saved list every load; saving the list keeps it. ----
+   need: on the "WE NEED THEM" list · who: who's talking to them · sport/note: what they're doing this spring. */
+const REC_UPDATE = {
+  need:["aiden-zimmerman","hudson-gretencord","leighton-heim","millie-heim","leora-walter","adalynn-keller","sarah-barr","monserrat-marcial"],
+  note:{"adalynn-keller":"Ran track before · also listed for softball","aiden-zimmerman":"Ran track before","hudson-gretencord":"Ran track before","leighton-heim":"Ran track before","millie-heim":"Ran track before · nothing this spring yet","leora-walter":"Ran track before","sarah-barr":"Nothing this spring yet","monserrat-marcial":"Nothing this spring yet",
+    "rielyn-gaskill":"Doing tennis this spring","kara-schieler":"Doing tennis this spring","georgie-budreau":"Doing tennis this spring"},
+  sport:{"rielyn-gaskill":"Tennis","kara-schieler":"Tennis","georgie-budreau":"Tennis","adalynn-keller":"Softball"},
+  who:{"bentley-daunhauer-moore":"Gideon","ian-atkinson":"Gideon","hudson-sloniger":"Gideon","alexis-butzke":"Harlo","kalli-schwartz":"Harlo"},
+  athWho:{"hs-river-gobel":"Gideon"},
+  teamWho:[[r => r.lvl==="HS" && r.g==="B" && /football/i.test(r.sport||""), "Coach King (football)"], [r => r.lvl==="HS" && r.g==="G" && /soccer/i.test(r.sport||""), "Coach Mirkin (girls soccer)"]]};
+function applyRecUpdate(){
+  (REC.list||[]).forEach(r => {
+    if (REC_UPDATE.sport[r.id] && !r._upd) r.sport = REC_UPDATE.sport[r.id];
+    if (REC_UPDATE.need.includes(r.id)) r.need = true;
+    if (REC_UPDATE.note[r.id]) r.note = REC_UPDATE.note[r.id];
+    const team = REC_UPDATE.teamWho.filter(([f]) => f(Object.assign({}, r, {sport: (RECRUITS_SEED.find(x=>x.id===r.id)||{}).sport || r.sport}))).map(x => x[1]);
+    const who = [...new Set([REC_UPDATE.who[r.id], ...team, ...(r.who ? String(r.who).split(" · ") : [])].filter(Boolean))];
+    if (who.length) r.who = who.join(" · ");
+    r._upd = true;
+  });
+}
+const athWho = a => REC_UPDATE.athWho[a.id] || "";
 /* Recruits who signed themselves up on Final Forms count as Warm, logged as a "self sign-up" contact (no recruiter credit). */
 const SELF_BY = "Self signed up on Final Forms", SELF_GF = "Filled out the track interest form";
 function applySelfSignups(){
@@ -5446,6 +5471,7 @@ function applySelfSignups(){
   REC.contacts = REC.contacts.filter(c=>!c.self);
   REC.list.forEach(r=>{ const s = signed[keyOf(r.fullName||r.name,r.lvl,r.g)];
     if(s) REC.contacts.push({rid:r.id, by:s.by, self:true, heat:4, d:s.d}); });
+  try { applyRecUpdate(); } catch(e) {}
 }
 const views = {
   signups(){
