@@ -3279,13 +3279,14 @@ const setOut = (k, v) => { if (k==="a") oArea = v; else oLv = v; try { localStor
 // Dec 3, 2026 (Coach Witt): distance strength work = weight-room work only. No jump-and-stick, no pogos (goblet squat instead), every set count 3, glute bridges weighted.
 function dec3Fix(i){
   const t = i.t || "";
-  if (/^\s*athletic development/i.test(t)) return Object.assign({}, i, {t:"Athletic development (weight room): Single-leg balance 3 × 20 sec/leg, Lateral band walks 3 × 10 steps each way"});
+  if (/^\s*athletic development/i.test(t)) return Object.assign({}, i, {t:"Athletic development (weight room): Single-leg balance 3 × 20 sec/leg, Lateral band walks 3 × 10 steps each way (no bands? lateral lunges 3 × 8 each way)"});
   if (!/strength|jump|pogo|glute bridge/i.test(t) || /^\s*cool-?down|^\s*warm-?up/i.test(t)) return i;
   const c = t.indexOf(":"), head = c >= 0 ? t.slice(0, c + 1) + " " : "", body = c >= 0 ? t.slice(c + 1) : t;
   const segs = body.split(/\s*·\s*/).map(x => x.trim()).filter(Boolean);
   const keep = segs.filter(x => !/jump[- ]and[- ]stick|pogo/i.test(x));
   if (keep.length < segs.length && segs.some(x => /pogo/i.test(x))) keep.unshift("Goblet squat 3 × 8");
-  const out = keep.map(x => x.replace(/\b[12](\s*×)/g, "3$1").replace(/\b(?<!weighted )glute bridge/i, m => "Weighted " + m.toLowerCase()));
+  const out = keep.map(x => x.replace(/\b[12](\s*×)/g, "3$1").replace(/\b(?<!weighted )glute bridge/i, m => "Weighted " + m.toLowerCase())
+    .replace(/single-leg RDL,?\s*bodyweight,?/i, "Single-leg RDL (bodyweight, or hold a dumbbell),").replace(/lateral band walks([^·]*)/i, (m, r) => "Lateral band walks" + r.trimEnd() + " (no bands? lateral lunges 3 × 8 each way)"));
   return Object.assign({}, i, {t: head + out.join(" · ")});
 }
 function normDistWarm(){
