@@ -178,15 +178,16 @@ function seenKids(ds, lv){   // distance kids who've already been to practice th
   Object.entries(att).forEach(([d, arr]) => { if (d >= from && d <= ds) (arr||[]).forEach(id => ids.add(id)); });
   pool.forEach(a => { if ((a.log||[]).some(l => (l.iso||"") >= from && (l.iso||"") <= ds)) ids.add(a.id); });
   const kids = pool.filter(a => ids.has(a.id));
-  return {kids: (kids.length ? kids : roster("dist", ds, lv).kids).slice().sort((x,y) => x.name.localeCompare(y.name)), seen: kids.length > 0};
+  const vd = a => { try { const b = athleteVdot(a); return b && b.V ? b.V : 0; } catch(e){ return 0; } };   // higher VDOT = faster E pace
+  return {kids: (kids.length ? kids : roster("dist", ds, lv).kids).slice().sort((x,y) => vd(y) - vd(x) || x.name.localeCompare(y.name)), seen: kids.length > 0};
 }
 function easyOf(a){ try { const e = linePaces(a, "Easy").find(x => x[0]==="Easy"); return e ? String(e[1]).replace(/<[^>]+>/g,"") : ""; } catch(e){ return ""; } }
 function paceBox(ds, lv){
   const R = seenKids(ds, lv); if (!R.kids.length) return "";
   return `<div class="rs-h">Easy (E) pace · ${R.seen ? "kids who've been to practice" : "expected kids"}</div>
-    <table class="rs-ros"><thead><tr><th>✓</th><th>Name</th><th>Gr</th><th>Group</th><th>E pace</th></tr></thead><tbody>
-      ${R.kids.map(a => `<tr><td class="ck">☐</td><td><b>${esc(a.name)}</b></td><td>${a.grade ?? ""}</td><td>${esc(kidGroup("dist", a))}</td><td class="mono">${esc(easyOf(a) || "—")}</td></tr>`).join("")}
-      ${Array.from({length:3}, () => `<tr><td class="ck">☐</td><td></td><td></td><td></td><td></td></tr>`).join("")}</tbody></table>`;
+    <table class="rs-ros"><thead><tr><th>✓</th><th>Name</th><th>Gr</th><th>E pace (fastest → slowest)</th></tr></thead><tbody>
+      ${R.kids.map(a => `<tr><td class="ck">☐</td><td><b>${esc(a.name)}</b></td><td>${a.grade ?? ""}</td><td class="mono">${esc(easyOf(a) || "—")}</td></tr>`).join("")}
+      ${Array.from({length:3}, () => `<tr><td class="ck">☐</td><td></td><td></td><td></td></tr>`).join("")}</tbody></table>`;
 }
 
 /* ---------- one page ---------- */
