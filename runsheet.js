@@ -28,11 +28,18 @@ const css = `
 .sheet.rs .rs-ros td.ck{width:22px;text-align:center}
 .sheet.rs .rs-box{border:1px solid #999;padding:5px 7px;font-size:11px;margin-bottom:6px}
 .sheet.rs .rs-lines div{border-bottom:1px solid #999;height:20px}
+.sheet.rs .rs-fly td{height:26px}
+.sheet.rs td.mono{font-family:var(--mono);white-space:nowrap}
 .sheet.rs .rs-warn{color:#8a2a12;font-weight:700}
 `;
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
-const RS = window.RS = {d:null, lv:"HS", start:"15:30", end:"17:15", env:"out", groups:["dist","spr","thr"]};
+const RS = window.RS = {d:null, lv:"HS", start:"15:30", end:"17:15", env:"out", groups:["dist","spr","thr"], fly:null, wr:null};
+// Thursday flow (Dec 3, 2026 · Coach Witt): Sprinters warm up → 10m flys → weight room. Distance + Throws start in the weight room;
+// Throws stay, Sprinters join them after flys; Distance leaves for warm-up + run. Both default ON for Thursdays, toggle per sheet.
+const isThu = ds => { try { return parseD(ds).getDay()===4; } catch(e){ return false; } };
+const flyOn = () => RS.fly==null ? isThu(RS.d) : RS.fly;
+const wrOn = () => RS.wr==null ? isThu(RS.d) : RS.wr;
 const AREAS = {
   dist:{n:"Distance & Mid Distance", cats:["Distance","Mid Distance"], coach:"Ryan Witt"},
   spr:{n:"Sprints · Hurdles · Jumps", cats:["Sprints","Hurdles","Long Jump","High Jump","Pole Vault"], coach:"Angela Hands"},
@@ -116,14 +123,80 @@ function useHubWarmups(area, lv, P){
   return P;
 }
 
+/* ---------- Thursday flow + distance warm-up rules ---------- */
+const noAnkle = x => String(x).replace(/,?\s*ankling[^,;.]*/ig, "").replace(/:\s*,\s*/, ": ").trim();
+function teamLift(ds, lv){   // the weight-room lift Throws + Sprinters do that day (one menu for the room)
+  try { const T = window.TH && TH.runBlocks && TH.runBlocks(ds, lv), b = T && T.blocks && T.blocks.find(x => /team lift|primary strength/i.test(x.name)); if (b) return {name:"Weight room · same lift as Throws + Sprinters", t:"20–25 min", rest:b.rest || "", rx:b.rx.slice()}; } catch(e) {}
+  return null;
+}
+function distFlow(P, ds, lv){
+  if (!P || !P.blocks) return P;
+  // Distance warm-up is ALWAYS the full distance warm-up (A-skips, B-skips…), never ankling
+  P.blocks = P.blocks.filter(b => !(/^drills/i.test(b.name) && (b.rx||[]).some(x => /ankling/i.test(x))));
+  P.blocks.forEach(b => { b.rx = (b.rx||[]).filter(x => !/^\s*ankling\b/i.test(x)).map(noAnkle).filter(Boolean); if (b.tip) b.tip = noAnkle(b.tip); });
+  if (P.safety) P.safety = noAnkle(P.safety);
+  if (!P.blocks.some(b => /warm-?up/i.test(b.name)) && typeof WARMUPS!=="undefined") P.blocks.unshift({name:"Warm-up · Distance & Mid", t:"15–20 min", rx:wuRx(WARMUPS.distance).filter(x => !/ankling/i.test(x))});
+  if (wrOn()) {
+    let i = P.blocks.findIndex(b => /weight room|strength/i.test(b.name)), wr = i >= 0 ? P.blocks.splice(i, 1)[0] : teamLift(ds, lv);
+    if (wr) { wr.tip = ["Start here: weight room with the Throwers while the Sprinters run flys. Light, controlled reps; one easy warm-up set before each lift.", wr.tip].filter(Boolean).join(" ");
+      P.blocks.unshift(wr); const w = P.blocks.findIndex(b => /warm-?up/i.test(b.name)); if (w > 1) P.blocks.splice(1, 0, P.blocks.splice(w, 1)[0]);
+      if (P.blocks[1] && /warm-?up/i.test(P.blocks[1].name)) P.blocks[1].tip = "Then out of the weight room: full warm-up before the run. " + (P.blocks[1].tip || ""); }
+  }
+  return P;
+}
+function sprFlow(P){
+  if (!P || !P.blocks) return P;
+  let fi = P.blocks.findIndex(b => /fly|timed thursday/i.test(b.name));
+  if (fi < 0 && flyOn()) {
+    const w = P.blocks.findIndex(b => /warm-?up/i.test(b.name));
+    P.blocks.splice(w + 1, 0, {name:"Timed Thursday: flying 10m", t:"15–20 min", rest:"~3 min between reps", rx:["3 timed reps each, straight from the warm-up","SKLZ Speed Gates Pro: 20m run-in, 10m timed zone, clear runout","One athlete at a time, same order all 3 rounds; gate misread = rerun","Write all 3 times in the box below; best rep goes in the Hub"], tip:"Full recovery between reps. Every rep max effort."});
+    fi = w + 1; P.safety = "Flys: dry surface, clear runout, full recovery between reps (~3 min), stop anyone who's hurting. Weight room: light, controlled reps, never to failure.";
+  }
+  if (fi >= 0) { P.flys = true; if (wrOn()) { const wr = P.blocks.findIndex((b, i) => i > fi && /weight room|strength/i.test(b.name)); if (wr >= 0) P.blocks[wr].tip = ["After flys: join the Throwers in the weight room.", P.blocks[wr].tip].filter(Boolean).join(" "); } }
+  return P;
+}
+function thrFlow(P){
+  if (!P || !P.blocks || !wrOn()) return P;
+  const w = P.blocks.find(b => /warm-?up/i.test(b.name)); if (w) w.tip = ["Start in the weight room with the Distance group (Sprinters are out running flys).", w.tip].filter(Boolean).join(" ");
+  const x = P.blocks.find(b => /throws block/i.test(b.name)); if (x) x.tip = ["Your time alone in the room: get this done before the Sprinters come in.", x.tip].filter(Boolean).join(" ");
+  const t = P.blocks.find(b => /team lift/i.test(b.name)); if (t) t.tip = ["Sprinters rejoin here after their flys: same lift, same menu.", t.tip].filter(Boolean).join(" ");
+  return P;
+}
+function flowBox(){
+  if (!wrOn() && !flyOn()) return "";
+  const parts = [wrOn() ? "<b>Distance + Throws</b> start in the weight room." : "", flyOn() ? "<b>Sprinters</b> warm up, then go straight into 10m flys (3 reps)" + (wrOn() ? ", then join the Throws in the weight room." : ".") : "", wrOn() ? "<b>Distance</b> leaves the weight room for the full warm-up, then the run." : ""].filter(Boolean);
+  return `<div class="rs-box"><b>Today's flow:</b> ${parts.join(" ")}</div>`;
+}
+function flyGrid(){
+  return `<div class="rs-h">10m fly times · 3 trials (best goes in the Hub)</div>
+    <table class="rs-ros rs-fly"><thead><tr><th style="width:22px">#</th><th style="width:34%">Name</th><th>Trial 1</th><th>Trial 2</th><th>Trial 3</th><th>Best</th></tr></thead><tbody>
+      ${Array.from({length:12}, (_, i) => `<tr><td class="ck">${i+1}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join("")}</tbody></table>`;
+}
+function seenKids(ds, lv){   // distance kids who've already been to practice this winter (attendance, or a logged workout)
+  const pool = ATHLETES.filter(a => a.level===lv && (a.cats||[]).some(c => AREAS.dist.cats.includes(c)));
+  const att = ((window.HUB_BYKEY||{}).attendance) || {}, from = "2026-12-01", ids = new Set();
+  Object.entries(att).forEach(([d, arr]) => { if (d >= from && d <= ds) (arr||[]).forEach(id => ids.add(id)); });
+  pool.forEach(a => { if ((a.log||[]).some(l => (l.iso||"") >= from && (l.iso||"") <= ds)) ids.add(a.id); });
+  const kids = pool.filter(a => ids.has(a.id));
+  return {kids: (kids.length ? kids : roster("dist", ds, lv).kids).slice().sort((x,y) => x.name.localeCompare(y.name)), seen: kids.length > 0};
+}
+function easyOf(a){ try { const e = linePaces(a, "Easy").find(x => x[0]==="Easy"); return e ? String(e[1]).replace(/<[^>]+>/g,"") : ""; } catch(e){ return ""; } }
+function paceBox(ds, lv){
+  const R = seenKids(ds, lv); if (!R.kids.length) return "";
+  return `<div class="rs-h">Easy (E) pace · ${R.seen ? "kids who've been to practice" : "expected kids"}</div>
+    <table class="rs-ros"><thead><tr><th>✓</th><th>Name</th><th>Gr</th><th>Group</th><th>E pace</th></tr></thead><tbody>
+      ${R.kids.map(a => `<tr><td class="ck">☐</td><td><b>${esc(a.name)}</b></td><td>${a.grade ?? ""}</td><td>${esc(kidGroup("dist", a))}</td><td class="mono">${esc(easyOf(a) || "—")}</td></tr>`).join("")}
+      ${Array.from({length:3}, () => `<tr><td class="ck">☐</td><td></td><td></td><td></td><td></td></tr>`).join("")}</tbody></table>`;
+}
+
 /* ---------- one page ---------- */
 function page(area, ds, lv){
   const A = AREAS[area];
-  const P = useHubWarmups(area, lv, area==="dist" ? distPlan(ds, lv) : area==="spr" ? (window.SP && SP.runBlocks ? SP.runBlocks(ds, lv, RS.env) : {none:"Sprint plan not loaded"}) : (window.TH && TH.runBlocks ? TH.runBlocks(ds, lv) : {none:"Throws plan not loaded"}));
-  const lead = (STAFF.find(s => s.name===A.coach) || {}).name || "";
+  let P = useHubWarmups(area, lv, area==="dist" ? distPlan(ds, lv) : area==="spr" ? (window.SP && SP.runBlocks ? SP.runBlocks(ds, lv, RS.env) : {none:"Sprint plan not loaded"}) : (window.TH && TH.runBlocks ? TH.runBlocks(ds, lv) : {none:"Throws plan not loaded"}));
+  P = area==="dist" ? distFlow(P, ds, lv) : area==="spr" ? sprFlow(P) : thrFlow(P);
   const head = `<h1>BC ${lv==="JH" ? "Junior High" : "High School"} · ${esc(A.n)}</h1>
     <div class="rs-sub">${esc(fmtDay(ds))}${P.title ? " · <b>" + esc(P.title) + "</b>" : ""}${P.sub ? " · " + esc(P.sub) : ""}</div>
-    <div class="rs-meta"><span><b>Run by:</b> ____________________ ${lead ? `<span style="color:#666">(lead: ${esc(lead)})</span>` : ""}</span></div>`;
+    <div class="rs-meta"><span><b>Run by:</b> ____________________</span></div>`;
   if (P.none) return `<section class="sheet rs">${head}<p><b>${esc(P.none)}.</b></p>${foot(P)}</section>`;
   let t = 0;
   const soft = x => { const v = String(x||"").replace(/^~/,""); return v ? "about " + v : ""; };
@@ -131,9 +204,10 @@ function page(area, ds, lv){
     return `<tr><td class="num">${i+1}</td><td class="blk"><b>${esc(b.name)}</b><span>${esc([soft(b.t), b.rest ? "rest " + b.rest : ""].filter(Boolean).join(" · "))}</span></td>
       <td>${(b.rx||[]).length > 1 ? `<ul>${b.rx.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : esc((b.rx||[])[0]||"")}${b.tip ? `<div class="tip">${esc(b.tip)}</div>` : ""}</td></tr>`; }).join("");
   return `<section class="sheet rs">${head}
-    ${P.obj ? `<div class="rs-box"><b>Goal today:</b> ${esc(P.obj)}</div>` : ""}
+    ${flowBox()}    ${P.obj ? `<div class="rs-box"><b>Goal today:</b> ${esc(P.obj)}</div>` : ""}
     <div class="rs-h">The session</div>
     <table><thead><tr><th></th><th>Block</th><th>What to do</th></tr></thead><tbody>${rows}</tbody></table>
+    ${area==="spr" && P.flys ? flyGrid() : ""}${area==="dist" ? paceBox(ds, lv) : ""}
     <p class="no-print note" style="margin:0 0 6px">For you (doesn't print): this plan adds up to about ${t} min${t < 90 ? `, about ${105 - t} min short of a 3:30–5:15 practice` : t > 110 ? `, longer than a 3:30–5:15 practice` : ""}.</p>
     ${foot(P)}</section>`;
 }
@@ -158,15 +232,17 @@ RS.view = function(modeRow){
   const controls = `<div class="panel ed no-print">${modeRow}
       <p style="margin:0">One page per group, start to finish: the blocks in order and exactly what to do in each (reps, rest, cues), plus room for notes. Hand one to each coach.</p>
       <div class="rs-ctl" style="margin-top:8px">
-        <label>Day<input type="date" value="${esc(RS.d)}" onchange="RS.d=this.value;render()"></label>
+        <label>Day<input type="date" value="${esc(RS.d)}" onchange="RS.d=this.value;RS.fly=null;RS.wr=null;render()"></label>
         <div>${segBtns(RS.lv, [["HS","HS"],["JH","JH"]], "(v=>{RS.lv=v;render()})")}</div>
         <div>${segBtns(RS.env, [["out","Sprints outdoors"],["in","Sprints indoors"]], "(v=>{RS.env=v;render()})")}</div>
+        <div>${segBtns(flyOn() ? "y" : "n", [["y","Sprinters: 10m flys first"],["n","No flys"]], "(v=>{RS.fly=v==='y';render()})")}</div>
+        <div>${segBtns(wrOn() ? "y" : "n", [["y","Distance + Throws: weight room first"],["n","Normal order"]], "(v=>{RS.wr=v==='y';render()})")}</div>
       </div>
       <div class="ed-row" style="align-items:start;margin-top:8px"><span>Groups</span><div class="combo-picks">${G.map(([k,l]) => `<button type="button" class="pick" aria-pressed="${RS.groups.includes(k)}" onclick="RS.groups=RS.groups.includes('${k}')?RS.groups.filter(x=>x!=='${k}'):['dist','spr','thr'].filter(x=>x==='${k}'||RS.groups.includes(x));render()">${l}</button>`).join("")}</div></div>
       <div class="ed-save"><button type="button" class="btn primary" onclick="window.print()" ${RS.groups.length ? "" : "disabled"}>Print run sheets</button><span class="note" style="margin:0">To save a PDF, choose <b>Save as PDF</b> as the printer.</span></div></div>`;
   const pages = RS.groups.map(g => page(g, RS.d, RS.lv)).join("");
   return controls + `<div class="sheets-wrap"><div class="no-print mlabel" style="margin:0">Preview · ${RS.groups.length} page${RS.groups.length===1?"":"s"}</div>${pages}</div>`;
 };
-RS._test = {distPlan, distBlocks, page};
+RS._test = {distPlan, distBlocks, page, distFlow};
 if (typeof render === "function") render();
 })();

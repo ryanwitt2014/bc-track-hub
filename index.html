@@ -3274,6 +3274,14 @@ const OUT_AREAS = [["Distance","Distance",["Distance"],"ar-dist"],["Mid Distance
 let oArea = "Distance", oLv = "HS";
 try { oArea = localStorage.getItem("hub-oarea") || "Distance"; oLv = localStorage.getItem("hub-olv") || "HS"; } catch(e) {}
 const setOut = (k, v) => { if (k==="a") oArea = v; else oLv = v; try { localStorage.setItem(k==="a"?"hub-oarea":"hub-olv", v); } catch(e) {} render(); };
+// Distance & Mid warm-up rule (Dec 3, 2026 · Coach Witt): their warm-up is always the full distance warm-up (A-skips, B-skips…), never ankling.
+// Display-only clean-up of posted weeks: drops "Drills … Ankling" lines and ankling mentions in Distance / Mid Distance items.
+function normDistWarm(){
+  const fix = arr => (arr||[]).filter(i => !(/^\s*drills\b/i.test(i.t||"") && /ankling/i.test(i.t||""))).map(i => /ankling/i.test(i.t||"") ? Object.assign({}, i, {t: i.t.replace(/,?\s*ankling[^,;.]*/ig, "").replace(/:\s*,\s*/, ": ")}) : i);
+  (WORKOUTS||[]).forEach(w => (w.days||[]).forEach(d => { ["Distance","Mid Distance"].forEach(g => { if (d.groups && d.groups[g]) d.groups[g] = fix(d.groups[g]); });
+    (d.combos||[]).forEach(cb => { if ((cb.groups||[]).some(g => g==="Distance" || g==="Mid Distance") && !(cb.groups||[]).some(g => g==="Sprints")) cb.items = fix(cb.items); }); }));
+  if (WARMUPS && Array.isArray(WARMUPS.distance)) WARMUPS.distance = WARMUPS.distance.filter(x => !/ankling/i.test(x.t||""));
+}
 function groupItems(d, g, lv){
   const it = [...((d.groups||{})[g]||[])];
   (d.combos||[]).filter(cb=>cb.groups.includes(g)).forEach(cb=>it.push(...cb.items));
@@ -6819,8 +6827,8 @@ async function loadAll(){
   if (aj && typeof aj === "object") ASSIGN = Object.assign({"HS-B":{}, "HS-G":{}, "JH-B":{}, "JH-G":{}}, aj);
   if (rj && Array.isArray(rj.list)) REC = {list: rj.list, contacts: (rj.contacts||[]).map(({note, ...c})=>c)};
   approvedFlags = {d: byKey.distance_rev === true, s: byKey.sprint_rev === true};
-  if (Array.isArray(w)) { RAW_STARTS = w.filter(x=>x && typeof x.start==="string").map(x=>x.start); WORKOUTS = mergeWeeks(w); applyApproved(); }
-  if (wu0 && (wu0.distance || wu0.sprint)) { const keepField = WARMUPS.field; WARMUPS = Object.assign({}, WARMUPS, wu0); if (!WARMUPS.field || !Object.keys(WARMUPS.field).length) WARMUPS.field = keepField; }
+  if (Array.isArray(w)) { RAW_STARTS = w.filter(x=>x && typeof x.start==="string").map(x=>x.start); WORKOUTS = mergeWeeks(w); applyApproved(); try { normDistWarm(); } catch(e) {} }
+  if (wu0 && (wu0.distance || wu0.sprint)) { const keepField = WARMUPS.field; WARMUPS = Object.assign({}, WARMUPS, wu0); if (!WARMUPS.field || !Object.keys(WARMUPS.field).length) WARMUPS.field = keepField;  try { normDistWarm(); } catch(e) {} }
   if (lg && typeof lg === "object") LOGS = lg;
   if (byKey.links && typeof byKey.links === "object") LINKS = byKey.links;
   if (byKey.dtags && typeof byKey.dtags === "object") { DTAGS = byKey.dtags; dtDraft = null; }
@@ -6950,7 +6958,7 @@ if (SB) {
 <script src="attendance.js?v=12-02a"></script>
 <script src="timedthu.js?v=12-02d"></script>
 <script src="reportcard.js?v=12-02d"></script>
-<script src="runsheet.js?v=12-02e"></script>
+<script src="runsheet.js?v=12-03a"></script>
 <script src="intelligence.js?v=12-01a"></script>
 <script src="sprints.js?v=12-02c"></script>
 <script src="sprint2.js?v=12-01h"></script>
