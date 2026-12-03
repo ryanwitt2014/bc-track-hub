@@ -3276,6 +3276,18 @@ try { oArea = localStorage.getItem("hub-oarea") || "Distance"; oLv = localStorag
 const setOut = (k, v) => { if (k==="a") oArea = v; else oLv = v; try { localStorage.setItem(k==="a"?"hub-oarea":"hub-olv", v); } catch(e) {} render(); };
 // Distance & Mid warm-up rule (Dec 3, 2026 · Coach Witt): their warm-up is always the full distance warm-up (A-skips, B-skips…), never ankling.
 // Display-only clean-up of posted weeks: drops "Drills … Ankling" lines and ankling mentions in Distance / Mid Distance items.
+// Dec 3, 2026 (Coach Witt): distance strength work = weight-room work only. No jump-and-stick, no pogos (goblet squat instead), every set count 3, glute bridges weighted.
+function dec3Fix(i){
+  const t = i.t || "";
+  if (/^\s*athletic development/i.test(t)) return Object.assign({}, i, {t:"Athletic development (weight room): Single-leg balance 3 × 20 sec/leg, Lateral band walks 3 × 10 steps each way"});
+  if (!/strength|jump|pogo|glute bridge/i.test(t) || /^\s*cool-?down|^\s*warm-?up/i.test(t)) return i;
+  const c = t.indexOf(":"), head = c >= 0 ? t.slice(0, c + 1) + " " : "", body = c >= 0 ? t.slice(c + 1) : t;
+  const segs = body.split(/\s*·\s*/).map(x => x.trim()).filter(Boolean);
+  const keep = segs.filter(x => !/jump[- ]and[- ]stick|pogo/i.test(x));
+  if (keep.length < segs.length && segs.some(x => /pogo/i.test(x))) keep.unshift("Goblet squat 3 × 8");
+  const out = keep.map(x => x.replace(/\b[12](\s*×)/g, "3$1").replace(/\b(?<!weighted )glute bridge/i, m => "Weighted " + m.toLowerCase()));
+  return Object.assign({}, i, {t: head + out.join(" · ")});
+}
 function normDistWarm(){
   const fix = arr => (arr||[]).filter(i => !(/^\s*drills\b/i.test(i.t||"") && /ankling/i.test(i.t||""))).map(i => /ankling/i.test(i.t||"") ? Object.assign({}, i, {t: i.t.replace(/,?\s*ankling[^,;.]*/ig, "").replace(/:\s*,\s*/, ": ")}) : i);
   (WORKOUTS||[]).forEach(w => (w.days||[]).forEach(d => { ["Distance","Mid Distance"].forEach(g => { if (d.groups && d.groups[g]) d.groups[g] = fix(d.groups[g]); });
@@ -3285,7 +3297,7 @@ function normDistWarm(){
   (WORKOUTS||[]).forEach(w => (w.days||[]).forEach(d => { let ds = ""; try { ds = iso(dayDate(w, d.day)); } catch(e) {}
     ["Distance","Mid Distance"].forEach(g => { const arr = d.groups && d.groups[g]; if (!arr) return;
       d.groups[g] = arr.map(i => /^\s*cool-?down\b/i.test(i.t||"") ? Object.assign({}, i, {t:"Cool-down: general stretching / mobility, 5–10 min"}) : i);
-      if (ds==="2026-12-03") d.groups[g] = d.groups[g].map(i => /^\s*athletic development/i.test(i.t||"") ? Object.assign({}, i, {t:"Athletic development (weight room): Single-leg balance 3 × 20 sec/leg, Lateral band walks 3 × 10 steps each way, Dumbbell calf raises 3 × 12"}) : i);   // Dec 3: no jump-and-stick, no pogos, all 3 sets
+      if (ds==="2026-12-03") d.groups[g] = d.groups[g].map(i => dec3Fix(i));   // Dec 3: no jump-and-stick, no pogos, all 3 sets, weighted glute bridge
     }); }));
 }
 function groupItems(d, g, lv){
