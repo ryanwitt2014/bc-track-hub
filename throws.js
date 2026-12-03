@@ -295,6 +295,7 @@ const twoSets = s => String(s).replace(/^(\d)(?:–\d)?(\s*[×x])/, (m0, a, b) =
     if (mod==="light") rows = rows.map(r => [r[0], twoSets(r[1]), r[2]]);
     src.s = rows; src.lift = {name:T.name, mod, note: T.note || (mod ? TL_MOD[mod] : "")};
     src.e = (THX[lv][dn][n] || []).length ? THX[lv][dn][n] : null; src.a = null;
+    if (lv==="HS" && dn==="thu" && +n===1) src.rounds = 2;   // Coach Witt, Dec 3: throws block 2 times through
   })));
   const nm = (lv, n) => { const T = teamLift(lv, n, "Thu"); return T ? T.name.split(" · ")[0] : null; };
   WEEKS.forEach(w => { if (w.brk) return; const h = nm("HS", w.n), j = nm("JH", w.n); if (h) w.rx = h; if (j) w.jrx = j; });
@@ -360,7 +361,8 @@ function session(p, lv){
   if (B) blocks.push({k:"tech", n:"Technical throws development (throwing coach)", t: J ? "15–20 min" : "25–30 min", rows:[], tech:M.tech||""});
   if (src.t) blocks.push({k:"test", n:"B · Testing", t: J ? "20–25 min" : "35–40 min", rows:src.t});
   if (sharedLift(src)) {
-    if (src.e) blocks.push({k:"thx", n:"B · Throws block (throwers only)", t: B ? (J ? "5–8 min" : "10 min") : (J ? "8–10 min" : "15 min"),
+    const R2 = src.rounds > 1 ? src.rounds : 0;   // e.g. Dec 3: the whole throws block twice
+    if (src.e) blocks.push({k:"thx", n:"B · Throws block (throwers only)" + (R2 ? ` · do it ${R2} times through` : ""), t: R2 ? "25–30 min" : B ? (J ? "5–8 min" : "10 min") : (J ? "8–10 min" : "15 min"),
       rows: B ? src.e.filter((r,i) => i<2 || /external rotation|face pull/i.test(r[0])) : src.e, rest: J ? "60 sec" : "60–90 sec on med ball throws, 45–60 sec on the rest"});
     blocks.push({k:"team", n:"C · Team lift (same as sprinters)", t: J ? "15 min" : src.t ? "15–20 min" : "25–30 min",
       rows: B && !J ? src.s.slice(0, 4) : src.s, rest: J ? "45–60 sec" : "2–3 min on the heavier sets, 60–90 sec on the rest", lift: src.lift});
