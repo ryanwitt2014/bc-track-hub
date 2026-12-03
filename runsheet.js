@@ -222,7 +222,7 @@ function page(area, ds, lv){
   const soft = x => { const v = String(x||"").replace(/^~/,""); return v ? "about " + v : ""; };
   const rows = P.blocks.map((b, i) => { t += minOf(b.t) || 5;
     return `<tr><td class="num">${i+1}</td><td class="blk"><b>${esc(b.name)}</b><span>${esc([soft(b.t), b.rest ? "rest " + b.rest : ""].filter(Boolean).join(" · "))}</span></td>
-      <td>${(b.rx||[]).length > 1 ? `<ul>${b.rx.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : esc((b.rx||[])[0]||"")}${b.tip ? `<div class="tip">${esc(b.tip)}</div>` : ""}</td></tr>`; }).join("");
+      <td>${(b.rx||[]).length > 1 ? `<ul>${b.rx.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : esc((b.rx||[])[0]||"")}</td></tr>`; }).join("");
   return `<section class="sheet rs">${head}
     ${flowBox()}    ${P.obj ? `<div class="rs-box"><b>Goal today:</b> ${esc(P.obj)}</div>` : ""}
     <div class="rs-h">The session</div>
