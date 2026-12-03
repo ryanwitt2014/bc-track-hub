@@ -245,7 +245,7 @@ const THX = {
    10:[S("Medicine ball shot put-style press","3 × 3/side"),S("Medicine ball chest passes","3 × 4"),S("Dumbbell or barbell bench press","3 × 4–5"),S("Dumbbell row","3 × 6/arm"),S("Band external rotations","2 × 12")],
    11:[S("Dumbbell or barbell bench press","3 × 4","Record working weight, reps and RPE. Not a max."),S("Band external rotations","2 × 12")]},
   thu:{
-   1:[S("Rotational medicine ball scoop toss","2 × 4/side","Light ball. Learn hips-then-shoulders."),S("Band woodchops","2 × 10/side"),S("Dumbbell overhead press","2 × 8"),S("Band face pulls","2 × 12")],
+   1:[S("Medicine ball chest passes","3 × 10","Explosive: every rep fast."),S("Farmer's carries","3 × 20 yd"),S("Dumbbell overhead press","3 × 8"),S("Band face pulls","3 × 12")],
    2:[S("Rotational medicine ball scoop toss","3 × 4/side"),S("Backward overhead medicine ball toss","3 × 3"),S("Band woodchops","2 × 10/side"),S("Dumbbell overhead press","3 × 8"),S("Band face pulls","2 × 12")],
    3:[S("Rotational medicine ball scoop toss","3 × 4/side"),S("Backward overhead medicine ball toss","3 × 4"),S("Band or cable woodchops","2 × 10/side"),S("Dumbbell overhead press","3 × 8"),S("Band face pulls","2 × 12")],
    6:[S("Rotational medicine ball scoop toss","3 × 4/side"),S("Backward overhead medicine ball toss","3 × 4"),S("Landmine rotations","2 × 6/side","New this week."),S("Dumbbell overhead press","3 × 8"),S("Band face pulls","2 × 12")],
