@@ -170,10 +170,8 @@ const WU = {
   jtue:[["Easy jog","2 min"],["World's greatest stretch","3/side"],["90/90 hip switches","6"],["Walking lunges with rotation","10 yd"],["Inchworms","3"],["Lateral band walks","8/side (band optional)"],["Bodyweight squats","8"]],
   jthuAdd:[["Lateral shuffles","2 × 10 yd each way"],["Lateral lunges","4/side"]],
   day1:[["Easy jog","3 min"],["Dynamic hip and shoulder mobility: World's greatest stretch, 90/90 hip switches, arm circles","4 min"],["Walking lunges","10 yd"],["Lateral band walks","10/side"],["Bodyweight squats","10"]]};
-const CD = {   // simple, easy-to-teach stretches (Dec 3 · Coach Witt)
-  tue:[["Kneeling hip flexor stretch","30 sec/side"],["Seated hamstring stretch","30 sec/side"],["Cross-body shoulder stretch","30 sec/side"],["Arm circles, small to big","10 each way"],["Child's pose","30 sec"]],
-  thu:[["Lying figure-4 glute stretch","30 sec/side"],["Wall calf stretch","30 sec/side"],["Cross-body shoulder stretch","30 sec/side"],["Cat-cow","8 slow reps"],["Child's pose","30 sec"]],
-  day1:[["Kneeling hip flexor stretch","30 sec/side"],["Seated hamstring stretch","30 sec/side"],["Cross-body shoulder stretch","30 sec/side"]]};
+const CD = {   // Coach Witt (Dec 3): cool-down is general stretching / mobility, nothing more
+  tue:[["General stretching / mobility","5–8 min"]], thu:[["General stretching / mobility","5–8 min"]], day1:[["General stretching / mobility","5–8 min"]]};
 
 /* ---- coach-led sessions. e = explosive, s = primary strength, a = accessory. HS ---- */
 const S = (x,p,n) => [x,p,n||""];
@@ -374,7 +372,7 @@ function session(p, lv){
     if (src.a && src.a.length) { const a = B ? src.a.filter(r => /external rotation|face pull/i.test(r[0])) : src.a;
       if (a.length) blocks.push({k:"acc", n: dn==="thu" ? "D · Rotational & accessory strength" : "D · Accessory strength", t: B ? "5 min" : J ? "8–10 min" : "15 min", rows:a, rest:"45–60 sec"}); }
   }
-  blocks.push({k:"cool", n:(sharedLift(src) ? "D" : "E") + " · Mobility & cooldown", t: J ? "5 min" : "8 min", rows:cd});
+  blocks.push({k:"cool", n:(sharedLift(src) ? "D" : "E") + " · Cool-down", t: J ? "5 min" : "8 min", rows:cd});
   return {blocks, B};
 }
 const BLK_TIP = {warm:"", tech:"", test:"Testing replaces equivalent training volume. Same protocol every test date: write down method, surface and med ball weight.",

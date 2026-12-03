@@ -2162,7 +2162,7 @@ const LIFTS = {
   GA1:{name:"General Strength A1 · Movement Foundation", when:"Sprints/hurdles/jumps · Tue Dec 1", gen:1, rest:"45–75 sec, as needed", note:"Light resistance. Technique first. Never to failure.",
     ex:[["Goblet squat","2 × 8",1],["Dumbbell Romanian deadlift","2 × 8",1],["Reverse lunge","2 × 6 each leg"],["Push-up or dumbbell bench press","2 × 8"],["Standing calf raise","2 × 12"],["Dead bug","2 × 8 each side"],["Front plank","2 × 20–30 sec"]]},
   GA2:{name:"General Strength A2 · Stability & Conditioning", when:"Sprints/hurdles/jumps · Thu Dec 3", gen:1, rest:"45–60 sec, as needed", note:"Light, controlled reps. Never to failure.",
-    ex:[["Bodyweight or light goblet squat","3 × 8",1],["Glute bridge","3 × 12"],["Step-up","3 × 8 each leg"],["Dumbbell row","3 × 10"],["Push-up","3 × 8"],["Side plank","3 × 20 sec each side"]]},
+    ex:[["Bodyweight or light goblet squat","3 × 8",1],["Weighted glute bridge","3 × 12"],["Step-up","3 × 8 each leg"],["Dumbbell row","3 × 10"],["Push-up","3 × 8"],["Side plank","3 × 20 sec each side"]]},
   H2:{name:"Home strength H2", when:"Winter break, week 2", home:1, ex:[["Bodyweight squat","2 × 10"],["Single-leg hip bridge","2 × 8/leg"],["Step-up","2 × 8/leg"],["Bent-knee calf raise","2 × 12"],["Push-up","2 × 8"],["Dead bug","2 × 8/side"]]},
 };
 const LIFT_ORDER = ["A1","A2","B1","Deload","B2","M"], LIFT_ORDER_JH = ["JA","JB","JL","JM"];
@@ -3280,7 +3280,13 @@ function normDistWarm(){
   const fix = arr => (arr||[]).filter(i => !(/^\s*drills\b/i.test(i.t||"") && /ankling/i.test(i.t||""))).map(i => /ankling/i.test(i.t||"") ? Object.assign({}, i, {t: i.t.replace(/,?\s*ankling[^,;.]*/ig, "").replace(/:\s*,\s*/, ": ")}) : i);
   (WORKOUTS||[]).forEach(w => (w.days||[]).forEach(d => { ["Distance","Mid Distance"].forEach(g => { if (d.groups && d.groups[g]) d.groups[g] = fix(d.groups[g]); });
     (d.combos||[]).forEach(cb => { if ((cb.groups||[]).some(g => g==="Distance" || g==="Mid Distance") && !(cb.groups||[]).some(g => g==="Sprints")) cb.items = fix(cb.items); }); }));
-  if (WARMUPS && Array.isArray(WARMUPS.distance)) WARMUPS.distance = WARMUPS.distance.filter(x => !/ankling/i.test(x.t||""));
+  if (WARMUPS && Array.isArray(WARMUPS.distance)) WARMUPS.distance = WARMUPS.distance.filter(x => !/ankling|pogo/i.test(x.t||""));   // no ankling, no pogos
+  if (WARMUPS) WARMUPS.cooldown = [{t:"General stretching / mobility", d:"5–10 min"}];   // every program's cool-down
+  (WORKOUTS||[]).forEach(w => (w.days||[]).forEach(d => { let ds = ""; try { ds = iso(dayDate(w, d.day)); } catch(e) {}
+    ["Distance","Mid Distance"].forEach(g => { const arr = d.groups && d.groups[g]; if (!arr) return;
+      d.groups[g] = arr.map(i => /^\s*cool-?down\b/i.test(i.t||"") ? Object.assign({}, i, {t:"Cool-down: general stretching / mobility, 5–10 min"}) : i);
+      if (ds==="2026-12-03") d.groups[g] = d.groups[g].map(i => /^\s*athletic development/i.test(i.t||"") ? Object.assign({}, i, {t:"Athletic development (weight room): Single-leg balance 3 × 20 sec/leg, Lateral band walks 3 × 10 steps each way, Dumbbell calf raises 3 × 12"}) : i);   // Dec 3: no jump-and-stick, no pogos, all 3 sets
+    }); }));
 }
 function groupItems(d, g, lv){
   const it = [...((d.groups||{})[g]||[])];
@@ -6958,13 +6964,13 @@ if (SB) {
 <script src="attendance.js?v=12-02a"></script>
 <script src="timedthu.js?v=12-02d"></script>
 <script src="reportcard.js?v=12-02d"></script>
-<script src="runsheet.js?v=12-03b"></script>
+<script src="runsheet.js?v=12-03c"></script>
 <script src="intelligence.js?v=12-01a"></script>
-<script src="sprints.js?v=12-02c"></script>
+<script src="sprints.js?v=12-03a"></script>
 <script src="sprint2.js?v=12-01h"></script>
 <script src="exlib.js?v=12-01c"></script>
 <script src="jh.js?v=12-01b"></script>
-<script src="throws.js?v=12-03c"></script>
+<script src="throws.js?v=12-03d"></script>
 <script src="legacy.js?v=11-30p"></script>
 </body>
 </html>

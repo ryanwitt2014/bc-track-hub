@@ -369,13 +369,13 @@ const SP_WEEKS_HS = [
       blocks:[["warm","Standard sprinter warm-up","15–20 min","The standard sprinter warm-up (same list every day). This week is general conditioning only: if sport-specific drills aren't approved yet, do the jog, leg swings, carioca, high knees, butt kicks and ankle series, and skip the bounds and strides."],
               ["intro","Weight-room safety, lifting technique, and equipment","10 min","How to pick up and rack dumbbells, spacing, spotting and clearing the area, and the cues for each lift below."],
               ["str","Weight room: General Strength A1 · Movement Foundation","20–25 min",""],
-              ["cool","General cooldown + mobility","5 min","Easy walk, then calf, hip-flexor and hamstring stretches, 30 s each side."]]},
+              ["cool","Cool-down","5 min","General stretching / mobility."]]},
     Wed:{k:"opt", tpl:"W1WED", total:"10–15 min", obj:"Optional: loosen up after Tuesday's first lift."},
     Thu:{k:"gsc", lift:"GA2", title:"General Strength A2: Stability & Conditioning", dur:"45–60 min", obj:"Hip and trunk stability, general strength, and easy aerobic conditioning.",
       blocks:[["warm","Standard sprinter warm-up","15–20 min","The standard sprinter warm-up (same list every day). This week is general conditioning only: if sport-specific drills aren't approved yet, do the jog, leg swings, carioca, high knees, butt kicks and ankle series, and skip the bounds and strides."],
               ["str","Weight room: General Strength A2 · Stability & Conditioning","20–25 min",""],
               ["cond","General aerobic conditioning","10–15 min","Easy cycling, walking, or another low-intensity activity at RPE 2–3/10 (can talk the whole time)."],
-              ["cool","Cooldown","5 min","Easy walk + calf, hip-flexor and hamstring stretches."]]},
+              ["cool","Cool-down","5 min","General stretching / mobility."]]},
     Fri:{k:"opt", tpl:"W1FRI", total:"15–25 min", obj:"Optional easy movement after Thursday."},
     Sat:{k:"opt", tpl:"W1SAT", total:"20–30 min", obj:"Optional: something active you enjoy."}}},
  {n:2, start:"2026-12-07", focus:"Acceleration foundations", st:"vol", mo:"dec",
@@ -543,7 +543,7 @@ const RJ = {acc:"1–2 min, walk back", fly:"3–4 min", fall:"1 min", bj:"60 s"
 const WUJ = {x:"JH warm-up", p:"8–12 min", wu:true};
 const TECHJ = {tech:true, x:"Event technique", p:"10–15 min"};
 const HJTJ = {tech:true, x:"Introductory hurdle / jump movement", p:"10–15 min"};
-const COOL = {x:"Cooldown","p":"3–5 min", i:"tech", n:"Easy walk, calf and hip-flexor stretch."};
+const COOL = {x:"Cool-down","p":"3–5 min", i:"tech", n:"General stretching / mobility."};
 const JLIFT = (code, p) => ({lift:code, x:"Basic strength", p: p || "15–20 min"});
 const SP_WEEKS_JH = [
  /* JH 6–12 alignment (Nov 29, 2026): no JH sessions Nov 30 – Dec 6; Dec 8–17 = 7th–8th graders start (Tue/Thu; 6th graders start Jan 5),
@@ -1311,7 +1311,7 @@ function simpleItems(i, LV, d){
     if (i.forceIn) out.push(it("Indoors today (hallway/gym)"));
     rows.filter(r=>!r.tech).forEach(r => out.push(it(simpleRow(r))));
     if (!rows.some(r=>r.wu || (JHL && /warm-up/i.test(r.x||"")))) out.unshift(it("Warm-up: sprint warm-up"));
-    if (!(JHL && rows.some(r=>/^cool-?down/i.test(r.x||"")))) out.push(it("Cool-down: easy walk + mobility"));   // JH rows already end with their cooldown
+    if (!(JHL && rows.some(r=>/^cool-?down/i.test(r.x||"")))) out.push(it("Cool-down: general stretching / mobility"));   // JH rows already end with their cooldown
     if (JHL && i.w && (i.w.ea || i.w.st==="tent")) out.unshift(it(ST[i.w.st][0]));
     s3();
     if (rows.some(r=>r.tech)) {

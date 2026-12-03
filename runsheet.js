@@ -138,6 +138,7 @@ function distFlow(P, ds, lv){
   if (!P.blocks.some(b => /warm-?up/i.test(b.name)) && typeof WARMUPS!=="undefined") P.blocks.unshift({name:"Warm-up · Distance & Mid", t:"15–20 min", rx:wuRx(WARMUPS.distance).filter(x => !/ankling/i.test(x))});
   if (wrOn()) {
     let i = P.blocks.findIndex(b => /weight room|strength/i.test(b.name)), wr = i >= 0 ? P.blocks.splice(i, 1)[0] : teamLift(ds, lv);
+    const ad = P.blocks.findIndex(b => /^athletic development/i.test(b.name)); if (wr && ad >= 0) { const A = P.blocks.splice(ad, 1)[0]; wr.rx = wr.rx.concat((A.rx||[]).join(", ").replace(/^[^:]*:\s*/, "").split(/,\s*(?=[A-Z])/).filter(Boolean)); }   // weight-room work stays in the weight room
     if (wr) { wr.tip = ["Start here: weight room with the Throwers while the Sprinters run flys. Light, controlled reps; one easy warm-up set before each lift.", wr.tip].filter(Boolean).join(" ");
       P.blocks.unshift(wr); const w = P.blocks.findIndex(b => /warm-?up/i.test(b.name)); if (w > 1) P.blocks.splice(1, 0, P.blocks.splice(w, 1)[0]);
       if (P.blocks[1] && /warm-?up/i.test(P.blocks[1].name)) P.blocks[1].tip = "Then out of the weight room: full warm-up before the run. " + (P.blocks[1].tip || ""); }
@@ -195,6 +196,7 @@ function page(area, ds, lv){
   const A = AREAS[area];
   let P = useHubWarmups(area, lv, area==="dist" ? distPlan(ds, lv) : area==="spr" ? (window.SP && SP.runBlocks ? SP.runBlocks(ds, lv, RS.env) : {none:"Sprint plan not loaded"}) : (window.TH && TH.runBlocks ? TH.runBlocks(ds, lv) : {none:"Throws plan not loaded"}));
   P = area==="dist" ? distFlow(P, ds, lv) : area==="spr" ? sprFlow(P) : thrFlow(P);
+  if (P && P.blocks) P.blocks.forEach(b => { if (/cool-?down/i.test(b.name)) { b.name = "Cool-down"; b.rx = ["General stretching / mobility"]; b.tip = ""; b.rest = ""; } });
   const head = `<h1>BC ${lv==="JH" ? "Junior High" : "High School"} · ${esc(A.n)}</h1>
     <div class="rs-sub">${esc(fmtDay(ds))}${P.title ? " · <b>" + esc(P.title) + "</b>" : ""}${P.sub ? " · " + esc(P.sub) : ""}</div>
     <div class="rs-meta"><span><b>Run by:</b> ____________________</span></div>`;
