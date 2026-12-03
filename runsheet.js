@@ -191,11 +191,28 @@ function paceBox(ds, lv){
       ${Array.from({length:3}, () => `<tr><td class="ck">☐</td><td></td><td></td><td></td></tr>`).join("")}</tbody></table>`;
 }
 
+/* ---------- no "if limited contact approves" wording on the sheets (Coach Witt, Dec 3) ---------- */
+const LC_RE = /limited contact|approv|ihsaa|sport-specific (drills|work|training)|no sprint-specific/i;
+function noLC(x){
+  let t = String(x||"").replace(/\s*\([^)]*(?:limited contact|approv|ihsaa)[^)]*\)/ig, "");
+  const parts = t.split(/(?<=[.!?])\s+/), kept = parts.filter(p => !LC_RE.test(p));
+  t = kept.join(" ").replace(/\s*·\s*$/,"").replace(/\s{2,}/g," ").trim();
+  return t;
+}
+function scrubLC(P){
+  if (!P) return P;
+  ["title","sub","obj","safety"].forEach(k => { if (P[k]) P[k] = noLC(P[k]); });
+  if (P.sub) P.sub = P.sub.split(/\s*·\s*/).filter(x => x && !LC_RE.test(x)).join(" · ");
+  (P.blocks||[]).forEach(b => { b.name = noLC(b.name) || b.name; b.rx = (b.rx||[]).map(noLC).filter(Boolean); if (b.tip) b.tip = noLC(b.tip); });
+  return P;
+}
+
 /* ---------- one page ---------- */
 function page(area, ds, lv){
   const A = AREAS[area];
   let P = useHubWarmups(area, lv, area==="dist" ? distPlan(ds, lv) : area==="spr" ? (window.SP && SP.runBlocks ? SP.runBlocks(ds, lv, RS.env) : {none:"Sprint plan not loaded"}) : (window.TH && TH.runBlocks ? TH.runBlocks(ds, lv) : {none:"Throws plan not loaded"}));
   P = area==="dist" ? distFlow(P, ds, lv) : area==="spr" ? sprFlow(P) : thrFlow(P);
+  P = scrubLC(P);
   if (P && P.blocks) P.blocks.forEach(b => { if (/cool-?down/i.test(b.name)) { b.name = "Cool-down"; b.rx = ["General stretching / mobility"]; b.tip = ""; b.rest = ""; } });
   const head = `<h1>BC ${lv==="JH" ? "Junior High" : "High School"} · ${esc(A.n)}</h1>
     <div class="rs-sub">${esc(fmtDay(ds))}${P.title ? " · <b>" + esc(P.title) + "</b>" : ""}${P.sub ? " · " + esc(P.sub) : ""}</div>
