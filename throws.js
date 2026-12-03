@@ -736,7 +736,7 @@ function simpleLines(p, lv, P){
       else if (b.k==="str") out.push(it(`${lv==="JH"?"JH ":""}Throws Strength · W${p.w.n} ${D}`));
       else if (b.k==="team") out.push(it(`Team lift with the sprinters: ${b.lift.name}${b.lift.mod ? " (" + (TL_MOD[b.lift.mod]||"").replace(/:.*/,"") + ")" : ""} · ${lv==="JH"?"JH ":""}Throws Strength · W${p.w.n} ${D}`));
       else if (b.k==="thx") out.push(it(`Throws block (throwers only): ${b.rows.map(r => r[0] + " " + r[1]).join(", ")}`));
-      else if (b.k==="cool") out.push(it(P ? `Cool-down (${b.t}): ${b.rows.map(r=>r[0]).join(", ")}` : "Cool-down: throws mobility"));
+      else if (b.k==="cool") out.push(it(P ? `Cool-down (${b.t}): ${b.rows.map(r=>r[0]).join(", ")}` : "Cool-down: general stretching / mobility"));
     });
     if (P) out.push(it("Coaching: throws block first (med balls fast), then the team lift with the sprinters; beginners RPE 5–7, experienced 7–8; never to failure; med ball releases only in the designated, supervised area."));
   } else if (p.tpl) {

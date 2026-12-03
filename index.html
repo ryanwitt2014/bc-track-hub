@@ -3573,6 +3573,7 @@ function applyApproved(){
     APPROVED.s.forEach(q => { let w = W.find(x=>x.start===q.start); if (!w) return; const d = w.days.find(x=>x.day===q.day); if (!d) return;
       d.combos = (d.combos||[]).filter(c => JSON.stringify(c.groups)!==JSON.stringify(SPR)).concat([{groups:SPR, items:q.items}]); d.gfocus = Object.assign({}, d.gfocus||{}, q.gfocus||{}); });
     WORKOUTS = W; }
+  try { normDistWarm(); } catch(e) {}   // keep Coach Witt's distance warm-up / cool-down rules after any revision is layered on
   calCache = {key:"", map:{}}; audCache.key = "";
 }
 Promise.all(["plans/distance_revision.json","plans/sprint_spring.json"].map(u => fetch(u, {cache:"no-store"}).then(r => r.ok ? r.json() : null).catch(()=>null)))
@@ -6970,7 +6971,7 @@ if (SB) {
 <script src="sprint2.js?v=12-01h"></script>
 <script src="exlib.js?v=12-01c"></script>
 <script src="jh.js?v=12-01b"></script>
-<script src="throws.js?v=12-03d"></script>
+<script src="throws.js?v=12-03e"></script>
 <script src="legacy.js?v=11-30p"></script>
 </body>
 </html>
