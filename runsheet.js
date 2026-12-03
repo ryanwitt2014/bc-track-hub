@@ -136,6 +136,10 @@ function distFlow(P, ds, lv){
   P.blocks.forEach(b => { b.rx = (b.rx||[]).filter(x => !/^\s*ankling\b/i.test(x)).map(noAnkle).filter(Boolean); if (b.tip) b.tip = noAnkle(b.tip); });
   if (P.safety) P.safety = noAnkle(P.safety);
   if (!P.blocks.some(b => /warm-?up/i.test(b.name)) && typeof WARMUPS!=="undefined") P.blocks.unshift({name:"Warm-up · Distance & Mid", t:"15–20 min", rx:wuRx(WARMUPS.distance).filter(x => !/ankling/i.test(x))});
+  // Simple run line, no A/B/C or Mid split (Coach Witt). Per-date wording; other days keep the posted groups.
+  const RUN = {"2026-12-03":"25–40 min (based on current conditioning) at E pace"};
+  if (RUN[ds]) { const isRun = b => b.variants || /\b(easy|aerobic|long)?\s*run\b/i.test(b.name) && !/warm|cool/i.test(b.name);
+    const at = P.blocks.findIndex(isRun); if (at >= 0) { P.blocks = P.blocks.filter((b, k) => k===at || !isRun(b)); P.blocks[at] = {name:"Easy run", t:"25–40 min", rx:[RUN[ds]]}; } }
   if (wrOn()) {
     let i = P.blocks.findIndex(b => /weight room|strength/i.test(b.name)), wr = i >= 0 ? P.blocks.splice(i, 1)[0] : teamLift(ds, lv);
     const ad = P.blocks.findIndex(b => /^athletic development/i.test(b.name)); if (wr && ad >= 0) { const A = P.blocks.splice(ad, 1)[0]; wr.rx = wr.rx.concat((A.rx||[]).join(", ").replace(/^[^:]*:\s*/, "").split(/,\s*(?=[A-Z])/).filter(Boolean)); }   // weight-room work stays in the weight room
