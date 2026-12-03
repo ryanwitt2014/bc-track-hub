@@ -170,10 +170,10 @@ const WU = {
   jtue:[["Easy jog","2 min"],["World's greatest stretch","3/side"],["90/90 hip switches","6"],["Walking lunges with rotation","10 yd"],["Inchworms","3"],["Lateral band walks","8/side (band optional)"],["Bodyweight squats","8"]],
   jthuAdd:[["Lateral shuffles","2 × 10 yd each way"],["Lateral lunges","4/side"]],
   day1:[["Easy jog","3 min"],["Dynamic hip and shoulder mobility: World's greatest stretch, 90/90 hip switches, arm circles","4 min"],["Walking lunges","10 yd"],["Lateral band walks","10/side"],["Bodyweight squats","10"]]};
-const CD = {
-  tue:[["Hip flexor mobility","30 sec/side"],["Thoracic open books","5/side"],["Lat mobility","30 sec/side"],["Shoulder controlled articular rotations","5 each way"],["Controlled breathing","1 min"]],
-  thu:[["Hip internal rotation","5/side"],["Thoracic open books","5/side"],["Shoulder controlled articular rotations","5 each way"],["Ankle dorsiflexion mobility","8/side"],["Controlled breathing","1 min"]],
-  day1:[["Hip flexor mobility","30 sec/side"],["Thoracic open books","5/side"],["Shoulder controlled articular rotations","5 each way"]]};
+const CD = {   // simple, easy-to-teach stretches (Dec 3 · Coach Witt)
+  tue:[["Kneeling hip flexor stretch","30 sec/side"],["Seated hamstring stretch","30 sec/side"],["Cross-body shoulder stretch","30 sec/side"],["Arm circles, small to big","10 each way"],["Child's pose","30 sec"]],
+  thu:[["Lying figure-4 glute stretch","30 sec/side"],["Wall calf stretch","30 sec/side"],["Cross-body shoulder stretch","30 sec/side"],["Cat-cow","8 slow reps"],["Child's pose","30 sec"]],
+  day1:[["Kneeling hip flexor stretch","30 sec/side"],["Seated hamstring stretch","30 sec/side"],["Cross-body shoulder stretch","30 sec/side"]]};
 
 /* ---- coach-led sessions. e = explosive, s = primary strength, a = accessory. HS ---- */
 const S = (x,p,n) => [x,p,n||""];
@@ -310,11 +310,11 @@ const sharedLift = src => !!(src && src.lift);
 const IND = {
   HA:{n:"Home Strength A", dur:"20–30 min", rpe:"5–6", obj:"Keep your strength with no equipment.", steps:[S("Bodyweight squats","3 × 15"),S("Push-ups","3 × 8–15"),S("Reverse lunges","3 × 8/side"),S("Glute bridges","3 × 12"),S("Bird dogs","2 × 10/side"),S("Side plank","2 × 30 sec/side"),S("90/90 hip switches","2 × 10"),S("Thoracic open books","2 × 8/side")]},
   HB:{n:"Home Strength B", dur:"20–30 min", rpe:"5–6", obj:"A second no-equipment session with single-leg and side-to-side work.", steps:[S("Lateral lunges","3 × 6/side"),S("Push-ups","3 × 8–15"),S("Single-leg Romanian deadlift","2 × 8/leg"),S("Glute bridges","3 × 12"),S("Dead bugs","2 × 10"),S("Side plank","2 × 30 sec/side"),S("Inchworms","2 × 5"),S("Thoracic open books","2 × 8/side")]},
-  MOB:{n:"Mobility & recovery", dur:"12–15 min", rpe:"1–2", obj:"Loosen up and recover. This should feel good.", steps:[S("90/90 hip switches","2 × 8"),S("Thoracic open books","8/side"),S("World's greatest stretch","4/side"),S("Hip flexor mobility","30 sec/side"),S("Adductor rockbacks","8/side"),S("Wall slides","2 × 8"),S("Ankle dorsiflexion mobility","8/side"),S("Controlled breathing","1–2 min")]},
+  MOB:{n:"Mobility & recovery", dur:"10–12 min", rpe:"1–2", obj:"Loosen up and recover. This should feel good.", steps:[S("Kneeling hip flexor stretch","30 sec/side"),S("Seated hamstring stretch","30 sec/side"),S("Lying figure-4 glute stretch","30 sec/side"),S("Wall calf stretch","30 sec/side"),S("Cross-body shoulder stretch","30 sec/side"),S("Arm circles, small to big","10 each way"),S("Cat-cow","8 slow reps"),S("Child's pose","30 sec")]},
   GD:{n:"General development", dur:"15–20 min", rpe:"3–4", obj:"Easy athletic movement plus mobility. Nothing heavy, nothing hard.", steps:[S("Skips and lateral shuffles","2 × 20 yd each"),S("Bodyweight squats","2 × 10"),S("Glute bridges","2 × 10"),S("Bird dogs","2 × 6/side"),S("Thoracic open books","6/side"),S("90/90 hip switches","8")]},
   CORE:{n:"Trunk & hips", dur:"12–15 min", rpe:"3–4", obj:"Short trunk circuit if you went to both coach days.", steps:[S("Dead bugs","2 × 10"),S("Bird dogs","2 × 8/side"),S("Side plank","2 × 30 sec/side"),S("Glute bridges","2 × 12")]},
   JHA:{n:"JH Home Strength", dur:"15–20 min", rpe:"4–5", obj:"Short and easy. Good reps only.", steps:[S("Bodyweight squats","2 × 10"),S("Push-ups","2 × 6–10"),S("Reverse lunges","2 × 6/side"),S("Glute bridges","2 × 10"),S("Bird dogs","2 × 6/side"),S("Side plank","2 × 15 sec/side")]},
-  JMOB:{n:"Mobility", dur:"8–10 min", rpe:"1–2", obj:"Loosen up. Should feel good.", steps:[S("90/90 hip switches","8"),S("Thoracic open books","6/side"),S("World's greatest stretch","3/side"),S("Hip flexor mobility","20 sec/side"),S("Controlled breathing","1 min")]}};
+  JMOB:{n:"Mobility", dur:"6–8 min", rpe:"1–2", obj:"Loosen up. Should feel good.", steps:[S("Kneeling hip flexor stretch","20 sec/side"),S("Seated hamstring stretch","20 sec/side"),S("Cross-body shoulder stretch","20 sec/side"),S("Arm circles, small to big","10 each way"),S("Child's pose","30 sec")]}};
 
 /* ---- day schedule ---- */
 const LABEL = {coach:["Coach-led","lb-power"], test:["Coach-led · Testing","lb-speed"], opt:["Optional","lb-opt"], rec:["Recovery","lb-rec"], home:["On your own","lb-gf"], rest:["Rest","lb-rest"]};
