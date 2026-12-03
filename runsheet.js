@@ -246,7 +246,7 @@ function rosterHTML(area, R, P){
 function foot(P){
   return `${P.safety ? `<div class="rs-box"><b>Safety:</b> ${esc(P.safety)}</div>` : ""}
     <div class="rs-h">Notes</div><div class="rs-lines"><div></div><div></div><div></div></div>
-    <p style="margin:6px 0 0;font-size:11px">Hand this back to Coach Witt after practice (or snap a photo) so times and notes get into the Hub.</p>`;
+`;
 }
 
 /* ---------- Practice Sheets mode ---------- */
