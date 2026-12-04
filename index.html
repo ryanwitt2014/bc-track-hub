@@ -969,7 +969,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-05c";
+const HUB_VERSION = "12-05d";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -7225,7 +7225,7 @@ function actFlush(){
   try {
     const n = Math.min(300, Math.round(ACT.secs)), page = ACT.page; ACT.secs = 0;
     if (ACT.off || n < 5 || !SB || !me || /^(coach:|c:)/.test(me) || coachOK() || !ATHLETES.some(a => a.id === me)) return;
-    SB.from("hub_active").insert({ath: me, page, secs: n}).then(r => { if (r && r.error) { if (/hub_active|relation|schema/i.test(r.error.message)) ACT.off = true; } }, () => {});
+    SB.from("hub_active").insert({ath: me, page, secs: n}).then(r => { if (r && r.error) { console.warn("active log", r.error.message); if (/does not exist|schema cache/i.test(r.error.message)) ACT.off = true; } }, () => {});
   } catch(e) {}
 }
 setInterval(() => { if (document.visibilityState === "visible" && Date.now() - ACT.last < 60000) ACT.secs += 1; }, 1000);
@@ -7233,6 +7233,17 @@ setInterval(actFlush, 45000);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") actFlush(); });
 window.addEventListener("pagehide", actFlush);
 window.addEventListener("hashchange", () => { actFlush(); ACT.page = visitPage(); ACT.last = Date.now(); });
+// Coach button: proves the database accepts minute rows (saves a 1-second test row, then deletes it).
+async function engTest(){
+  ENG.test = "Checking…"; render();
+  try {
+    const r = await withTimeout(SB.from("hub_active").insert({ath:"coach-test", page:"test", secs:1}).select("id"), 15000);
+    if (r.error) throw r.error;
+    const id = r.data && r.data[0] && r.data[0].id; if (id) await SB.from("hub_active").delete().eq("id", id);
+    ENG.test = "✓ The database is saving minutes. Kids' phones start sending them once they reopen the hub (older open pages don't track).";
+  } catch(e) { ENG.test = "✗ Minutes can't be saved yet: " + ((e && e.message) || e) + ". Send this to Claude."; }
+  render();
+}
 // ---- Coaches → Today → Hub engagement ----
 const ENG = {state:"idle", d:null, err:"", at:0};
 // This week (Sun–Sat, local time): views and active minutes per day, read straight from the two tables (coaches can read them).
@@ -7302,6 +7313,7 @@ function engView(){
     ${bars}
     ${top ? `<p class="note" style="margin:8px 0 0"><b>Most visited this week:</b> ${top}</p>` : ""}
     ${top5 ? `<p class="note" style="margin:4px 0 0"><b>Most active this week:</b> ${top5}</p>` : ""}
+    ${!(D.secs_total > 0) ? `<p style="margin:8px 0 0"><button type="button" class="btn sm" onclick="engTest()">Check minute tracking</button> <span class="note">${esc(ENG.test || "No minutes yet? Tap to test.")}</span></p>` : ""}
     <p class="note" style="margin:6px 0 0">Active time only counts while the hub is on screen <i>and</i> the kid scrolled, tapped or typed in the last minute, so a page left open doesn't count. Only kids who picked their name on a device are counted; coaches never are.
       <button type="button" class="rl-x" onclick="loadEng()">${ENG.state==="loading" ? "Refreshing…" : "Refresh"}</button></p>`;
 }
