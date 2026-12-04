@@ -963,7 +963,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-04r";
+const HUB_VERSION = "12-04u";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -4654,9 +4654,11 @@ function hsrVideoHTML(){
     <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px">${HSR_VID.marks.map(([t,l]) => `<button type="button" class="btn sm" onclick="hsrJump('${t}')"><span class="mono">${t}</span> · ${esc(l)}</button>`).join("")}</div>
     <p class="note" style="margin:4px 0 8px">Tap a time to jump there. Boys' races follow each girls' race. Video won't play? <a href="${HSR_VID.share}" target="_blank" rel="noopener">Open it in Dropbox ↗</a></p>
     <div class="tbl"><table><thead><tr><th>Girls distance triple</th><th>Start to start</th></tr></thead><tbody>
-      <tr><td>3200 → 4×800 (fast heat)</td><td class="mono">${gap("50:30","1:51:45")}</td></tr>
-      <tr><td>4×800 (fast heat) → DMR (fast heat)</td><td class="mono">${gap("1:51:45","3:27:11")}</td></tr></tbody></table></div>
-    <p class="note" style="margin:6px 0 10px">Last year's timing: a 3200 runner gets roughly 50 min after finishing before the 4×800, then about an hour and a half before the DMR. Enough rest for our distance girls to run all three.</p>
+      <tr><td>3200 → 4×800 heat 1</td><td class="mono">${gap("50:30","1:38:24")}</td></tr>
+      <tr><td>3200 → 4×800 fast heat</td><td class="mono">${gap("50:30","1:51:45")}</td></tr>
+      <tr><td>4×800 fast heat → DMR heat 1</td><td class="mono">${gap("1:51:45","3:11:00")}</td></tr>
+      <tr><td>4×800 fast heat → DMR fast heat</td><td class="mono">${gap("1:51:45","3:27:11")}</td></tr></tbody></table></div>
+    <p class="note" style="margin:6px 0 10px">Start to start from last year's video. Subtract ~11–12 min for the 3200 itself: about 50 min of rest before the 4×800 fast heat (closer to 35 min if we're in heat 1). From the 4×800 fast heat it's about 1 hr 20 min to the first DMR heat, 1 hr 35 min to the DMR fast heat. Enough for our distance girls to run all three.</p>
     <p style="margin:0"><a class="btn" href="${HSR_VID.results}" target="_blank" rel="noopener">2026 Small School results (PDF) ↗</a></p></div>`;
 }
 /* Dec 4 (Coach Witt): honest HSR outlook, coaches only. Benchmarks = 2026 Small School Finals marks by place
@@ -4730,7 +4732,11 @@ const IND_MEETS = {
   mav: {rx:/Maverick HSR Qualifier/i, name:"Maverick HSR Qualifier", start:"TBD", where:"Lambert Fieldhouse, Purdue University", evs:HSR_EVS,
     notes:["Events follow the standard HSR trials (same as the West Lafayette qualifier). They'll be updated once the meet info is posted."]},
   hsrf: {rx:/HSR Finals/i, name:"Hoosier State Relays Finals", start:"TBD", where:"Fall Creek Pavilion, Indiana State Fairgrounds", evs:HSR_EVS,
-    notes:["Qualifiers only. Small School division (1A–3A, which includes BC) competes first."]},
+    notes:["Qualifiers only. Small School division (1A–3A, which includes BC) competes first."],
+    // Timeline from the 2026 Small School video (minutes from the start of the stream). Event order 60H, 60, 3200, 4×800, 4×200, 4×400, DMR;
+    // boys follow girls. Girls 3200 50:30 · girls 4×800 1:38:24 (fast heat 1:51:45) · girls DMR 3:11:00 (fast heat 3:27:11). Sprints and boys' blocks are estimates.
+    sched:{"55H":{G:[0,12],B:[12,24]}, "55":{G:[24,37],B:[37,50]}, "3200":{G:[50.5,63],B:[63,76]}, "4x800":{G:[98.4,123],B:[123,147]},
+           "4x200":{G:[147,158],B:[158,169]}, "4x400":{G:[169,180],B:[180,191]}, "DMR":{G:[191,219],B:[219,247]}}},
 };
 const indKeyOf = m => m && m.level==="HS" ? Object.keys(IND_MEETS).find(k=>IND_MEETS[k].rx.test(m.meet)) : null;
 const indMeetRow = k => SCHEDULE.find(m=>indKeyOf(m)===k);
@@ -4812,30 +4818,88 @@ function mRelayPrefill(k, g){
     mDraft[key] = S.legs.map(x => x.a.id); n++; });
   if (n) { mUI.edit = true; mUI.msg = {kind:"", text:`Filled ${n} relay${n===1?"":"s"} with the fastest 4. Swap anyone below to see the effect, then hit Save entries.`}; }
 }
+/* Relay predictions with ALL of a kid's events at this meet (individual + their other relays), so stacked relays show fatigue. */
+function mRelayPreds(k, g, E, C){
+  const M = IND_MEETS[k], rel = M.evs.filter(e=>e[2]), RL = RelayLab, out = {};
+  const inRel = {}; rel.forEach(ev => (E[g+"|"+ev[0]]||[]).slice(0,4).forEach(id => { if (id) (inRel[id] ||= []).push(ev); }));
+  const eventsFor = (id, skip) => (C.evMap[id]||[]).concat((inRel[id]||[]).filter(ev => ev[0]!==skip).map(ev => ev[1]));
+  rel.forEach(ev => { const R = RL.RELAYS[ev[0]]; if (!R) return; const L = E[g+"|"+ev[0]]||[];
+    const preds = R.legs.map((d,i) => { const a = L[i] && ATHLETES.find(x=>x.id===L[i]); return a ? RL.legPrediction(a, d, i===0, ev[0], C.opts, eventsFor(a.id, ev[0])) : null; });
+    const full = preds.length===R.legs.length && preds.every(Boolean);
+    out[ev[0]] = {ev, R, L, preds, full, total: full ? preds.reduce((t,p)=>t+p.t,0) : NaN, err: full ? Math.sqrt(preds.reduce((t,p)=>t+(p.err||0)**2,0)) : 0}; });
+  return {out, eventsFor, inRel};
+}
+// best kid (not already in this relay) for one leg, given the current entries
+function mBestFor(k, g, E, C, relay, i, skipIds){
+  const RL = RelayLab, R = RL.RELAYS[relay], L = E[g+"|"+relay]||[], P = mRelayPreds(k, g, E, C);
+  let best = null;
+  C.pool.forEach(a => { if (L.slice(0,4).includes(a.id) || (skipIds||[]).includes(a.id)) return;
+    const p = RL.legPrediction(a, R.legs[i], i===0, relay, C.opts, P.eventsFor(a.id, relay)); if (p && (!best || p.t < best.p.t)) best = {a, p}; });
+  return best;
+}
+const relaysTotal = P => Object.values(P.out).reduce((t,r) => t + (r.full ? r.total : 0), 0);
+// Fatigue check: kids slowed in 2+ legs, with the moves that save the most relay time overall
+function mFatigueRecs(k, g, E, C, P){
+  const RL = RelayLab, M = IND_MEETS[k], flagged = {};
+  Object.values(P.out).forEach(r => r.preds.forEach((p,i) => { if (p && p.fat >= 0.3) (flagged[r.L[i]] ||= []).push({relay:r.ev[0], name:r.ev[1], i, fat:p.fat}); }));
+  const base = relaysTotal(P), recs = [];
+  Object.entries(flagged).filter(([,x]) => x.length >= 2).forEach(([id, legs]) => {
+    const a = ATHLETES.find(x=>x.id===id); if (!a) return;
+    const opts = [];
+    // option A: take them off one relay (best available kid in), see the net across every relay
+    legs.forEach(l => { const rep = mBestFor(k, g, E, C, l.relay, l.i, [id]); if (!rep) return;
+      const E2 = JSON.parse(JSON.stringify(E)); E2[g+"|"+l.relay][l.i] = rep.a.id;
+      const P2 = mRelayPreds(k, g, E2, C); if (Object.values(P.out).some(r => r.full && !P2.out[r.ev[0]].full)) return;
+      opts.push({txt:`Take ${a.name.split(" ")[0]} off the ${l.name} (${rep.a.name} in)`, net: relaysTotal(P2) - base, act:{key:g+"|"+l.relay, i:l.i, id:rep.a.id}}); });
+    // option B: drop one of their individual events (relay time saved; costs that open event)
+    M.evs.filter(ev => !ev[2] && (E[g+"|"+ev[0]]||[]).includes(id)).forEach(ev => {
+      const E2 = JSON.parse(JSON.stringify(E)); E2[g+"|"+ev[0]] = (E2[g+"|"+ev[0]]||[]).filter(x => x!==id);
+      const C2 = mRelayCtx(k, g, E2), P2 = mRelayPreds(k, g, E2, C2);
+      opts.push({txt:`Scratch ${a.name.split(" ")[0]} from the open ${ev[1]}`, net: relaysTotal(P2) - base, open:true, act:{drop:g+"|"+ev[0], id}}); });
+    opts.sort((x,y) => x.net - y.net);
+    recs.push({a, legs, tot: legs.reduce((t,l)=>t+l.fat,0), opts: opts.filter(o => o.net < -0.2).slice(0,3)});
+  });
+  return recs.sort((x,y) => y.tot - x.tot);
+}
+function mDropEv(key, id){ mSet(key, -2, id); }
+function mXLeg(relay, i){   // leave this kid out: best available kid takes the leg
+  const k = mUI.k, g = mUI.g, E = (mUI.edit && mDraft) ? mDraft : (MENT[k]||{}), C = mRelayCtx(k, g, E);
+  const out = (E[g+"|"+relay]||[])[i], rep = mBestFor(k, g, E, C, relay, i, [out]);
+  mSet(g+"|"+relay, i, rep ? rep.a.id : "");
+}
 function mRelayBuilder(k, g, E, rel){
-  const C = mRelayCtx(k, g, E), RL = RelayLab, fm = RL.fmt;
+  const C = mRelayCtx(k, g, E), RL = RelayLab, fm = RL.fmt, P = mRelayPreds(k, g, E, C);
+  const nm = id => { const a = ATHLETES.find(x=>x.id===id); return a ? a.name : ""; };
+  const recs = mFatigueRecs(k, g, E, C, P);
+  const fatHTML = recs.length ? `<div class="panel" style="border-left:4px solid #b4472b"><h3 style="margin:0 0 6px">Fatigue check</h3>${recs.map(r => `<div style="margin:0 0 10px">
+      <b>${esc(r.a.name)}</b> is slowed in ${r.legs.length} legs (${r.legs.map(l => `${esc(l.name.replace(" Relay",""))} +${l.fat.toFixed(1)}s`).join(", ")}; about ${r.tot.toFixed(1)} s total).
+      ${r.opts.length ? `<ul class="exp" style="margin:4px 0 0">${r.opts.map(o => `<li>${esc(o.txt)}: relays <b>${o.net.toFixed(1)} s</b> overall${o.open ? ` <span class="muted">(costs her that open event)</span>` : ""}
+        <button type="button" class="btn sm" onclick='${o.act.drop ? `mDropEv(${JSON.stringify(o.act.drop)}, ${JSON.stringify(o.act.id)})` : `mSet(${JSON.stringify(o.act.key)}, ${o.act.i}, ${JSON.stringify(o.act.id)})`}'>Do it</button></li>`).join("")}</ul>`
+        : `<p class="rl-sub" style="margin:2px 0 0">No single move saves time overall. Keep it, or ease her load in practice that week.</p>`}</div>`).join("")}</div>` : "";
   const cards = rel.map(ev => {
-    const key = g+"|"+ev[0], R = RL.RELAYS[ev[0]], L = E[key]||[], slots = mSlots(ev) || [];
-    if (!R) return "";
-    const best = RL.solve(ev[0], C.pool, C.opts, C.evMap, new Set(), true);
-    const preds = R.legs.map((d,i) => { const a = L[i] && ATHLETES.find(x=>x.id===L[i]); return a ? RL.legPrediction(a, d, i===0, ev[0], C.opts, C.evMap[a.id]) : null; });
-    const full = preds.every(Boolean), total = full ? preds.reduce((t,p)=>t+p.t,0) : NaN, err = full ? Math.sqrt(preds.reduce((t,p)=>t+(p.err||0)**2,0)) : 0;
-    const bestT = best && !best.short ? best.total : NaN, isBest = full && isFinite(bestT) && total - bestT < 0.05;
-    const bench = full && ["wlq","mav","hsrf"].includes(k) ? hsrBench(g)(ev[0], total, err) : "";
-    const legRow = (i, lab) => { const p = preds[i];
-      return `<div class="rl-leg"><span class="lg">${esc(lab)}</span><span><select aria-label="${esc(ev[1])} ${esc(lab)}" onchange="mSet('${key}',${i},this.value)">${mAthOpts(g, L[i])}</select>
-        ${p && p.fat >= 0.05 ? `<span class="rl-pill fat" title="Slower than fresh because of their other events at this meet">+${p.fat.toFixed(1)} tired</span>` : ""}</span><span class="t">${p ? fm(p.t) : L[i] ? `<span class="rl-sub">no mark</span>` : "—"}</span></div>`; };
-    const alts = slots.slice(R.legs.length).map((lab,j) => { const i = R.legs.length + j;
-      return `<label class="muted" style="font-size:13px">${esc(lab)} <select onchange="mSet('${key}',${i},this.value)">${mAthOpts(g, L[i])}</select></label>`; }).join(" ");
-    return `<div class="rl-relay"><div class="bar"><h3 style="margin:0">${esc(ev[1])}</h3><span><span class="rl-time">${full ? fm(total) : "—"}</span>${full ? ` <span class="rl-sub">±${err.toFixed(1)}s</span>` : ""}</span></div>
-      ${bench}
-      <div class="rl-legs">${R.legs.map((d,i) => legRow(i, (slots[i] || "Leg "+(i+1)))).join("")}</div>
-      ${alts ? `<div style="display:flex;flex-wrap:wrap;gap:8px">${alts}</div>` : ""}
-      ${!full && L.slice(0, R.legs.length).some(Boolean) ? `<p class="rl-sub" style="margin:0">Total shows once all ${R.legs.length} legs have a kid with a mark at a usable distance.</p>` : ""}
-      ${isFinite(bestT) ? (isBest ? `<p class="rl-sub" style="margin:0">✓ This is the fastest 4 and order.</p>`
-        : `<p class="rl-sub" style="margin:0">Fastest possible: <b>${fm(bestT)}</b> (${best.legs.map(x=>esc(x.a.name.split(" ")[0])).join(", ")})${full ? `, ${(total-bestT).toFixed(1)} s faster than this lineup` : ""}. <button type="button" class="btn sm" onclick='mUseRelay(${JSON.stringify(ev[0])}, ${JSON.stringify(best.legs.map(x=>x.a.id))})'>Use fastest</button></p>`) : ""}</div>`;
+    const r = P.out[ev[0]]; if (!r) return ""; const key = g+"|"+ev[0], slots = mSlots(ev) || [], L = r.L;
+    const best = RL.solve(ev[0], C.pool, C.opts, C.evMap, new Set(), true), bestT = best && !best.short ? best.total : NaN;
+    const isBest = r.full && isFinite(bestT) && r.total - bestT < 0.05;
+    const bench = r.full && ["wlq","mav","hsrf"].includes(k) ? hsrBench(g)(ev[0], r.total, r.err) : "";
+    const legs = r.R.legs.map((d,i) => { const p = r.preds[i], id = L[i], lab = slots[i] || "Leg "+(i+1);
+      return `<div class="rl-leg"><span class="lg">${esc(lab)}</span>
+        <span>${id ? `<a href="#a-${id}"><b>${esc(nm(id))}</b></a>` : `<span class="muted">Open</span>`}${p && p.fat >= 0.3 ? `<span class="rl-pill fat" title="Slower than fresh because of their earlier events today">+${p.fat.toFixed(1)}s tired</span>` : ""}
+        ${id ? `<button type="button" class="rl-x" title="Leave ${esc(nm(id))} out: next-best kid takes this leg" onclick="mXLeg('${ev[0]}',${i})">✕</button>` : `<button type="button" class="rl-x" onclick="mXLeg('${ev[0]}',${i})">＋ best</button>`}</span>
+        <span class="t">${p ? fm(p.t) : id ? `<span class="rl-sub">no mark</span>` : "—"}</span></div>`; }).join("");
+    // next-best single swaps for this relay
+    const sw = [];
+    r.R.legs.forEach((d,i) => { if (!r.preds[i]) return; const b = mBestFor(k, g, E, C, ev[0], i, []); if (b) sw.push({i, b, dt: b.p.t - r.preds[i].t}); });
+    sw.sort((x,y) => x.dt - y.dt);
+    const swHTML = sw.slice(0,3).map(x => `<li>${esc(x.b.a.name)} for ${esc(nm(L[x.i]))} (${esc(slots[x.i]||"Leg "+(x.i+1))}): <b>${(x.dt>=0?"+":"")+x.dt.toFixed(1)}s</b> <button type="button" class="rl-x" onclick='mSet(${JSON.stringify(key)}, ${x.i}, ${JSON.stringify(x.b.a.id)})'>swap</button></li>`).join("");
+    const alts = slots.slice(r.R.legs.length).map((lab,j) => { const i = r.R.legs.length + j, id = L[i];
+      return id ? `<span class="chip">${esc(lab)}: ${esc(nm(id))} <button type="button" class="m-x" aria-label="Remove" onclick="mSet('${key}',${i},'')">✕</button></span>` : ""; }).join(" ");
+    return `<div class="rl-relay"><div class="bar"><h3 style="margin:0">${esc(ev[1])}</h3><span><span class="rl-time">${r.full ? fm(r.total) : "—"}</span>${r.full ? ` <span class="rl-sub">±${r.err.toFixed(1)}s</span>` : ""}</span></div>
+      ${bench}<div class="rl-legs">${legs}</div>${alts ? `<p class="rl-sub" style="margin:0">${alts}</p>` : ""}
+      ${isFinite(bestT) ? (isBest ? `<p class="rl-sub" style="margin:0">✓ Fastest 4 and order.</p>`
+        : `<p class="rl-sub" style="margin:0">Fastest possible: <b>${fm(bestT)}</b> (${best.legs.map(x=>esc(x.a.name.split(" ")[0])).join(", ")}). <button type="button" class="rl-x" onclick='mUseRelay(${JSON.stringify(ev[0])}, ${JSON.stringify(best.legs.map(x=>x.a.id))})'>use fastest</button></p>`) : ""}
+      ${swHTML ? `<div class="rl-sub">Next-best swaps:</div><ol class="rl-alt">${swHTML}</ol>` : ""}</div>`;
   }).join("");
-  return `<h2 style="margin:6px 0 0">Relays</h2><div class="panel"><p class="note" style="margin:0 0 4px">Predicted split for each leg, including how tired they'll be from their other events at this meet. Change a leg and the time updates. Kids see the names once you save.</p>${cards}</div>`;
+  return `<h2 style="margin:6px 0 0">Relays</h2>${fatHTML}<div class="panel"><p class="note" style="margin:0 0 4px">Predicted splits include how tired each kid will be from everything they've already run today (open events and earlier relays). ✕ a kid and the next-best one slides in; times update right away. Kids see the names once you save.</p>${cards}</div>`;
 }
 // Coach view: Relay Lab for this meet's relays, using each kid's individual entries here for fatigue
 function mRelayLab(k, g, E){
@@ -7314,7 +7378,7 @@ if (SB) {
   }
 }
 </script>
-<script src="meetflow.js?v=12-01a"></script>
+<script src="meetflow.js?v=12-04t"></script>
 <script src="relays.js?v=12-04p"></script>
 <script src="attendance.js?v=12-02a"></script>
 <script src="timedthu.js?v=12-04q"></script>

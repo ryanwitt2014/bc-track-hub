@@ -65,6 +65,13 @@ function build(opts){
   if (opts.indoor && typeof IND_MEETS!=="undefined" && IND_MEETS[opts.indoor]) {
     evs = IND_MEETS[opts.indoor].evs.map(e=>code(e[0])).filter(c=>IN_MIN[c]).map(c=>[c, SHORT[c]||c, IN_MIN[c][0], IN_MIN[c][1]]);
   } else evs = opts.level==="JH" ? OUT_JH : OUT_HS;
+  const sched = opts.indoor && typeof IND_MEETS!=="undefined" && IND_MEETS[opts.indoor] && IND_MEETS[opts.indoor].sched;
+  if (sched) {   // real schedule (minutes from the start), e.g. HSR Finals from last year's video
+    const blocks = evs.filter(([c]) => sched[c]).map(([c, short, , m]) => ({c, short, m, min: sched[c].G[1]-sched[c].G[0], G: sched[c].G.slice(), B: sched[c].B.slice()}))
+      .sort((x,y) => x.G[0]-y.G[0]);
+    const field = IND_MEETS[opts.indoor].evs.map(e=>code(e[0])).filter(c=>FIELD.includes(c));
+    return {blocks, field, total: Math.max(...blocks.map(b => b.B[1]))};
+  }
   let t = 0; const blocks = evs.map(([c, short, min, m]) => { const b = {c, short, min, m, G:[t, t+min], B:[t+min, t+2*min]}; t += 2*min; return b; });
   const field = opts.indoor && typeof IND_MEETS!=="undefined" && IND_MEETS[opts.indoor] ? IND_MEETS[opts.indoor].evs.map(e=>code(e[0])).filter(c=>FIELD.includes(c)) : (opts.level==="JH" ? ["HJ","LJ","SP","DT"] : FIELD);
   return {blocks, field, total:t};
