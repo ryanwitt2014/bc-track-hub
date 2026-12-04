@@ -952,7 +952,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-03v";
+const HUB_VERSION = "12-03u";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -1998,7 +1998,6 @@ const SECTIONS = [
   {id:"data", g:"coach", coach:true, name:"Data Log", blurb:"Workout logs, splits, PRs and goals per athlete"},
   {id:"gear", g:"more", name:"Gear", blurb:"Team store, shoe fitting, spikes, group runs"},
   {id:"tech", g:"more", name:"Tech", blurb:"Watches, wearables, and Strava"},
-  {id:"recruiting", g:"coach", coach:true, name:"Recruiting", blurb:"Who we're bringing out and who's close to joining"},
 ];
 // coach:true = coaches only (kids can't open it) · cnav:true = in the menus for coaches only (kids reach it from a button)
 const navOK = x => canPost || (!x.coach && !x.cnav);
@@ -2413,7 +2412,7 @@ function dayHTML(d){
 }
 const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 let login = {open:false, email:"", sent:false, msg:"", mode:"pw", create:false};
-let mtab = "mental", rset = "school", ftab = "blocks", wtab = "warm", ctab = "workouts", canPost = false, ed = null, delAsk = null, saving = false, edMsg = {kind:"",text:""};
+let mtab = "mental", rset = "school", ftab = "blocks", wtab = "warm", ctab = "today", canPost = false, ed = null, delAsk = null, saving = false, edMsg = {kind:"",text:""};
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const blankTxt = () => Object.fromEntries(["Everyone",...CATEGORIES].map(g=>[g,""]));
 const COMBO_PRESETS = [["Distance + Mid","Distance","Mid Distance"],["Sprints + Hurdles","Sprints","Hurdles"],["Jumps","Long Jump","High Jump","Pole Vault"],["Throws","Shot Put","Discus"],["All groups",...CATEGORIES]];
@@ -2668,6 +2667,24 @@ function grpSet(id, v){
   else if (v) { dtSet(id, "path", ""); dtSet(id, "lv", ""); grpDraft[id] = Object.assign({}, grpDraft[id], {p:v}); }
   else { dtSet(id, "path", ""); delete grpDraft[id]; }
   grpMsg = {kind:"", text:"Changed. Hit Save groups."};
+}
+
+/* ---- Coach-only group editor on each athlete's page (Dec 3: replaces Coaches → Groups & Tags / Event Assignments / Training Groups / Sprints) ---- */
+let agMsg = {id:"", kind:"", text:""};
+function agCur(id){ if (THROW[id]) return "T"; const t = DTAGS[id] || {}; if (t.path) return Object.keys(GRP_PATH).find(k=>GRP_PATH[k]===t.path) || ""; const g = ((window.SP && SP.groups) || {})[id]; return g && g.p ? (g.p==="S3" ? "M" : g.p) : ""; }
+function athGrpHTML(a){
+  const cur = agCur(a.id), lv = (DTAGS[a.id] || {}).lv || "", dist = !!GRP_PATH[cur];
+  return `<div class="panel ed no-print"><h2 style="margin:0 0 6px">Group <span class="muted" style="font-size:13px;font-weight:400">coaches only</span></h2>
+    <div class="ed-row"><span>Training group</span><select aria-label="Training group" onchange="agSet('${a.id}','g',this.value)">${GRP_OPTS.map(([k,l])=>`<option value="${k}" ${k===cur?"selected":""}>${esc(l)}</option>`).join("")}</select></div>
+    ${dist ? `<div class="ed-row"><span>Runner level</span>${segBtns(lv,[["A","A"],["B","B"],["C","C"],["","Not set"]],`(v=>agSet('${a.id}','lv',v))`)}</div>` : ""}
+    <p class="ed-msg ${agMsg.id===a.id ? agMsg.kind : ""}" role="status" style="margin:0">${agMsg.id===a.id ? esc(agMsg.text) : "Saves as soon as you change it. It decides which workouts they see."}</p></div>`;
+}
+async function agSet(id, k, v){
+  dtDraft = JSON.parse(JSON.stringify(DTAGS)); grpDraft = JSON.parse(JSON.stringify((window.SP && SP.groups) || {})); thrDraft = Object.assign({}, THROW);
+  if (k==="g") grpSet(id, v); else dtSet(id, "lv", v);
+  agMsg = {id, kind:"", text:"Saving…"}; render();
+  await grpSave();
+  agMsg = {id, kind: grpMsg.kind, text: grpMsg.kind==="ok" ? "Saved." : grpMsg.text}; dtDraft = null; grpDraft = null; thrDraft = null; render();
 }
 function grpBulk(){ const v = grpUI.bulk; if (!grpSel.size) return; grpSel.forEach(id => grpSet(id, v)); grpSel.clear(); render(); }
 async function grpSave(){
@@ -4106,14 +4123,9 @@ function coachTodayHTML(s){
     </div>
     <div class="cd-grid">
       ${canPost ? "" : tile("#coaches", "Coach sign-in", "Needed to post, tag kids, or see recruiting and data")}
-      ${tile("#coaches", "Post workouts", "Plan, edit and publish weeks", go("workouts"))}
-      ${tile("#coaches", "Attendance", "Tap who's at practice", go("attend"))}
-      ${tile("#coaches", "Timed Thursday", "Record, rank, publish flies", go("tthu"))}
-      ${tile("#coaches", "Practice sheets", "Print today's groups", go("sheets"))}
-      ${tile("#coaches", "Runner tags", "Distance / Mid pathway + A/B/C", go("tags"))}
-      ${tile("#coaches", "Sprint groups", "S1 / S2 / S3 / Hurdles / Jumps", go("sgroups"))}
-      ${tile("#athletes", "Athletes", "Roster and each kid's page")}
-      ${tile("#recruiting", scope ? "My recruits" : "Recruiting", scope ? scope.label + " kids to talk to" : "Who's close to joining", scope ? `rf=Object.assign({},rf,{g:'${scope.g}',sport:'${scope.sport}',lv:'All',gr:'All',q:''})` : "")}
+      ${tile("#coaches", "Today", "Attendance + practice sheets", go("today"))}
+      ${tile("#coaches", "Testing", "Timed Thursday + speed tests", go("tthu"))}
+      ${tile("#athletes", "Athletes", "Roster, each kid's page and their group")}
       ${tile("#signups", "Sign-ups", "Final Forms + interest form")}
       ${tile("#coverage", "Coverage", "Two athletes in every event")}
       ${tile("#data", "Data log", "Splits, PRs and goals")}
@@ -5688,10 +5700,19 @@ const views = {
           <p class="ed-msg err" role="status" style="margin:0">${esc(login.msg)}</p>
           <p class="note" style="margin:0">Stays signed in on this device until you sign out. · v${HUB_VERSION}</p>`}
       </div></div>`;
-    const tabs = [["workouts","Post Workouts"],["attend","Attendance"],["tthu","Timed Thursday"],["warmups","Edit Warm-ups"],["data","Data Logging"],["sheets","Practice Sheets"],["assign","Event Assignments"],["tgroups","Training Groups"],["tags","Groups & Tags"],["liftvid","Lift Videos"],["sptest","Speed Tests"],["sgroups","Sprints"],["recruit","Recruiting"],["intel","Scouting"],["legacy","Bison Legacy"],["logins","Hub Logins"]];
+    // Dec 3 (Coach Witt): fewer coach tabs. Workouts, groups, data, recruiting and mentors are changed by messaging Claude;
+    // a kid's group is set on the kid's own page (coaches only). Today = attendance + practice sheets + recruiting list + data log.
+    if (!["today","tthu","intel","settings"].includes(ctab)) ctab = ({attend:"today", sheets:"today", sptest:"tthu", warmups:"settings", logins:"settings", liftvid:"settings"})[ctab] || "today";
+    const tabs = [["today","Today"],["tthu","Testing"],["intel","Scouting"],["settings","Settings"]];
     const head = `${back}<div class="stack"><div><div class="eyebrow">Coaches only · <a href="#coaches" onclick="signOut();return false">Sign out</a></div><h1>Coaches</h1></div>
       <div class="seg" role="group" aria-label="Coach tools">${tabs.map(([k,l])=>`<button type="button" aria-pressed="${ctab===k}" onclick="ctab='${k}';render()">${l}</button>`).join("")}</div>`;
-    const body = ctab==="tthu" ? (window.TT ? TT.coachTab() : `<p class="note">Loading…</p>`) : ctab==="attend" ? (window.AT ? AT.coachTab() : `<p class="note">Loading…</p>`) : ctab==="sptest" ? views._sptEdit() : ctab==="liftvid" ? views._liftVid() : ctab==="warmups" ? views._warmEdit() : ctab==="data" ? views._import() + views._dataEdit() : ctab==="sheets" ? views._sheets() : ctab==="recruit" ? views._recEdit() : ctab==="assign" ? views._asgEdit() : ctab==="tgroups" ? tgView() : ctab==="logins" ? loginsView() : ctab==="legacy" ? (window.LG ? LG.coachTab() : `<p class="note">Loading…</p>`) : ctab==="tags" ? views._tagEdit() : ctab==="sgroups" ? (window.SP ? SP.coachTab() : `<p class="note">Loading…</p>`) : ctab==="intel" ? (window.IX ? IX.view() : `<p class="note">Loading scouting…</p>`) : views._post();
+    const strip = h => String(h).split(back).join("");
+    const fold = (title, html, open) => `<details class="panel" ${open?"open":""}><summary><b>${title}</b></summary><div style="margin-top:8px">${html}</div></details>`;
+    const body = ctab==="tthu" ? (window.TT ? TT.coachTab() : `<p class="note">Loading…</p>`) + views._sptEdit()
+      : ctab==="intel" ? (window.IX ? IX.view() : `<p class="note">Loading…</p>`)
+      : ctab==="settings" ? views._warmEdit() + loginsView() + views._liftVid()
+      : (window.AT ? AT.coachTab() : `<p class="note">Loading…</p>`) + views._sheets() + fold("Recruiting list", strip(views.recruiting())) + fold("Data log", strip(views.data()))
+        + `<p class="note" style="margin:0">Groups: open a kid's page from Athletes. Workouts, results, recruiting and mentor changes: message Claude.</p>`;
     return head + body + `</div>`;
   },
   _sptEdit(){
@@ -6696,6 +6717,7 @@ const views = {
       <div class="stack"><div><div class="eyebrow">${a.level} · ${a.g==="B"?"Boys":"Girls"} · Grade ${a.grade??"—"}${a.cats.length?" · "+a.cats.map(esc).join(" · "):""}</div><h1>${esc(a.name)}</h1>
         <p class="lede">${a.isNew && !a.events.length?"New this season. Events to be decided.":a.events[0]==="XC"?"Cross country runner, no track marks yet":`Events: ${a.events.map(e=>`<span class="chip">${esc(evn(e))}</span>`).join("")}`}</p>
         <div class="anetrow"><a class="anet" href="${anetTeam(a.level)}" target="_blank" rel="noopener"><b>Athletic.net</b> ${a.level==="JH"?"Junior High":"High School"} team page ↗</a></div></div>
+      ${canPost ? athGrpHTML(a) : ""}
       <div class="panel"><h2>Best marks &amp; goals</h2>${a.level==="JH"&&evs.some(e=>{const m=markRank(a,e);return m&&m.hs;})?`<p class="hs-note"><span class="hs-tag">★ Top 3 overall</span> = top 3 of all ${a.g==="B"?"boys":"girls"} in the program, high school included.</p>`:""}<div class="prgrid">
         ${evs.map(e=>{ const m = markRank(a,e); return `<div class="pr ${m&&m.hs?"pr-hs":""}"><div class="ev">${esc(evn(e))}</div><div class="mk">${esc(a.prs[e]||"—")}</div>${a.pri&&a.pri[e]?`<div class="when2">${esc(a.pri[e])}</div>`:""}
           ${m?`<div class="rank"><span class="rk ${m.r===1?"r1":m.r<=3?"r3":""}">${ordinalTag(m,a)}</span>${m.hs?`<span class="hs-tag" title="Rank among all ${a.g==="B"?"boys":"girls"}, HS and JH">★ Top 3 overall · #${m.hs.r} of ${m.hs.n}</span>`:""}</div>`:""}
@@ -6752,7 +6774,7 @@ function render(){
   applyNameMode();
   const h = (location.hash || "#hub").slice(1);
   const isAth = h.startsWith("a-"), isMeet = h.startsWith("m-");
-  if (h==="post") { ctab="workouts"; }
+  if (h==="post") { ctab="today"; }
   const key = isAth ? "athletes" : isMeet ? "schedule" : h==="post" ? "coaches" : (views[h] && h!=="athlete" && !h.startsWith("_") ? h : "hub");
   let curG = (SECTIONS.find(x=>x.id===key)||{}).g || ""; if (curG==="coach" && !canPost) curG = "";
   const top = [`<a href="#hub" ${key==="hub"?'aria-current="page"':""}>Hub</a>`,
