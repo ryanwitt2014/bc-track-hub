@@ -747,13 +747,17 @@ const XF_WEEKS = {   // new drills every week (Coach Witt, Dec 3: keep it fun). 
     (["fall","stand","three","block","accel","sefast","wicket","wall"].includes(r.d) || /welcome|wall switch|start|accelerat|fast run|fast effort|speed endurance|sprint endurance|longer reps|rhythm run|wicket|joined/i.test(r.x||""));
   const keepThu = r => r && (r.wu || r.tt || /video|cool-down|block setup|joined/i.test(r.x||""));
   const isCool = r => /cool-?down/i.test(r.x||"");
-  const TUE_N = "Lift Tuesday OR Thursday. Sprinters with no hurdle/jump technique: join the team lift today, right after X-Factor. Hurdlers and jumpers: technique today, lift Thursday after the flies.";
-  const THU_N = "Hurdlers, jumpers, and anyone who didn't lift Tuesday: team lift now, after the flies. Lifted Tuesday? You're done after the cool-down.";
+  // Dec 4 (Coach Witt): everyone lifts at least once a week; a second, light lift is optional.
+  //   Thursday after the flies, kids who lifted Tuesday pick: optional light lift, HJ/LJ/PV technique, or done.
+  const TUE_N = "Everyone lifts at least once a week. Sprinters with no hurdle/jump technique: team lift today, right after X-Factor. Hurdlers and jumpers: technique today and lift Thursday, or lift today and do technique Thursday. Lifting both days is OK: make the second one the light version (2 sets, nothing near failure, skip it if you're sore).";
+  const THU_N = "Didn't lift Tuesday? Team lift now, after the flies. Lifted Tuesday? Your choice: the optional light lift (2 sets, nothing near failure, skip it if you're sore), HJ / LJ / PV technique (below), or you're done after the cool-down.";
+  const THU_T = "Option for anyone who lifted Tuesday: event technique instead of the weight room. Short, quality reps with a coach. Count your jumps and stop when the reps get sloppy.";
   const liftRow = (str, n, flex) => str && Object.assign({}, str, {n: [str.n||"", n].filter(Boolean).join(" ")}, flex ? {flex:true} : {});
   const techRow = rows => rows.find(r => r && r.tech) || HJT;
   const tueRows = (rows, xf, str, tech) => [...rows.filter(r => r && r.wu), ...rows.filter(r => isSpeed(r) && !r.cut), ...xf.map(r => Object.assign({}, r)),
     Object.assign({}, tech, {x:"Hurdle / jump technique (hurdlers + jumpers)"}), liftRow(str, TUE_N)].filter(Boolean);
-  const thuRows = (rows, str) => { const k = rows.filter(keepThu); return [...k.filter(r => !isCool(r)), liftRow(str, THU_N, true), ...k.filter(isCool)].filter(Boolean); };
+  const thuRows = (rows, str, tech) => { const k = rows.filter(keepThu);
+    return [...k.filter(r => !isCool(r)), liftRow(str, THU_N, true), Object.assign({}, tech || HJT, {x:"Option: HJ / LJ / PV technique (instead of the lift)", n: THU_T}), ...k.filter(isCool)].filter(Boolean); };
   const STR_OF = {};
   SP_WEEKS_HS.forEach(w => { if (!w.tue || !w.thu) return;
     const str = ((w.thu.out||[]).find(r => r && r.str)) || ((w.tue.out||[]).find(r => r && r.str)); STR_OF[w.start] = str;
@@ -761,14 +765,14 @@ const XF_WEEKS = {   // new drills every week (Coach Witt, Dec 3: keep it fun). 
       const T = w.tue[env], H = w.thu[env]; if (!T || !H) return;
       const s2 = (H.find(r => r && r.str)) || str, tech = techRow(H) || techRow(T);
       w.tue[env] = tueRows(T, XF_WEEKS[w.n]||[], s2, tech);
-      w.thu[env] = thuRows(H, s2);
+      w.thu[env] = thuRows(H, s2, tech);
     });
   });
   // dated revisions (SP_REV): same rules
   Object.entries(SP_REV.HS).forEach(([ds, v]) => { const L = (v.sess||{}).out; if (!L) return;
     const wk = x => { const d = parseD(x.start); d.setDate(d.getDate()+6); return iso(d); }; const w = SP_WEEKS_HS.find(x => ds >= x.start && ds <= wk(x)); const dow = (parseD(ds).getDay()+6)%7;
     const str = L.find(r => r && r.str) || (w && STR_OF[w.start]);
-    if (dow===3) v.sess.out = thuRows(L, str);
+    if (dow===3) v.sess.out = thuRows(L, str, techRow(L));
     if (dow===1 && w) v.sess.out = tueRows(L, XF_WEEKS[w.n]||[], str, techRow(L));
   });
   // JH sprinters follow the HS sessions (same warm-up, same Tue/Thu); JH dose note after the warm-up and on X-Factor rows
@@ -882,7 +886,7 @@ function rowsHTML(rows, mo, env, g, a){
     if (r.wu) return `<tr><td class="nm" colspan="3"><a href="#sprints" onclick="SP.tab='warm';render();return false">${CUR_LV==="JH"?"JH warm-up":"Standard warm-up"}</a> <span class="mono">${WU_TIME[CUR_LV]}</span><span class="sub">${CUR_LV==="JH" ? "Easy movement, dynamic mobility, A-march + skipping, ankling, build-ups." : "400m jog, leg swings, A-march, A-skips, A-switch, B-skips, bounds, jumps, pogos, carioca, high knees, butt kicks, scoops, ankle series, heel-toe glide, 4 strides. Jumpers add their event warm-up."}</span></td></tr>`;
     if (r.str) return `<tr><td colspan="3">${strBlock(r)}</td></tr>`;
     if (r.lift) return `<tr><td colspan="3"><span class="nm">${esc(r.x)}: ${esc((typeof LIFTS!=="undefined" && LIFTS[r.lift] ? LIFTS[r.lift].name : r.lift))}</span> <span class="mono">${esc(r.p)}</span>${typeof liftHTML==="function" ? liftHTML(r.lift) : ""}</td></tr>`;
-    if (r.tech) return `<tr><td colspan="3"><span class="nm">${esc(r.x)}</span> <span class="mono">${esc(r.p)}</span>${techBlocks(mo, env, g, a)}</td></tr>`;
+    if (r.tech) return `<tr><td colspan="3"><span class="nm">${esc(r.x)}</span> <span class="mono">${esc(r.p)}</span>${r.n ? `<div class="note" style="margin:2px 0 0">${esc(r.n)}</div>` : ""}${techBlocks(mo, env, g, a)}</td></tr>`;
     const it = INT[r.i];
     return `<tr><td class="nm">${drillLink(r.d, r.x)}${r.g?` ${r.g.map(chip).join("")}`:""}${it?`<span class="sp-int ${it[1]}">${esc(it[0])}</span>`:""}${jlChip(r)}${r.n?`<span class="sub">${esc(r.n)}</span>`:""}${r.tt?`<span class="sub"><a href="#timed">Timed Thursday board →</a></span>`:""}${r.cut && (isHJ || g==="All")?`<span class="sp-cut">H/J: skip this set on days with a full hurdle or jump technical session.</span>`:""}</td>
       <td class="rx">${esc(r.p)}</td><td class="rest">${r.r?esc(r.r):""}</td></tr>`; }).join("")}</tbody></table>`;
@@ -1055,7 +1059,7 @@ SP.runBlocks = function(ds, lv, env){ return withLv(lv==="JH" ? "JH" : "HS", () 
     if (r.tech) return {name: r.x, t: r.p, rx: [
       "S1/S2 sprints: " + (SPRINT_TECH[w.mo]||[]).map(x=>x[0]).join("; "),
       "Hurdles: " + (HURDLE_TECH[w.mo]||[]).map(x=>x[0]+" "+x[1]).join("; "),
-      ...Object.entries(JUMPS||{}).map(([k,v]) => k + ": " + ((v.mo||{})[w.mo]||[]).join("; ")).filter(x => !/: $/.test(x))]};
+      ...Object.entries(JUMPS||{}).map(([k,v]) => k + ": " + ((v.mo||{})[w.mo]||[]).join("; ")).filter(x => !/: $/.test(x))], ...(r.n ? {tip: r.n} : {})};
     const it = INT[r.i];
     const min = minOf(r.p) || (r.tt ? 15 : Math.max(3, Math.round(repsOf(r.p) * (restMin(r.r) + 0.3))));
     return {name: r.x + (it ? " · " + it[0] : ""), t: (minOf(r.p) ? r.p : "~" + min + " min"), rx: [r.p + (r.r ? " · rest " + r.r : "")].concat(r.g ? ["Groups: " + r.g.join("/")] : []), tip: [r.n||"", r.cut ? "Hurdlers/jumpers may skip this set on a full-approach day." : ""].filter(Boolean).join(" ")};

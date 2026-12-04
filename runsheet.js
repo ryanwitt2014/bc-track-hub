@@ -159,14 +159,14 @@ function sprFlow(P){
     P.blocks.splice(w + 1, 0, {name:"Timed Thursday: flying 10m", t:"15–20 min", rest:"~3 min between reps", rx:["3 timed reps each, straight from the warm-up","SKLZ Speed Gates Pro: 20m run-in, 10m timed zone, clear runout","One athlete at a time, same order all 3 rounds; gate misread = rerun","Write all 3 times in the box below; best rep goes in the Hub"], tip:"Full recovery between reps. Every rep max effort."});
     fi = w + 1; P.safety = "Flys: dry surface, clear runout, full recovery between reps (~3 min), stop anyone who's hurting. Weight room: light, controlled reps, never to failure.";
   }
-  if (fi >= 0) { P.flys = true; if (wrOn()) { const wr = P.blocks.findIndex((b, i) => i > fi && /weight room|strength/i.test(b.name)); if (wr >= 0) P.blocks[wr].tip = ["After flys: join the Throwers in the weight room.", P.blocks[wr].tip].filter(Boolean).join(" "); } }
+  if (fi >= 0) { P.flys = true; if (wrOn()) { const wr = P.blocks.findIndex((b, i) => i > fi && /weight room|strength/i.test(b.name)); if (wr >= 0) P.blocks[wr].tip = ["After flys: weight room with the Throwers if you didn't lift Tuesday. Lifted Tuesday? Optional light lift (2 sets, no soreness), HJ / LJ / PV technique, or done.", P.blocks[wr].tip].filter(Boolean).join(" "); } }
   return P;
 }
 function thrFlow(P){
   if (!P || !P.blocks || !wrOn()) return P;
   const w = P.blocks.find(b => /warm-?up/i.test(b.name)); if (w) w.tip = ["Start in the weight room with the Distance group (Sprinters are out running flys).", w.tip].filter(Boolean).join(" ");
   const x = P.blocks.find(b => /throws block/i.test(b.name)); if (x) x.tip = ["Your time alone in the room: get this done before the Sprinters come in.", x.tip].filter(Boolean).join(" ");
-  const t = P.blocks.find(b => /team lift/i.test(b.name)); if (t) t.tip = ["Sprinters rejoin here after their flys: same lift, same menu.", t.tip].filter(Boolean).join(" ");
+  const t = P.blocks.find(b => /team lift/i.test(b.name)); if (t) t.tip = ["Sprinters who didn't lift Tuesday (plus anyone doing the optional light lift) rejoin here after their flys: same lift, same menu.", t.tip].filter(Boolean).join(" ");
   return P;
 }
 function flowBox(){
