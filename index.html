@@ -963,7 +963,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-04j";
+const HUB_VERSION = "12-04k";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -5800,6 +5800,7 @@ const views = {
           + fold("logins", "Hub Logins", "Who's opening the hub", () => loginsView())
           + fold("liftvid", "Lift videos", "Video links for each exercise", () => views._liftVid())
       : fold("attend", "Attendance", "Who's here today", () => window.AT ? AT.coachTab() : loading)
+        + fold("goals", "Season goals", "Girls win HCC · school record chances", () => goalsView())
         + fold("grades", "Buy-in grades", "Coaches only: who's following the plan", () => window.RC && RC.coachTab ? RC.coachTab() : loading)
         + fold("sheets", "Practice sheets", "Print run sheets for each group", () => views._sheets())
         + fold("recruit", "Recruiting list", "", () => strip(views.recruiting()))
@@ -6890,6 +6891,47 @@ function render(){
   const bn = document.getElementById("botnav"); if (bn) bn.innerHTML = botnavHTML(key, isAth);
   thmIcon(); LI_ATH = null;
   try { enhanceAbbr(document.getElementById("view")); } catch(e) { console.warn("abbr", e); }
+}
+// ---- Season goals (coaches only, Dec 4 · Coach Witt). Gaps update live from PRs and the school records list. ----
+const GOALS = {
+  team:[["Girls: win the Hoosier Conference (HCC)","Solid for where we are."],["Sectional: make Harrison sweat","If the chips fall our way."]],
+  recs:[
+    {k:"HS-G", ev:"1600", who:["hs-lillian-weigle"], note:"Best individual shot this year. Race it rested (Sectional / Regional)."},
+    {k:"HS-G", ev:"4x800m Relay", relay:["hs-lillian-weigle","hs-loralei-rayman","hs-maggie-rayman","hs-harlo-holder"], last:"10:02.69", note:"Sum of open 800 PRs vs the record. Go for it at Conference or Sectional."},
+    {k:"HS-G", ev:"3200", who:["hs-lillian-weigle","hs-harlo-holder"], note:"Lillian's 1600 / XC fitness says ~11:05–11:20. Race it once early at an invite with good competition."},
+    {k:"HS-B", ev:"4x800m Relay", relay:["hs-matthew-mckinnis","hs-alex-glotzbach","hs-ezreall-roberson","hs-sam-fleming"], last:"8:37.87", note:"Needs Ezreall and Sam to drop big. Get real 800 times early (Sam's 2:29.80 is stale)."},
+    {k:"HS-G", ev:"800", who:["hs-lillian-weigle","hs-loralei-rayman"], note:"Stretch this year; very likely by 11th–12th."}]
+};
+function goalsView(){
+  const A = id => ATHLETES.find(a => a.id===id), clean = v => String(v||"").replace(/[hc]$/,"");
+  const fmt = t => !isFinite(t) ? "—" : t >= 60 ? `${Math.floor(t/60)}:${(t%60).toFixed(2).padStart(5,"0")}` : t.toFixed(2);
+  const recOf = (k, ev) => (RECORDS[k]||[]).find(r => r.key===ev || r.ev===ev);
+  const rows = GOALS.recs.map(g => {
+    const R = recOf(g.k, g.ev); if (!R) return "";
+    const rec = tSec(clean(R.mk)), sex = g.k==="HS-G" ? "Girls" : "Boys";
+    let best = "", gap = NaN, detail = "";
+    if (g.relay) {
+      const legs = g.relay.map(A).filter(Boolean), t = legs.map(a => tSec(clean((a.prs||{})["800"])));
+      const sum = t.every(isFinite) ? t.reduce((x,y)=>x+y,0) : NaN;
+      detail = legs.map((a,i) => `${esc(a.name.split(" ")[0])} ${isFinite(t[i]) ? fmt(t[i]) : "no 800 yet"}`).join(" · ");
+      const lastT = tSec(g.last), use = isFinite(sum) ? Math.min(sum, lastT) : lastT;
+      best = isFinite(sum) ? `${fmt(sum)} <span class="muted">(open-PR sum)</span><br><span class="muted">2026 best ${esc(g.last)}</span>` : `${esc(g.last)} <span class="muted">(2026 best)</span>`;
+      gap = use - rec;
+    } else {
+      const c = g.who.map(A).filter(Boolean).map(a => ({a, t: tSec(clean((a.prs||{})[g.ev]))})).sort((x,y) => (isFinite(x.t)?x.t:1e9) - (isFinite(y.t)?y.t:1e9));
+      const top = c.find(x => isFinite(x.t));
+      best = top ? `${fmt(top.t)} <span class="muted">${esc(top.a.name)}</span>` : `<span class="muted">Not raced yet</span>`;
+      detail = c.filter(x => x!==top).map(x => `${esc(x.a.name)} ${isFinite(x.t) ? fmt(x.t) : "not raced"}`).join(" · ");
+      gap = top ? top.t - rec : NaN;
+    }
+    const gp = !isFinite(gap) ? "—" : gap <= 0 ? `<b style="color:var(--accent)">RECORD!</b>` : `${gap.toFixed(2)} sec`;
+    return `<tr><td><b>${sex} ${esc(R.ev.replace(/m$/,"").replace("Relay",""))}</b></td><td class="mono">${esc(R.mk)}<div class="muted" style="font-size:12px">${esc(R.who)}, ${esc(String(R.yr))}</div></td>
+      <td class="mono">${best}</td><td class="mono">${gp}</td><td style="font-size:13px;min-width:220px">${detail ? `<div class="muted">${detail}</div>` : ""}${esc(g.note)}</td></tr>`;
+  }).join("");
+  return `<p class="note" style="margin:0 0 8px">Coaches only. Gaps update automatically as PRs come in.</p>
+    <h3 style="margin:0 0 4px">Team</h3><ul class="exp" style="margin:0 0 12px">${GOALS.team.map(([g,n]) => `<li><b>${esc(g)}</b> <span class="muted">${esc(n)}</span></li>`).join("")}</ul>
+    <h3 style="margin:0 0 4px">School record chances</h3>
+    <div class="tbl"><table><thead><tr><th>Event</th><th>Record</th><th>Our best</th><th>Gap</th><th>Plan</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 // ---- Coaches tab dropdowns: remembered per device ----
 const CF_DEFAULT = {attend:true, tthu:true};
