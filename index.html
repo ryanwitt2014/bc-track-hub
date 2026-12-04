@@ -963,7 +963,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-04k";
+const HUB_VERSION = "12-04l";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -4630,6 +4630,30 @@ const HSR_EVS = [["55H","55m Hurdles"],["55","55m Dash"],["3200","3200m"],["4x80
 const IND_FIELD = {PV:{G:"Opens 7-6",B:"Opens 10-6"}, HJ:{G:"Opens 4-8",B:"Opens 5-6"}, LJ:{G:"Min. 13-0",B:"Min. 17-0"}, SP:{G:"Min. 28-0",B:"Min. 40-0"}};
 const HSR_QUAL = "HSR qualifying: see the box at the top of this page.";
 const HSR_EV = new Set(["55H","55","3200","4x800","4x200","DMR","4x400","PV","HJ","LJ","SP"]);   // events contested at the HSR Finals
+// Dec 4 (Coach Witt): last year's Small School Finals video (Dropbox) with jump-to timestamps, plus the results PDF, on the HSR Finals page.
+const HSR_VID = {
+  share:"https://www.dropbox.com/scl/fi/zxx7nmw3sj9mmysstsco9/0328_TF_HoosierRelays_SmallSchool.mp4?rlkey=ki0fdu31jwm3os7p5m6np7x6z&st=qtd195r0&dl=0",
+  raw:"https://www.dropbox.com/scl/fi/zxx7nmw3sj9mmysstsco9/0328_TF_HoosierRelays_SmallSchool.mp4?rlkey=ki0fdu31jwm3os7p5m6np7x6z&raw=1",
+  results:"https://hsr.iatccc.org/wp-content/uploads/2026/03/2026-HSR-Small-School-Results.pdf",
+  marks:[["50:30","Girls 3200m"],["1:38:24","Girls 4×800m"],["1:51:45","Girls 4×800m · fast heat"],["3:11:00","Girls DMR"],["3:27:11","Girls DMR · fast heat"]]
+};
+const hmsSec = t => t.split(":").map(Number).reduce((a,x) => a*60 + x, 0);
+function hsrJump(t){ const v = document.getElementById("hsr-vid"); if (!v) return;
+  const go = () => { try { v.currentTime = hmsSec(t); v.play().catch(()=>{}); } catch(e){} };
+  if (v.readyState >= 1) go(); else { v.preload = "auto"; v.addEventListener("loadedmetadata", go, {once:true}); v.load(); }
+  v.scrollIntoView({behavior:"smooth", block:"center"}); }
+function hsrVideoHTML(){
+  const gap = (a, b) => { const m = Math.round((hmsSec(b) - hmsSec(a)) / 60); return m >= 60 ? `${Math.floor(m/60)} hr ${m%60} min` : `${m} min`; };
+  return `<div class="panel"><div class="eyebrow">2026 Small School Finals</div><h2 style="margin:0 0 6px">Watch last year's races</h2>
+    <video id="hsr-vid" controls preload="metadata" playsinline style="width:100%;border-radius:8px;background:#000;aspect-ratio:16/9" src="${HSR_VID.raw}"></video>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px">${HSR_VID.marks.map(([t,l]) => `<button type="button" class="btn sm" onclick="hsrJump('${t}')"><span class="mono">${t}</span> · ${esc(l)}</button>`).join("")}</div>
+    <p class="note" style="margin:4px 0 8px">Tap a time to jump there. Boys' races follow each girls' race. Video won't play? <a href="${HSR_VID.share}" target="_blank" rel="noopener">Open it in Dropbox ↗</a></p>
+    <div class="tbl"><table><thead><tr><th>Girls distance triple</th><th>Start to start</th></tr></thead><tbody>
+      <tr><td>3200 → 4×800 (fast heat)</td><td class="mono">${gap("50:30","1:51:45")}</td></tr>
+      <tr><td>4×800 (fast heat) → DMR (fast heat)</td><td class="mono">${gap("1:51:45","3:27:11")}</td></tr></tbody></table></div>
+    <p class="note" style="margin:6px 0 10px">Last year's timing: a 3200 runner gets roughly 50 min after finishing before the 4×800, then about an hour and a half before the DMR. Enough rest for our distance girls to run all three.</p>
+    <p style="margin:0"><a class="btn" href="${HSR_VID.results}" target="_blank" rel="noopener">2026 Small School results (PDF) ↗</a></p></div>`;
+}
 function hsrBlurb(k){ return `<div class="panel m-hsr"><h2 style="margin:0 0 6px">How to qualify for the Hoosier State Relays</h2>
   <ul style="margin:0;padding-left:18px">
     <li>Marks from approved <b>HSR qualifier meets</b> go on a statewide list on MileSplit. Running times have to be fully automatic timed (F.A.T.), and 55m times are converted to 60m.</li>
@@ -4696,6 +4720,7 @@ function meetPage(k){
     <div><div class="eyebrow">Indoor · ${row?esc(fmtD(row.date)):"Date TBD"}${row&&/Anticipated/.test(row.meet)?" (anticipated)":""}</div><h1>${esc(M.name)}</h1>
       <p class="lede" style="margin:4px 0 0">Starts ${esc(M.start)} · ${esc(M.where)}</p></div>
     ${hsrBlurb(k)}
+    ${k==="hsrf" ? hsrVideoHTML() : ""}
     ${me ? `<div class="panel m-mine"><b>${mine.length?"You're entered in:":"You're not entered in this meet yet."}</b> ${mine.map(x=>`${esc(x.ev)}${x.leg?` <span class="muted">(${esc(x.leg)})</span>`:""}`).join(" · ")}
       ${mine.length && window.MeetFlow ? `<h3 style="margin:12px 0 6px">Your meet</h3>${MeetFlow.strip({indoor:k, g:me.g, events:mine.filter(x=>x.leg!=="Alt").map(x=>x.ev), legs:Object.fromEntries(mine.filter(x=>x.leg&&x.leg!=="Alt").map(x=>[MeetFlow.code(x.ev), x.leg]))})}` : ""}</div>` : ""}
     <div class="bar">${segBtns(g,[["G","Girls"],["B","Boys"]],"(v=>{mUI.g=v;render()})")}
