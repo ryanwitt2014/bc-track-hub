@@ -969,7 +969,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-05f";
+const HUB_VERSION = "12-05g";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -4824,6 +4824,10 @@ function meetPage(k){
       <p class="lede" style="margin:4px 0 0">Starts ${esc(M.start)} · ${esc(M.where)}</p></div>
     ${hsrBlurb(k)}
     ${k==="hsrf" ? hsrVideoHTML() : ""}
+    ${k==="hsrf" && !canPost ? `<div class="panel" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;align-items:center;border-top:5px solid var(--gold)">
+      <a href="https://hsr.iatccc.org/championship-rings/" target="_blank" rel="noopener"><img src="https://hsr.iatccc.org/wp-content/uploads/2025/12/26-champ-ring-1024x662.jpg" alt="Hoosier State Relays championship ring" style="width:100%;border-radius:10px" loading="lazy"></a>
+      <div><div class="eyebrow">Hoosier State Relays</div><h3 style="margin:2px 0 6px">Ring chasers 💍</h3><p style="margin:0 0 6px">HSR champions and runners-up get a state ring. Relays are how Benton Central gets there. Make the Finals, then chase the ring.</p>
+      <a class="btn sm" href="https://hsr.iatccc.org/championship-rings/" target="_blank" rel="noopener">See the rings ↗</a></div></div>` : ""}
     ${["wlq","mav","hsrf"].includes(k) && canPost ? hsrOutlookHTML() : ""}
     ${me ? `<div class="panel m-mine"><b>${mine.length?"You're entered in:":"You're not entered in this meet yet."}</b> ${mine.map(x=>`${esc(x.ev)}${x.leg?` <span class="muted">(${esc(x.leg)})</span>`:""}`).join(" · ")}
       ${mine.length && window.MeetFlow ? `<h3 style="margin:12px 0 6px">Your meet</h3>${MeetFlow.strip({indoor:k, g:me.g, events:mine.filter(x=>x.leg!=="Alt").map(x=>x.ev), legs:Object.fromEntries(mine.filter(x=>x.leg&&x.leg!=="Alt").map(x=>[MeetFlow.code(x.ev), x.leg]))})}` : ""}</div>` : ""}
