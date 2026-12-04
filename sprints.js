@@ -288,6 +288,8 @@ const STR = {
     note:"Rest 2–4 min between the deadlift and the jumps; if jump quality drops, rest longer or stop."},
   dec:{n:"December · Movement quality", ex:[["Trap-bar deadlift (or goblet squat)","2×6–8"],["Dumbbell bench press","2×8"],["Weighted reverse lunge (light)","2×6 each leg"],["Dumbbell row","2×8"],["Wall-supported tibialis raise","2×15"],["B-stance RDL (light)","2×6 each leg"],["Romanian deadlift (dumbbells)","2×8"],["Core: dead bug + side plank","2×8 each / 2×20 s"],["Med-ball chest pass","2×5"]],
     note:"Light. Learn positions. Stop 3+ reps before failure."},
+  // Coach Witt, Dec 4: week of Dec 7 = 3 sets on every lift, across all programming
+  dec3:{n:"December · Movement quality (3 sets)", ex:null, note:"Light. Learn positions. 3 sets of everything this week; stop 3+ reps before failure."},
   jan:{n:"January · Progressive loading", ex:[["Trap-bar deadlift","3×4–6"],["Dumbbell bench press","3×5–6"],["Rear-foot split squat","3×5 each"],["Romanian deadlift","3×6"],["Pull-ups or inverted rows","3×5–8"],["Core: Pallof press + side plank","2×8 / 2×25 s"],["Assisted Nordic hamstring curl","1–2×3–5"],["Bent-knee + straight-knee calf raises","2×10–15 each"],["Med-ball scoop toss","3×3"]],
     note:"Add load only when every rep looks the same. Leave 2–3 reps in reserve."},
   feb:{n:"February · Maintain + move fast", ex:[["Trap-bar deadlift (fast up)","2–3×3–4"],["Dumbbell bench (fast up)","2×5"],["Split squat","2×5 each"],["Rows","2×8"],["Explosive step-up","2×4–6 each"],["Calf isometric hold","2×20–30 s"],["Short-lever Copenhagen plank","2×15–20 s each"],["Med-ball scoop toss / overhead throw","3×3"]],
@@ -295,6 +297,7 @@ const STR = {
   spring:{n:"March–May · Maintenance", ex:[["Trap-bar deadlift","2×3"],["Split squat","2×4 each"],["Single-leg RDL","2×6 each"],["Split-squat isometric","2×20–30 s each"],["Upper push + pull","2×5"],["Med-ball throws","2×3"]],
     note:"1–2 short sessions a week, heavy lower-body work on HIGH days only, 2–3 min between heavier sets, never to failure. Nothing heavy within 48 hours of a priority meet; no Nordics or new exercises in congested meet weeks or near championships. Hurdlers and jumpers with big event loads do less."},
 };
+STR.dec3.ex = STR.dec.ex.map(([n,p]) => [n, String(p).replace(/^\d(?:–\d)?(?=\s*[×x])/, "3")]);
 const STR_MOD = {red:"Reduced volume: one fewer set on each lift.", light:"Light: 2 sets, no new loads.", mod:"Moderate: normal sets, no new maxes, stop fresh.", intro:"Introductory: technique first, light loads."};
 
 /* ---------- the winter calendar: Dec 1, 2026 – Feb 28, 2027 (13 weeks, Mon–Sun) ----------
@@ -381,8 +384,8 @@ const SP_WEEKS_HS = [
  {n:2, start:"2026-12-07", focus:"Acceleration foundations", st:"vol", mo:"dec",
   tue:{out:[WU,row("Welcome to sprints: expectations + your training group","5 min",{i:"tech",n:"How Tue/Thu work, the home days, full recovery, and how to find your workout on the hub."}),row("Wall switches","2×5 each leg",{d:"wall",r:R.wall,i:"tech"}),row("Falling starts","4×10m",{d:"fall",r:R.fall,i:"max"}),row("Standing accelerations","3×20m",{d:"stand",r:R.acc,i:"max"}),row("Progressive accelerations","2×30m",{d:"accel",r:"3 min",i:"near",cut:true}),TECH],
        in:[WU,row("Welcome to sprints: expectations + your training group","5 min",{i:"tech"}),row("Wall switches","2×5 each leg",{d:"wall",r:R.wall,i:"tech"}),row("Falling starts","4×5m",{d:"fall",r:R.fall,i:"max"}),row("Standing accelerations","4×10m",{d:"stand",r:R.acc,i:"max"}),row("Accelerations","2×15m if safe",{d:"accel",r:R.acc,i:"near",cut:true,n:"Only with traction, a clear lane and stopping room."}),TECH]},
-  thu:{out:[WU,TT({n:"FIRST Timed Thursday = everyone's baseline. Teach the gates and the order, then 3 timed reps each. SKLZ Speed Gates Pro, 20m run-in, 10m timed zone, clear runout; ~3 min between reps; gate misread = rerun."}),row("Intro plyometrics: pogo hops","2×10 contacts",{d:"pogo",r:R.bj,i:"tech"}),row("Broad jumps","2×3",{d:"broad",r:R.bj,i:"max"}),HJT,{str:"dec",mod:"intro"}],
-       in:[WU,TT_IN,row("Intro plyometrics: pogo hops","2×10 contacts",{d:"pogo",r:R.bj,i:"tech"}),row("Broad jumps","2×3",{d:"broad",r:R.bj,i:"max"}),HJT,{str:"dec",mod:"intro"}]}},
+  thu:{out:[WU,TT({n:"FIRST Timed Thursday = everyone's baseline. Teach the gates and the order, then 3 timed reps each. SKLZ Speed Gates Pro, 20m run-in, 10m timed zone, clear runout; ~3 min between reps; gate misread = rerun."}),row("Intro plyometrics: pogo hops","2×10 contacts",{d:"pogo",r:R.bj,i:"tech"}),row("Broad jumps","2×3",{d:"broad",r:R.bj,i:"max"}),HJT,{str:"dec3",mod:"intro"}],
+       in:[WU,TT_IN,row("Intro plyometrics: pogo hops","2×10 contacts",{d:"pogo",r:R.bj,i:"tech"}),row("Broad jumps","2×3",{d:"broad",r:R.bj,i:"max"}),HJT,{str:"dec3",mod:"intro"}]}},
  {n:3, start:"2026-12-14", focus:"First-step projection", st:"vol", mo:"dec",
   tue:{out:[WU,row("Falling starts","3×10m",{d:"fall",r:R.fall,i:"max"}),row("Three-point starts","4×20m",{d:"three",r:R.acc,i:"max"}),row("Accelerations","2×30m",{d:"accel",r:"3 min",i:"near",cut:true}),TECH],
        in:[WU,row("Falling starts","3×5m",{d:"fall",r:R.fall,i:"max"}),row("Three-point starts","4×10m",{d:"three",r:R.acc,i:"max"}),row("Accelerations","3×15m if safe",{d:"accel",r:R.acc,i:"near",cut:true}),TECH]},

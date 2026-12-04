@@ -969,7 +969,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-05a";
+const HUB_VERSION = "12-05b";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -3341,7 +3341,7 @@ function normDistWarm(){
   (WORKOUTS||[]).forEach(w => (w.days||[]).forEach(d => { let ds = ""; try { ds = iso(dayDate(w, d.day)); } catch(e) {}
     ["Distance","Mid Distance"].forEach(g => { const arr = d.groups && d.groups[g]; if (!arr) return;
       d.groups[g] = arr.map(i => /^\s*cool-?down\b/i.test(i.t||"") ? Object.assign({}, i, {t:"Cool-down: general stretching / mobility, 5–10 min"}) : i);
-      if (ds==="2026-12-03") d.groups[g] = d.groups[g].map(i => dec3Fix(i));   // Dec 3: no jump-and-stick, no pogos, all 3 sets, weighted glute bridge
+      if (ds==="2026-12-03" || (ds >= "2026-12-07" && ds <= "2026-12-13")) d.groups[g] = d.groups[g].map(i => dec3Fix(i));   // Dec 3 + week of Dec 7: no jump-and-stick, no pogos, all 3 sets, weighted glute bridge
     }); }));
   winterAlign();
   scrubRules();
@@ -7483,11 +7483,11 @@ if (SB) {
 <script src="reportcard.js?v=12-04h"></script>
 <script src="runsheet.js?v=12-04x"></script>
 <script src="intelligence.js?v=12-01a"></script>
-<script src="sprints.js?v=12-04q"></script>
+<script src="sprints.js?v=12-05b"></script>
 <script src="sprint2.js?v=12-04i"></script>
 <script src="exlib.js?v=12-03w"></script>
 <script src="jh.js?v=12-04i"></script>
-<script src="throws.js?v=12-04i"></script>
+<script src="throws.js?v=12-05b"></script>
 <script src="legacy.js?v=11-30p"></script>
 </body>
 </html>

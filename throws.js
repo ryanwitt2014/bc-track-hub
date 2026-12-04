@@ -293,7 +293,7 @@ const twoSets = s => String(s).replace(/^(\d)(?:–\d)?(\s*[×x])/, (m0, a, b) =
     const T = teamLift(lv, +n, dn==="tue" ? "Tue" : "Thu"); if (!T) return;
     if (T.none) { src.s = []; src.lift = {name:"No lift today (the team lifts Tuesday)", none:true}; src.e = (THX[lv][dn][n] || []).length ? THX[lv][dn][n] : src.e; src.a = null; if (lv==="HS") src.rounds = 2; return; }   // no-lift Thursday: throws block 2 times through (as on Dec 3)
     let rows = T.rows, mod = T.mod;
-    if (src.t && lv==="HS") mod = "light";                                   // testing day: tests replace most of the lifting
+    if (src.t && lv==="HS" && T.code!=="SWdec3") mod = "light";              // testing day: tests replace most of the lifting (not the 3-set week of Dec 7)
     if (mod==="red") rows = rows.map(r => [r[0], lessSet(r[1]), r[2]]);
     if (mod==="light") rows = rows.map(r => [r[0], twoSets(r[1]), r[2]]);
     src.s = rows; src.lift = {name:T.name, mod, note: T.note || (mod ? TL_MOD[mod] : "")};
