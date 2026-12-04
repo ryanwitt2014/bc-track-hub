@@ -963,7 +963,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-04q";
+const HUB_VERSION = "12-04r";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -4760,6 +4760,7 @@ async function mSave(){
 function meetPage(k){
   const M = IND_MEETS[k]; if (!M) return views.schedule();
   if (mUI.k !== k) { mUI = {k, g:mUI.g||"G", edit:false, msg:{kind:"",text:""}}; mDraft = null; }
+  if (canPost && window.RelayLab && window.MeetFlow) mRelayPrefill(k, mUI.g);
   const row = indMeetRow(k), g = mUI.g, E = (mUI.edit && mDraft) ? mDraft : (MENT[k]||{}), ed = canPost && mUI.edit;
   const me = meA(), mine = me ? mEntriesOf(me.id).filter(x=>x.k===k) : [];
   const nm = id => { const a = ATHLETES.find(x=>x.id===id); return a ? `<a href="#a-${a.id}" class="${me&&me.id===id?"me-hl":""}">${esc(a.name)}</a>` : ""; };
@@ -4783,14 +4784,58 @@ function meetPage(k){
     ${me ? `<div class="panel m-mine"><b>${mine.length?"You're entered in:":"You're not entered in this meet yet."}</b> ${mine.map(x=>`${esc(x.ev)}${x.leg?` <span class="muted">(${esc(x.leg)})</span>`:""}`).join(" · ")}
       ${mine.length && window.MeetFlow ? `<h3 style="margin:12px 0 6px">Your meet</h3>${MeetFlow.strip({indoor:k, g:me.g, events:mine.filter(x=>x.leg!=="Alt").map(x=>x.ev), legs:Object.fromEntries(mine.filter(x=>x.leg&&x.leg!=="Alt").map(x=>[MeetFlow.code(x.ev), x.leg]))})}` : ""}</div>` : ""}
     <div class="bar">${segBtns(g,[["G","Girls"],["B","Boys"]],"(v=>{mUI.g=v;render()})")}
-      ${canPost ? (ed ? `<span class="ed-save" style="border:0;padding:0;margin:0"><button type="button" class="btn primary" onclick="mSave()" ${saving?"disabled":""}>Save entries</button><button type="button" class="btn" onclick="mDraft=null;mUI.edit=false;mUI.msg={kind:'',text:''};render()">Cancel</button></span>`
+      ${canPost ? (ed || mDraft ? `<span class="ed-save" style="border:0;padding:0;margin:0"><button type="button" class="btn primary" onclick="mSave()" ${saving?"disabled":""}>Save entries</button><button type="button" class="btn" onclick="mDraft=null;mUI.edit=false;mUI.msg={kind:'',text:''};render()">Cancel</button></span>`
         : `<button type="button" class="btn" onclick="mUI.edit=true;mDraft=JSON.parse(JSON.stringify(MENT['${k}']||{}));render()">Edit entries</button>`) : ""}</div>
     ${mUI.msg.text?`<p class="ed-msg ${mUI.msg.kind}" style="margin:0">${esc(mUI.msg.text)}</p>`:""}
     <h2 style="margin:6px 0 0">Events</h2><div class="m-grid">${ind.map(card).join("")}</div>
-    ${rel.length?`<h2 style="margin:6px 0 0">Relays</h2><div class="m-grid">${rel.map(card).join("")}</div>`:""}
+    ${rel.length ? (canPost && window.RelayLab && window.MeetFlow ? mRelayBuilder(k, g, E, rel) : `<h2 style="margin:6px 0 0">Relays</h2><div class="m-grid">${rel.map(card).join("")}</div>`) : ""}
     ${canPost && window.MeetFlow ? mFlowAll(k, g, E) : ""}
-    ${canPost && window.RelayLab && M.evs.some(e=>e[2]) ? mRelayLab(k, g, E) : ""}
     <div class="panel"><h2>Meet notes</h2><ul style="margin:6px 0 0;padding-left:18px">${M.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div></div>`;
+}
+/* Dec 4 (Coach Witt): one relay view for coaches. Each relay's entries ARE the Relay Lab: empty relays start with the fastest 4
+   (fatigue from this meet's individual entries included); change any leg and the predicted time updates right away. */
+function mRelayCtx(k, g, E){
+  const M = IND_MEETS[k], evMap = {};
+  M.evs.filter(ev=>!ev[2]).forEach(ev => (E[g+"|"+ev[0]]||[]).forEach(id => { if (id) (evMap[id] ||= []).push(ev[1]); }));
+  const all = ATHLETES.filter(a=>a.level==="HS" && a.g===g), on = all.filter(onTeam);
+  return {evMap, pool: on.length>=8 ? on : all, opts:{level:"HS", indoor:k, g}};
+}
+const mPrefilled = new Set();
+function mRelayPrefill(k, g){
+  if (!window.HUB_BYKEY) return;   // wait until saved entries have loaded, so a prefill never covers real entries
+  const tag = k+"|"+g; if (mPrefilled.has(tag)) return; mPrefilled.add(tag);
+  const M = IND_MEETS[k], base = (mUI.edit && mDraft) ? mDraft : (MENT[k]||{}), C = mRelayCtx(k, g, base); let n = 0;
+  M.evs.filter(e=>e[2]).forEach(ev => { const key = g+"|"+ev[0];
+    if ((base[key]||[]).some(Boolean)) return;
+    const S = RelayLab.solve(ev[0], C.pool, C.opts, C.evMap, new Set(), true); if (!S || S.short) return;
+    if (!mDraft) { mDraft = JSON.parse(JSON.stringify(MENT[k]||{})); }
+    mDraft[key] = S.legs.map(x => x.a.id); n++; });
+  if (n) { mUI.edit = true; mUI.msg = {kind:"", text:`Filled ${n} relay${n===1?"":"s"} with the fastest 4. Swap anyone below to see the effect, then hit Save entries.`}; }
+}
+function mRelayBuilder(k, g, E, rel){
+  const C = mRelayCtx(k, g, E), RL = RelayLab, fm = RL.fmt;
+  const cards = rel.map(ev => {
+    const key = g+"|"+ev[0], R = RL.RELAYS[ev[0]], L = E[key]||[], slots = mSlots(ev) || [];
+    if (!R) return "";
+    const best = RL.solve(ev[0], C.pool, C.opts, C.evMap, new Set(), true);
+    const preds = R.legs.map((d,i) => { const a = L[i] && ATHLETES.find(x=>x.id===L[i]); return a ? RL.legPrediction(a, d, i===0, ev[0], C.opts, C.evMap[a.id]) : null; });
+    const full = preds.every(Boolean), total = full ? preds.reduce((t,p)=>t+p.t,0) : NaN, err = full ? Math.sqrt(preds.reduce((t,p)=>t+(p.err||0)**2,0)) : 0;
+    const bestT = best && !best.short ? best.total : NaN, isBest = full && isFinite(bestT) && total - bestT < 0.05;
+    const bench = full && ["wlq","mav","hsrf"].includes(k) ? hsrBench(g)(ev[0], total, err) : "";
+    const legRow = (i, lab) => { const p = preds[i];
+      return `<div class="rl-leg"><span class="lg">${esc(lab)}</span><span><select aria-label="${esc(ev[1])} ${esc(lab)}" onchange="mSet('${key}',${i},this.value)">${mAthOpts(g, L[i])}</select>
+        ${p && p.fat >= 0.05 ? `<span class="rl-pill fat" title="Slower than fresh because of their other events at this meet">+${p.fat.toFixed(1)} tired</span>` : ""}</span><span class="t">${p ? fm(p.t) : L[i] ? `<span class="rl-sub">no mark</span>` : "—"}</span></div>`; };
+    const alts = slots.slice(R.legs.length).map((lab,j) => { const i = R.legs.length + j;
+      return `<label class="muted" style="font-size:13px">${esc(lab)} <select onchange="mSet('${key}',${i},this.value)">${mAthOpts(g, L[i])}</select></label>`; }).join(" ");
+    return `<div class="rl-relay"><div class="bar"><h3 style="margin:0">${esc(ev[1])}</h3><span><span class="rl-time">${full ? fm(total) : "—"}</span>${full ? ` <span class="rl-sub">±${err.toFixed(1)}s</span>` : ""}</span></div>
+      ${bench}
+      <div class="rl-legs">${R.legs.map((d,i) => legRow(i, (slots[i] || "Leg "+(i+1)))).join("")}</div>
+      ${alts ? `<div style="display:flex;flex-wrap:wrap;gap:8px">${alts}</div>` : ""}
+      ${!full && L.slice(0, R.legs.length).some(Boolean) ? `<p class="rl-sub" style="margin:0">Total shows once all ${R.legs.length} legs have a kid with a mark at a usable distance.</p>` : ""}
+      ${isFinite(bestT) ? (isBest ? `<p class="rl-sub" style="margin:0">✓ This is the fastest 4 and order.</p>`
+        : `<p class="rl-sub" style="margin:0">Fastest possible: <b>${fm(bestT)}</b> (${best.legs.map(x=>esc(x.a.name.split(" ")[0])).join(", ")})${full ? `, ${(total-bestT).toFixed(1)} s faster than this lineup` : ""}. <button type="button" class="btn sm" onclick='mUseRelay(${JSON.stringify(ev[0])}, ${JSON.stringify(best.legs.map(x=>x.a.id))})'>Use fastest</button></p>`) : ""}</div>`;
+  }).join("");
+  return `<h2 style="margin:6px 0 0">Relays</h2><div class="panel"><p class="note" style="margin:0 0 4px">Predicted split for each leg, including how tired they'll be from their other events at this meet. Change a leg and the time updates. Kids see the names once you save.</p>${cards}</div>`;
 }
 // Coach view: Relay Lab for this meet's relays, using each kid's individual entries here for fatigue
 function mRelayLab(k, g, E){
@@ -4820,9 +4865,8 @@ function mUseRelay(relay, ids){
   if (!mUI.edit || !mDraft) { mUI.edit = true; mDraft = JSON.parse(JSON.stringify(MENT[k]||{})); }
   const L = (mDraft[key] ||= []); ids.slice(0,4).forEach((id,i) => { L[i] = id; });
   for (let i=4; i<L.length; i++) if (ids.includes(L[i])) L[i] = "";
-  mUI.msg = {kind:"", text:"Relay filled in from the Relay Lab. Hit Save entries."};
-  if (location.hash !== "#m-"+k) location.hash = "#m-"+k; else render();
-  window.scrollTo({top:0, behavior:"smooth"});
+  mUI.msg = {kind:"", text:"Relay updated. Hit Save entries."};
+  if (location.hash !== "#m-"+k) { location.hash = "#m-"+k; window.scrollTo({top:0, behavior:"smooth"}); } else render();
 }
 // Coach view: each entered athlete's meet-day timeline (uses the entries on screen, so it updates while editing)
 function mFlowAll(k, g, E){
