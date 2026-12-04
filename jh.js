@@ -128,8 +128,7 @@ function planView(){
         "Hybrid runners are on the Timed Thursday board with the sprinters: same gates, same rankings, PRs and MPH posted.","On Thursday practice sheets they're listed with the sprinters (flies first, then the team lift)."])}`)
    + P("Throwers: weight room conditioning, both days", `<p style="margin:0">Throwers do <b>weight room conditioning on Tuesday and Thursday</b>. Same team lift as the sprinters, plus their throws-only extras (see the Throws page).</p>`)
    + P("One winter program, 6th–12th grade", `<p style="margin:0 0 6px">JH does the <b>same Tue/Thu sessions as the high school</b>: same warm-up, same drills, same workouts, same lift. The only difference is the dose: fewer reps or less time (details: <a href="#jhprogram" onclick="JHP.tab('weeks')">JH Program → How JH doses down</a>). It's two days a week, so the JH kids aren't overdone, and it keeps everything easy to follow.</p>`
-      + tbl(["Day","Distance","Hybrid","Sprints","Throws"], wk) + `<p class="note" style="margin:6px 0 0">Hybrid = HS 800 runners (JH 800 kids do the same). Junior high: every column is the same, at the JH dose. JH home days stay lighter and optional.</p>`)
-   + P("What still stays separate", ul(["6th graders start Tue Jan 5 (7th–8th started Dec 8)","JH hurdles: lower heights and shorter spacing","No pole vault or triple jump in JH","JH home days (Mon/Wed/Fri/Sat) are lighter and always optional"]));
+      + tbl(["Day","Distance","Hybrid","Sprints","Throws"], wk) + `<p class="note" style="margin:6px 0 0">Hybrid = HS 800 runners (JH 800 kids do the same). Junior high: every column is the same, at the JH dose. JH home days stay lighter and optional.</p>`);
 }
 function dayView(){
   const ds = cx.d || iso(today), d = dayOf(ds), ph = phaseOf(ds);
