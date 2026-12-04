@@ -952,7 +952,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-03w";
+const HUB_VERSION = "12-03v";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -1056,7 +1056,7 @@ const ATHLETES = [
   {"id": "jh-cale-yadon", "name": "Cale Yadon", "level": "JH", "g": "B", "grade": 6, "cats": ["Distance"], "events": ["XC"], "prs": {"XC 3K": "22:04.3"}, "goals": {}, "log": [], "meets": [], "pri": {"XC 3K": "Sep 22, 2026 · Greater La…"}},
   {"id": "jh-destiny-barrera", "name": "Destiny Barrera", "level": "JH", "g": "G", "grade": 8, "cats": ["Sprints", "Hurdles"], "events": ["100", "200", "100H"], "prs": {"100": "17.00", "200": "36.93", "100H": "20.77"}, "goals": {}, "log": [], "meets": [], "pri": {"100": "May 7, 2026 · Benton Central", "200": "May 4, 2026 · Seeger Dual", "100H": "May 11, 2026 · WCJC Championships"}},
   {"id": "jh-celie-bush", "aka": ["Da Celie Bush"], "name": "Celie Bush", "level": "JH", "g": "G", "grade": 8, "cats": ["Distance", "Sprints", "High Jump"], "events": ["100", "200", "HJ"], "prs": {"100": "14.97", "200": "30.08", "400 split": "1:13.2h", "HJ": "4' 6\"", "XC 3K": "13:32.1"}, "goals": {}, "log": [], "meets": [], "pri": {"100": "Apr 16, 2026 · Tecumseh Dual", "200": "May 4, 2026 · Seeger Dual", "400 split": "May 11, 2026 · WCJC Championships", "HJ": "May 1, 2026 · Benton Central Invite", "XC 3K": "Sep 29, 2026 · Fountain C…"}},
-  {"id": "jh-olivia-crowder", "name": "Olivia Crowder", "level": "JH", "g": "G", "grade": 8, "cats": ["Distance", "Shot Put", "Discus"], "events": ["SP", "DT"], "prs": {"SP": "17' 11.75\"", "DT": "48' 4\"", "XC 3K": "16:12.1"}, "goals": {}, "log": [], "meets": [], "pri": {"SP": "Apr 16, 2026 · Tecumseh Dual", "DT": "May 7, 2026 · Benton Central", "XC 3K": "Sep 29, 2026 · Fountain C…"}},
+  {"id": "jh-olivia-crowder", "name": "Olivia Crowder", "level": "JH", "g": "G", "grade": 8, "cats": ["Shot Put", "Discus"], "events": ["SP", "DT"], "prs": {"SP": "17' 11.75\"", "DT": "48' 4\"", "XC 3K": "16:12.1"}, "goals": {}, "log": [], "meets": [], "pri": {"SP": "Apr 16, 2026 · Tecumseh Dual", "DT": "May 7, 2026 · Benton Central", "XC 3K": "Sep 29, 2026 · Fountain C…"}},
   {"id": "jh-zuria-felker", "name": "Zuria Felker", "level": "JH", "g": "G", "grade": 8, "cats": ["Distance", "Mid Distance"], "events": ["800", "1600"], "prs": {"800": "3:13.42", "1600": "6:44.67", "XC 3K": "13:43.3"}, "goals": {}, "log": [], "meets": [], "pri": {"800": "May 7, 2026 · Benton Central", "1600": "May 7, 2026 · Benton Central", "XC 3K": "Sep 29, 2026 · Fountain C…"}},
   {"id": "jh-jordan-hands", "name": "Jordan Hands", "level": "JH", "g": "G", "grade": 8, "cats": ["Sprints"], "events": ["100"], "prs": {"100": "16.00"}, "goals": {}, "log": [], "meets": [], "pri": {"100": "Apr 20, 2026 · Benton Central Quad"}},
   {"id": "jh-kaci-howard", "name": "Kaci Howard", "level": "JH", "g": "G", "grade": 8, "cats": ["Shot Put", "Discus"], "events": ["SP", "DT"], "prs": {"SP": "29' 11\"", "DT": "76' 8\""}, "goals": {}, "log": [], "meets": [], "pri": {"SP": "Apr 16, 2026 · Tecumseh Dual", "DT": "May 7, 2026 · Benton Central"}},
@@ -1126,6 +1126,9 @@ const ATHLETES = [
   {"id": "hs-aldrin-castro-montero", "name": "Aldrin Castro-Montero", "level": "HS", "g": "B", "grade": 9, "cats": ["Mid Distance"], "events": [], "prs": {}, "goals": {}, "log": [], "meets": [], "pri": {}, "isNew": true, "aka": ["Aldrin Montero"]},
   {"id": "hs-sydney-groves", "name": "Sydney Groves", "level": "HS", "g": "G", "grade": 10, "cats": [], "events": [], "prs": {}, "goals": {}, "log": [], "meets": [], "pri": {}, "isNew": true}
 ];
+// Coach Witt, Dec 3: off the roster (transferred, homeschooled, or fake form entries). Kept out even if a saved roster add lists them.
+const ROSTER_OUT = ["hs-jose","hs-olivia-hall","jh-lena-hall","jh-zyana-felker","jh-zuria-felker","jh-violet-emerich","hs-ashira-dean"];
+for (let i = ATHLETES.length - 1; i >= 0; i--) if (ROSTER_OUT.includes(ATHLETES[i].id)) ATHLETES.splice(i, 1);
 
 // Set to true to show athletes as "First L." to people who aren't signed in as a coach.
 const PUBLIC_INITIALS = (window.HUB_CONFIG && window.HUB_CONFIG.publicInitials) || false;
@@ -5214,7 +5217,7 @@ const NICK = {libby:"elizabeth",liz:"elizabeth",lizzie:"elizabeth",beth:"elizabe
 const ifRecords = () => Object.entries(INTEREST).filter(([k])=>!k.startsWith("_"));
 /* ---- Add athletes to the roster from the Hub (stored in hub_data key "roster_add", merged into ATHLETES on load) ---- */
 let ROSTER_ADD = [], ra = null, athNone = false;
-function rosterMerge(list){ (list||[]).forEach(a => { if (a && a.id && a.name && !ATHLETES.some(x=>x.id===a.id))
+function rosterMerge(list){ (list||[]).forEach(a => { if (a && a.id && a.name && !ROSTER_OUT.includes(a.id) && !ATHLETES.some(x=>x.id===a.id))
   ATHLETES.push(Object.assign({cats:[], events:[], prs:{}, goals:{}, log:[], meets:[], pri:{}, isNew:true}, a)); }); }
 const raCats = evs => { const s = (evs||[]).join(" ").toLowerCase(), c = [];
   if (/(^|[^d] )distance|1600|3200|mile/.test(s.replace(/mid distance/g,"mid"))) c.push("Distance"); if (/mid|800/.test(s)) c.push("Mid Distance"); if (/sprint|\b100m|\b200m|\b400/.test(s)) c.push("Sprints");
