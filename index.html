@@ -963,7 +963,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-04d";
+const HUB_VERSION = "12-04e";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -5773,8 +5773,8 @@ const views = {
     const fold = (key, title, sub, build) => { const open = cfOpen(key);
       return `<details class="cfold" ${open?"open":""} ontoggle="cfToggle('${key}',this.open)"><summary><span class="cf-t">${title}</span>${sub?`<span class="cf-s">${sub}</span>`:""}</summary>${open ? `<div class="cf-b stack">${build()}</div>` : ""}</details>`; };
     const loading = `<p class="note">Loading…</p>`;
-    const body = ctab==="tthu" ? fold("tthu", "Timed Thursday", "Record, rank, publish: 10m flies", () => window.TT ? TT.coachTab() : loading)
-          + fold("sptest", "Speed tests", "10m, 20m, flying 20, broad jump, start rating", () => views._sptEdit())
+    // Dec 4: Timed Thursday is the only speed test (its Test dropdown holds the other types); the separate Speed tests editor is gone.
+    const body = ctab==="tthu" ? (window.TT ? TT.coachTab() : loading)
       : ctab==="intel" ? (window.IX ? IX.view() : loading)
       : ctab==="settings" ? fold("warmups", "Warm-ups", "Sprinter, distance and event warm-ups", () => views._warmEdit())
           + fold("logins", "Hub Logins", "Who's opening the hub", () => loginsView())
