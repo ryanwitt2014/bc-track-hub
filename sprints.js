@@ -310,7 +310,7 @@ const row = (x,p,o) => Object.assign({x,p}, o||{});
 /* Timed Thursday (Feed the Cats "Record, Rank, Publish"): every in-person Thursday, three timed 10m flies per athlete
    are the main sprint work. Technique after; no lift or extra plyos on Thursday (Dec 3: the team lifts Tuesday). */
 const TT = (o) => row("Timed Thursday: flying 10m","3 valid timed reps each",Object.assign({d:"fly10",r:"~3 min between reps",i:"max",tt:true,
-  n:"SKLZ Speed Gates Pro. Consistent 20m run-in, measured 10m timed zone, clear runout. One athlete at a time, same order all 3 rounds. Gate misread = rerun after normal recovery."}, o||{}));
+  n:"SKLZ Speed Gates Pro. Consistent 20m run-in, measured 10m timed zone, clear runout. One athlete at a time. Gate misread = rerun after normal recovery."}, o||{}));
 const TT_IN = TT({p:"3 valid timed reps each, only if safe", n:"Indoors only if the run-in, 10m timed zone and runout are all verified safe. Shorten the run-in to fit and log it as an indoor setup (indoor marks are ranked separately). No safe space = timed 10m starts instead, logged as their own test."});
 
 /* Independent (home) workout library. Every step is written out; no equipment needed. */

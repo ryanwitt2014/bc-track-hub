@@ -130,7 +130,7 @@ TT.coachTab = function(){
       ${Array.from({length:6-nIn}, () => `<td></td>`).join("")}
       <td class="tt-best">${fmtT(r.best)}</td><td class="tt-mph">${isFinite(r.mph)?r.mph.toFixed(1):""}</td>
       <td>${r.isPR ? `<span class="tt-pr">PR</span><span class="tt-drop">−${r.drop.toFixed(2)}</span>` : r.first && isFinite(r.best) ? `<span class="tt-base">Baseline</span>` : isFinite(r.pb) ? `<span class="mono muted">PR ${fmtT(r.pb)}</span>` : ""}</td>
-      <td style="white-space:nowrap"><button type="button" class="tt-ord" aria-label="Move up" onclick="TT.move('${id}',-1)">▲</button><button type="button" class="tt-ord" aria-label="Move down" onclick="TT.move('${id}',1)">▼</button><button type="button" class="tt-ord" aria-label="Remove" onclick="TT.drop('${id}')">✕</button></td></tr>`; };
+      <td style="white-space:nowrap"><button type="button" class="tt-ord" aria-label="Remove" onclick="TT.drop('${id}')">✕</button></td></tr>`; };
   const sessions = Object.values(data().sessions).sort((x,y)=>y.d.localeCompare(x.d));
   return `<div class="panel"><div class="bar"><h2 style="margin:0">Timed Thursday</h2><span class="muted">Record · Rank · Publish</span></div>
       <div class="tt-ctl" style="margin-top:8px">
@@ -141,11 +141,10 @@ TT.coachTab = function(){
       </div>
       <p class="note" style="margin:8px 0 0">SKLZ Speed Gates Pro. ${TT.test==="fly10" ? `Consistent ${+TT.runin||20}m run-in, measured 10m timed zone, clear runout.` : "40m gate to gate."} One coach runs the line, one records. Type each time in seconds (e.g. <span class="mono">1.18</span>). Gate misread: type <b>x</b>, and a rerun box appears for after their normal recovery. Changing the run-in or surface makes a separate setup; marks are only compared within a setup.</p>
       ${S.pub ? `<p style="margin:8px 0 0"><span class="tt-pr">PUBLISHED</span> <span class="muted">Athletes can see this on the <a href="#timed">Timed Thursday board</a>.</span></p>` : ""}</div>
-    <div class="panel"><div class="bar"><h2 style="margin:0">Run order</h2><span class="muted">${esc(fmtDay(S.d))} · ${esc(T.long)} · ${esc(setupTxt(S))}</span></div>
+    <div class="panel"><div class="bar"><h2 style="margin:0">Times</h2><span class="muted">${esc(fmtDay(S.d))} · ${esc(T.long)} · ${esc(setupTxt(S))}</span></div>
       ${attMissing.length ? `<p style="margin:6px 0"><span class="muted">At practice today:</span> ${attMissing.map(id=>`<button type="button" class="btn sm" onclick="TT.add('${id}')">＋ ${esc(A(id).name)}</button>`).join(" ")}</p>` : ""}
-      ${clock}
       ${n ? `<div class="tbl" style="margin-top:8px"><table class="tt-tbl"><thead><tr><th>#</th><th>Athlete</th><th colspan="6">Reps (s)</th><th>Best</th><th>MPH</th><th>PR</th><th></th></tr></thead><tbody>${S.order.map(rowHTML).join("")}</tbody></table></div>`
-        : `<p class="note" style="margin:6px 0">No one in the order yet. Add athletes below${att.length?"":", or take attendance first and they'll show up here"}.</p>`}
+        : `<p class="note" style="margin:6px 0">No one added yet. Add athletes below${att.length?"":", or take attendance first and they'll show up here"}.</p>`}
       <div class="tt-ctl" style="margin-top:8px"><label style="flex:1;min-width:200px">Add an athlete<input id="tt-q" type="text" value="${esc(TT.q)}" placeholder="name" oninput="TT.q=this.value;render();const e=document.getElementById('tt-q');e.focus();e.setSelectionRange(e.value.length,e.value.length)"></label></div>
       ${hits.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${hits.map(a=>`<button type="button" class="btn sm" onclick="TT.add('${a.id}')">＋ ${esc(a.name)}</button>`).join("")}</div>` : ""}
       <div class="ed-save"><button type="button" class="btn" onclick="TT.save()" ${n?"":"disabled"}>Save</button>
