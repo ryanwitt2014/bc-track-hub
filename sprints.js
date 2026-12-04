@@ -439,7 +439,7 @@ const SP_WEEKS_HS = [
 ];
 const ST_HS = {vol:["Coach-led Tue/Thu are voluntary / out-of-season. Home days are always optional.","sp-banner"], break:["Holiday: no practices. Everything this week is optional; family and travel come first. Missed sprint sessions are never made up.","sp-banner brk"], off:["Official practice season (confirm the IHSAA start date). Your coach may post practice on more days.","sp-banner off"]};
 const INT = {max:["Max","max"], near:["Fast, relaxed",""], cf:["Controlled fast",""], "9095":["~90–95%",""], tech:["Technical","tech"]};
-const DUR_HS = {Mon:"45–60 min", Tue:"75–90 min", Wed:"45–60 min", Thu:"60–75 min", Fri:"60–75 min"};
+const DUR_HS = {Mon:"45–60 min", Tue:"75–90 min", Wed:"45–60 min", Thu:"75–90 min", Fri:"60–75 min"};
 const DAYN = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 /* ---- Proposed revision (Nov 2026): HS February preparation by pathway. Shown only once a coach posts it
    (hub_data "sprint_rev" = true, set by supabase/spring_sprints.sql) or in the coach preview. ---- */
@@ -721,8 +721,8 @@ const JH_NO = new Set(["fly20","pvcarry","pvplant","tjbound","tjhsj"]);   // not
 })();
 
 /* ---------- Coach Witt, Dec 3: the Holler week ----------
-   Tue = starts + X-Factor (explosive drills) + team lift (sprints, distance and throws lift together).
-   Thu = Timed Thursday (Record. Rank. Publish.) + hurdle/jump technique. No lift, no extra plyos, so the times stay clean.
+   Tue = starts + X-Factor + hurdle/jump technique; pure sprinters join the team lift (with distance + throws).
+   Thu = Timed Thursday (Record. Rank. Publish.), then the team lift for hurdlers/jumpers. One lift a week per sprinter.
    Pogos and broad jumps live in the 20-step warm-up only. JH 7th–8th sprinters follow the HS sessions. */
 const XF_DOSE = {JH:"JH: low end of the reps, low box, stop at the first sloppy rep."};
 const XF = (x, p, n) => row("X-Factor · " + x, p, {i:"max", xf:true, r:"full rest, walk back", n: n || ""});
@@ -739,27 +739,37 @@ const XF_WEEKS = {
   13:[XF("Explosive high skips","2×20m"), XF("Box Jumps","2×3")]
 };
 (function hollerWeek(){
+  // Dec 3 (Coach Witt): technique is ALWAYS Tuesday. Sprinters lift once a week, Tue OR Thu:
+  //   pure sprinters (no hurdle/jump technique) join the team lift Tuesday right after X-Factor;
+  //   hurdlers/jumpers do technique Tuesday and lift Thursday after the flies.
   const NOT_SPEED = /march|drive|\bknee\b|jump|hop|pogo|bound|skip|flutter|instruction|video/i;
   const isSpeed = r => r && !r.str && !r.tech && !r.wu && !NOT_SPEED.test(r.x||"") &&
     (["fall","stand","three","block","accel","sefast","wicket","wall"].includes(r.d) || /welcome|wall switch|start|accelerat|fast run|fast effort|speed endurance|sprint endurance|longer reps|rhythm run|wicket|joined/i.test(r.x||""));
-  const keepThu = r => r && (r.wu || r.tt || r.tech || /video|cool-down|block setup|joined/i.test(r.x||""));
+  const keepThu = r => r && (r.wu || r.tt || /video|cool-down|block setup|joined/i.test(r.x||""));
   const isCool = r => /cool-?down/i.test(r.x||"");
-  const thuRows = rows => { const k = rows.filter(keepThu); return [...k.filter(r => !isCool(r)), ...k.filter(isCool)]; };
-  const liftRow = str => str && Object.assign({}, str, {n: [str.n||"", "Whole team lifts together: sprints, distance and throws."].filter(Boolean).join(" ")});
-  const tueRows = (rows, xf, str) => [...rows.filter(r => r && r.wu), ...rows.filter(r => isSpeed(r) && !r.cut), ...xf.map(r => Object.assign({}, r)), liftRow(str)].filter(Boolean);
+  const TUE_N = "Lift Tuesday OR Thursday. Sprinters with no hurdle/jump technique: join the team lift today, right after X-Factor. Hurdlers and jumpers: technique today, lift Thursday after the flies.";
+  const THU_N = "Hurdlers, jumpers, and anyone who didn't lift Tuesday: team lift now, after the flies. Lifted Tuesday? You're done after the cool-down.";
+  const liftRow = (str, n, flex) => str && Object.assign({}, str, {n: [str.n||"", n].filter(Boolean).join(" ")}, flex ? {flex:true} : {});
+  const techRow = rows => rows.find(r => r && r.tech) || HJT;
+  const tueRows = (rows, xf, str, tech) => [...rows.filter(r => r && r.wu), ...rows.filter(r => isSpeed(r) && !r.cut), ...xf.map(r => Object.assign({}, r)),
+    Object.assign({}, tech, {x:"Hurdle / jump technique (hurdlers + jumpers)"}), liftRow(str, TUE_N)].filter(Boolean);
+  const thuRows = (rows, str) => { const k = rows.filter(keepThu); return [...k.filter(r => !isCool(r)), liftRow(str, THU_N, true), ...k.filter(isCool)].filter(Boolean); };
   const STR_OF = {};
   SP_WEEKS_HS.forEach(w => { if (!w.tue || !w.thu) return;
     const str = ((w.thu.out||[]).find(r => r && r.str)) || ((w.tue.out||[]).find(r => r && r.str)); STR_OF[w.start] = str;
     ["out","in"].forEach(env => {
-      if (w.tue[env]) w.tue[env] = tueRows(w.tue[env], XF_WEEKS[w.n]||[], ((w.thu[env]||[]).find(r => r && r.str)) || str);
-      if (w.thu[env]) w.thu[env] = thuRows(w.thu[env]);
+      const T = w.tue[env], H = w.thu[env]; if (!T || !H) return;
+      const s2 = (H.find(r => r && r.str)) || str, tech = techRow(H) || techRow(T);
+      w.tue[env] = tueRows(T, XF_WEEKS[w.n]||[], s2, tech);
+      w.thu[env] = thuRows(H, s2);
     });
   });
   // dated revisions (SP_REV): same rules
   Object.entries(SP_REV.HS).forEach(([ds, v]) => { const L = (v.sess||{}).out; if (!L) return;
     const wk = x => { const d = parseD(x.start); d.setDate(d.getDate()+6); return iso(d); }; const w = SP_WEEKS_HS.find(x => ds >= x.start && ds <= wk(x)); const dow = (parseD(ds).getDay()+6)%7;
-    if (dow===3) v.sess.out = thuRows(L);
-    if (dow===1 && w) v.sess.out = tueRows(L, XF_WEEKS[w.n]||[], L.find(r => r && r.str) || STR_OF[w.start]);
+    const str = L.find(r => r && r.str) || (w && STR_OF[w.start]);
+    if (dow===3) v.sess.out = thuRows(L, str);
+    if (dow===1 && w) v.sess.out = tueRows(L, XF_WEEKS[w.n]||[], str, techRow(L));
   });
   // JH 7th–8th sprinters follow the HS sessions (same warm-up, same Tue/Thu); JH dosing note on X-Factor rows
   SP_WEEKS_JH.forEach(jw => { const hw = SP_WEEKS_HS.find(x => x.start===jw.start && x.tue && x.thu); if (!hw) return;
@@ -1037,7 +1047,7 @@ SP.runBlocks = function(ds, lv, env){ return withLv(lv==="JH" ? "JH" : "HS", () 
   const repsOf = p => { let n = 0; String(p||"").replace(/(\d+)\s*[×x]\s*\d+/g, (_, a) => { n += +a; return _; }); return n || (+(String(p).match(/^(\d+)\s*reps?/)||[])[1] || 0); };
   const blocks = rows.map(r => {
     if (r.wu) return {name: "Standard warm-up", t: WU_TIME[CUR_LV], rx: WARMUP.map(x => x[0] + " (" + x[1] + "): " + x[2])};
-    if (r.str) { const s2 = STR[r.str]; return {name: "Weight room · " + s2.n, t: "30–35 min", rx: s2.ex.map(e=>e[0]+" "+e[1]), tip: [r.mod ? STR_MOD[r.mod] : "", r.n||""].filter(Boolean).join(" ")}; }
+    if (r.str) { const s2 = STR[r.str]; return {name: "Team lift · " + s2.n, t: "30–35 min", rx: s2.ex.map(e=>e[0]+" "+e[1]), tip: [r.mod ? STR_MOD[r.mod] : "", r.n||""].filter(Boolean).join(" ")}; }
     if (r.lift) { const Lf = (typeof LIFTS!=="undefined" && LIFTS[r.lift]) || {name:r.lift, ex:[]}; return {name: r.x + " · " + Lf.name, t: r.p, rx: Lf.ex.map(e=>e[0]+" "+e[1]), rest: Lf.rest||""}; }
     if (r.tech) return {name: r.x, t: r.p, rx: [
       "S1/S2 sprints: " + (SPRINT_TECH[w.mo]||[]).map(x=>x[0]).join("; "),
@@ -1144,9 +1154,9 @@ function philView(){
       <p class="note" style="margin:8px 0 0">Each athlete has <b>one primary group</b> and optional secondary events. We never stack full workouts from two groups on one athlete: hurdle and jump work <b>replaces</b> sprint volume, it doesn't add to it.</p></div>
     <div class="cols"><div class="panel"><h2>Winter week</h2><div class="tbl"><table><tbody>
         <tr><td><b>Mon</b></td><td>Independent recovery: Mobility Reset</td><td class="mono">12–30 min</td></tr>
-        <tr><td><b>Tue</b></td><td><b>Speed + X-Factor + team lift</b>: starts and accelerations, 2–3 explosive X-Factor drills (full rest, max intent), then the whole team lifts together (sprints, distance, throws)</td><td class="mono">75–90 min</td></tr>
+        <tr><td><b>Tue</b></td><td><b>Speed + X-Factor + technique</b>: starts and accelerations, 2–3 explosive X-Factor drills (full rest, max intent), then hurdle/jump technique. Pure sprinters join the team lift after X-Factor (with distance + throws)</td><td class="mono">75–90 min</td></tr>
         <tr><td><b>Wed</b></td><td>Independent recovery: Easy Walk + Mobility</td><td class="mono">12–30 min</td></tr>
-        <tr><td><b>Thu</b></td><td><b><a href="#timed">Timed Thursday</a></b>: 3 timed 10m flies (Record. Rank. Publish.), then hurdle/jump technique. No lift, no extra plyos</td><td class="mono">60–75 min</td></tr>
+        <tr><td><b>Thu</b></td><td><b><a href="#timed">Timed Thursday</a></b>: 3 timed 10m flies (Record. Rank. Publish.), then the team lift for hurdlers/jumpers (and anyone who didn't lift Tuesday). One lift a week</td><td class="mono">60–75 min</td></tr>
         <tr><td><b>Fri</b></td><td>Independent recovery: Easy Aerobic</td><td class="mono">15–30 min</td></tr>
         <tr><td><b>Sat</b></td><td>Optional general fitness: Core + Stability</td><td class="mono">15–30 min</td></tr>
         <tr><td><b>Sun</b></td><td>Full rest</td><td class="mono">—</td></tr></tbody></table></div>
@@ -1185,7 +1195,7 @@ function jumpsView(){
 function strengthView(){
   if (CUR_LV==="JH") return `<div class="panel"><h2>Junior high strength</h2><p style="margin:0">Supervised, bodyweight and light loads, technique and confidence first. Never to failure, no max lifting. These are the same JH lifts the junior high distance group uses, so it's one system.</p></div>
     <div class="cols">${[["JGA1","7th–8th Tuesdays (Dec 8, 15)"],["JGA2","7th–8th Thursdays (Dec 10, 17)"],["JA","Dev weeks 1–3 (Jan 5 – Jan 21)"],["JB","Dev weeks 4–6 (Jan 26 – Feb 11)"],["JL","Light weeks + busy meet weeks"],["JM","Season (maintenance)"]].map(([c,w])=>`<div class="panel"><div class="mlabel" style="margin:0">${esc(w)}</div><h3 style="margin:2px 0 6px">${esc(LIFTS[c] ? LIFTS[c].name : c)}</h3>${typeof liftHTML==="function" ? liftHTML(c).replace('<details class="lift">','<details class="lift" open>') : ""}</div>`).join("")}</div>`;
-  return `<div class="panel"><h2>Tuesday team lift · 30–35 min</h2><p style="margin:0">Supervised and individualized. Never to failure. Exercise menu: trap-bar deadlift or squat variation, dumbbell bench, Romanian deadlift, rows or pull-ups, split squats, core stabilization, med-ball power.</p></div>
+  return `<div class="panel"><h2>Team lift · once a week (Tue for pure sprinters, Thu for hurdlers/jumpers) · 30–35 min</h2><p style="margin:0">Supervised and individualized. Never to failure. Exercise menu: trap-bar deadlift or squat variation, dumbbell bench, Romanian deadlift, rows or pull-ups, split squats, core stabilization, med-ball power.</p></div>
     <div class="cols">${["dec","jan","feb","spring"].map(k=>{ const S = STR[k]; return `<div class="panel"><h2>${esc(S.n)}</h2><div class="tbl" style="border:0"><table><tbody>${S.ex.map(([n,p])=>`<tr><td>${esc(n)}</td><td class="mono">${esc(p)}</td></tr>`).join("")}</tbody></table></div><p class="note" style="margin:6px 0 0">${esc(S.note)}</p></div>`; }).join("")}</div>`;
 }
 function groupsView(){

@@ -279,7 +279,7 @@ function teamLift(lv, n, D){
   // Dec 3 (Coach Witt): the team lifts together on TUESDAY. A day whose sprint session has no lift = no lift for throwers either.
   const own = d => d && ((d.out || d.in) || []);
   if (w.days && w.days[D] && w.days[D].lift) code = w.days[D].lift;
-  else { const rows = own(w[D.toLowerCase()]) || [], r = rows.find(x => x && (x.str || x.lift));
+  else { const rows = own(w[D.toLowerCase()]) || [], r = rows.find(x => x && (x.str || x.lift) && !x.flex);   // flex = the sprinters' Thursday make-up lift: throwers lift Tuesday
     if (r && r.str) { code = "SW" + r.str; mod = r.mod || null; note = r.n || ""; } else if (r) code = r.lift;
     else if (w.tue && w.thu) return {none:true}; }
   const L = code && LIFTS[code]; if (!L) return null;
