@@ -963,7 +963,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-04l";
+const HUB_VERSION = "12-04m";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -4730,7 +4730,7 @@ function meetPage(k){
     <h2 style="margin:6px 0 0">Events</h2><div class="m-grid">${ind.map(card).join("")}</div>
     ${rel.length?`<h2 style="margin:6px 0 0">Relays</h2><div class="m-grid">${rel.map(card).join("")}</div>`:""}
     ${canPost && window.MeetFlow ? mFlowAll(k, g, E) : ""}
-    ${canPost && window.RelayLab && M.evs.some(e=>e[2]) ? mRelayLab(k, g, E) : ""}
+    ${canPost && window.RelayLab && M.evs.some(e=>e[2]) ? `<p class="note no-print" style="margin:0">Relay Lab for this meet: Coaches → Today → Relay Lab.</p>` : ""}
     <div class="panel"><h2>Meet notes</h2><ul style="margin:6px 0 0;padding-left:18px">${M.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div></div>`;
 }
 // Coach view: Relay Lab for this meet's relays, using each kid's individual entries here for fatigue
@@ -4741,12 +4741,29 @@ function mRelayLab(k, g, E){
   return RelayLab.labHTML({key:"ind-"+k+"|"+g, level:"HS", indoor:k, g, pool: on.length>=8 ? on : all, evMap, relays: M.evs.filter(e=>e[2]).map(e=>e[0]),
     onUse: (relay, ids) => M.evs.some(e=>e[0]===relay && e[2]) ? `<p style="margin:0"><button type="button" class="btn sm" onclick='mUseRelay(${JSON.stringify(relay)}, ${JSON.stringify(ids)})'>Put these 4 in the ${esc(relay)} entries</button></p>` : ""});
 }
+// Dec 4 (Coach Witt): Relay Lab lives only in the Coaches tab (Today → Relay Lab), not on meet pages.
+const RLC = {k:"", g:"G"};
+function relayLabCoach(){
+  if (!canPost || !window.RelayLab) return `<p class="note">Loading…</p>`;
+  const keys = Object.keys(IND_MEETS).filter(k => IND_MEETS[k].evs.some(e=>e[2]));
+  if (!RLC.k || !keys.includes(RLC.k)) RLC.k = keys[0];
+  const k = RLC.k, g = RLC.g;
+  if (mUI.k !== k) { mUI = {k, g, edit:false, msg:{kind:"",text:""}}; mDraft = null; }
+  mUI.g = g;
+  return `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px">
+      <label class="muted" style="font-size:13px">Meet <select onchange="RLC.k=this.value;render()">${keys.map(x=>`<option value="${x}" ${x===k?"selected":""}>${esc(IND_MEETS[x].name)}</option>`).join("")}</select></label>
+      ${segBtns(g,[["G","Girls"],["B","Boys"]],"(v=>{RLC.g=v;render()})")}
+      <a class="btn sm" href="#m-${k}">Open meet entries</a></div>
+    ${mRelayLab(k, g, MENT[k]||{})}`;
+}
 function mUseRelay(relay, ids){
   if (!canPost) return; const k = mUI.k, key = mUI.g+"|"+relay;
   if (!mUI.edit || !mDraft) { mUI.edit = true; mDraft = JSON.parse(JSON.stringify(MENT[k]||{})); }
   const L = (mDraft[key] ||= []); ids.slice(0,4).forEach((id,i) => { L[i] = id; });
   for (let i=4; i<L.length; i++) if (ids.includes(L[i])) L[i] = "";
-  mUI.msg = {kind:"", text:"Relay filled in from the Relay Lab. Hit Save entries."}; render(); window.scrollTo({top:0, behavior:"smooth"});
+  mUI.msg = {kind:"", text:"Relay filled in from the Relay Lab. Hit Save entries."};
+  if (location.hash !== "#m-"+k) location.hash = "#m-"+k; else render();
+  window.scrollTo({top:0, behavior:"smooth"});
 }
 // Coach view: each entered athlete's meet-day timeline (uses the entries on screen, so it updates while editing)
 function mFlowAll(k, g, E){
@@ -5826,6 +5843,7 @@ const views = {
           + fold("liftvid", "Lift videos", "Video links for each exercise", () => views._liftVid())
       : fold("attend", "Attendance", "Who's here today", () => window.AT ? AT.coachTab() : loading)
         + fold("goals", "Season goals", "Girls win HCC · school record chances", () => goalsView())
+        + fold("relaylab", "Relay Lab", "Fastest 4 and leg order for each relay", () => relayLabCoach())
         + fold("grades", "Buy-in grades", "Coaches only: who's following the plan", () => window.RC && RC.coachTab ? RC.coachTab() : loading)
         + fold("sheets", "Practice sheets", "Print run sheets for each group", () => views._sheets())
         + fold("recruit", "Recruiting list", "", () => strip(views.recruiting()))
