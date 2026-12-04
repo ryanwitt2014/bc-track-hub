@@ -963,7 +963,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-04m";
+const HUB_VERSION = "12-04n";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -4730,7 +4730,7 @@ function meetPage(k){
     <h2 style="margin:6px 0 0">Events</h2><div class="m-grid">${ind.map(card).join("")}</div>
     ${rel.length?`<h2 style="margin:6px 0 0">Relays</h2><div class="m-grid">${rel.map(card).join("")}</div>`:""}
     ${canPost && window.MeetFlow ? mFlowAll(k, g, E) : ""}
-    ${canPost && window.RelayLab && M.evs.some(e=>e[2]) ? `<p class="note no-print" style="margin:0">Relay Lab for this meet: Coaches → Today → Relay Lab.</p>` : ""}
+    ${canPost && window.RelayLab && M.evs.some(e=>e[2]) ? mRelayLab(k, g, E) : ""}
     <div class="panel"><h2>Meet notes</h2><ul style="margin:6px 0 0;padding-left:18px">${M.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div></div>`;
 }
 // Coach view: Relay Lab for this meet's relays, using each kid's individual entries here for fatigue
@@ -4741,7 +4741,7 @@ function mRelayLab(k, g, E){
   return RelayLab.labHTML({key:"ind-"+k+"|"+g, level:"HS", indoor:k, g, pool: on.length>=8 ? on : all, evMap, relays: M.evs.filter(e=>e[2]).map(e=>e[0]),
     onUse: (relay, ids) => M.evs.some(e=>e[0]===relay && e[2]) ? `<p style="margin:0"><button type="button" class="btn sm" onclick='mUseRelay(${JSON.stringify(relay)}, ${JSON.stringify(ids)})'>Put these 4 in the ${esc(relay)} entries</button></p>` : ""});
 }
-// Dec 4 (Coach Witt): Relay Lab lives only in the Coaches tab (Today → Relay Lab), not on meet pages.
+// Dec 4 (Coach Witt): Relay Lab shows on meet pages for signed-in coaches only, and in Coaches → Today → Relay Lab.
 const RLC = {k:"", g:"G"};
 function relayLabCoach(){
   if (!canPost || !window.RelayLab) return `<p class="note">Loading…</p>`;
