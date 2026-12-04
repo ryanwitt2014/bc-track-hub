@@ -963,7 +963,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-04w";
+const HUB_VERSION = "12-04y";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -1994,7 +1994,7 @@ const SECTIONS = [
   {id:"calendar", g:"train", name:"Calendar", blurb:"Every date's workout for your group, a month at a time"},
   {id:"middistance", g:"train", cnav:true, name:"Distance & Mid", blurb:"Distance + mid-distance program: philosophy, calendar, strength, workout library, 800 pace"},
   {id:"jhprogram", g:"train", name:"JH Program", blurb:"Junior high (6th–8th): calendar, development weeks, levels, exercises, and how it lines up with HS"},
-  {id:"jhcross", g:"coach", coach:true, name:"HS + JH Practice", blurb:"How winter works (800 runners: distance Tue, Timed Thursday Thu), combined HS/JH day, JH status and levels"},
+  {id:"jhcross", g:"coach", coach:true, name:"HS + JH Practice", blurb:"How winter works (HS 800s: distance Tue, Timed Thursday Thu; JH: Sprints 100–400 / Distance 800–1600), combined HS/JH day, JH status and levels"},
   {id:"paces", g:"train", name:"Paces", blurb:"Training paces for distance and mid-distance runners"},
   {id:"warmups", g:"train", name:"Warm-ups & Care", blurb:"Warm-ups, stretching, soreness vs. pain, injuries, ice"},
   {id:"form", g:"train", name:"Form", blurb:"Technique for every event and relay handoffs"},
@@ -3219,7 +3219,8 @@ const PATH_NAMES = {Distance:"Profile C · Distance (1600/3200)", Hybrid:"Profil
 // Middle school has no 3200: Distance = 800/1600, Mid-distance = 400/800 (no separate hybrid pathway)
 const PATH_NAMES_JH = {Distance:"Distance (800/1600)", Mid:"Mid-distance (400/800)"};
 // Which HS plan a runner follows: Mid-Distance runners get the Mid Distance group, everyone else the Distance group.
-function planGroup(a){
+function planGroup(a){ const g = planGroup0(a); return a && a.level==="JH" && g==="Mid Distance" ? "Distance" : g; }   // Dec 4: JH = Sprints (100–400) or Distance (800/1600), no mid group
+function planGroup0(a){
   const t = DTAGS[a.id] || {};
   if (t.path==="Mid") return "Mid Distance";
   if (t.path) return "Distance";
@@ -3360,12 +3361,15 @@ function scrubRules(){
 }
 /* Coach Witt, Dec 4: winter conditioning is ONE 6th–12th grade program (coach-led Tue/Thu, Dec 8 – Feb 11).
    1. JH Distance = the HS Distance workout, line for line, with a JH dose note (fewer reps / less time). Only 2×/week, so JH isn't overdone.
-   2. 800 runners (Mid Distance group, HS + JH): Tuesday = the Distance workout, Thursday = Timed Thursday with the sprinters.
+   2. HS 800 runners (Mid Distance / Hybrid): Tuesday = the Distance workout, Thursday = Timed Thursday with the sprinters.
+      JH has no mid group (Sprints 100–400, Distance 800/1600); JH distance kids join Timed Thursday on JH_SPEED_THU dates only.
    Applied every time the plan loads, on top of whatever is posted (HS lines are never changed; safe to run more than once). Mon/Wed/Fri/weekend home days are untouched. */
 const WINTER_ALIGN = {from:"2026-12-08", to:"2027-02-14", brk:["2026-12-19","2027-01-04"], jh6:"2027-01-05"};
+// JH distance (800/1600) kids join Timed Thursday on a few Thursdays only (Coach Witt, Dec 4). Every other in-person Thursday.
+const JH_SPEED_THU = ["2026-12-10","2027-01-07","2027-01-21","2027-02-04"];
 const isWinterCoachDay = (ds, day) => (day==="Tue" || day==="Thu") && ds >= WINTER_ALIGN.from && ds <= WINTER_ALIGN.to && !(ds >= WINTER_ALIGN.brk[0] && ds <= WINTER_ALIGN.brk[1]);
 const TT_800 = [
-  "Timed Thursday with the sprinters: every 800 runner, HS and JH. Record. Rank. Publish.",
+  "Timed Thursday with the sprinters: every HS 800 (Hybrid) runner. Record. Rank. Publish.",
   "Warm-up: the sprinter warm-up (all 20 steps, ends with 4 strides)",
   "Timed Thursday: 3 × 10m flies through the speed gates (20m run-in), walk back about 3 min between reps. Best rep gets ranked; PRs and MPH get posted.",
   "After the flies: team lift if you didn't lift Tuesday. Lifted Tuesday? Optional light lift (2 sets, no soreness) or you're done.",
@@ -3383,8 +3387,9 @@ function winterAlign(){
     if (!src.some(i => i.lv==="HS" || isRunLine(i.t||""))) return;   // no HS distance workout posted that day
     const early = ds < WINTER_ALIGN.jh6;
     // 1. JH Distance mirrors HS: copy every HS line (and every shared run line) right after its source, tagged JH
-    const dose = {lv:"JH", t:`JH: same workout as the high school${early ? " (7th and 8th graders; 6th graders start Tue Jan 5)" : ""}. JH takes the low end: about two-thirds of the minutes or reps, about half for 6th graders and newer runners. Stop a rep early before you strain.`};
+    const dose = {lv:"JH", t:`JH: same workout as the high school${early ? " (7th and 8th graders; 6th graders start Tue Jan 5)" : ""}, but NOT the high school volume: about half the minutes or reps (6th graders and newer runners less). Stop a rep early before you strain.`};
     const dist = [dose];
+    if (d.day==="Thu" && JH_SPEED_THU.includes(ds)) dist.splice(1, 0, {lv:"JH", t:"JH speed day: start with Timed Thursday with the sprinters (sprinter warm-up, 3 × 10m flies), then a short easy run, about 10–15 min. Skip the rest of today's distance workout."});
     src.forEach(i => { dist.push(i); if (i.lv==="HS" || (!i.lv && isRunLine(i.t||""))) dist.push(Object.assign({}, i, {lv:"JH"})); });
     G["Distance"] = dist;
     d.gfocus = d.gfocus || {};
@@ -4052,7 +4057,7 @@ function progHTML(ax){
     <div class="prog-b"><button type="button" class="abbr s-pill" data-k="prog:${k}">Our philosophy</button>${canPost ? `<a class="btn sm" href="#${PROG[k][2]}">Full program →</a>` : ""}</div></div>`).join("")}</div>`;
 }
 // ---- Calendar: every date's workout for one level + group, a month at a time ----
-const CAL_GROUPS = {HS:[["Distance","Distance"],["Mid Distance","Mid-Distance"],["Sprints","Sprints, Hurdles & Jumps"]], JH:[["Distance","Distance (800/1600)"],["Mid Distance","Mid-Distance (400/800)"],["Sprints","Sprints, Hurdles & Jumps"]]};
+const CAL_GROUPS = {HS:[["Distance","Distance"],["Mid Distance","Mid-Distance"],["Sprints","Sprints, Hurdles & Jumps"]], JH:[["Distance","Distance (800/1600)"],["Sprints","Sprints (100–400), Hurdles & Jumps"]]};
 const SPR_CATS = ["Sprints","Hurdles","Long Jump","High Jump","Pole Vault"];
 let calS = null;
 const calGroupsFor = a => { const c = athCats(a); return CAL_GROUPS[a.level].filter(([g]) => g==="Sprints" ? c.some(x=>SPR_CATS.includes(x)) : g==="Shot Put" ? c.some(x=>x==="Shot Put"||x==="Discus") : c.includes(g)); };
@@ -5843,6 +5848,7 @@ const views = {
       <h1>${meX ? `Hey, <span>${esc(meX.name.split(" ")[0])}</span>` : meC ? `Hey, <span>Coach ${esc(coachLast(meC))}</span>` : coachM ? "Coaches" : "Track &amp; Field Hub"}</h1>
       ${meC ? `<div class="td-who"><span class="chip">${esc(meC.role)}</span>${meC.groups?`<span class="chip">${esc(meC.groups)}</span>`:""}<button type="button" class="btn sm" onclick="setMe('')">Not you?</button></div>` : meX ? `<div class="td-who"><span class="chip">${meX.level==="JH"?"Junior High":"High School"}</span>${(meX.cats||[]).slice(0,3).map(c=>`<span class="chip">${esc(c)}</span>`).join("")}<button type="button" class="btn sm" onclick="setMe('')">Not you?</button></div>`
         : coachM ? "" : `<p class="lede">Everything for the season in one place: meets, rosters, workouts, warm-ups, records, and each athlete's data page.</p>`}</div></div>
+      ${canPost && !meX ? `<div class="panel"><div class="bar"><h2 style="margin:0">Hub engagement</h2><span class="muted">Coaches only · are they hooked?</span></div><div style="margin-top:8px">${engView()}</div></div>` : ""}
       ${todayHTML()}
       ${goalHTML()}
       ${meX ? hubWeekHTML(meX) : ""}
@@ -6017,8 +6023,7 @@ const views = {
       : ctab==="settings" ? fold("warmups", "Warm-ups", "Sprinter, distance and event warm-ups", () => views._warmEdit())
           + fold("logins", "Hub Logins", "Who's opening the hub", () => loginsView())
           + fold("liftvid", "Lift videos", "Video links for each exercise", () => views._liftVid())
-      : fold("engage", "Hub engagement", "Are they hooked? Visits, active time, own-time visits", () => engView())
-        + fold("attend", "Attendance", "Who's here today", () => window.AT ? AT.coachTab() : loading)
+      : fold("attend", "Attendance", "Who's here today", () => window.AT ? AT.coachTab() : loading)
         + fold("goals", "Season goals", "Girls win HCC · school record chances", () => goalsView())
         + fold("relaylab", "Relay Lab", "Fastest 4 and leg order for each relay", () => relayLabCoach())
         + fold("grades", "Buy-in grades", "Coaches only: who's following the plan", () => window.RC && RC.coachTab ? RC.coachTab() : loading)
@@ -6798,7 +6803,7 @@ const views = {
     else if (mdtab==="speed") body = h2SpeedHTML();
     else if (mdtab==="crossover") {
       body = `<div class="panel" style="border-left:4px solid var(--gold)"><div class="eyebrow">Winter conditioning · Dec 8 – Feb 11</div><h2>800 runners: distance Tuesday, Timed Thursday Thursday</h2>
-          <p style="margin:0 0 6px"><b>Every 800 runner (Mid Distance group, HS and JH) runs the Distance workout on Tuesday and our Timed Thursday sprint workout on Thursday</b>: sprinter warm-up, 3 × 10m flies through the gates, rankings and PRs posted, then the team lift if they didn't lift Tuesday.</p>
+          <p style="margin:0 0 6px"><b>Every HS 800 runner (Hybrid) runs the Distance workout on Tuesday and our Timed Thursday sprint workout on Thursday</b>. JH distance kids (800/1600) join Timed Thursday on a few Thursdays only: sprinter warm-up, 3 × 10m flies through the gates, rankings and PRs posted, then the team lift if they didn't lift Tuesday.</p>
           <p class="note" style="margin:0">Why: the 800 is a speed event too. One short, fully recovered max-velocity day a week builds speed reserve without costing the aerobic work. Hybrid 800/1600 runners in the Distance group stay with distance both days.</p></div>
         <div class="panel"><h2>Why distance runners sprint</h2><p style="margin:0">Daniels builds the engine; Holler keeps the speed. Crossover days are the Holler part of the distance plan: short, fast, fully recovered, never extra fatigue.</p></div>
         <p class="lede" style="margin:0">Optional speed sessions for distance runners. Each one <b>replaces</b> part of a day or rides on an easy run. None is an extra hard session. The distance plan stays about 80% Daniels: aerobic base, tempo, intervals, reps, and long runs are untouched.</p>
@@ -7444,9 +7449,9 @@ if (SB) {
 <script src="meetflow.js?v=12-04t"></script>
 <script src="relays.js?v=12-04p"></script>
 <script src="attendance.js?v=12-02a"></script>
-<script src="timedthu.js?v=12-04q"></script>
+<script src="timedthu.js?v=12-04x"></script>
 <script src="reportcard.js?v=12-04h"></script>
-<script src="runsheet.js?v=12-04q"></script>
+<script src="runsheet.js?v=12-04x"></script>
 <script src="intelligence.js?v=12-01a"></script>
 <script src="sprints.js?v=12-04q"></script>
 <script src="sprint2.js?v=12-04i"></script>

@@ -90,8 +90,8 @@ function distPlan(ds, lv){
 
 /* ---------- roster ---------- */
 function roster(area, ds, lv){
-  // Dec 4: 800 runners (Mid Distance group, HS + JH) run Timed Thursday with the sprinters, so they're on the sprint sheet on Thursdays.
-  const thu800 = a => area==="spr" && isThu(ds) && typeof planGroup==="function" && planGroup(a)==="Mid Distance";
+  // Dec 4: HS 800 runners run Timed Thursday with the sprinters every Thursday; JH distance kids only on JH speed Thursdays.
+  const thu800 = a => area==="spr" && isThu(ds) && typeof planGroup==="function" && (planGroup(a)==="Mid Distance" || (a.level==="JH" && planGroup(a)==="Distance" && typeof JH_SPEED_THU!=="undefined" && JH_SPEED_THU.includes(ds)));
   const A = AREAS[area], pool = ATHLETES.filter(a => a.level===lv && ((a.cats||[]).some(c => A.cats.includes(c)) || thu800(a)));
   const att = (((window.HUB_BYKEY||{}).attendance)||{})[ds];
   let kids, how;
