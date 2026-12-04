@@ -969,7 +969,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-04z";
+const HUB_VERSION = "12-05a";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -7247,7 +7247,7 @@ function engView(){
   if (ENG.state === "err" && !ENG.d) return /hub_engagement|function|relation|schema cache|does not exist/i.test(ENG.err)
     ? `<p style="margin:0">One-time setup: in Supabase, open <b>SQL Editor</b>, paste <code>supabase/hub_engagement.sql</code>, and click <b>Run</b>. Then tap Refresh.</p><div class="ed-save" style="border:0;padding-top:8px"><button type="button" class="btn" onclick="loadEng()">Refresh</button></div>`
     : `<p class="ed-msg err" style="margin:0">Couldn't load: ${esc(ENG.err)}</p><div class="ed-save" style="border:0;padding-top:8px"><button type="button" class="btn" onclick="loadEng()">Try again</button></div>`;
-  const D = ENG.d || {}, roster = Math.max(ATHLETES.filter(onTeam).length, D.kids_total || 0);
+  const D = ENG.d || {};   // % of roster on the hub comes later, once the roster is final
   const hrs = s => s >= 3600 ? (s/3600).toFixed(1) + " hr" : Math.round(s/60) + " min";
   const perKid = D.active_kids_7d ? Math.round(D.secs_7d / D.active_kids_7d / 60) : 0;
   const ownPct = D.visits_7d ? Math.round(100 * D.own_time_7d / D.visits_7d) : 0;
@@ -7259,8 +7259,7 @@ function engView(){
   const top = (D.top_pages_7d || []).map(p => esc(visPageName(p))).join(" · ");
   const top5 = Object.entries(D.secs_by_ath_7d || {}).sort((a,b) => b[1]-a[1]).slice(0,5).map(([id,s]) => { const a = ATHLETES.find(x=>x.id===id); return a ? `${esc(a.name)} <span class="muted">${hrs(s)}</span>` : ""; }).filter(Boolean).join(" · ");
   return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">
-      ${tile((D.visits_total||0).toLocaleString(), "Kid visits, all time", `${D.visits_7d||0} in the last 7 days`)}
-      ${tile(`${D.kids_7d||0}<span style="font-size:16px;color:var(--muted)"> / ${roster}</span>`, "Kids on the hub this week", `${D.kids_total||0} have ever opened it`)}
+      ${tile((D.visits_total||0).toLocaleString(), "Visits, all time", `${D.visits_7d||0} in the last 7 days`)}
       ${tile(hrs(D.secs_7d||0), "Active time this week", `${perKid ? `~${perKid} min per kid · ` : ""}${hrs(D.secs_total||0)} all time`)}
       ${tile(`${ownPct}%`, "Visits on their own time", `${D.own_time_7d||0} of ${D.visits_7d||0} this week: weekends or outside 3–6 PM`)}
       ${tile(D.kids_3days_7d||0, "Habit kids", "On the hub 3+ different days this week")}
