@@ -811,6 +811,12 @@ button.abbr::after{content:"ⓘ";font-size:.75em;margin-left:2px;color:var(--gol
 
 /* Athlete hub: my week */
 .myweek h2{font-size:28px}
+/* Daily athlete pop-up */
+#nudge{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:20px}
+.ndg-card{background:var(--surface);color:var(--fg);border-radius:16px;max-width:420px;width:100%;padding:22px 20px 18px;border-top:6px solid var(--gold);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.ndg-card h2{margin:4px 0 8px;font-size:26px}
+.ndg-card p{margin:0 0 16px;font-size:17px;line-height:1.45}
+.ndg-btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 /* Coaches tab dropdowns */
 .cfold{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .cfold > summary{list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:14px 16px;cursor:pointer;position:relative;padding-right:44px}
@@ -963,7 +969,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-04y";
+const HUB_VERSION = "12-04z";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -7158,6 +7164,31 @@ function goalsView(){
     <h3 style="margin:0 0 4px">School record chances</h3>
     <div class="tbl"><table><thead><tr><th>Event</th><th>Record</th><th>Our best</th><th>Gap</th><th>Plan</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
+// ---- Daily pop-up for athletes (Dec 4 · Coach Witt): shows once a day the next time a kid opens the hub or changes pages ----
+// To change it: edit NUDGE (new id = shows again right away). It stops showing after "until". Coaches never see it.
+const NUDGE = {id:"recruit-dec8", until:"2026-12-08T17:15:00",
+  title:"Bring a friend Tuesday! 🦬",
+  body:"Make sure you recruit a friend to come out to conditioning this coming <b>Tuesday, Dec 8</b>, 3:30–5:15. Meet in the <b>Commons</b>.",
+  share:"Come to track conditioning with me Tuesday Dec 8, 3:30–5:15! Meet in the Commons at Benton Central."};
+function nudgeKey(){ const d = new Date(); return NUDGE.id + "|" + d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate(); }
+function maybeNudge(){
+  try {
+    if (!NUDGE || new Date() > new Date(NUDGE.until) || canPost || coachOK() || /^(coach:|c:)/.test(me||"")) return;
+    if (localStorage.getItem("hub-nudge") === nudgeKey() || document.getElementById("nudge")) return;
+    localStorage.setItem("hub-nudge", nudgeKey());
+    const el = document.createElement("div"); el.id = "nudge";
+    el.innerHTML = `<div class="ndg-card" role="dialog" aria-modal="true" aria-labelledby="ndg-t"><div class="eyebrow">Coach Witt</div><h2 id="ndg-t">${esc(NUDGE.title)}</h2><p>${NUDGE.body}</p>
+      <div class="ndg-btns">${navigator.share ? `<button type="button" class="btn" id="ndg-share">Send to a friend</button>` : ""}<button type="button" class="btn primary" id="ndg-ok">Got it</button></div></div>`;
+    document.body.appendChild(el);
+    const close = () => el.remove();
+    el.addEventListener("click", e => { if (e.target === el) close(); });
+    el.querySelector("#ndg-ok").onclick = close;
+    const sh = el.querySelector("#ndg-share"); if (sh) sh.onclick = () => { navigator.share({text: NUDGE.share}).catch(()=>{}); close(); };
+    el.querySelector("#ndg-ok").focus();
+  } catch(e) {}
+}
+setTimeout(maybeNudge, 5000);   // after coach sign-in settles, so coaches never see it
+window.addEventListener("hashchange", () => setTimeout(maybeNudge, 400));
 // ---- Coaches tab dropdowns: remembered per device ----
 const CF_DEFAULT = {engage:true, attend:true, tthu:true};
 let CF = {}; try { CF = JSON.parse(localStorage.getItem("hub-cfold") || "{}") || {}; } catch(e) { CF = {}; }
