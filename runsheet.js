@@ -159,7 +159,7 @@ function sprFlow(P){
     P.blocks.splice(w + 1, 0, {name:"Timed Thursday: flying 10m", t:"15–20 min", rest:"~3 min between reps", rx:["3 timed reps each, straight from the warm-up","SKLZ Speed Gates Pro: 20m run-in, 10m timed zone, clear runout","One athlete at a time, same order all 3 rounds; gate misread = rerun","Write all 3 times in the box below; best rep goes in the Hub"], tip:"Full recovery between reps. Every rep max effort."});
     fi = w + 1; P.safety = "Flys: dry surface, clear runout, full recovery between reps (~3 min), stop anyone who's hurting. Weight room: light, controlled reps, never to failure.";
   }
-  if (fi >= 0) { P.flys = true; if (wrOn()) { const wr = P.blocks.findIndex((b, i) => i > fi && /weight room|strength/i.test(b.name)); if (wr >= 0) P.blocks[wr].tip = ["After flys: weight room with the Throwers if you didn't lift Tuesday. Lifted Tuesday? Optional light lift (2 sets, no soreness), HJ / LJ / PV technique, or done.", P.blocks[wr].tip].filter(Boolean).join(" "); } }
+  if (fi >= 0) { P.flys = true; if (wrOn()) { const wr = P.blocks.findIndex((b, i) => i > fi && /weight room|strength/i.test(b.name)); if (wr >= 0) P.blocks[wr].tip = ["After flys: weight room with the Throwers if you didn't lift Tuesday. Lifted Tuesday? Optional light lift (2 sets, no soreness), hurdle / HJ / LJ / PV technique, or done.", P.blocks[wr].tip].filter(Boolean).join(" "); } }
   return P;
 }
 function thrFlow(P){

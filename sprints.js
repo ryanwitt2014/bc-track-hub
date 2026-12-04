@@ -750,14 +750,14 @@ const XF_WEEKS = {   // new drills every week (Coach Witt, Dec 3: keep it fun). 
   // Dec 4 (Coach Witt): everyone lifts at least once a week; a second, light lift is optional.
   //   Thursday after the flies, kids who lifted Tuesday pick: optional light lift, HJ/LJ/PV technique, or done.
   const TUE_N = "Everyone lifts at least once a week. Sprinters with no hurdle/jump technique: team lift today, right after X-Factor. Hurdlers and jumpers: technique today and lift Thursday, or lift today and do technique Thursday. Lifting both days is OK: make the second one the light version (2 sets, nothing near failure, skip it if you're sore).";
-  const THU_N = "Didn't lift Tuesday? Team lift now, after the flies. Lifted Tuesday? Your choice: the optional light lift (2 sets, nothing near failure, skip it if you're sore), HJ / LJ / PV technique (below), or you're done after the cool-down.";
+  const THU_N = "Didn't lift Tuesday? Team lift now, after the flies. Lifted Tuesday? Your choice: the optional light lift (2 sets, nothing near failure, skip it if you're sore), hurdle / HJ / LJ / PV technique (below), or you're done after the cool-down.";
   const THU_T = "Option for anyone who lifted Tuesday: event technique instead of the weight room. Short, quality reps with a coach. Count your jumps and stop when the reps get sloppy.";
   const liftRow = (str, n, flex) => str && Object.assign({}, str, {n: [str.n||"", n].filter(Boolean).join(" ")}, flex ? {flex:true} : {});
   const techRow = rows => rows.find(r => r && r.tech) || HJT;
   const tueRows = (rows, xf, str, tech) => [...rows.filter(r => r && r.wu), ...rows.filter(r => isSpeed(r) && !r.cut), ...xf.map(r => Object.assign({}, r)),
     Object.assign({}, tech, {x:"Hurdle / jump technique (hurdlers + jumpers)"}), liftRow(str, TUE_N)].filter(Boolean);
   const thuRows = (rows, str, tech) => { const k = rows.filter(keepThu);
-    return [...k.filter(r => !isCool(r)), liftRow(str, THU_N, true), Object.assign({}, tech || HJT, {x:"Option: HJ / LJ / PV technique (instead of the lift)", n: THU_T}), ...k.filter(isCool)].filter(Boolean); };
+    return [...k.filter(r => !isCool(r)), liftRow(str, THU_N, true), Object.assign({}, tech || HJT, {x:"Option: hurdle / hurdle / HJ / LJ / PV technique (instead of the lift)", n: THU_T}), ...k.filter(isCool)].filter(Boolean); };
   const STR_OF = {};
   SP_WEEKS_HS.forEach(w => { if (!w.tue || !w.thu) return;
     const str = ((w.thu.out||[]).find(r => r && r.str)) || ((w.tue.out||[]).find(r => r && r.str)); STR_OF[w.start] = str;

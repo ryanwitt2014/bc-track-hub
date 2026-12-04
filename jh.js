@@ -121,7 +121,7 @@ function planView(){
   // Dec 4 (Coach Witt): call the HS 800 group "Hybrid (HS 800 runners)" on this page; throwers = weight room conditioning both days.
   const HY = "Hybrid (HS 800 runners)";
   const wk = [["Tue","Run","<b>Run</b> (distance)","Starts + X-Factor","Weight room"],
-    ["Thu","Run","<b>Timed Thursday</b>","Timed Thursday, then lift or HJ/LJ/PV technique","Weight room"],
+    ["Thu","Run","<b>Timed Thursday</b>","Timed Thursday, then lift or hurdle/HJ/LJ/PV technique","Weight room"],
     ["Home","Optional","Optional","Optional","Optional"]];
   return P(`${HY}: distance Tuesday, sprint Thursday`, `<p style="margin:0 0 6px"><b>Every Hybrid runner (our HS 800 runners, plus the JH 800 kids) runs the Distance workout on Tuesday and our Timed Thursday sprint workout on Thursday.</b></p>
       ${ul(["The 800 is a speed event too. One max-velocity day a week builds the speed reserve that makes 800 pace feel easier.","Timed Thursday is short and fully recovered (3 flies), so it costs almost nothing aerobically. The distance work stays on Tuesday and the home days.",
