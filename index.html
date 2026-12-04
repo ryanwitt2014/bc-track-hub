@@ -963,7 +963,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-04n";
+const HUB_VERSION = "12-04o";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -2848,6 +2848,11 @@ async function wuSave(){
 // Sign-up checklist: who is in Final Forms (from the Nov 3, 2026 export) and who filled out the Google Form. Live copy is the "signups" key in Supabase.
 const SIGNUPS_SEED = {"hs-olive-budreau": {"ff": true}, "hs-zoe-butzke": {"ff": true}, "hs-katie-caliz": {"ff": true}, "hs-morgan-chapman": {"ff": true}, "hs-ashira-dean": {"ff": true}, "hs-briseis-dean": {"ff": true}, "hs-laurana-dillon": {"ff": true}, "hs-scarlet-duttlinger": {"ff": true}, "hs-cecelia-fisher": {"ff": true}, "hs-celeste-fuentes": {"ff": true}, "hs-delilah-fuller": {"ff": true}, "hs-kendall-gephart": {"ff": true}, "hs-river-gobel": {"ff": true}, "hs-olivia-hall": {"ff": true}, "hs-ava-hands": {"ff": true}, "hs-harlo-holder": {"ff": true}, "hs-cailey-jones": {"ff": true}, "hs-hailey-krug": {"ff": true}, "hs-sarah-lambeck": {"ff": true}, "hs-brianna-mendoza": {"ff": true}, "hs-maya-morales": {"ff": true}, "hs-emily-mullendore": {"ff": true}, "hs-kenzie-oswald": {"ff": true}, "hs-loralei-rayman": {"ff": true}, "hs-maggie-rayman": {"ff": true}, "hs-paige-renfrow": {"ff": true}, "hs-azlee-reynolds": {"ff": true}, "hs-riley-sowders": {"ff": true}, "hs-ella-stacy": {"ff": true}, "hs-laila-stewart": {"ff": true}, "hs-lillian-weigle": {"ff": true}, "hs-case-bramer": {"ff": true}, "hs-carson-brost": {"ff": true}, "hs-beau-budreau": {"ff": true}, "hs-carter-dalton": {"ff": true}, "hs-dominic-dean": {"ff": true}, "hs-landon-dennis": {"ff": true}, "hs-matthew-drake": {"ff": true}, "hs-gideon-fisher": {"ff": true}, "hs-sam-fleming": {"ff": true}, "hs-riley-gibson": {"ff": true}, "hs-alex-glotzbach": {"ff": true}, "hs-jaylin-gonzalez": {"ff": true}, "hs-ethan-graden": {"ff": true}, "hs-malachi-hasser": {"ff": true}, "hs-chris-ingram": {"ff": true}, "hs-gabe-ingram": {"ff": true}, "hs-bransen-jones": {"ff": true}, "hs-elijah-justice": {"ff": true}, "hs-matthew-mckinnis": {"ff": true}, "hs-jacob-pitstick": {"ff": true}, "hs-bruce-trahan": {"ff": true}, "hs-parker-vanallen": {"ff": true}, "hs-kayden-wade": {"ff": true}, "hs-kobe-wade": {"ff": true}, "hs-emmitt-wood": {"ff": true}, "jh-noah-akins": {"ff": true}, "jh-aiden-budreau": {"ff": true}, "jh-winston-budreau": {"ff": true}, "jh-crew-deno": {"ff": true}, "jh-gabe-devers": {"ff": true}, "jh-kage-gick": {"ff": true}, "jh-kamdyn-gick": {"ff": true}, "jh-preston-hoffman": {"ff": true}, "jh-liam-hughes": {"ff": true}, "jh-eli-jones": {"ff": true}, "jh-jorge-marcial": {"ff": true}, "jh-hunter-mikeworth": {"ff": true}, "jh-clayton-musser": {"ff": true}, "jh-aiden-neal": {"ff": true}, "jh-luke-rayman": {"ff": true}, "jh-wilson-stewart": {"ff": true}, "jh-wesley-weigle": {"ff": true}, "jh-wyatt-weigle": {"ff": true}, "jh-josie-adams": {"ff": true}, "jh-destiny-barrera": {"ff": true}, "jh-tynlee-becker": {"ff": true}, "jh-olivia-crowder": {"ff": true}, "jh-violet-emerich": {"ff": true}, "jh-zuria-felker": {"ff": true}, "jh-zyana-felker": {"ff": true}, "jh-lena-hall": {"ff": true}, "jh-jordan-hands": {"ff": true}, "jh-kaci-howard": {"ff": true}, "jh-corinn-hughes": {"ff": true}, "jh-harlow-lynch": {"ff": true}, "jh-sophia-nunnally": {"ff": true}, "jh-fayth-plows": {"ff": true}, "jh-savannah-snow": {"ff": true}, "jh-adella-walker": {"ff": true}, "jh-mia-zimmerman": {"ff": true}};
 let SIGN = JSON.parse(JSON.stringify(SIGNUPS_SEED));
+// Dec 4 (Coach Witt): in-season athletes from other sports who WILL run track. Counted on the team (relay pools, coverage, lineups)
+// even though they haven't done the Google Form; shown with a note on Sign-ups.
+const LATE_JOIN = {"hs-alex-glotzbach": "Basketball now · joins after the season"};
+function applyLateJoin(){ Object.entries(LATE_JOIN).forEach(([id, note]) => { SIGN[id] = Object.assign({}, SIGN[id], {gf:true, late:note}); }); }
+applyLateJoin();
 let REC = {list: RECRUITS_SEED.map(r=>({...r})), contacts: []};
 let rf = {lv:"All", g:"All", gr:"All", sort:"heat", q:""}, rc = null, rcMsg = {kind:"",text:""}, rcDel = null;
 const SCALE = {1:{l:"Cold",w:-2,k:"cold"},2:{l:"Cool",w:-1,k:"cool"},3:{l:"Maybe",w:1,k:"warming"},4:{l:"Warm",w:2,k:"warm"},5:{l:"Hot",w:3,k:"hot"}};
@@ -5648,7 +5653,7 @@ const views = {
       ${list.length?`<div class="su-list">${list.map(r=>`<div class="su-row ${r.c.ff?"":"su-out"}">
           <div class="su-who"><a href="#a-${r.a.id}"><b>${esc(r.a.name)}</b></a>
             <small>${r.a.level} ${r.a.g==="B"?"Boys":"Girls"} · Gr ${r.a.grade??"—"}${r.a.cats.length?" · "+esc(r.a.cats.slice(0,2).join(", ")):""}</small></div>
-          <span class="su-tag su-${r.s.k}">${esc(r.s.l)}</span>
+          <span class="su-tag su-${r.s.k}">${esc(r.s.l)}</span>${r.c.late ? `<span class="chip">${esc(r.c.late)}</span>` : ""}
           <div class="su-boxes">${box(r,"ff","Final Forms")}${box(r,"gf","Google Form")}</div>
           ${canPost && (isWinter(r.a) || WINTER.follow[r.a.id]) ? `<div class="su-wint">${isWinterMaybe(r.a) ? `<span class="chip">◐ Winter: maybe · ${esc(WINTER.maybe[r.a.id])}</span>` : isWinter(r.a) ? `<span class="chip">★ Winter conditioning</span>` : ""}${WINTER.follow[r.a.id] ? `<button type="button" class="chip su-flag" title="Clear the flag" onclick="toggleFollow('${r.a.id}')">⚑ ${esc(WINTER.follow[r.a.id])}</button>` : ""}</div>` : ""}
           ${canPost && INTEREST[r.a.id] ? ifLine(INTEREST[r.a.id]) : ""}
@@ -7101,6 +7106,7 @@ async function loadAll(){
   if (byKey.interest && typeof byKey.interest === "object") INTEREST = byKey.interest;
   if (byKey.midnotes && typeof byKey.midnotes === "object") { MDNOTES = Object.assign({general:"", mods:""}, byKey.midnotes); mdn = null; }
   if (byKey.signups && typeof byKey.signups === "object") SIGN = Object.assign(JSON.parse(JSON.stringify(SIGNUPS_SEED)), byKey.signups);
+  applyLateJoin();
   // "Izzy" on the interest form is Ezreall Roberson, not a new athlete: move anything saved under the old id
   const MOVED = {"hs-izabella-bauer":"hs-ezreall-roberson"};
   Object.entries(MOVED).forEach(([from, to]) => [INTEREST, SIGN, byKey.sgroups, LOGS, DTAGS].forEach(o => { if (o && typeof o==="object" && o[from]) { if (!o[to]) o[to] = o[from]; else if (o===SIGN) o[to] = Object.assign({}, o[from], o[to]); delete o[from]; } }));
