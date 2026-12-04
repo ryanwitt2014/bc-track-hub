@@ -275,8 +275,8 @@ window.ttPlanHTML = function(){
   return `<div class="panel"><h2>Timed Thursday · Record, Rank, Publish</h2>
     <p style="margin:0 0 8px"><b>Athletes:</b> “${esc(COPY)}”</p>
     <div class="tbl"><table><tbody>
-      <tr><td><b>When</b></td><td>Every in-person Thursday (we meet Tue/Thu), starting Thu Dec 10. The first Thursday sets each athlete's baseline. The flies are Thursday's main sprint work; short power, event technique and the weight room come after.</td></tr>
-      <tr><td><b>Flow</b></td><td>Standard sprinter warm-up (ends with 4 strides) → 3 timed 10m flies each → short power → hurdle/jump technique → weight room.</td></tr>
+      <tr><td><b>When</b></td><td>Every in-person Thursday (we meet Tue/Thu), starting Thu Dec 10. The first Thursday sets each athlete's baseline. The flies are Thursday's main sprint work; event technique comes after. No lift and no extra plyos on Thursday (the team lifts Tuesday).</td></tr>
+      <tr><td><b>Flow</b></td><td>Standard sprinter warm-up (ends with 4 strides) → 3 timed 10m flies each → hurdle/jump technique → cool-down.</td></tr>
       <tr><td><b>Setup</b></td><td>SKLZ Speed Gates Pro. A consistent 20m run-in where space allows, a measured 10m timed zone, and a clear runout. One coach runs the line, another records when staffing allows.</td></tr>
       <tr><td><b>Reps</b></td><td>Three valid timed reps each. With 5–10 athletes, run three rounds in the same order, one at a time. About 3 min between each athlete's reps; with a smaller group, pause between rounds so everyone still gets that recovery. A gate misread gets a rerun after normal recovery.</td></tr>
       <tr><td><b>Record</b></td><td>All three valid times, the day's fastest rep, and the season PR. MPH = 22.3694 ÷ time (10m fly).</td></tr>

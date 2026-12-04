@@ -952,7 +952,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-02n";
+const HUB_VERSION = "12-03x";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -2167,7 +2167,7 @@ const LIFTS = {
 };
 const LIFT_ORDER = ["A1","A2","B1","Deload","B2","M"], LIFT_ORDER_JH = ["JA","JB","JL","JM"];
 const liftCode = t => { if (window.TH_LIFT) { const tc = TH_LIFT(t); if (tc) return tc; } if (/\bSprint Lower-Leg & Hip circuit\b/i.test(String(t))) return "SL"; const sp = String(t).match(/\b(JH )?Sprint Strength (A|B)\b/i); if (sp) return (sp[1] ? "MS" : "S") + sp[2].toUpperCase();
-  const sw = String(t).match(/\bSprint Weight Room \((\w+)/i); if (sw && LIFTS["SW"+sw[1].toLowerCase()]) return "SW"+sw[1].toLowerCase();
+  const sw = String(t).match(/\b(?:Sprint Weight Room|Team Lift) \(([^)]+)\)/i); if (sw) { const c = sw[1].trim().toLowerCase(), k = Object.keys(LIFTS).find(k => /^SW/.test(k) && (k.toLowerCase()==="sw"+c || LIFTS[k].name.toLowerCase().endsWith("("+c+")"))); if (k) return k; }
   const jg = String(t).match(/\bJH General Strength\s*(A1|A2)\b/i); if (jg) return "JG" + jg[1].toUpperCase();
   const g = String(t).match(/\bGeneral Strength\s*(A1|A2)\b/i); if (g) return "G" + g[1].toUpperCase();
   const j = String(t).match(/\bJH Strength (A|B|Light|Maintenance)\b/); if (j) return {A:"JA",B:"JB",Light:"JL",Maintenance:"JM"}[j[1]];
@@ -3427,7 +3427,7 @@ const SIG = {
       ["JH 800/1600","3 × 400m · 4 × 300m · 6 × 200m at 1600 pace"],["JH 400/800","4 × 150m relaxed fast · 3 × 200m at 800 pace · 6 × 100m fast"]], cues:["Pick before you warm up, then stick with it"]}
 };
 const ABBR_RE = new RegExp([
-  "\\b(?:JH )?Sprint Strength [AB]\\b", "\\bSprint Lower-Leg & Hip circuit\\b", "\\bSprint Weight Room \\(\\w+\\)", "\\bJH General Strength\\s*A[12]\\b", "\\bGeneral Strength\\s*A[12]\\b", "\\bJH Strength (?:A|B|Light|Maintenance)\\b",
+  "\\b(?:JH )?Sprint Strength [AB]\\b", "\\bSprint Lower-Leg & Hip circuit\\b", "\\b(?:Sprint Weight Room|Team Lift) \\([^)]+\\)", "\\bJH General Strength\\s*A[12]\\b", "\\bGeneral Strength\\s*A[12]\\b", "\\bJH Strength (?:A|B|Light|Maintenance)\\b",
   "\\bStrength\\s*[-–]?\\s*(?:A1|A2|B1|B2|Deload|M)\\b", "\\bHome strength\\s*H[12]\\b", "\\bH[12](?=\\s+(?:home\\s+)?strength\\b)", "\\bStrength\\s+H[12]\\b",
   "\\b[A-E][1-3](?=\\s+(?:Max|Maximum|Speed|Easy|Controlled|Aerobic|800|Strength|Athletic|Foundation|Introductory|Race|Advanced)\\b)",
   "\\bBC (?:Michigan|7-Minute Ladder|Threshold 1000s|1000s|Flyers|Short Hills|Long Hills|Event Reps|Broken Race|Mystery Workout)\\b", "\\bJH Michigan\\b"
@@ -7003,15 +7003,15 @@ if (SB) {
 <script src="meetflow.js?v=12-01a"></script>
 <script src="relays.js?v=12-02a"></script>
 <script src="attendance.js?v=12-02a"></script>
-<script src="timedthu.js?v=12-03s"></script>
+<script src="timedthu.js?v=12-03x"></script>
 <script src="reportcard.js?v=12-02d"></script>
 <script src="runsheet.js?v=12-03h"></script>
 <script src="intelligence.js?v=12-01a"></script>
-<script src="sprints.js?v=12-03a"></script>
+<script src="sprints.js?v=12-03x"></script>
 <script src="sprint2.js?v=12-01h"></script>
 <script src="exlib.js?v=12-01c"></script>
 <script src="jh.js?v=12-01b"></script>
-<script src="throws.js?v=12-03f"></script>
+<script src="throws.js?v=12-03x"></script>
 <script src="legacy.js?v=11-30p"></script>
 </body>
 </html>

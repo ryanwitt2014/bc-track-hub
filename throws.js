@@ -276,10 +276,12 @@ const spWeeks = lv => { try { return (window.SP && SP.weeksOf) ? SP.weeksOf(lv) 
 function teamLift(lv, n, D){
   const w = spWeeks(lv).find(x => x.n===n); if (!w || typeof LIFTS==="undefined") return null;
   let code = null, mod = null, note = "";
-  if (lv==="HS") {
-    if (w.days) code = (w.days[D] && w.days[D].lift) || (w.days.Thu && w.days.Thu.lift) || null;
-    else { const r = ((w.thu && (w.thu.out || w.thu.in)) || []).find(x => x && x.str); if (r) { code = "SW" + r.str; mod = r.mod || null; note = r.n || ""; } }
-  } else { const pick = d => d && ((d.out || d.in) || []).find(x => x && x.lift), r = pick(w[D.toLowerCase()]) || pick(w.thu); if (r) code = r.lift; }   // JH Tue with no sprint lift → that week's Thursday lift
+  // Dec 3 (Coach Witt): the team lifts together on TUESDAY. A day whose sprint session has no lift = no lift for throwers either.
+  const own = d => d && ((d.out || d.in) || []);
+  if (w.days && w.days[D] && w.days[D].lift) code = w.days[D].lift;
+  else { const rows = own(w[D.toLowerCase()]) || [], r = rows.find(x => x && (x.str || x.lift));
+    if (r && r.str) { code = "SW" + r.str; mod = r.mod || null; note = r.n || ""; } else if (r) code = r.lift;
+    else if (w.tue && w.thu) return {none:true}; }
   const L = code && LIFTS[code]; if (!L) return null;
   return {code, name: /^SW/.test(code) ? (L.when || L.name) : L.name, mod, note, rows: (L.ex||[]).map(e => [e[0], e[1], ""])};
 }
@@ -289,6 +291,7 @@ const twoSets = s => String(s).replace(/^(\d)(?:–\d)?(\s*[×x])/, (m0, a, b) =
 (function shareWeightRoom(){
   ["HS","JH"].forEach(lv => ["tue","thu"].forEach(dn => Object.entries((lv==="JH"?JH:HS)[dn]).forEach(([n, src]) => {
     const T = teamLift(lv, +n, dn==="tue" ? "Tue" : "Thu"); if (!T) return;
+    if (T.none) { src.s = []; src.lift = {name:"No lift today (the team lifts Tuesday)", none:true}; src.e = (THX[lv][dn][n] || []).length ? THX[lv][dn][n] : src.e; src.a = null; if (lv==="HS") src.rounds = 2; return; }   // no-lift Thursday: throws block 2 times through (as on Dec 3)
     let rows = T.rows, mod = T.mod;
     if (src.t && lv==="HS") mod = "light";                                   // testing day: tests replace most of the lifting
     if (mod==="red") rows = rows.map(r => [r[0], lessSet(r[1]), r[2]]);
@@ -297,7 +300,7 @@ const twoSets = s => String(s).replace(/^(\d)(?:–\d)?(\s*[×x])/, (m0, a, b) =
     src.e = (THX[lv][dn][n] || []).length ? THX[lv][dn][n] : null; src.a = null;
     if (lv==="HS" && dn==="thu" && +n===1) src.rounds = 2;   // Coach Witt, Dec 3: throws block 2 times through
   })));
-  const nm = (lv, n) => { const T = teamLift(lv, n, "Thu"); return T ? T.name.split(" · ")[0] : null; };
+  const nm = (lv, n) => { const T = teamLift(lv, n, "Tue"); return T && !T.none ? T.name.split(" · ")[0] : null; };
   WEEKS.forEach(w => { if (w.brk) return; const h = nm("HS", w.n), j = nm("JH", w.n); if (h) w.rx = h; if (j) w.jrx = j; });
   const W = n => WEEKS.find(w => w.n===n);
   Object.assign(W(7), {obj:"Heavier sets for athletes who've earned it. New in the throws block: med ball shot put-style press."});
@@ -364,7 +367,7 @@ function session(p, lv){
     const R2 = src.rounds > 1 ? src.rounds : 0;   // e.g. Dec 3: the whole throws block twice
     if (src.e) blocks.push({k:"thx", n:"B · Throws block (throwers only)" + (R2 ? ` · do it ${R2} times through` : ""), t: R2 ? "25–30 min" : B ? (J ? "5–8 min" : "10 min") : (J ? "8–10 min" : "15 min"),
       rows: B ? src.e.filter((r,i) => i<2 || /external rotation|face pull/i.test(r[0])) : src.e, rest: J ? "60 sec" : "60–90 sec on med ball throws, 45–60 sec on the rest"});
-    blocks.push({k:"team", n:"C · Team lift (same as sprinters)", t: J ? "15 min" : src.t ? "15–20 min" : "25–30 min",
+    if (!src.lift.none) blocks.push({k:"team", n:"C · Team lift (whole team)", t: J ? "15 min" : src.t ? "15–20 min" : "25–30 min",
       rows: B && !J ? src.s.slice(0, 4) : src.s, rest: J ? "45–60 sec" : "2–3 min on the heavier sets, 60–90 sec on the rest", lift: src.lift});
   } else {
   if (src.e) blocks.push({k:"exp", n:"B · Explosive development", t: B ? (J ? "8 min" : "10 min") : (J ? "10–12 min" : dn==="tue" ? "15 min" : "20 min"),
@@ -393,7 +396,7 @@ function regLifts(){
   ["HS","JH"].forEach(lv => ["tue","thu"].forEach(dn => Object.entries((lv==="JH"?JH:HS)[dn]).forEach(([n, src]) => {
     const w = WEEKS.find(x=>x.n===+n), D = dn==="tue" ? "Tue" : "Thu";
     const rows = sharedLift(src) ? [...src.s.map(r=>[r[0], r[1], true]), ...(src.e||[]).map(r=>[r[0], r[1] + " (throws block)"])] : [...src.s.map(r=>[r[0], r[1], true]), ...(src.a||[]).map(r=>[r[0], r[1]])]; rows.forEach(r=>addEx(r[0]));
-    LIFTS[liftKey(lv, n, D)] = {name:(lv==="JH"?"JH ":"") + "Throws Strength · W" + n + " " + D, when: sharedLift(src) ? `Throws · Week ${n} ${D} · Team lift (same as sprinters): ${src.lift.name}, then the throws block.` : `Throws · Week ${n} ${D} · ${PHASES[w.ph-1].name}. Primary lifts: ${lv==="JH" ? w.jrx : w.rx} (experienced HS target).`, jh: lv==="JH" ? 1 : 0, gen:1, th:1, rest: lv==="JH" ? "60–90 sec" : "Main lifts 90 s–2 min · others 45–60 s",
+    LIFTS[liftKey(lv, n, D)] = {name:(lv==="JH"?"JH ":"") + "Throws Strength · W" + n + " " + D, when: sharedLift(src) ? (src.lift.none ? `Throws · Week ${n} ${D} · Throws block only (the team lifts Tuesday).` : `Throws · Week ${n} ${D} · Team lift (whole team): ${src.lift.name}, then the throws block.`) : `Throws · Week ${n} ${D} · ${PHASES[w.ph-1].name}. Primary lifts: ${lv==="JH" ? w.jrx : w.rx} (experienced HS target).`, jh: lv==="JH" ? 1 : 0, gen:1, th:1, rest: lv==="JH" ? "60–90 sec" : "Main lifts 90 s–2 min · others 45–60 s",
       note: lv==="JH" ? "Light and competency-based. Never to failure." : "Beginners RPE 5–7, experienced RPE 7–8. Leave 2–3 reps in reserve. No maxes, no forced reps.", ex: rows}; })));
   Object.entries(IND).forEach(([k, T]) => { T.steps.forEach(r=>addEx(r[0])); LIFTS[homeKey(k)] = {gen:1, th:1, name: T.n + " · throws", when: "Throws · " + T.dur + " · no equipment", home:1, rest:"30–45 sec", note:T.obj, ex:T.steps.map(r=>[r[0], r[1]])}; });
 }
@@ -736,7 +739,7 @@ function simpleLines(p, lv, P){
       else if (b.k==="tech") out.push(it(`Technique with the throwing coach (${b.t}): ${b.tech ? b.tech.split(/\n/)[0] : "positions, footwork, supervised throws"}`));
       else if (b.k==="test" || b.k==="exp") b.rows.forEach(r => out.push(it(`${b.k==="test" ? "Test: " : ""}${r[0]} ${r[1]}${b.k==="exp" ? " · rest 60–90 s" : ""}${P && r[2] ? " · " + r[2] : ""}`)));
       else if (b.k==="str") out.push(it(`${lv==="JH"?"JH ":""}Throws Strength · W${p.w.n} ${D}`));
-      else if (b.k==="team") out.push(it(`Team lift with the sprinters: ${b.lift.name}${b.lift.mod ? " (" + (TL_MOD[b.lift.mod]||"").replace(/:.*/,"") + ")" : ""} · ${lv==="JH"?"JH ":""}Throws Strength · W${p.w.n} ${D}`));
+      else if (b.k==="team") out.push(it(`Team lift with the whole team: ${b.lift.name}${b.lift.mod ? " (" + (TL_MOD[b.lift.mod]||"").replace(/:.*/,"") + ")" : ""} · ${lv==="JH"?"JH ":""}Throws Strength · W${p.w.n} ${D}`));
       else if (b.k==="thx") out.push(it(`Throws block (throwers only): ${b.rows.map(r => r[0] + " " + r[1]).join(", ")}`));
       else if (b.k==="cool") out.push(it(P ? `Cool-down (${b.t}): ${b.rows.map(r=>r[0]).join(", ")}` : "Cool-down: general stretching / mobility"));
     });
