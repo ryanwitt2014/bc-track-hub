@@ -149,8 +149,8 @@ const PHASES = [
   {n:4, d:"Jan 25 – Feb 14", from:"2027-01-25", to:"2027-02-14", name:"Explosive power & preseason preparation", obj:"Turn strength into speed: max-intent jumps, throws and accelerations, lower strength volume (3 × 5 → 3 × 4). Arrive at Feb 15 fresh and fast."}];
 // rx = experienced HS primary-lift target (beginners stay at lower loads / higher reps), jrx = JH, rpe = experienced HS
 const WEEKS = [
-  {n:1, start:"2026-11-30", ph:1, rx:"2 × 8–10", jrx:"—", rpe:"5–6", focus:"Learn the weight room", obj:"Movement competency, safe setup and finding starting weights. General athletic development only: no throwing instruction (outside Limited Contact)."},
-  {n:2, start:"2026-12-07", ph:1, rx:"3 × 8", jrx:"1–2 × 10", rpe:"6–7", focus:"Baseline testing + build the base", test:"2026-12-08", obj:"Tue: baseline tests. Thu: first full rotational session. Limited Contact opens Mon Dec 7, so Mode B is available when a throwing coach is there. 7th–8th graders start Tue."},
+  {n:1, start:"2026-11-30", ph:1, rx:"2 × 8–10", jrx:"—", rpe:"5–6", focus:"Learn the weight room", obj:"Movement competency, safe setup and finding starting weights. General athletic development."},
+  {n:2, start:"2026-12-07", ph:1, rx:"3 × 8", jrx:"1–2 × 10", rpe:"6–7", focus:"Baseline testing + build the base", test:"2026-12-08", obj:"Tue: baseline tests. Thu: first full rotational session. Mode B is available when a throwing coach is there. 7th–8th graders start Tue."},
   {n:3, start:"2026-12-14", ph:1, rx:"3 × 8", jrx:"2 × 10", rpe:"6–7", focus:"Own the patterns", obj:"Same lifts, a little more confidence. Smooth reps, honest RPE, quiet landings."},
   {n:4, start:"2026-12-21", ph:2, rx:"Bodyweight maintenance", jrx:"Optional, short", rpe:"4–6", focus:"Winter break: on your own", brk:true, obj:"No practice. Two short bodyweight sessions and some mobility if you want them. Enjoy the holidays."},
   {n:5, start:"2026-12-28", ph:2, rx:"Bodyweight maintenance", jrx:"Optional, short", rpe:"4–6", focus:"Winter break: on your own", brk:true, obj:"No practice. Same as last week: short, easy, optional. Show up Jan 5 healthy."},
@@ -158,8 +158,8 @@ const WEEKS = [
   {n:7, start:"2027-01-11", ph:3, rx:"3 × 6", jrx:"2 × 8", rpe:"7", focus:"Force production", obj:"Heavier sets of 6 for athletes who've earned it. New: med ball shot put-style press, Bulgarian split squats, Cossack squats."},
   {n:8, start:"2027-01-18", ph:3, rx:"Up to 4 × 5", jrx:"2 × 8", rpe:"7–8", focus:"Strength peak of the winter", obj:"The heaviest week of the winter for experienced HS athletes. Still no misses, no grinders, no maxes."},
   {n:9, start:"2027-01-25", ph:4, rx:"3 × 5", jrx:"2 × 8", rpe:"7–8", focus:"Turn strength into power", obj:"Explosive work leads: accelerations, max-intent med ball throws. Strength drops to 3 × 5 so you stay fast."},
-  {n:10, start:"2027-02-01", ph:4, rx:"3 × 4–5", jrx:"2 × 8", rpe:"7–8", focus:"Fast and strong", obj:"Low reps, crisp speed. Last week of Limited Contact (ends Sat Feb 6): record shot and discus marks on a Mode B day if a throwing coach is available."},
-  {n:11, start:"2027-02-08", ph:4, rx:"3 × 4", jrx:"2 × 8", rpe:"7", focus:"Final testing + preseason ready", test:"2027-02-09", obj:"Tue: final preseason tests. Outside Limited Contact, so general athletic work only (no throwing instruction). The official season starts Mon Feb 15."}];
+  {n:10, start:"2027-02-01", ph:4, rx:"3 × 4–5", jrx:"2 × 8", rpe:"7–8", focus:"Fast and strong", obj:"Low reps, crisp speed. Record shot and discus marks on a Mode B day if a throwing coach is available."},
+  {n:11, start:"2027-02-08", ph:4, rx:"3 × 4", jrx:"2 × 8", rpe:"7", focus:"Final testing + preseason ready", test:"2027-02-09", obj:"Tue: final preseason tests. The official season starts Mon Feb 15."}];
 const wkOf = ds => WEEKS.find(w => ds >= w.start && ds <= iso(addDays(w.start, 6)));
 const phOf = ds => PHASES.find(p => ds >= p.from && ds <= p.to);
 
@@ -438,7 +438,7 @@ function blockHTML(b, p, lv, out){
     ${b.k==="team" && b.lift ? `<p class="note" style="margin:0">This week: <b>${esc(b.lift.name)}</b>${b.lift.note ? ` · ${esc(b.lift.note)}` : ""}</p>` : ""}${BLK_TIP[b.k] ? `<p class="note" style="margin:0">${esc(lv==="JH" && (b.k==="str" || b.k==="team") ? "Light weights or bodyweight. Learn the movement first; your coach decides when you add weight. Never to failure." : BLK_TIP[b.k])}</p>` : ""}${b.k==="exp" || b.k==="thx" ? noThrowHTML(b.rows) : ""}</div>`;
 }
 function modeBar(p, lv, B){
-  const ok = modeBOK(p), why = p.k==="test" ? "Testing day: Mode A." : !inLC(p.ds) ? "Outside IHSAA Limited Contact (Dec 7 – Feb 6): general athletic development only." : "";
+  const ok = modeBOK(p), why = p.k==="test" ? "Testing day: Mode A." : !inLC(p.ds) ? "Mode B runs Dec 7 – Feb 6." : "";
   const M = modeOf(p.ds, lv);
   return `<div class="th-mode"><span class="${B?"chip-b":"chip-a"}">${B ? "Mode B · Technical throws development" : "Mode A · General athletic development"}</span>
     <span class="note" style="margin:0">${B ? "A qualified throwing coach is leading technique today." : "Default. Any coach who can supervise these exercises can run it. No shot put or discus releases."}</span>
@@ -466,7 +466,7 @@ function dayCard(p, lv){
   if (p.k==="coach" || p.k==="test") {
     const s = session(p, lv);
     facts = `<div class="sp-facts"><div><span>How long</span><b>${esc(p.dur)}</b></div><div><span>How hard</span><b>RPE ${esc(p.rpe)}</b></div><div><span>Team lift</span><b>${esc((p.src && p.src.lift && p.src.lift.name) || (lv==="JH" ? p.w.jrx : p.w.rx))}</b></div><div><span>Goal</span><b>${esc(p.obj)}</b></div></div>`;
-    body = `${modeBar(p, lv, s.B)}${p.ds < LC0 ? `<div class="sp-banner">General athletic conditioning only (before IHSAA Limited Contact opens Mon Dec 7). No event-specific technical instruction.</div>` : p.ds > LC1 ? `<div class="sp-banner">Outside IHSAA Limited Contact (ended Sat Feb 6): general athletic work only, no throwing instruction until the season starts Mon Feb 15.</div>` : ""}
+    body = `${modeBar(p, lv, s.B)}
       ${p.src.note ? `<div class="sp-banner">${esc(p.src.note)}</div>` : ""}
       ${mod && mod.note ? `<div class="sp-banner"><b>Coach note for ${esc(a.name.split(" ")[0])}:</b> ${esc(mod.note)}</div>` : ""}
       ${s.blocks.map(b => blockHTML(b, p, lv, out)).join("")}
@@ -536,8 +536,7 @@ function philView(){
       <li>No Olympic lifts without qualified instruction. Push press, kettlebell swings and barbell lifts need a coach's OK.</li>
       <li>Other winter sport or another strength program? That counts. We adjust so you're not doubling up.</li>
       <li>No bodyweight rankings or body-composition tracking. We measure athletic performance and individual improvement.</li></ul></div></div>
-    <div class="panel"><h2>Contact rules</h2><p style="margin:0">IHSAA Limited Contact for spring sports in 2026–27 runs <b>Mon Dec 7 – Sat Feb 6</b> (2 days a week, up to 2 hours). Dec 1 and 3, and Feb 8–14, are general athletic conditioning only: no throwing instruction, so Mode B is locked on those dates. Junior high follows district policy, confirmed with the athletic director. ${lv==="JH" ? "Junior high: 7th–8th graders start Tue Dec 8, 6th graders Tue Jan 5." : ""} <span class="muted">Dates are taken from the IHSAA calendar; confirm them with the AD each year.</span></p></div>
-    <div class="panel"><h2>Research & resources</h2><ul style="margin:0">${["ltad","yrt","bond","tri","holler","usatf","ihsaa"].map(cite).join("")}</ul></div>`;
+    <div class="panel"><h2>Research & resources</h2><ul style="margin:0">${["ltad","yrt","bond","tri","holler","usatf"].map(cite).join("")}</ul></div>`;
 }
 function planView(){
   const lv = TH.lv;
@@ -553,7 +552,7 @@ function planView(){
       <tr><td><b>Fri</b></td><td>Optional supplemental (only a full home session if you missed a coach day)</td></tr>
       <tr><td><b>Sat</b></td><td>Optional: play, move, or mobility</td></tr><tr><td><b>Sun</b></td><td>Rest</td></tr></tbody></table></div></div>
     <div class="panel"><h2>Testing dates</h2><ul style="margin:0"><li><b>Tue Dec 8</b> · baseline</li><li><b>Tue Jan 5</b> · midwinter</li><li><b>Tue Feb 9</b> · final preseason</li></ul>
-      <p class="note" style="margin:6px 0 0">Testing replaces the explosive block and most of the lifting that day. Shot and discus marks are recorded on Mode B days (Limited Contact), always with the implement weight.</p>
+      <p class="note" style="margin:6px 0 0">Testing replaces the explosive block and most of the lifting that day. Shot and discus marks are recorded on Mode B days, always with the implement weight.</p>
       <h2 style="margin-top:12px">Who starts when</h2><ul style="margin:0"><li>High school: Tue Dec 1</li><li>7th–8th grade: Tue Dec 8</li><li>6th grade: Tue Jan 5 (after winter break)</li></ul></div></div>`;
 }
 function libView(){

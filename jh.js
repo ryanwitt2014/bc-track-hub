@@ -14,7 +14,7 @@ const JH = window.JH_CFG = {
   official:null,          // JH official practice start: NOT confirmed. The plan currently mirrors the HS date (Feb 15); set this once the AD confirms.
   hsOfficial:"2027-02-15"
 };
-const ST = [["none","Not yet started"],["ea","7th–8th winter start (Dec 8)"],["tent","Tentative conditioning"],["vol","Active voluntary conditioning"],["off","Official practice"],["comp","Competition"],["done","Season complete"]];
+const ST = [["none","Not yet started"],["ea","7th–8th winter start (Dec 8)"],["tent","Winter conditioning"],["vol","Active voluntary conditioning"],["off","Official practice"],["comp","Competition"],["done","Season complete"]];
 const LV3 = [["1","Level 1 · Foundation"],["2","Level 2 · Development"],["3","Level 3 · Advanced"]];
 const DIST = [["C","Developing"],["B","Intermediate"],["A","Advanced"]];
 const BREAK_MENU = [["Play outside: sledding, shooting hoops, frisbee","as long as it's fun"],["Walk, hike or bike with family or friends","15–45 min"],["Another sport, rec league or open gym","any"],
@@ -33,7 +33,7 @@ function phaseOf(ds){
   if (ds < JH.brk[0]) return ["none","No JH sessions"];
   if (ds <= JH.brk[1]) return ["brk","Winter break (optional activity menu only)"];
   if (ds <= JH.winterEnd) return ["dev", "Winter conditioning: every JH athlete does the HS Tue/Thu session at the JH dose"];
-  return ["season", JH.official ? "Official season" : "Season (JH official start date not confirmed yet)"];
+  return ["season", "Season"];
 }
 
 /* ---------- JH Program page ---------- */
@@ -48,8 +48,8 @@ function overview(){
       ["Nov 30 – Dec 6","High school conditioning only","No JH sessions, nothing assigned. Play and stay active if you want."],
       ["Tue Dec 8 – Dec 17","<b>7th and 8th graders start</b> (Tue/Thu with the HS group)","Same sessions as HS at the JH dose: distance kids run the HS distance workout, sprinters do the HS sprint session (Timed Thursday too), everyone lifts together. 6th graders start after winter break."],
       ["Dec 21 – Jan 3","Winter break","No workouts, no reporting. Optional activity menu (tab above)."],
-      ["Tue Jan 5 → Feb 11","<b>Winter conditioning, everyone</b> (Tue/Thu)","<b>6th graders start Tue Jan 5.</b> Same HS sessions at the JH dose; 6th graders and newer kids take the lowest end. 800 runners: distance Tuesday, Timed Thursday Thursday. Tentative: pending school approval and facility availability."],
-      ["Feb 15 (HS date)","Official practice","The JH official start date is being confirmed separately from the HS date."],
+      ["Tue Jan 5 → Feb 11","<b>Winter conditioning, everyone</b> (Tue/Thu)","<b>6th graders start Tue Jan 5.</b> Same HS sessions at the JH dose; 6th graders and newer kids take the lowest end. 800 runners: distance Tuesday, Timed Thursday Thursday."],
+      ["Feb 15","Official practice",""],
       ["Mid-April → May 22","Competition + championships","Meets are the hard days. Athletes not continuing to championships get a positive season wrap-up."]]))
    + P("Seasons, not peaks", tbl(["Phase","When","Focus"], [["Foundation","Jan – Feb","Movement competency, aerobic development, acceleration, strength, event exploration"],["Development","Feb – Mar","Progressive speed, controlled aerobic quality, technique, event discovery"],
       ["Precompetition","Late Mar – early Apr","Race rhythm, relay exchanges, event skills, getting ready to compete"],["Competition","Apr – early May","Meets are major training. Keep speed, strength and technique without extra fatigue"],["Championship + transition","May","Individual prep for championship meets, then recovery and season reflection"]])
@@ -72,7 +72,7 @@ function speed(){
    + `<div class="cols">${P("Hurdles", `<ol class="exp"><li>Hurdle mobility</li><li>Walking lead- and trail-leg drills</li><li>Low single-hurdle clearance</li><li>Controlled approach rhythm</li><li>Two-hurdle rhythm</li><li>Multiple-hurdle rhythm</li><li>Race spacing and height when appropriate</li></ol><p class="note" style="margin:6px 0 0">Reduced heights and individual spacing. No forced three-step. Never HS heights/spacing by default. HS hurdlers can demo and mentor.</p>`)}
       ${P("Long jump + high jump", tbl(["Long jump","High jump"], [["Landing competency","Curve-running mechanics"],["Standing long jump","Takeoff-leg identification"],["Skipping for distance","Scissor jumps"],["Takeoff-leg identification","Controlled short-approach takeoffs"],["Short-approach pop-ups","Low-bungee progression"],["Penultimate rhythm → approach consistency → longer approaches","Back-over instruction only with a proper pit and qualified supervision"]]) + `<p class="note" style="margin:6px 0 0">No high jump drills without a landing pit. Few full-approach jumps early on.</p>`)}</div>`
    + `<div class="cols">${P("Relays (one BC system)", ul(["Baton security, receiver positioning, hand assignments by relay","Push-pass fundamentals and the same calls as HS","Acceleration into the exchange, exchange-zone and lane awareness","Stationary → walking → jogging → controlled moving exchanges"]))}
-      ${P("Throws and pole vault", `<p style="margin:0 0 6px"><b>Throws:</b> our throwing coaches lead event programming. Shared framework: general strength, rotational coordination, balance, footwork, power position, standing throws, then progressive technique. Age-appropriate implements; confirm JH competition specs.</p><p style="margin:0"><b>Pole vault:</b> not a JH program event (a few 8th-grade interest days only, with qualified supervision and proper equipment). Pole vault is left out of JH workout groups. Confirm JH competition rules.</p>`)}</div>`;
+      ${P("Throws and pole vault", `<p style="margin:0 0 6px"><b>Throws:</b> our throwing coaches lead event programming. Shared framework: general strength, rotational coordination, balance, footwork, power position, standing throws, then progressive technique. Age-appropriate implements.</p><p style="margin:0"><b>Pole vault:</b> not a JH program event (a few 8th-grade interest days only, with qualified supervision and proper equipment). Pole vault is left out of JH workout groups.</p>`)}</div>`;
 }
 function dist(){
   return P("Three distance groups", tbl(["Group","Who","Easy session","Optional longer run"], [["Developing [C]","New runners, limited history, other-sport athletes, run/walk welcome","10–15 min or run/walk","15–20 min"],["Intermediate [B]","Basic running foundation; handles consistent easy running","15–25 min","20–30 min"],["Advanced [A]","Experienced, consistently trained, recovers well. Never by race time or age.","20–30 min","30–40 min"]])
@@ -98,7 +98,7 @@ function test(){
 }
 function brk(){
   return P("Winter break · optional activity menu", `<p style="margin:0 0 6px">Dec 21 – Jan 3. Nothing assigned, nothing reported, no schedule to keep. If you want to move, pick anything:</p>`
-    + tbl(null, BREAK_MENU) + `<p class="note" style="margin:6px 0 0">Rest is fine too. Practice starts back Tue Jan 5 (6th graders start then too, tentative).</p>`);
+    + tbl(null, BREAK_MENU) + `<p class="note" style="margin:6px 0 0">Rest is fine too. Practice starts back Tue Jan 5 (6th graders start then too).</p>`);
 }
 views.jhprogram = function(){
   const body = {overview, weeks, speed, dist, strength, test, break:brk}[jtab]();

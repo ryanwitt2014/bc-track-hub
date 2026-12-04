@@ -963,7 +963,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-04h";
+const HUB_VERSION = "12-04i";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -2289,7 +2289,7 @@ function drillHTML(text){
   return `<details class="lift"><summary>How to</summary><div class="lb">${list.map(n=>`<div style="margin:0 0 4px"><b>${esc(n)}</b>: <span class="sub">${esc(EX[n].cue)}</span></div>`).join("")}</div></details>`;
 }
 // Session info on a day (Dec–Feb winter plan): coach-led vs on your own, voluntary, session type
-const SESS_K = {coach:["Coach-led · voluntary","ss-coach"], coachq:["Coach-led if school is open","ss-coach"], tent:["Coach-led · voluntary · tentative","ss-coach"], early:["Coach-led · 7th–8th graders","ss-coach"], off:["No JH session (HS only)","ss-rest"], indep:["On your own · voluntary","ss-indep"], break:["Winter break · optional","ss-break"], spring:["Spring break · on your own","ss-break"], official:["Official practice","ss-off"], meet:["Meet day","ss-meet"], rest:["Rest day","ss-rest"]};
+const SESS_K = {coach:["Coach-led · voluntary","ss-coach"], coachq:["Coach-led if school is open","ss-coach"], tent:["Coach-led · voluntary","ss-coach"], early:["Coach-led · 7th–8th graders","ss-coach"], off:["No JH session (HS only)","ss-rest"], indep:["On your own · voluntary","ss-indep"], break:["Winter break · optional","ss-break"], spring:["Spring break · on your own","ss-break"], official:["Official practice","ss-off"], meet:["Meet day","ss-meet"], rest:["Rest day","ss-rest"]};
 const sessOf = (d, lv) => (d && d.sess && d.sess[lv==="Both"?"HS":lv]) || null;
 const isCoachLed = (d, lv) => { const s = sessOf(d, lv); return !!s && (s.kind==="coach" || s.kind==="coachq" || s.kind==="official" || s.kind==="tent" || s.kind==="early"); };
 function sessBadge(d, lv){
@@ -2551,7 +2551,7 @@ const MD = {
   motto: "Build the engine. Feed the speed. Protect the athlete.",
   profiles: [["200m–400m","80%","20%"],["400m–800m","50%","50%"],["800m–3200m","20%","80%"]],
   phases: [["Winter foundation","Dec 1 – Jan 17","Easy aerobic running, long runs, Strength A1 → B1","Same base, shorter runs, more general athleticism and power"],
-    ["Winter development","Jan 18 – Feb 14","Deload week, then Strength B2; short Steady finishes","Same; acceleration work only if limited contact is approved"],
+    ["Winter development","Jan 18 – Feb 14","Deload week, then Strength B2; short Steady finishes","Same; acceleration work"],
     ["Official season starts","Feb 15 – 28","Tuesday threshold (Tempo), Thursday speed development","Same days; Hybrid runners start 800 work on Thursdays"],
     ["Indoor competition","March","Tempo, intervals, race integration","Race integration, speed maintenance"],
     ["Outdoor competition","April","Race-specific work, relays, recovery","Race-specific work, relays, recovery"],["Championship","May – June","Taper and sharpen","Taper and sharpen"]],
@@ -3332,6 +3332,26 @@ function normDistWarm(){
       if (ds==="2026-12-03") d.groups[g] = d.groups[g].map(i => dec3Fix(i));   // Dec 3: no jump-and-stick, no pogos, all 3 sets, weighted glute bridge
     }); }));
   winterAlign();
+  scrubRules();
+}
+/* Dec 4 (Coach Witt): no rules/approval warnings anywhere ("confirm with the AD", "if limited contact is approved", "tentative", IHSAA notes).
+   Strips them from whatever is posted in the plan: whole warning sentences and (parenthetical) asides. */
+const RULE_RE = /limited[- ]contact|school[- ]approv|approved by|ihsaa|\bthe AD\b|athletic (director|department)|district policy|tentative|pending school|sport-specific (drills|work|training)|no sprint-specific|if permitted|where permitted|is permitted/i;
+function noRules(x){
+  let t = String(x||"").replace(/\s*\([^)]*(?:limited[- ]contact|school[- ]approv|ihsaa|the AD\b|athletic director|district policy|tentative|permitted)[^)]*\)/ig, "");
+  t = t.split(/(?<=[.!?])\s+/).map(p => p.split(/\s*·\s*/).filter(q => !RULE_RE.test(q)).join(" · ")).filter(Boolean).join(" ");
+  return t.replace(/\s*·\s*$/,"").replace(/\s{2,}/g," ").trim();
+}
+function scrubRules(){
+  const fixArr = arr => (arr||[]).map(i => i && i.t && RULE_RE.test(i.t) ? Object.assign({}, i, {t: noRules(i.t)}) : i).filter(i => !i || i.t !== "");
+  (WORKOUTS||[]).forEach(w => (w.days||[]).forEach(d => {
+    if (d.groups) Object.keys(d.groups).forEach(g => { d.groups[g] = fixArr(d.groups[g]); });
+    (d.combos||[]).forEach(cb => { cb.items = fixArr(cb.items); });
+    if (d.all) d.all = fixArr(d.all);
+    if (typeof d.focus==="string") d.focus = noRules(d.focus); else if (d.focus) Object.keys(d.focus).forEach(k => { d.focus[k] = noRules(d.focus[k]); });
+    if (d.gfocus) Object.keys(d.gfocus).forEach(k => { d.gfocus[k] = noRules(d.gfocus[k]); });
+    if (d.sess) Object.values(d.sess).forEach(S => { if (S && typeof S==="object") ["title","wk","obj","cls","flag","note"].forEach(k => { if (typeof S[k]==="string") S[k] = noRules(S[k]); }); });
+  }));
 }
 /* Coach Witt, Dec 4: winter conditioning is ONE 6th–12th grade program (coach-led Tue/Thu, Dec 8 – Feb 11).
    1. JH Distance = the HS Distance workout, line for line, with a JH dose note (fewer reps / less time). Only 2×/week, so JH isn't overdone.
@@ -6463,20 +6483,20 @@ const views = {
         <div class="cols">
           <div class="panel"><h2>Winter: Dec 1 – Feb 14</h2><p style="margin:0 0 8px">Two coach-led days a week. Everything else is on your own and voluntary.</p>
             <div class="tbl"><table><tbody>${[["Mon","Easy run","On your own"],["Tue","Aerobic run + weight room","Coach-led"],["Wed","Recovery run","On your own"],["Thu","Athletic development + easy run","Coach-led"],["Fri","Easy run or rest","On your own"],["Sat","Long easy run","On your own"],["Sun","Rest","—"]].map(([d,w,x])=>`<tr><td><b>${d}</b></td><td>${w}</td><td>${x==="Coach-led"?`<span class="sess ss-coach" style="margin:0">Coach-led</span>`:x==="On your own"?`<span class="sess ss-indep" style="margin:0">On your own</span>`:"—"}</td></tr>`).join("")}</tbody></table></div>
-            <p class="note" style="margin:8px 0 0">Dec 21 – Jan 3 is winter break: all optional, with a home strength session each week. Official practice starts Feb 15 (confirm the IHSAA date).</p></div>
+            <p class="note" style="margin:8px 0 0">Dec 21 – Jan 3 is winter break: all optional, with a home strength session each week. Official practice starts Feb 15.</p></div>
           <div class="panel"><h2>A / B / C volume</h2><dl class="inj-dl"><dt>A · Established</dt><dd>The full prescribed time.</dd><dt>B · Intermediate</dt><dd>About 75–85% of it.</dd><dt>C · Developing</dt><dd>About 50–65%, with extra rest as needed.</dd></dl>
             <p class="note" style="margin:8px 0 0">Starting points, not rules. Recent training, consistency, injuries, and recovery decide. A runner who joins late starts at C or B for 2–3 weeks.</p></div></div>
         <div class="panel"><h2>The season</h2><div class="tbl"><table><thead><tr><th>Phase</th><th>Dates</th><th>Distance</th><th>Mid-distance</th></tr></thead><tbody>
           ${MD.phases.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table></div></div>
         <div class="panel"><h2>Junior high: same workout, different dosage, individualized pace</h2>
           <p style="margin:0 0 8px">JH runners train with the same drills, words, and lifts as the high school, at JH volume. An elite 7th or 8th grader keeps progressing, a new 6th grader isn't overwhelmed, and everyone shows up to freshman year already knowing the system.</p>
-          <p class="sp-banner" style="margin:0 0 8px"><b>2026–27 JH dates:</b> no JH sessions Nov 30 – Dec 6 · <b>7th–8th graders start Tue Dec 8</b> (Tue/Thu) · winter break Dec 21 – Jan 3 (optional) · <b>6th graders start Tue Jan 5</b> (tentative). Winter Tue/Thu: JH does the HS sessions at the JH dose (fewer reps, less time); 800 runners run distance Tuesday and Timed Thursday on Thursday. Full plan: <a href="#jhprogram">JH Program</a>.</p>
+          <p class="sp-banner" style="margin:0 0 8px"><b>2026–27 JH dates:</b> no JH sessions Nov 30 – Dec 6 · <b>7th–8th graders start Tue Dec 8</b> (Tue/Thu) · winter break Dec 21 – Jan 3 (optional) · <b>6th graders start Tue Jan 5</b>. Winter Tue/Thu: JH does the HS sessions at the JH dose (fewer reps, less time); 800 runners run distance Tuesday and Timed Thursday on Thursday. Full plan: <a href="#jhprogram">JH Program</a>.</p>
           <div class="tbl"><table><thead><tr><th>Level</th><th>Who</th><th>Easy run</th><th>Long run</th></tr></thead><tbody>
             <tr><td><b>Developing [C]</b></td><td>New runners, limited training history, other-sport athletes, run/walk welcome</td><td class="mono">10–15 min or run/walk</td><td class="mono">15–20 min</td></tr>
             <tr><td><b>Intermediate [B]</b></td><td>Basic running foundation; handles consistent easy running</td><td class="mono">15–25 min</td><td class="mono">20–30 min</td></tr>
             <tr><td><b>Advanced [A]</b></td><td>Experienced, consistently trained, recovers well (never assigned by race time or age)</td><td class="mono">20–30 min</td><td class="mono">30–40 min</td></tr></tbody></table></div>
           <p class="note" style="margin:6px 0 10px">Starting guidelines, not mileage targets. Experienced runners may keep their established volume with a coach's OK; longer runs (45–60 min) are earned through history, consistency and recovery, never assigned by the calendar. A fast PR never adds mileage by itself.</p>
-          <div class="cols"><div><h3 style="margin:0 0 6px">Season</h3><ul class="exp"><li><b>Dec 8 – Feb 14</b> · Winter conditioning: HS sessions at the JH dose</li><li><b>Feb 15 →</b> · Development (controlled aerobic reps; JH start date: confirm)</li><li><b>Mar</b> · Event development; 800 and 1600 branch on Thursdays from Mar 29</li><li><b>Apr</b> · Competition</li><li><b>May</b> · Championship taper</li></ul></div>
+          <div class="cols"><div><h3 style="margin:0 0 6px">Season</h3><ul class="exp"><li><b>Dec 8 – Feb 14</b> · Winter conditioning: HS sessions at the JH dose</li><li><b>Feb 15 →</b> · Development (controlled aerobic reps)</li><li><b>Mar</b> · Event development; 800 and 1600 branch on Thursdays from Mar 29</li><li><b>Apr</b> · Competition</li><li><b>May</b> · Championship taper</li></ul></div>
             <div><h3 style="margin:0 0 6px">Championship path</h3><ul class="exp"><li>Apr 15 · Lafayette Tecumseh (home): baseline times</li><li>Apr 19 · BC / Wea / West Lafayette</li><li>Apr 30 · <b>Bison Invitational</b> (home, top two per event)</li><li>May 3 &amp; 6 · Seeger, Delphi</li><li>May 10 · <b>WCJC Championships</b></li><li>May 15 · Regional at Avon (qualifiers)</li><li>May 22 · <b>MS State Finals</b>, Indiana State</li></ul></div></div>
           <p class="note" style="margin:8px 0 0"><b>Controlled aerobic</b> reps are not automatically threshold. Only advanced runners with reliable paces push toward Tempo. Advanced JH runners the coaches invite can join HS warm-ups, drills, and strength coaching on Tuesdays and still run JH reps. Runners who don't qualify for regional or state get a season wrap-up, not more taper.</p></div>
         <div class="panel"><h2>Speed vs. aerobic, by event</h2>
@@ -6491,7 +6511,7 @@ const views = {
         <h2 style="margin:6px 0 0">Junior high</h2><p class="note" style="margin:0">Same exercise library, fewer sets, lighter loads. 15–20 minutes, technique first.</p>
         ${LIFT_ORDER_JH.map(k=>`<div class="panel"><h3 style="margin:0 0 4px">${esc(LIFTS[k].name)} <span class="muted" style="font-weight:400">· ${esc(LIFTS[k].when)}</span></h3>${liftHTML(k).replace('<details class="lift">','<details class="lift" open>')}</div>`).join("")}
         <div class="panel"><h3 style="margin:0 0 6px">Thursday drills &amp; athletic development</h3>
-          <p class="note" style="margin:0 0 8px">Running drills are running-mechanics coaching. In winter, use them only if the session is approved as limited contact; otherwise swap in general mobility.</p>
+          <p class="note" style="margin:0 0 8px">Running drills are running-mechanics coaching.</p>
           ${Object.entries(EX).filter(([n,e])=>e.drill || !e.eq).map(([n,e])=>`<div style="margin:0 0 4px"><b>${esc(n)}</b>${e.drill?` <span class="tchip">drill</span>`:""}: <span class="muted">${esc(e.cue)}</span></div>`).join("")}</div>`;
     }
     else if (mdtab==="calendar") {
@@ -6572,7 +6592,7 @@ const views = {
             <li><b>Thu Feb 18</b> · 4 × 30m progressive accelerations, full recovery (first official week)</li>
             <li><b>Mon Mar 15</b> · 2 × 30m + 2 × flying 20m after the run, if recovered from Saturday</li>
             <li><b>Mon Apr 12</b> · 2 × flying 20m after the strides</li></ul>
-            <p class="note" style="margin:8px 0 0">Plus optional touches Feb 18, Mar 1, and April (table above). Winter speed is a gradual stride and acceleration progression on coach-led Thursdays, only if the session is approved as limited contact (Dec: 4 × 60m strides → Jan: 4–6 × 60–80m → Jan 25: short flat accelerations → Feb: 3 × 30m + intro flying 10–20m). In season, distance runners get strides or a little max-velocity work most weeks, not just optional crossover days.</p></div></div>`;
+            <p class="note" style="margin:8px 0 0">Plus optional touches Feb 18, Mar 1, and April (table above). Winter speed is a gradual stride and acceleration progression on coach-led Thursdays (Dec: 4 × 60m strides → Jan: 4–6 × 60–80m → Jan 25: short flat accelerations → Feb: 3 × 30m + intro flying 10–20m). In season, distance runners get strides or a little max-velocity work most weeks, not just optional crossover days.</p></div></div>`;
     }
     else if (mdtab==="pace") {
       const runners = ATHLETES.filter(a => a.prs["800"]).sort((x,y)=>tSec(x.prs["800"])-tSec(y.prs["800"]));
@@ -7112,11 +7132,11 @@ if (SB) {
 <script src="reportcard.js?v=12-04h"></script>
 <script src="runsheet.js?v=12-04g"></script>
 <script src="intelligence.js?v=12-01a"></script>
-<script src="sprints.js?v=12-04g"></script>
-<script src="sprint2.js?v=12-01h"></script>
+<script src="sprints.js?v=12-04i"></script>
+<script src="sprint2.js?v=12-04i"></script>
 <script src="exlib.js?v=12-03w"></script>
-<script src="jh.js?v=12-04g"></script>
-<script src="throws.js?v=12-03y"></script>
+<script src="jh.js?v=12-04i"></script>
+<script src="throws.js?v=12-04i"></script>
 <script src="legacy.js?v=11-30p"></script>
 </body>
 </html>
