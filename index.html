@@ -963,7 +963,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-04g";
+const HUB_VERSION = "12-04h";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -5780,6 +5780,7 @@ const views = {
           + fold("logins", "Hub Logins", "Who's opening the hub", () => loginsView())
           + fold("liftvid", "Lift videos", "Video links for each exercise", () => views._liftVid())
       : fold("attend", "Attendance", "Who's here today", () => window.AT ? AT.coachTab() : loading)
+        + fold("grades", "Buy-in grades", "Coaches only: who's following the plan", () => window.RC && RC.coachTab ? RC.coachTab() : loading)
         + fold("sheets", "Practice sheets", "Print run sheets for each group", () => views._sheets())
         + fold("recruit", "Recruiting list", "", () => strip(views.recruiting()))
         + fold("data", "Data log", "", () => strip(views.data()))
@@ -7108,7 +7109,7 @@ if (SB) {
 <script src="relays.js?v=12-02a"></script>
 <script src="attendance.js?v=12-02a"></script>
 <script src="timedthu.js?v=12-04a"></script>
-<script src="reportcard.js?v=12-02d"></script>
+<script src="reportcard.js?v=12-04h"></script>
 <script src="runsheet.js?v=12-04g"></script>
 <script src="intelligence.js?v=12-01a"></script>
 <script src="sprints.js?v=12-04g"></script>
