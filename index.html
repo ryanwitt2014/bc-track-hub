@@ -969,7 +969,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-05b";
+const HUB_VERSION = "12-05c";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -7235,11 +7235,45 @@ window.addEventListener("pagehide", actFlush);
 window.addEventListener("hashchange", () => { actFlush(); ACT.page = visitPage(); ACT.last = Date.now(); });
 // ---- Coaches → Today → Hub engagement ----
 const ENG = {state:"idle", d:null, err:"", at:0};
+// This week (Sun–Sat, local time): views and active minutes per day, read straight from the two tables (coaches can read them).
+function engWeekStart(){ const d = new Date(today); d.setHours(0,0,0,0); d.setDate(d.getDate() - d.getDay()); return d; }
+async function engPull(table, cols, since){
+  const out = []; for (let from = 0; from < 20000; from += 1000) {
+    const r = await withTimeout(SB.from(table).select(cols).gte("at", since).order("at").range(from, from + 999), 15000);
+    if (r.error) throw r.error; out.push(...(r.data||[])); if (!r.data || r.data.length < 1000) break; }
+  return out;
+}
 async function loadEng(){
   if (!SB || !canPost) return; ENG.state = "loading"; ENG.err = "";
-  try { const r = await withTimeout(SB.rpc("hub_engagement"), 15000); if (r.error) throw r.error; ENG.d = r.data; ENG.state = "ok"; ENG.at = Date.now(); }
-  catch(e) { ENG.state = "err"; ENG.err = (e && e.message) || String(e); }
+  try {
+    const w0 = engWeekStart(), since = w0.toISOString();
+    const [r, vis, act] = await Promise.all([withTimeout(SB.rpc("hub_engagement"), 15000), engPull("hub_visits", "at", since), engPull("hub_active", "at,secs", since)]);
+    if (r.error) throw r.error; ENG.d = r.data;
+    const wk = Array.from({length:7}, (_, i) => { const d = new Date(w0); d.setDate(d.getDate() + i); return {d, views:0, secs:0}; });
+    const idx = t => Math.floor((new Date(t) - w0) / 864e5);
+    vis.forEach(x => { const i = idx(x.at); if (wk[i]) wk[i].views++; });
+    act.forEach(x => { const i = idx(x.at); if (wk[i]) wk[i].secs += x.secs || 0; });
+    ENG.week = wk; ENG.state = "ok"; ENG.at = Date.now();
+  } catch(e) { ENG.state = "err"; ENG.err = (e && e.message) || String(e); }
   render();
+}
+function engWeekChart(wk){
+  if (!wk || !wk.length) return "";
+  const W = 560, H = 190, padL = 30, padR = 30, padT = 22, padB = 30, iw = W - padL - padR, ih = H - padT - padB, n = 7, bw = iw / n;
+  const now = new Date(today); now.setHours(0,0,0,0);
+  const mins = wk.map(x => x.secs / 60), maxM = Math.max(5, ...mins), maxV = Math.max(5, ...wk.map(x => x.views));
+  const X = i => padL + bw * i + bw / 2, YM = m => padT + ih - ih * 0.8 * m / maxM, YV = v => padT + ih - ih * v / maxV;
+  const past = wk.map((x,i) => x.d <= now);
+  const bars = wk.map((x,i) => past[i] ? `<rect x="${(X(i) - bw*0.3).toFixed(1)}" y="${YM(mins[i]).toFixed(1)}" width="${(bw*0.6).toFixed(1)}" height="${(padT+ih-YM(mins[i])).toFixed(1)}" rx="4" fill="var(--gold)" opacity=".85"><title>${Math.round(mins[i])} active min</title></rect>
+      ${padT+ih-YM(mins[i]) >= 16 ? `<text x="${X(i)}" y="${(padT+ih-5).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--gold-ink)">${Math.round(mins[i])}m</text>` : `<text x="${X(i)}" y="${(padT+ih-3).toFixed(1)}" text-anchor="middle" font-size="10" fill="var(--muted)">${Math.round(mins[i])}m</text>`}` : "").join("");
+  const pts = wk.map((x,i) => past[i] ? [X(i), YV(x.views)] : null).filter(Boolean);
+  const line = pts.length > 1 ? `<polyline points="${pts.map(p => p.map(v => v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="var(--fg)" stroke-width="3" stroke-linejoin="round"/>` : "";
+  const dots = wk.map((x,i) => past[i] ? `<circle cx="${X(i)}" cy="${YV(x.views).toFixed(1)}" r="5" fill="var(--fg)" stroke="var(--surface)" stroke-width="2"><title>${x.views} views</title></circle>
+      <text x="${X(i)}" y="${(YV(x.views) - 9).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">${x.views}</text>` : "").join("");
+  const days = wk.map((x,i) => `<text x="${X(i)}" y="${H - 10}" text-anchor="middle" font-size="12" fill="${+x.d === +now ? "var(--fg)" : "var(--muted)"}" font-weight="${+x.d === +now ? 800 : 400}">${"SMTWTFS"[i]}</text>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:10px" role="img" aria-label="This week: views per day (line) and active minutes per day (bars)">
+      <line x1="${padL}" y1="${padT+ih}" x2="${W-padR}" y2="${padT+ih}" stroke="var(--line)"/>${bars}${line}${dots}${days}</svg>
+    <div class="muted" style="font-size:12px;display:flex;gap:14px;justify-content:center"><span><b style="color:var(--fg)">●—</b> views per day</span><span><b style="color:var(--gold)">■</b> active minutes per day</span><span>Sun–Sat, this week</span></div>`;
 }
 function engView(){
   if (ENG.state === "idle" || (ENG.state === "ok" && Date.now() - ENG.at > 300000)) { setTimeout(loadEng, 0); if (ENG.state === "idle") ENG.state = "loading"; }
@@ -7252,10 +7286,10 @@ function engView(){
   const perKid = D.active_kids_7d ? Math.round(D.secs_7d / D.active_kids_7d / 60) : 0;
   const ownPct = D.visits_7d ? Math.round(100 * D.own_time_7d / D.visits_7d) : 0;
   const tile = (big, lbl, sub) => `<div class="panel" style="padding:12px;min-width:0"><div style="font:800 30px/1 var(--display);color:var(--accent)">${big}</div><div style="font-weight:700;margin-top:4px">${lbl}</div>${sub ? `<div class="muted" style="font-size:12px;margin-top:2px">${sub}</div>` : ""}</div>`;
-  const days = D.daily_14d || [], mx = Math.max(1, ...days.map(x => x.kids));
-  const bars = days.length ? `<div style="display:flex;gap:3px;align-items:flex-end;height:64px;margin-top:4px">${days.map(x => { const dt = new Date(x.d + "T12:00:00"), wk = dt.getDay()===0 || dt.getDay()===6;
-      return `<div title="${dt.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}: ${x.kids} kids, ${x.visits} visits" style="flex:1;height:${Math.max(3, 64*x.kids/mx)}px;background:${wk?"var(--gold)":"var(--accent)"};border-radius:3px 3px 0 0"></div>`; }).join("")}</div>
-    <div class="muted" style="font-size:11px;display:flex;justify-content:space-between"><span>14 days ago</span><span>kids per day · <span style="color:var(--gold)">■</span> weekend</span><span>today</span></div>` : "";
+  const wk = ENG.week || [], now0 = new Date(today); now0.setHours(0,0,0,0);
+  const sofar = wk.filter(x => x.d <= now0), nd = Math.max(1, sofar.length);
+  const avgV = sofar.reduce((t,x)=>t+x.views,0) / nd, avgM = sofar.reduce((t,x)=>t+x.secs,0) / 60 / nd;
+  const bars = engWeekChart(wk);
   const top = (D.top_pages_7d || []).map(p => esc(visPageName(p))).join(" · ");
   const top5 = Object.entries(D.secs_by_ath_7d || {}).sort((a,b) => b[1]-a[1]).slice(0,5).map(([id,s]) => { const a = ATHLETES.find(x=>x.id===id); return a ? `${esc(a.name)} <span class="muted">${hrs(s)}</span>` : ""; }).filter(Boolean).join(" · ");
   return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">
@@ -7263,6 +7297,7 @@ function engView(){
       ${tile(hrs(D.secs_7d||0), "Active time this week", `${perKid ? `~${perKid} min per kid · ` : ""}${hrs(D.secs_total||0)} all time`)}
       ${tile(`${ownPct}%`, "Visits on their own time", `${D.own_time_7d||0} of ${D.visits_7d||0} this week: weekends or outside 3–6 PM`)}
       ${tile(D.kids_3days_7d||0, "Habit kids", "On the hub 3+ different days this week")}
+      ${tile(`${avgV.toFixed(avgV < 10 ? 1 : 0)}<span style="font-size:15px;color:var(--muted)"> views</span>`, "Daily average this week", `${Math.round(avgM)} active min per day · Sun–today`)}
     </div>
     ${bars}
     ${top ? `<p class="note" style="margin:8px 0 0"><b>Most visited this week:</b> ${top}</p>` : ""}
