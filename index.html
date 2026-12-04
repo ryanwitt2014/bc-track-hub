@@ -963,7 +963,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-04o";
+const HUB_VERSION = "12-04p";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -4659,6 +4659,59 @@ function hsrVideoHTML(){
     <p class="note" style="margin:6px 0 10px">Last year's timing: a 3200 runner gets roughly 50 min after finishing before the 4×800, then about an hour and a half before the DMR. Enough rest for our distance girls to run all three.</p>
     <p style="margin:0"><a class="btn" href="${HSR_VID.results}" target="_blank" rel="noopener">2026 Small School results (PDF) ↗</a></p></div>`;
 }
+/* Dec 4 (Coach Witt): honest HSR outlook, coaches only. Benchmarks = 2026 Small School Finals marks by place
+   (results PDF). The Finals field is the top 24 on the qualifying list, so the last finisher is a rough qualifying line. */
+const HSR26 = {
+  G:{"4x800":{1:"9:15.01",3:"9:46.69",6:"10:06.41",8:"10:09.98",12:"10:18.65",16:"10:32.82",20:"11:02.94",23:"11:36.61"},
+     "4x200":{1:"1:42.95",3:"1:47.32",6:"1:48.41",8:"1:48.71",12:"1:52.22",16:"1:53.40",20:"1:54.91",22:"1:57.06"},
+     "4x400":{1:"3:57.58",3:"4:08.16",6:"4:14.22",8:"4:16.06",12:"4:18.75",16:"4:23.32",20:"4:27.37",23:"4:36.91"},
+     "DMR":{1:"12:02.56",3:"12:19.49",6:"13:08.16",8:"13:10.32",12:"13:36.86",16:"13:41.76",20:"13:48.91",24:"14:03.44"}},
+  B:{"4x800":{1:"8:02.43",3:"8:11.18",6:"8:14.86",8:"8:18.05",12:"8:29.25",16:"8:36.15",20:"8:46.10",22:"9:01.77"},
+     "4x200":{1:"1:30.54",3:"1:31.30",6:"1:32.55",8:"1:34.31",12:"1:35.00",16:"1:35.45",20:"1:36.99",24:"1:45.54"},
+     "4x400":{1:"3:21.51",3:"3:26.68",6:"3:28.92",8:"3:32.67",12:"3:33.95",16:"3:38.95",20:"3:43.06",22:"3:49.99"},
+     "DMR":{1:"10:37.06",3:"10:52.05",6:"10:53.86",8:"10:58.67",12:"11:08.42",16:"11:15.16",20:"11:18.34",24:"11:47.27"}}};
+function hsrPlace(g, relay, t){
+  const B = (HSR26[g]||{})[relay]; if (!B || !isFinite(t)) return null;
+  const pts = Object.entries(B).map(([p,m]) => [+p, tSec(m)]).sort((a,b)=>a[0]-b[0]);
+  const last = pts[pts.length-1];
+  if (t <= pts[0][1]) return {place:1, last};
+  for (let i=1;i<pts.length;i++){ const [p0,t0] = pts[i-1], [p1,t1] = pts[i];
+    if (t <= t1) return {place: Math.max(1, Math.round(p0 + (p1-p0) * (t1===t0 ? 1 : (t-t0)/(t1-t0)))), last}; }
+  return {place:null, last};
+}
+const ordN = n => n + ((n%100>=11 && n%100<=13) ? "th" : ({1:"st",2:"nd",3:"rd"})[n%10] || "th");
+function hsrBench(g){
+  return (relay, total, err) => { const r = hsrPlace(g, relay, total); if (!r) return "";
+    const fm = t => { const m = Math.floor(t/60), x = t - m*60; return m ? `${m}:${x.toFixed(2).padStart(5,"0")}` : x.toFixed(2); };
+    const [lp, lt] = r.last, gap = total - lt;
+    const tag = r.place && r.place <= 18 ? ["Likely qualifies","var(--accent)"] : r.place ? ["Bubble","var(--gold)"] : ["Long shot","#b4472b"];
+    return `<p style="margin:2px 0 4px;font-size:13px"><b style="color:${tag[1]}">${tag[0]}</b> · ${r.place ? `would have placed about <b>${ordN(r.place)}</b> at the 2026 Small School Finals` : `needs about ${gap.toFixed(1)} s to reach last year's last finisher (${fm(lt)}, ${ordN(lp)})`}. <span class="muted">Outdoor marks; indoor in March is usually a bit slower.</span></p>`; };
+}
+const HSR_OUT = {
+  G:[["4×800","Lillian, Loralei, Maggie, Harlo","~10:05–10:25 indoors (open-PR sum 9:59)","8th 10:09.98 · 16th 10:32.82 · last 11:36.61","Likely","~7th–14th"],
+     ["DMR (1200-400-800-1600)","Loralei 1200, Lambeck 400, Maggie 800, Lillian 1600","~12:45–13:15","8th 13:10.32 · last 14:03.44","Likely","~5th–12th"],
+     ["3200","Lillian (Harlo 2nd entry)","Lillian ~11:05–11:25 · Harlo ~12:00","8th 11:18.91 · 16th 11:48.09 · last 12:46.42","Likely (Lillian) · Bubble (Harlo)","Lillian ~6th–10th · Harlo ~17th–20th"],
+     ["4×400","Lambeck, Hands, Budreau, Sowders (Lillian busy with distance)","~4:24–4:32","20th 4:27.37 · last 4:36.91","Bubble","~18th–23rd if in"],
+     ["4×200","Sprint group","~1:57–2:00 (2026 best 1:59.32)","20th 1:54.91 · last 1:57.06","Long shot","—"],
+     ["Long Jump","Sarah Lambeck","~14'9\"–15'3\"","20th 15-05.25 · last 14-08.25","Bubble","~19th–22nd if in"],
+     ["60 / 60H / HJ / PV / SP","Sowders, Butzke, B. Dean, A. Dean, Reynolds","Short of last year's fields","60 last 8.41 · 60H last 10.88 · HJ last 5-00 · PV last 9-00 · SP ~33'+ to make the list","Unlikely","—"]],
+  B:[["4×800","McKinnis, Glotzbach*, Ezreall, S. Fleming","~8:35–8:55 indoors (2026 best 8:37.87)","16th 8:36.15 · 20th 8:46.10 · last 9:01.77","Bubble → likely if Ezreall/Sam drop","~15th–22nd"],
+     ["DMR (1200-400-800-1600)","Sam 1200, Glotzbach* 400, Ezreall 800, McKinnis 1600","~11:15–11:35 (2026 best 12:39.34)","16th 11:15.16 · last 11:47.27","Bubble","~16th–24th if in"],
+     ["4×400","Glotzbach*, McKinnis, Ezreall, Wade/Drake","~3:39–3:46 (2026 best 3:39.41)","16th 3:38.95 · last 3:49.99","Bubble (long shot without Glotzbach)","~17th–22nd if in"],
+     ["4×200","Drake, Wade, Ezreall, +1","~1:38–1:41 (2026 best 1:42.48)","20th 1:36.99 · last 1:45.54","Long shot","—"],
+     ["60m","Matthew Drake","~7.30–7.40 (11.98 100)","20th ~7.26 · last 7.38","Long shot / bubble","—"],
+     ["3200 / 60H / HJ / LJ / PV / SP","—","Short of last year's fields","3200 last 10:02.30 · HJ last 6-00 · PV last 12-09 · SP ~42'+ to make the list","Unlikely","—"]]
+};
+function hsrOutlookHTML(){
+  const tbl = rows => `<div class="tbl"><table><thead><tr><th>Event</th><th>Likely entry</th><th>Our projected mark</th><th>2026 Finals marks</th><th>Outlook</th><th>Predicted place</th></tr></thead><tbody>${rows.map(r => `<tr>${r.map((c,i) => `<td${i===4?' style="white-space:nowrap"':""}>${i===0?`<b>${esc(c)}</b>`:esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return `<div class="panel" style="border-left:4px solid var(--gold)"><div class="eyebrow">Coaches only · honest read</div><h2 style="margin:0 0 6px">Who can realistically qualify</h2>
+    <p style="margin:0 0 8px">Based on the <b>2026 Small School Finals</b>. The Finals take the top 24 from the qualifying list, so last year's last finisher is a rough line. Our marks are mostly from outdoors in May; indoors in March is usually slower, so these lean optimistic for anyone who isn't fit early.</p>
+    <h3 style="margin:8px 0 4px">Girls · best chance for points</h3>${tbl(HSR_OUT.G)}
+    <p class="note" style="margin:4px 0 10px">Running Lillian in the 3200, 4×800 and DMR fits last year's timing (about 50 min after the 3200, then ~1.5 hr before the DMR). Girls' distance is the real HSR story.</p>
+    <h3 style="margin:8px 0 4px">Boys</h3>${tbl(HSR_OUT.B)}
+    <p class="note" style="margin:4px 0 0">* Glotzbach is in basketball; if he isn't available for the qualifiers (Mar 11 / 13), the boys' 4×400 and DMR drop to long shots. The 4×800 is the boys' best bet.</p>
+    <p class="note" style="margin:6px 0 0"><b>Relay Lab vs this table:</b> the Relay Lab below is the best case. It uses each kid's current PRs (outdoor) and assumes everyone on the list is available. This table is my realistic read. Where they disagree, it's usually stale marks: Sam's 2:29.80 and Ezreall's 2:26.25 800s hold the boys' 4×800 down in the Lab, so get them real 800 times early.</p></div>`;
+}
 function hsrBlurb(k){ return `<div class="panel m-hsr"><h2 style="margin:0 0 6px">How to qualify for the Hoosier State Relays</h2>
   <ul style="margin:0;padding-left:18px">
     <li>Marks from approved <b>HSR qualifier meets</b> go on a statewide list on MileSplit. Running times have to be fully automatic timed (F.A.T.), and 55m times are converted to 60m.</li>
@@ -4726,6 +4779,7 @@ function meetPage(k){
       <p class="lede" style="margin:4px 0 0">Starts ${esc(M.start)} · ${esc(M.where)}</p></div>
     ${hsrBlurb(k)}
     ${k==="hsrf" ? hsrVideoHTML() : ""}
+    ${k==="hsrf" && canPost ? hsrOutlookHTML() : ""}
     ${me ? `<div class="panel m-mine"><b>${mine.length?"You're entered in:":"You're not entered in this meet yet."}</b> ${mine.map(x=>`${esc(x.ev)}${x.leg?` <span class="muted">(${esc(x.leg)})</span>`:""}`).join(" · ")}
       ${mine.length && window.MeetFlow ? `<h3 style="margin:12px 0 6px">Your meet</h3>${MeetFlow.strip({indoor:k, g:me.g, events:mine.filter(x=>x.leg!=="Alt").map(x=>x.ev), legs:Object.fromEntries(mine.filter(x=>x.leg&&x.leg!=="Alt").map(x=>[MeetFlow.code(x.ev), x.leg]))})}` : ""}</div>` : ""}
     <div class="bar">${segBtns(g,[["G","Girls"],["B","Boys"]],"(v=>{mUI.g=v;render()})")}
@@ -4743,7 +4797,7 @@ function mRelayLab(k, g, E){
   const M = IND_MEETS[k], evMap = {};
   M.evs.filter(ev=>!ev[2]).forEach(ev => (E[g+"|"+ev[0]]||[]).forEach(id => { if (id) (evMap[id] ||= []).push(ev[1]); }));
   const all = ATHLETES.filter(a=>a.level==="HS" && a.g===g), on = all.filter(onTeam);
-  return RelayLab.labHTML({key:"ind-"+k+"|"+g, level:"HS", indoor:k, g, pool: on.length>=8 ? on : all, evMap, relays: M.evs.filter(e=>e[2]).map(e=>e[0]),
+  return RelayLab.labHTML({key:"ind-"+k+"|"+g, level:"HS", indoor:k, g, pool: on.length>=8 ? on : all, evMap, relays: M.evs.filter(e=>e[2]).map(e=>e[0]), bench: ["wlq","mav","hsrf"].includes(k) ? hsrBench(g) : null,
     onUse: (relay, ids) => M.evs.some(e=>e[0]===relay && e[2]) ? `<p style="margin:0"><button type="button" class="btn sm" onclick='mUseRelay(${JSON.stringify(relay)}, ${JSON.stringify(ids)})'>Put these 4 in the ${esc(relay)} entries</button></p>` : ""});
 }
 // Dec 4 (Coach Witt): Relay Lab shows on meet pages for signed-in coaches only, and in Coaches → Today → Relay Lab.
@@ -7217,7 +7271,7 @@ if (SB) {
 }
 </script>
 <script src="meetflow.js?v=12-01a"></script>
-<script src="relays.js?v=12-02a"></script>
+<script src="relays.js?v=12-04p"></script>
 <script src="attendance.js?v=12-02a"></script>
 <script src="timedthu.js?v=12-04a"></script>
 <script src="reportcard.js?v=12-04h"></script>

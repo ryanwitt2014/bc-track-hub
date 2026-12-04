@@ -204,7 +204,9 @@ function relayCard(relay, ctx){
       <span class="t">${fmt(x.p.t)}</span></div>`).join("");
   const alts = S.alts.slice(0,3).map(s => `<li>${esc(s.in.a.name)} for ${esc(s.out.a.name)} (${legName(S.R, s.leg)}): <b>${s1(s.d)}</b>${s.in.p.fat>=0.05?` <span class="rl-sub">(incl. ${s1(s.in.p.fat)} tired)</span>`:""}</li>`).join("");
   const use = ctx.onUse ? ctx.onUse(relay, S.legs.map(x=>x.a.id)) : "";
+  const bench = ctx.bench ? ctx.bench(relay, S.total, S.err) : "";
   return `<div class="rl-relay"><div class="bar"><h3 style="margin:0">${esc(S.R.n)}</h3><span><span class="rl-time">${fmt(S.total)}</span> <span class="rl-sub">±${S.err.toFixed(1)}s</span></span></div>
+    ${bench}
     <div class="rl-legs">${legs}</div>
     ${!onSched ? `<p class="rl-sub" style="margin:0">This relay isn't on this meet's usual schedule, so fatigue from other events isn't counted.</p>` : ""}
     ${F && !F.short ? (sameAsFresh ? `<p class="rl-sub" style="margin:0">Same 4 as an all-fresh pick. Fatigue adds ${s1(S.total - F.total)} overall.</p>`
@@ -214,7 +216,7 @@ function relayCard(relay, ctx){
 // time for a given 4 with fatigue on
 function solveFixed(F, opts, evMap){ return F.legs.reduce((s,x,i)=>{ const p = legPrediction(x.a, F.R.legs[i], i===0, F.relay, opts, evMap[x.a.id]); return s + (p ? p.t : x.p.t); }, 0); }
 
-// The whole lab. ctx: {key, level, indoor, g, pool, evMap, relays:[...], onUse}
+// The whole lab. ctx: {key, level, indoor, g, pool, evMap, relays:[...], onUse, bench(relay, total, err) → html}
 function labHTML(ctx){
   if (!MF()) return "";
   const list = [...new Set([...(ctx.relays||[]), ...RL.extra])];
