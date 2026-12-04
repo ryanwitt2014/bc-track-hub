@@ -969,7 +969,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-05e";
+const HUB_VERSION = "12-05f";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -4725,6 +4725,19 @@ function hsrOutlookHTML(){
   return `<div class="panel" style="border-left:4px solid var(--gold)"><div class="eyebrow">Coaches only · honest read</div><h2 style="margin:0 0 6px">Who can realistically qualify</h2>
     <p style="margin:0 0 8px">Based on the <b>2026 Small School Finals</b>. The Finals take the top 24 from the qualifying list, so last year's last finisher is a rough line. Our marks are mostly from outdoors in May; indoors in March is usually slower, so these lean optimistic for anyone who isn't fit early.</p>
     <h3 style="margin:8px 0 4px">Girls · best chance for points</h3>${tbl(HSR_OUT.G)}
+    <div class="panel" style="margin:10px 0;background:var(--gold-soft)"><h3 style="margin:0 0 6px">Girls team score: ballpark place</h3>
+      <p class="note" style="margin:0 0 6px">HSR scores the top 8: relays 20-16-12-10-8-6-4-2, individual events 10-8-6-5-4-3-2-1. Places compared with the 2026 Small School girls' team scores (1st 97 · 5th 22 · 6th 20 · 9th 18 · 12th 14 · 18th 10 · 22nd 8).</p>
+      <div class="tbl"><table><thead><tr><th>If we…</th><th>4×800</th><th>DMR</th><th>Lillian 3200</th><th>Points</th><th>Team place</th></tr></thead><tbody>
+        <tr><td><b>Underperform</b></td><td>10th</td><td>10th</td><td>9th</td><td class="mono">0</td><td>Not scoring</td></tr>
+        <tr><td><b>Run to form</b></td><td>7th (4)</td><td>7th (4)</td><td>7th (2)</td><td class="mono">10</td><td>~15th–20th</td></tr>
+        <tr><td><b>Good day</b></td><td>5th (8)</td><td>5th (8)</td><td>6th (3)</td><td class="mono">19</td><td>~8th–11th</td></tr>
+        <tr><td><b>Everything clicks</b></td><td>4th (10)</td><td>4th (10)</td><td>5th (4)</td><td class="mono">24</td><td>~5th–6th</td></tr></tbody></table></div>
+      <p class="note" style="margin:6px 0 0"><b>Ballpark: about 5th–20th, most likely mid-teens.</b> Points come almost entirely from the girls' distance crew. A 4×400 or Harlo making a final adds a few more.</p></div>
+    <div class="panel" style="margin:10px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;align-items:center">
+      <a href="https://hsr.iatccc.org/championship-rings/" target="_blank" rel="noopener"><img src="https://hsr.iatccc.org/wp-content/uploads/2025/12/26-champ-ring-1024x662.jpg" alt="Hoosier State Relays championship ring" style="width:100%;border-radius:10px" loading="lazy"></a>
+      <div><div class="eyebrow">What we're chasing</div><h3 style="margin:2px 0 6px">HSR championship rings</h3>
+        <p style="margin:0 0 6px">HSR gives out <b>champion and runner-up rings</b>. Our girls' distance crew is young (Lillian is a freshman), so this is a 2–3 year target, and this year's Finals are the first step toward it.</p>
+        <a class="btn sm" href="https://hsr.iatccc.org/championship-rings/" target="_blank" rel="noopener">See the rings ↗</a></div></div>
     <p class="note" style="margin:4px 0 10px">Running Lillian in the 3200, 4×800 and DMR fits last year's timing (about 50 min after the 3200, then ~1.5 hr before the DMR). Girls' distance is the real HSR story.</p>
     <h3 style="margin:8px 0 4px">Boys</h3>${tbl(HSR_OUT.B)}
     <div class="panel" style="margin:10px 0 0;background:var(--gold-soft)"><h3 style="margin:0 0 6px">My recommendation: where to spend the boys' legs</h3>
