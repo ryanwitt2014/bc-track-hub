@@ -963,7 +963,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-04u";
+const HUB_VERSION = "12-04v";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -4711,6 +4711,15 @@ function hsrOutlookHTML(){
     <h3 style="margin:8px 0 4px">Girls · best chance for points</h3>${tbl(HSR_OUT.G)}
     <p class="note" style="margin:4px 0 10px">Running Lillian in the 3200, 4×800 and DMR fits last year's timing (about 50 min after the 3200, then ~1.5 hr before the DMR). Girls' distance is the real HSR story.</p>
     <h3 style="margin:8px 0 4px">Boys</h3>${tbl(HSR_OUT.B)}
+    <div class="panel" style="margin:10px 0 0;background:var(--gold-soft)"><h3 style="margin:0 0 6px">My recommendation: where to spend the boys' legs</h3>
+      <ul class="exp" style="margin:0">
+        <li><b>All-in on the 4×800.</b> It's the only boys' relay that's realistically close. It runs early, so McKinnis, Ezreall and Sam should run it fresh at <b>both</b> qualifiers: nothing before it, and nothing in the open events that day that costs them legs.</li>
+        <li><b>Don't enter the DMR at the first qualifier.</b> It's about 20+ s off the line and uses the same three kids. Racing it hurts the 4×800 more than it helps. Revisit at the second qualifier only if the 4×800 is already safely on the list.</li>
+        <li><b>Skip the 4×200.</b> 1:38–1:41 vs a ~1:37 line, and it takes Drake/Wade/Ezreall away from better uses. Not worth the legs unless the sprinters have nothing else that day.</li>
+        <li><b>4×400 only if Glotzbach is back from basketball.</b> With him it's a bubble shot; run it at the qualifier where the 4×800 isn't on the line (or after the 4×800 is in). Without him, scratch it.</li>
+        <li><b>Use the two qualifiers on purpose:</b> qualifier #1 = best shot at the 4×800 (everything else is secondary). Qualifier #2 = improve the 4×800 if needed, otherwise take a swing at the 4×400.</li>
+      </ul>
+      <p class="note" style="margin:6px 0 0">Girls: run the 4×800, DMR and 3200 as the priority. Only add the 4×400 if it doesn't take Lillian, Loralei or Sarah out of a distance relay.</p></div>
     <p class="note" style="margin:4px 0 0">* Glotzbach is in basketball; if he isn't available for the qualifiers (Mar 11 / 13), the boys' 4×400 and DMR drop to long shots. The 4×800 is the boys' best bet.</p>
     <p class="note" style="margin:6px 0 0"><b>Relay Lab vs this table:</b> the Relay Lab below is the best case. It uses each kid's current PRs (outdoor) and assumes everyone on the list is available. This table is my realistic read. Where they disagree, it's usually stale marks: Sam's 2:29.80 and Ezreall's 2:26.25 800s hold the boys' 4×800 down in the Lab, so get them real 800 times early.</p></div>`;
 }
@@ -4786,7 +4795,7 @@ function meetPage(k){
       <p class="lede" style="margin:4px 0 0">Starts ${esc(M.start)} · ${esc(M.where)}</p></div>
     ${hsrBlurb(k)}
     ${k==="hsrf" ? hsrVideoHTML() : ""}
-    ${k==="hsrf" && canPost ? hsrOutlookHTML() : ""}
+    ${["wlq","mav","hsrf"].includes(k) && canPost ? hsrOutlookHTML() : ""}
     ${me ? `<div class="panel m-mine"><b>${mine.length?"You're entered in:":"You're not entered in this meet yet."}</b> ${mine.map(x=>`${esc(x.ev)}${x.leg?` <span class="muted">(${esc(x.leg)})</span>`:""}`).join(" · ")}
       ${mine.length && window.MeetFlow ? `<h3 style="margin:12px 0 6px">Your meet</h3>${MeetFlow.strip({indoor:k, g:me.g, events:mine.filter(x=>x.leg!=="Alt").map(x=>x.ev), legs:Object.fromEntries(mine.filter(x=>x.leg&&x.leg!=="Alt").map(x=>[MeetFlow.code(x.ev), x.leg]))})}` : ""}</div>` : ""}
     <div class="bar">${segBtns(g,[["G","Girls"],["B","Boys"]],"(v=>{mUI.g=v;render()})")}
