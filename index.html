@@ -105,6 +105,7 @@ h3{font-size:19px;font-weight:600}
 .bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 /* tables */
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.stack > .panel,.stack > .cfold{min-width:0}  /* let wide tables scroll inside their panel instead of widening the page */
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
@@ -962,7 +963,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-04a";
+const HUB_VERSION = "12-04b";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -7113,7 +7114,7 @@ if (SB) {
 <script src="sprints.js?v=12-04a"></script>
 <script src="sprint2.js?v=12-01h"></script>
 <script src="exlib.js?v=12-03w"></script>
-<script src="jh.js?v=12-04a"></script>
+<script src="jh.js?v=12-04b"></script>
 <script src="throws.js?v=12-03y"></script>
 <script src="legacy.js?v=11-30p"></script>
 </body>

@@ -118,24 +118,26 @@ const gfx = (d, k) => (d && d.gfocus && d.gfocus[k]) || "";
 function linesFor(d, lv, g){ return d ? forLv(((d.groups||{})[g]||[]), lv).map(i=>i.t) : []; }
 function comboLines(d, lv){ const c = d && (d.combos||[]).find(c => (c.groups||[]).includes("Sprints")); return c ? c.items.filter(i => !i.lv || i.lv===lv).map(i=>i.t) : []; }
 function planView(){
-  const wk = [["Tue","Distance workout","<b>Distance workout</b>","Starts, X-Factor, technique"],
-    ["Thu","Distance workout","<b>Timed Thursday</b> with the sprinters","Timed Thursday, then lift"],
-    ["Home days","Optional","Optional (distance)","Optional"]];
-  return P("800 runners: distance Tuesday, sprint Thursday", `<p style="margin:0 0 6px"><b>Every 800 runner (the Mid Distance group, HS and JH) runs the Distance workout on Tuesday and our Timed Thursday sprint workout on Thursday.</b></p>
+  // Dec 4 (Coach Witt): call the HS 800 group "Hybrid (HS 800 runners)" on this page; throwers = weight room conditioning both days.
+  const HY = "Hybrid (HS 800 runners)";
+  const wk = [["Tue","Run","<b>Run</b> (distance)","Starts + X-Factor","Weight room"],
+    ["Thu","Run","<b>Timed Thursday</b>","Timed Thursday + lift","Weight room"],
+    ["Home","Optional","Optional","Optional","Optional"]];
+  return P(`${HY}: distance Tuesday, sprint Thursday`, `<p style="margin:0 0 6px"><b>Every Hybrid runner (our HS 800 runners, plus the JH 800 kids) runs the Distance workout on Tuesday and our Timed Thursday sprint workout on Thursday.</b></p>
       ${ul(["The 800 is a speed event too. One max-velocity day a week builds the speed reserve that makes 800 pace feel easier.","Timed Thursday is short and fully recovered (3 flies), so it costs almost nothing aerobically. The distance work stays on Tuesday and the home days.",
-        "800 runners are on the Timed Thursday board with the sprinters: same gates, same rankings, PRs and MPH posted.","On Thursday practice sheets they're listed with the sprinters (flies first, then the team lift)."])}
-      <p class="note" style="margin:6px 0 0">Hybrid 800/1600 runners who are in the Distance group stay with distance both days.</p>`)
+        "Hybrid runners are on the Timed Thursday board with the sprinters: same gates, same rankings, PRs and MPH posted.","On Thursday practice sheets they're listed with the sprinters (flies first, then the team lift)."])}`)
+   + P("Throwers: weight room conditioning, both days", `<p style="margin:0">Throwers do <b>weight room conditioning on Tuesday and Thursday</b>. Same team lift as the sprinters, plus their throws-only extras (see the Throws page).</p>`)
    + P("One winter program, 6th–12th grade", `<p style="margin:0 0 6px">JH does the <b>same Tue/Thu sessions as the high school</b>: same warm-up, same drills, same workouts, same lift. The only difference is the dose: fewer reps or less time (details: <a href="#jhprogram" onclick="JHP.tab('weeks')">JH Program → How JH doses down</a>). It's two days a week, so the JH kids aren't overdone, and it keeps everything easy to follow.</p>`
-      + tbl(["Day","Distance","800s","Sprints"], wk) + `<p class="note" style="margin:6px 0 0">Junior high: every column is the same, at the JH dose. JH home days stay lighter and optional.</p>`)
-   + P("What still stays separate", ul(["6th graders start Tue Jan 5 (7th–8th started Dec 8)","JH hurdles: lower heights and shorter spacing","No pole vault or triple jump in JH","JH home days (Mon/Wed/Fri/Sat) are lighter and always optional","Throws keep their own program"]));
+      + tbl(["Day","Distance","Hybrid","Sprints","Throws"], wk) + `<p class="note" style="margin:6px 0 0">Hybrid = HS 800 runners (JH 800 kids do the same). Junior high: every column is the same, at the JH dose. JH home days stay lighter and optional.</p>`)
+   + P("What still stays separate", ul(["6th graders start Tue Jan 5 (7th–8th started Dec 8)","JH hurdles: lower heights and shorter spacing","No pole vault or triple jump in JH","JH home days (Mon/Wed/Fri/Sat) are lighter and always optional"]));
 }
 function dayView(){
   const ds = cx.d || iso(today), d = dayOf(ds), ph = phaseOf(ds);
   const sH = d && d.sess && d.sess.HS, sJ = d && d.sess && d.sess.JH;
   const col = (title, lv, sess) => `<div class="panel"><h3 style="margin:0 0 4px">${title}</h3>${sess ? `<p class="note" style="margin:0 0 6px">${esc((SESS_K[sess.kind]||[sess.kind])[0])}${sess.cls ? " · "+esc(sess.cls) : ""}${sess.wk ? " · "+esc(sess.wk) : ""}</p>` : `<p class="note" style="margin:0 0 6px">No session posted.</p>`}
-      <dl class="ab-dl"><dt>Distance</dt><dd>${esc(gfx(d, (lv==="JH"?"JH ":"")+"Distance") || "—")}</dd><dt>800 runners</dt><dd>${esc(gfx(d, (lv==="JH"?"JH ":"")+"Mid Distance") || "—")}</dd><dt>Sprints/jumps</dt><dd>${esc(gfx(d, (lv==="JH"?"JH ":"")+"Sprints") || (ds < "2027-03-01" ? `See the Sprints page (${lv} winter plan)` : "—"))}</dd></dl>
+      <dl class="ab-dl"><dt>Distance</dt><dd>${esc(gfx(d, (lv==="JH"?"JH ":"")+"Distance") || "—")}</dd><dt>Hybrid (HS 800 runners)</dt><dd>${esc(gfx(d, (lv==="JH"?"JH ":"")+"Mid Distance") || "—")}</dd><dt>Sprints/jumps</dt><dd>${esc(gfx(d, (lv==="JH"?"JH ":"")+"Sprints") || (ds < "2027-03-01" ? `See the Sprints page (${lv} winter plan)` : "—"))}</dd></dl>
       <details><summary>Distance lines (${linesFor(d, lv, "Distance").length})</summary>${ul(linesFor(d, lv, "Distance").map(esc))}</details>
-      <details><summary>800 runner lines (${linesFor(d, lv, "Mid Distance").length})</summary>${ul(linesFor(d, lv, "Mid Distance").map(esc))}</details>
+      <details><summary>Hybrid (HS 800 runner) lines (${linesFor(d, lv, "Mid Distance").length})</summary>${ul(linesFor(d, lv, "Mid Distance").map(esc))}</details>
       ${comboLines(d, lv).length ? `<details><summary>Sprint/jump lines (${comboLines(d, lv).length})</summary>${ul(comboLines(d, lv).map(esc))}</details>` : ""}</div>`;
   return `<div class="panel ed"><div class="ed-row" style="gap:8px;flex-wrap:wrap"><label>Date <input type="date" value="${ds}" onchange="JHP.day(this.value)"></label>
       <button type="button" class="btn sm" onclick="JHP.step(-1)">← Day</button><button type="button" class="btn sm" onclick="JHP.step(1)">Day →</button><span class="tchip">JH: ${esc(ph[1])}</span></div></div>
@@ -158,7 +160,7 @@ views.jhcross = function(){
   if (!["plan","day","status"].includes(cx.tab)) cx.tab = "plan";
   const tabs = [["plan","How winter works"],["day","Combined day"],["status","JH status + levels"]];
   return `${back}<div class="stack"><div class="bar"><div><div class="eyebrow">Coaches · HS + JH</div><h1>HS + JH Practice</h1>
-      <p class="lede" style="margin:6px 0 0">One program for 6th–12th grade. JH does the HS sessions with fewer reps; 800 runners do distance Tuesday and Timed Thursday on Thursday.</p></div></div>
+      <p class="lede" style="margin:6px 0 0">One program for 6th–12th grade. JH does the HS sessions with fewer reps; Hybrid (HS 800 runners) do distance Tuesday and Timed Thursday on Thursday; throwers are in the weight room both days.</p></div></div>
     <div class="seg" role="group" aria-label="Section">${tabs.map(([k,l])=>`<button type="button" aria-pressed="${cx.tab===k}" onclick="JHP.tab2('${k}')">${l}</button>`).join("")}</div>
     ${cx.tab==="status" ? statusView() : cx.tab==="day" ? dayView() : planView()}</div>`;
 };
