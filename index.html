@@ -969,7 +969,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-05d";
+const HUB_VERSION = "12-05e";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -4279,6 +4279,11 @@ async function checkUpdate(){
   if (updShown || location.protocol === "file:") return;
   try { const r = await fetch(location.pathname + "?vcheck=" + Date.now(), {cache:"no-store"}); const s = await r.text();
     const m = /const HUB_VERSION = "([^"]+)"/.exec(s);
+    if (m && m[1] !== HUB_VERSION && !canPost && !coachOK()) {   // kids: load the new version quietly at the next page change or when the app comes back (Dec 4)
+      updShown = true; const go = () => location.replace(location.pathname + "?v=" + m[1] + location.hash);
+      window.addEventListener("hashchange", go, {once:true});
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") go(); }, {once:true});
+      return; }
     if (m && m[1] !== HUB_VERSION) { updShown = true; const d = document.createElement("div"); d.className = "upd"; d.setAttribute("role","status");
       d.innerHTML = `<span>New version of the hub</span><button type="button">Refresh</button>`;
       d.querySelector("button").onclick = () => { location.replace(location.pathname + "?v=" + m[1] + location.hash); };
