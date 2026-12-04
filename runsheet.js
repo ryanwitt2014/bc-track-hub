@@ -90,7 +90,9 @@ function distPlan(ds, lv){
 
 /* ---------- roster ---------- */
 function roster(area, ds, lv){
-  const A = AREAS[area], pool = ATHLETES.filter(a => a.level===lv && (a.cats||[]).some(c => A.cats.includes(c)));
+  // Dec 4: 800 runners (Mid Distance group, HS + JH) run Timed Thursday with the sprinters, so they're on the sprint sheet on Thursdays.
+  const thu800 = a => area==="spr" && isThu(ds) && typeof planGroup==="function" && planGroup(a)==="Mid Distance";
+  const A = AREAS[area], pool = ATHLETES.filter(a => a.level===lv && ((a.cats||[]).some(c => A.cats.includes(c)) || thu800(a)));
   const att = (((window.HUB_BYKEY||{}).attendance)||{})[ds];
   let kids, how;
   if (att && att.length) { kids = pool.filter(a => att.includes(a.id)); how = "Here today (from attendance)"; }

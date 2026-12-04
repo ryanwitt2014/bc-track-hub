@@ -1,8 +1,10 @@
 /* BC Track Hub · Junior high program + 6–12 alignment (Nov 29, 2026).
    "Same philosophy. Same language. Different dosage."
-   Pages: #jhprogram (everyone: the JH plan) and #jhcross (coaches: combined HS/JH day view, crossover matrix, JH status + levels).
+   Pages: #jhprogram (everyone: the JH plan) and #jhcross (coaches: how winter works, incl. the 800 plan; combined HS/JH day view; JH status + levels).
+   Dec 4, 2026 (Coach Witt): winter conditioning is the SAME program for 6th–12th. JH does the HS Tue/Thu sessions with fewer reps / less time.
+   The crossover matrix is retired (nothing left to cross over). 800 runners (HS + JH): Tuesday = Distance workout, Thursday = Timed Thursday.
    Coach data: hub_data key "jhstatus" = {athleteId: {st, spr, str, plyo, dist, ea:[iso dates], note}}.
-   Crossover matrix: plans/jh_align/crossover.json (built by plans/jh_align/gen_cross.py from the posted plan). Uses index.html globals. */
+   Uses index.html globals. */
 (function(){
 "use strict";
 /* ---------- calendar (tentative items are labelled as such everywhere) ---------- */
@@ -15,14 +17,6 @@ const JH = window.JH_CFG = {
 const ST = [["none","Not yet started"],["ea","7th–8th winter start (Dec 8)"],["tent","Tentative conditioning"],["vol","Active voluntary conditioning"],["off","Official practice"],["comp","Competition"],["done","Season complete"]];
 const LV3 = [["1","Level 1 · Foundation"],["2","Level 2 · Development"],["3","Level 3 · Advanced"]];
 const DIST = [["C","Developing"],["B","Intermediate"],["A","Advanced"]];
-const DESIG = {hs:"HS only", jh:"JH only", warm:"Shared warm-up", tech:"Shared technical station", str:"Shared strength station", ev:"Shared event development", mentor:"Mentorship opportunity", cond:"Conditional crossover"};
-const DEV = [
-  [1,"Jan 4","Movement foundations, onboarding + introductory acceleration","Tue: warm-up, A-march/ankling, 3–4 × 10m relaxed starts, Strength A, event exploration · Thu: landing (Phase 1), short starts, Strength A","No testing, no max sprints"],
-  [2,"Jan 11","Acceleration mechanics, landing competency + strength foundations","Wall marches → drives, falling + standing starts, reaction starts · landing Phase 1 · Strength A","Level 1 acceleration"],
-  [3,"Jan 18","Acceleration progression, coordination + upright running","Three-point starts (Level 2+), build-ups, wicket marches, dribbles · Phase 2 pogos + line hops","Upright running starts"],
-  [4,"Jan 25","Introductory speed development + optional baseline assessments","Optional timed 10m (ready Level 2+), optional standing broad jump, movement check · Strength B","First optional tests"],
-  [5,"Feb 1","Reactive athleticism, event exploration + speed progression","Low wickets + intro flying 10m (Level 2+, outdoors) · Phase 3 for ready athletes · event exploration","Speed progression"],
-  [6,"Feb 8","Consolidation, technical competency + preparation","Three-point starts, block setup (Level 3), relaxed fast runs · relay basics · first controlled 3-min intervals for ready distance runners","No speed endurance"]];
 const BREAK_MENU = [["Play outside: sledding, shooting hoops, frisbee","as long as it's fun"],["Walk, hike or bike with family or friends","15–45 min"],["Another sport, rec league or open gym","any"],
   ["Mini circuit ×1–2: 8 squats, 6 lunges each leg, 6 push-ups, 10 glute bridges, 20 s plank","10 min"],["Easy run, for kids who like to run","10–30 min, conversational"]];
 
@@ -38,23 +32,23 @@ function phaseOf(ds){
   if (ds <= JH.ea[1]) return ["ea","7th–8th graders started (Tue/Thu). 6th graders start Jan 5"];
   if (ds < JH.brk[0]) return ["none","No JH sessions"];
   if (ds <= JH.brk[1]) return ["brk","Winter break (optional activity menu only)"];
-  if (ds <= JH.winterEnd) { const n = Math.min(6, Math.floor((new Date(ds) - new Date("2027-01-04")) / 6048e5) + 1); return ["dev", `JH Development Week ${n}`]; }
+  if (ds <= JH.winterEnd) return ["dev", "Winter conditioning: every JH athlete does the HS Tue/Thu session at the JH dose"];
   return ["season", JH.official ? "Official season" : "Season (JH official start date not confirmed yet)"];
 }
 
 /* ---------- JH Program page ---------- */
 let jtab = "overview";
-const TABS = [["overview","Overview"],["weeks","Development weeks"],["speed","Speed, hurdles, jumps"],["dist","Distance & mid"],["strength","Strength & plyos"],["test","Testing"],["break","Winter break menu"]];
+const TABS = [["overview","Overview"],["weeks","How JH doses down"],["speed","Speed, hurdles, jumps"],["dist","Distance & mid"],["strength","Strength & plyos"],["test","Testing"],["break","Winter break menu"]];
 function overview(){
   const t = iso(today), ph = phaseOf(t);
-  return P("One program. One philosophy. Every grade.", `<p style="margin:0 0 6px"><b>Same philosophy. Same language. Different dosage.</b> Junior high uses the high school's warm-up, drill names, workout names, lifts and exercise library, with its own progression, training dose and competition calendar. JH never just does the HS workout with fewer reps.</p>
+  return P("One program. One philosophy. Every grade.", `<p style="margin:0 0 6px"><b>Same philosophy. Same language. Different dosage.</b> In winter conditioning, junior high does <b>the same Tue/Thu sessions as the high school</b>: same warm-up, same drills, same workouts, same lift. JH just takes fewer reps or less time. It's only two days a week, so nobody gets overdone, and every kid learns the program one way.</p>
       <p style="margin:0">By the time a Benton Central 8th grader gets to high school, they already know how we warm up, sprint, recover, train at different intensities, lift, learn technique, compete, and support teammates.</p>
       <p class="sp-banner" style="margin:8px 0 0"><b>Today:</b> ${esc(ph[1])}</p>`)
    + P("2026–27 junior high calendar", tbl(["Dates","What happens","Expectations"], [
       ["Nov 30 – Dec 6","High school conditioning only","No JH sessions, nothing assigned. Play and stay active if you want."],
-      ["Tue Dec 8 – Dec 17","<b>7th and 8th graders start</b> (Tue/Thu with the HS group)","Distance kids run easy while sprinters do movement and drills; everyone lifts together. 6th graders start after winter break."],
+      ["Tue Dec 8 – Dec 17","<b>7th and 8th graders start</b> (Tue/Thu with the HS group)","Same sessions as HS at the JH dose: distance kids run the HS distance workout, sprinters do the HS sprint session (Timed Thursday too), everyone lifts together. 6th graders start after winter break."],
       ["Dec 21 – Jan 3","Winter break","No workouts, no reporting. Optional activity menu (tab above)."],
-      ["Tue Jan 5 → Feb 11","<b>JH Development Weeks 1–6</b> (Tue/Thu, 45–65 min)","<b>6th graders start Tue Jan 5.</b> 7th–8th graders keep going and take the longer end. Distance and sprint groups stay split. Tentative: pending school approval and facility availability."],
+      ["Tue Jan 5 → Feb 11","<b>Winter conditioning, everyone</b> (Tue/Thu)","<b>6th graders start Tue Jan 5.</b> Same HS sessions at the JH dose; 6th graders and newer kids take the lowest end. 800 runners: distance Tuesday, Timed Thursday Thursday. Tentative: pending school approval and facility availability."],
       ["Feb 15 (HS date)","Official practice","The JH official start date is being confirmed separately from the HS date."],
       ["Mid-April → May 22","Competition + championships","Meets are the hard days. Athletes not continuing to championships get a positive season wrap-up."]]))
    + P("Seasons, not peaks", tbl(["Phase","When","Focus"], [["Foundation","Jan – Feb","Movement competency, aerobic development, acceleration, strength, event exploration"],["Development","Feb – Mar","Progressive speed, controlled aerobic quality, technique, event discovery"],
@@ -66,10 +60,10 @@ function overview(){
    + P("Voluntary means voluntary", ul(["No required attendance and no penalties for missing","No required workout reporting","No selection advantage for attending, and no automatic advancement from attendance"]));
 }
 function weeks(){
-  return P("JH Development Weeks", `<p style="margin:0 0 6px">Themes, not rigid requirements. Late joiners start at Week 1 work, not the current week's hardest exercise. Missed December training is never squeezed into January.</p>`
-    + tbl(["Week","Starts","Theme","Key work","Notes"], DEV.map(r=>[`Week ${r[0]}`,r[1],r[2],r[3],r[4]])))
-   + P("A typical integrated winter session (example, not mandatory)", tbl(["Time","Block","HS","JH"], [["3:30–3:45","Shared warm-up","Together","Together"],["3:45–4:05","Technical development","Prescribed progression","Foundational variation of the same skill"],
-      ["4:05–4:30","Primary block","Programmed workout","Age-appropriate workout; groups split by event and readiness"],["4:30–4:45","Strength / athletic development","Same stations","Separate loads, reps and complexity"],["4:45–4:50","JH cool-down + dismissal","Continues training","Done (about 45–65 min active)"]]))
+  return P("Same session, JH dose", `<p style="margin:0 0 6px">JH runs the high school's Tue/Thu session as written. The only thing that changes is how much. Coaches cut reps or time on the spot; nobody needs a separate JH plan to follow.</p>`
+    + tbl(["If the HS session says…","JH does…"], [["A rep range (3–4 × 30m)","The low end (3 × 30m). 6th graders and newer kids: one fewer rep."],["A set number of reps (4 × 20m)","One fewer rep (3 × 20m)."],["Minutes (25–35 min Easy)","About two-thirds of the time (15–25 min). 6th graders and newer runners: about half."],
+      ["Distance intervals (5 × 1000m)","Fewer reps or shorter reps (3 × 1000m or 4 × 600m), same effort, same recovery."],["Timed Thursday (3 × 10m flies)","The same 3 flies. Speed work is short with full rest: no cut needed."],["X-Factor / plyos","Low end of the reps, low box, stop at the first sloppy rep."],["The team lift","The same exercises: lighter, technique first, never to failure."]]))
+   + P("Rules that don't change", ul(["Full rest between speed reps: the rest is the workout","Stop a rep early before form breaks or anything hurts","Easy means conversational, for every grade","Late joiners take the low end until they've had a few sessions"]))
    + P("Indoors", ul(["JH accelerations indoors: about 5–15m","Needs traction, a clear lane, stopping room, direct supervision and no hallway traffic","No maximal flying sprints in hallways","No safe sprint space? Coordination, posture drills, low-level plyos or strength instead"]));
 }
 function speed(){
@@ -84,8 +78,8 @@ function dist(){
   return P("Three distance groups", tbl(["Group","Who","Easy session","Optional longer run"], [["Developing [C]","New runners, limited history, other-sport athletes, run/walk welcome","10–15 min or run/walk","15–20 min"],["Intermediate [B]","Basic running foundation; handles consistent easy running","15–25 min","20–30 min"],["Advanced [A]","Experienced, consistently trained, recovers well. Never by race time or age.","20–30 min","30–40 min"]])
       + `<p class="note" style="margin:6px 0 0">Starting guidelines, not mileage targets. Experienced runners can keep their established volume with a coach's OK. Longer runs (45–60 min) are earned through history, consistency and recovery, never by the calendar.</p>`)
    + `<div class="cols">${P("Winter emphasis", ul(["Aerobic foundation and running economy","Coordination and short relaxed strides","Basic strength and general athleticism","No unnecessary intensity"]))}
-      ${P("Controlled aerobic intervals (when ready)", tbl(["Group","Example"], [["Developing","2 × 3 min Steady"],["Intermediate","3 × 3 min controlled aerobic"],["Advanced","3–4 × 3 min controlled aerobic"]]) + `<p class="note" style="margin:6px 0 0">90 sec easy jog between. Controlled, never racing teammates. When HS does threshold, JH can run shorter controlled efforts in the same window: shared warm-up, drills, explanation, start spot, cool-down and strength. Never HS pace or volume.</p>`)}</div>`
-   + P("Mid-distance (400/800)", ul(["Both systems: aerobic foundation + speed reserve, relaxed mechanics, rhythm, economy","Non-meet week: one controlled aerobic/rhythm session, one speed or event session, easy days between, 1–2 strength exposures","<b>One primary workout a day.</b> 400/800 athletes never do the full sprint session plus the full mid-distance session","Sprint work (short accelerations, wickets, build-ups, low-volume flies, basic plyos) replaces part of the workout, never adds to it","Early: relaxed 100–150s · Mid: controlled 150–200s, intro 800 rhythm · Late: limited 200–300s, occasional broken-race work for prepared athletes only"]))
+      ${P("Controlled aerobic intervals (when ready)", tbl(["Group","Example"], [["Developing","2 × 3 min Steady"],["Intermediate","3 × 3 min controlled aerobic"],["Advanced","3–4 × 3 min controlled aerobic"]]) + `<p class="note" style="margin:6px 0 0">90 sec easy jog between. Controlled, never racing teammates. In winter, JH runs the HS workout at the JH dose: fewer or shorter reps, same effort, with the same warm-up, drills, start spot, cool-down and lift.</p>`)}</div>`
+   + P("Mid-distance (400/800)", ul(["<b>Winter: 800 runners do the Distance workout on Tuesday and Timed Thursday with the sprinters on Thursday</b> (HS and JH)","Both systems: aerobic foundation + speed reserve, relaxed mechanics, rhythm, economy","Non-meet week: one controlled aerobic/rhythm session, one speed or event session, easy days between, 1–2 strength exposures","<b>One primary workout a day.</b> 400/800 athletes never do the full sprint session plus the full mid-distance session","Sprint work (short accelerations, wickets, build-ups, low-volume flies, basic plyos) replaces part of the workout, never adds to it","Early: relaxed 100–150s · Mid: controlled 150–200s, intro 800 rhythm · Late: limited 200–300s, occasional broken-race work for prepared athletes only"]))
    + P("Signature BC workouts: HS name, JH version", tbl(["Workout","High school","Junior high"], [["BC Flyers","Flying 20s off a build-up","Accelerations + 2–3 flying 20s (Level 2+), full walk-back recovery"],["BC Track Accelerations","Near-max by 30m, 40m reps","4–6 × 30–40m progressive by group"],
       ["BC Ladder","7-Minute Ladder: 4:00 of surges + six 30-sec floats = 7:00 elapsed","[A] same 7-Minute Ladder · [B]/[C] 5-Minute Ladder: 2:15 of surges + four 40-sec floats ≈ 5:00. Name = total elapsed time."],["BC 1000s","Threshold 1000s","1000s, 800s, 600s or time-based reps; Steady effort for less experienced runners; individualized recovery"],
       ["BC Michigan","1600-1200-800-400 descending","Steady → controlled race rhythm → relaxed fast; Developing runners always do the simplified version"],["BC Broken 800","Race-specific","Experienced, ready runners only (coach OK); everyone else a shorter rhythm session"],["BC Mystery Workout","Draw a card","Same idea, JH volume"]])
@@ -104,7 +98,7 @@ function test(){
 }
 function brk(){
   return P("Winter break · optional activity menu", `<p style="margin:0 0 6px">Dec 21 – Jan 3. Nothing assigned, nothing reported, no schedule to keep. If you want to move, pick anything:</p>`
-    + tbl(null, BREAK_MENU) + `<p class="note" style="margin:6px 0 0">Rest is fine too. JH Development Week 1 starts Tue Jan 5 (tentative), and everyone starts at the beginning.</p>`);
+    + tbl(null, BREAK_MENU) + `<p class="note" style="margin:6px 0 0">Rest is fine too. Practice starts back Tue Jan 5 (6th graders start then too, tentative).</p>`);
 }
 views.jhprogram = function(){
   const body = {overview, weeks, speed, dist, strength, test, break:brk}[jtab]();
@@ -116,36 +110,37 @@ views.jhprogram = function(){
 };
 
 /* ---------- Coaches: HS + JH practice ---------- */
-let CROSS = null, cx = {d:"", tab:"day", msg:"", draft:null, q:""}, JST = {}, jstLoaded = false;
-async function loadCross(){ if (CROSS) return; CROSS = []; try { const r = await fetch("plans/jh_align/crossover.json?v=11-29j"); CROSS = await r.json(); } catch(e){ CROSS = []; } render(); }
+let cx = {d:"", tab:"plan", msg:"", draft:null}, JST = {}, jstLoaded = false;
 async function loadJst(){ if (jstLoaded || typeof SB==="undefined" || !SB) return; jstLoaded = true;
   try { const {data} = await SB.from("hub_data").select("value,updated_at").eq("key","jhstatus"); if (data && data[0]) { JST = data[0].value || {}; STAMP["jhstatus"] = data[0].updated_at; } } catch(e){} render(); }
 function dayOf(ds){ for (const w of (typeof WORKOUTS!=="undefined" ? WORKOUTS : [])) for (const d of (w.days||[])) { if (iso(dayDate(w, d.day))===ds) return d; } return null; }
 const gfx = (d, k) => (d && d.gfocus && d.gfocus[k]) || "";
-function linesFor(d, lv, g){ return d ? ((d.groups||{})[g]||[]).filter(i => i.lv===lv).map(i=>i.t) : []; }
-function comboLines(d, lv){ const c = d && (d.combos||[]).find(c => (c.groups||[]).includes("Sprints")); return c ? c.items.filter(i => i.lv===lv).map(i=>i.t) : []; }
-function desigOf(r){ const out = [];
-  if (!r) return out;
-  if (/^Yes/.test(r.warm)) out.push("warm"); if (r.tech && !/^Separate|^—|^JH does NOT/.test(r.tech)) out.push(/event/i.test(r.tech) ? "ev" : "tech");
-  if (r.str && r.str!=="—") out.push("str"); if (r.mentor) out.push("mentor"); if (/conditional/i.test(r.x)) out.push("cond"); if (r.x==="None") out.push(/No JH/.test(r.jh) ? "hs" : "jh");
-  return out; }
+function linesFor(d, lv, g){ return d ? forLv(((d.groups||{})[g]||[]), lv).map(i=>i.t) : []; }
+function comboLines(d, lv){ const c = d && (d.combos||[]).find(c => (c.groups||[]).includes("Sprints")); return c ? c.items.filter(i => !i.lv || i.lv===lv).map(i=>i.t) : []; }
+function planView(){
+  const wk = [["Tue","Distance workout","<b>Distance workout</b>","Starts, X-Factor, technique"],
+    ["Thu","Distance workout","<b>Timed Thursday</b> with the sprinters","Timed Thursday, then lift"],
+    ["Home days","Optional","Optional (distance)","Optional"]];
+  return P("800 runners: distance Tuesday, sprint Thursday", `<p style="margin:0 0 6px"><b>Every 800 runner (the Mid Distance group, HS and JH) runs the Distance workout on Tuesday and our Timed Thursday sprint workout on Thursday.</b></p>
+      ${ul(["The 800 is a speed event too. One max-velocity day a week builds the speed reserve that makes 800 pace feel easier.","Timed Thursday is short and fully recovered (3 flies), so it costs almost nothing aerobically. The distance work stays on Tuesday and the home days.",
+        "800 runners are on the Timed Thursday board with the sprinters: same gates, same rankings, PRs and MPH posted.","On Thursday practice sheets they're listed with the sprinters (flies first, then the team lift)."])}
+      <p class="note" style="margin:6px 0 0">Hybrid 800/1600 runners who are in the Distance group stay with distance both days.</p>`)
+   + P("One winter program, 6th–12th grade", `<p style="margin:0 0 6px">JH does the <b>same Tue/Thu sessions as the high school</b>: same warm-up, same drills, same workouts, same lift. The only difference is the dose: fewer reps or less time (details: <a href="#jhprogram" onclick="JHP.tab('weeks')">JH Program → How JH doses down</a>). It's two days a week, so the JH kids aren't overdone, and it keeps everything easy to follow.</p>`
+      + tbl(["Day","Distance","800s","Sprints"], wk) + `<p class="note" style="margin:6px 0 0">Junior high: every column is the same, at the JH dose. JH home days stay lighter and optional.</p>`)
+   + P("What still stays separate", ul(["6th graders start Tue Jan 5 (7th–8th started Dec 8)","JH hurdles: lower heights and shorter spacing","No pole vault or triple jump in JH","JH home days (Mon/Wed/Fri/Sat) are lighter and always optional","Throws keep their own program"]));
+}
 function dayView(){
-  const ds = cx.d || iso(today), d = dayOf(ds), r = (CROSS||[]).find(x => x.date===ds), ph = phaseOf(ds);
+  const ds = cx.d || iso(today), d = dayOf(ds), ph = phaseOf(ds);
   const sH = d && d.sess && d.sess.HS, sJ = d && d.sess && d.sess.JH;
   const col = (title, lv, sess) => `<div class="panel"><h3 style="margin:0 0 4px">${title}</h3>${sess ? `<p class="note" style="margin:0 0 6px">${esc((SESS_K[sess.kind]||[sess.kind])[0])}${sess.cls ? " · "+esc(sess.cls) : ""}${sess.wk ? " · "+esc(sess.wk) : ""}</p>` : `<p class="note" style="margin:0 0 6px">No session posted.</p>`}
-      <dl class="ab-dl"><dt>Distance</dt><dd>${esc(gfx(d, (lv==="JH"?"JH ":"")+"Distance") || "—")}</dd><dt>Mid</dt><dd>${esc(gfx(d, (lv==="JH"?"JH ":"")+"Mid Distance") || "—")}</dd><dt>Sprints/jumps</dt><dd>${esc(gfx(d, (lv==="JH"?"JH ":"")+"Sprints") || (lv==="JH" && ds < "2027-03-01" ? "See the Sprints page (JH winter plan)" : lv==="HS" && ds < "2027-03-01" ? "See the Sprints page (HS winter plan)" : "—"))}</dd></dl>
+      <dl class="ab-dl"><dt>Distance</dt><dd>${esc(gfx(d, (lv==="JH"?"JH ":"")+"Distance") || "—")}</dd><dt>800 runners</dt><dd>${esc(gfx(d, (lv==="JH"?"JH ":"")+"Mid Distance") || "—")}</dd><dt>Sprints/jumps</dt><dd>${esc(gfx(d, (lv==="JH"?"JH ":"")+"Sprints") || (ds < "2027-03-01" ? `See the Sprints page (${lv} winter plan)` : "—"))}</dd></dl>
       <details><summary>Distance lines (${linesFor(d, lv, "Distance").length})</summary>${ul(linesFor(d, lv, "Distance").map(esc))}</details>
+      <details><summary>800 runner lines (${linesFor(d, lv, "Mid Distance").length})</summary>${ul(linesFor(d, lv, "Mid Distance").map(esc))}</details>
       ${comboLines(d, lv).length ? `<details><summary>Sprint/jump lines (${comboLines(d, lv).length})</summary>${ul(comboLines(d, lv).map(esc))}</details>` : ""}</div>`;
   return `<div class="panel ed"><div class="ed-row" style="gap:8px;flex-wrap:wrap"><label>Date <input type="date" value="${ds}" onchange="JHP.day(this.value)"></label>
       <button type="button" class="btn sm" onclick="JHP.step(-1)">← Day</button><button type="button" class="btn sm" onclick="JHP.step(1)">Day →</button><span class="tchip">JH: ${esc(ph[1])}</span></div></div>
-    ${r ? P(`Crossover · ${esc(r.x)}`, `<p style="margin:0 0 6px">${desigOf(r).map(k=>`<span class="tchip">${esc(DESIG[k])}</span>`).join("")}</p>` + tbl(null, [["HS emphasis", esc(r.hs) + (r.hsS ? `<br><span class="muted">Sprints: ${esc(r.hsS)}</span>` : "")],["JH emphasis", esc(r.jh)],["Shared warm-up", esc(r.warm)],["Shared technical station", esc(r.tech)],["Shared strength station", esc(r.str)],["Equipment", esc(r.equip)],["Facility", esc(r.fac)],["Coaching / supervision", esc(r.coach)],["Mentorship", esc(r.mentor||"—")],["Note", esc(r.note||"—")]])) : P("Crossover", `<p style="margin:0">No HS/JH overlap planned for this date${ds < JH.dev1 && !JH.eaDays.includes(ds) ? " (JH isn't practicing)" : ""}.</p>`)}
     <div class="cols">${col("High school", "HS", sH)}${col("Junior high", "JH", sJ)}</div>
-    <p class="note">JH modifications and indoor versions are in each JH line and on the Sprints page (Junior High, Indoor). The JH objective wins over scheduling convenience: never move a JH recovery day or add intensity to create crossover.</p>`;
-}
-function matrixView(){
-  const rows = (CROSS||[]).filter(r => !cx.q || (r.x + r.hs + r.jh + r.tech).toLowerCase().includes(cx.q.toLowerCase()));
-  return `<div class="panel ed"><div class="ed-row"><input type="search" placeholder="Filter (e.g. Partial, timing, relay)" value="${esc(cx.q)}" oninput="cx_q(this.value)"></div></div>
-    <div class="tbl"><table><thead><tr><th>Date</th><th>Crossover</th><th>HS</th><th>JH</th><th>Shared</th><th>Mentorship</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="mono"><a href="#jhcross" onclick="JHP.day('${r.date}');JHP.tab2('day');return false">${md(r.date)}</a></td><td><b>${esc(r.x)}</b></td><td>${esc(r.hs)}${r.hsS?`<br><span class="muted">${esc(r.hsS)}</span>`:""}</td><td>${esc(r.jh)}</td><td>${esc(r.tech)}</td><td>${esc(r.mentor||"")}</td></tr>`).join("")}</tbody></table></div>`;
+    <p class="note">Winter Tue/Thu: JH lines are the HS lines at the JH dose. JH indoor versions of sprint work are on the Sprints page (Junior High, Indoor).</p>`;
 }
 function statusView(){
   const D = cx.draft || (cx.draft = JSON.parse(JSON.stringify(JST)));
@@ -159,14 +154,14 @@ function statusView(){
 }
 views.jhcross = function(){
   if (!canPost) return views.coaches();
-  loadCross(); loadJst();
-  const tabs = [["day","Combined day"],["matrix","Crossover matrix"],["status","JH status + levels"]];
+  loadJst();
+  if (!["plan","day","status"].includes(cx.tab)) cx.tab = "plan";
+  const tabs = [["plan","How winter works"],["day","Combined day"],["status","JH status + levels"]];
   return `${back}<div class="stack"><div class="bar"><div><div class="eyebrow">Coaches · HS + JH</div><h1>HS + JH Practice</h1>
-      <p class="lede" style="margin:6px 0 0">One view of both programs: what each group is doing, where they share warm-ups, stations and coaches, and where they stay apart.</p></div></div>
+      <p class="lede" style="margin:6px 0 0">One program for 6th–12th grade. JH does the HS sessions with fewer reps; 800 runners do distance Tuesday and Timed Thursday on Thursday.</p></div></div>
     <div class="seg" role="group" aria-label="Section">${tabs.map(([k,l])=>`<button type="button" aria-pressed="${cx.tab===k}" onclick="JHP.tab2('${k}')">${l}</button>`).join("")}</div>
-    ${cx.tab==="matrix" ? matrixView() : cx.tab==="status" ? statusView() : dayView()}</div>`;
+    ${cx.tab==="status" ? statusView() : cx.tab==="day" ? dayView() : planView()}</div>`;
 };
-window.cx_q = v => { cx.q = v; clearTimeout(window._cxq); window._cxq = setTimeout(render, 250); };
 window.JHP = {
   tab(k){ jtab = k; render(); }, tab2(k){ cx.tab = k; render(); }, day(ds){ cx.d = ds; render(); },
   step(n){ const d = parseD(cx.d || iso(today)); d.setDate(d.getDate()+n); cx.d = iso(d); render(); },

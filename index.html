@@ -810,6 +810,16 @@ button.abbr::after{content:"ⓘ";font-size:.75em;margin-left:2px;color:var(--gol
 
 /* Athlete hub: my week */
 .myweek h2{font-size:28px}
+/* Coaches tab dropdowns */
+.cfold{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.cfold > summary{list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:14px 16px;cursor:pointer;position:relative;padding-right:44px}
+.cfold > summary::-webkit-details-marker{display:none}
+.cfold > summary::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;border-right:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+.cfold[open] > summary::after{transform:translateY(-30%) rotate(-135deg)}
+.cfold[open] > summary{border-bottom:1px solid var(--line)}
+.cf-t{font:800 18px/1.2 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.cf-s{font-size:13px;color:var(--muted)}
+.cf-b{padding:12px}
 .wkds{display:grid;gap:6px;margin-top:12px}
 .wkd{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
 .wkd > summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer}
@@ -952,7 +962,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-03u";
+const HUB_VERSION = "12-04a";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -1983,7 +1993,7 @@ const SECTIONS = [
   {id:"calendar", g:"train", name:"Calendar", blurb:"Every date's workout for your group, a month at a time"},
   {id:"middistance", g:"train", cnav:true, name:"Distance & Mid", blurb:"Distance + mid-distance program: philosophy, calendar, strength, workout library, 800 pace"},
   {id:"jhprogram", g:"train", name:"JH Program", blurb:"Junior high (6th–8th): calendar, development weeks, levels, exercises, and how it lines up with HS"},
-  {id:"jhcross", g:"coach", coach:true, name:"HS + JH Practice", blurb:"Combined daily HS/JH view, crossover matrix, JH status and levels"},
+  {id:"jhcross", g:"coach", coach:true, name:"HS + JH Practice", blurb:"How winter works (800 runners: distance Tue, Timed Thursday Thu), combined HS/JH day, JH status and levels"},
   {id:"paces", g:"train", name:"Paces", blurb:"Training paces for distance and mid-distance runners"},
   {id:"warmups", g:"train", name:"Warm-ups & Care", blurb:"Warm-ups, stretching, soreness vs. pain, injuries, ice"},
   {id:"form", g:"train", name:"Form", blurb:"Technique for every event and relay handoffs"},
@@ -3320,6 +3330,56 @@ function normDistWarm(){
       d.groups[g] = arr.map(i => /^\s*cool-?down\b/i.test(i.t||"") ? Object.assign({}, i, {t:"Cool-down: general stretching / mobility, 5–10 min"}) : i);
       if (ds==="2026-12-03") d.groups[g] = d.groups[g].map(i => dec3Fix(i));   // Dec 3: no jump-and-stick, no pogos, all 3 sets, weighted glute bridge
     }); }));
+  winterAlign();
+}
+/* Coach Witt, Dec 4: winter conditioning is ONE 6th–12th grade program (coach-led Tue/Thu, Dec 8 – Feb 11).
+   1. JH Distance = the HS Distance workout, line for line, with a JH dose note (fewer reps / less time). Only 2×/week, so JH isn't overdone.
+   2. 800 runners (Mid Distance group, HS + JH): Tuesday = the Distance workout, Thursday = Timed Thursday with the sprinters.
+   Applied every time the plan loads, on top of whatever is posted (HS lines are never changed; safe to run more than once). Mon/Wed/Fri/weekend home days are untouched. */
+const WINTER_ALIGN = {from:"2026-12-08", to:"2027-02-14", brk:["2026-12-19","2027-01-04"], jh6:"2027-01-05"};
+const isWinterCoachDay = (ds, day) => (day==="Tue" || day==="Thu") && ds >= WINTER_ALIGN.from && ds <= WINTER_ALIGN.to && !(ds >= WINTER_ALIGN.brk[0] && ds <= WINTER_ALIGN.brk[1]);
+const TT_800 = [
+  "Timed Thursday with the sprinters: every 800 runner, HS and JH. Record. Rank. Publish.",
+  "Warm-up: the sprinter warm-up (all 20 steps, ends with 4 strides)",
+  "Timed Thursday: 3 × 10m flies through the speed gates (20m run-in), walk back about 3 min between reps. Best rep gets ranked; PRs and MPH get posted.",
+  "Team lift after the flies, if you didn't lift Tuesday (same lift as everyone)",
+  "Cool-down: general stretching / mobility, 5–10 min"];
+function winterAlign(){
+  (WORKOUTS||[]).forEach(w => (w.days||[]).forEach(d => {
+    let ds = ""; try { ds = iso(dayDate(w, d.day)); } catch(e) { return; }
+    if (!isWinterCoachDay(ds, d.day)) return;
+    const G = d.groups = d.groups || {};
+    // A Distance+Mid combo posted as one block: move its lines into the groups (same lines shown, same order) so each group can be set below
+    d.combos = (d.combos||[]).filter(cb => { const gs = cb.groups||[];
+      if (!gs.includes("Distance") || gs.some(g => g!=="Distance" && g!=="Mid Distance")) return true;
+      gs.forEach(g => { G[g] = (G[g]||[]).concat(cb.items||[]); }); return false; });
+    const src = (G["Distance"]||[]).filter(i => i && i.lv!=="JH");
+    if (!src.some(i => i.lv==="HS" || isRunLine(i.t||""))) return;   // no HS distance workout posted that day
+    const early = ds < WINTER_ALIGN.jh6;
+    // 1. JH Distance mirrors HS: copy every HS line (and every shared run line) right after its source, tagged JH
+    const dose = {lv:"JH", t:`JH: same workout as the high school${early ? " (7th and 8th graders; 6th graders start Tue Jan 5)" : ""}. JH takes the low end: about two-thirds of the minutes or reps, about half for 6th graders and newer runners. Stop a rep early before you strain.`};
+    const dist = [dose];
+    src.forEach(i => { dist.push(i); if (i.lv==="HS" || (!i.lv && isRunLine(i.t||""))) dist.push(Object.assign({}, i, {lv:"JH"})); });
+    G["Distance"] = dist;
+    d.gfocus = d.gfocus || {};
+    if (d.gfocus["Distance"]) d.gfocus["JH Distance"] = d.gfocus["Distance"];
+    const hsFocus = typeof d.focus==="string" ? d.focus : (d.focus||{}).HS;
+    if (hsFocus) d.focus = {HS: hsFocus, JH: hsFocus};
+    if (d.sess && d.sess.HS) d.sess.JH = Object.assign({}, d.sess.HS, {wk: [d.sess.HS.wk, early ? "7th–8th graders" : ""].filter(Boolean).join(" · ")});
+    // 2. 800 runners
+    if (d.day==="Tue") {
+      const hasHyb = dist.some(i => /\[Hybrid\]/.test(i.t||""));
+      const forMid = i => { const t = i.t||""; if (/\[Mid\]/.test(t)) return i;   // let 800 runners see the 800/1600 (Hybrid) version, or the Distance version if there is no Hybrid one
+        if (/\[Hybrid\]/.test(t) || (!hasHyb && /\[Distance\]/.test(t))) return Object.assign({}, i, {t: t.replace(/\[(Hybrid|Distance)\]/, "[$1] [Mid]")}); return i; };
+      G["Mid Distance"] = [{t:"800 runners: Tuesday is the Distance workout (Thursday is Timed Thursday with the sprinters)."}].concat(dist.map(forMid));
+      if (d.gfocus["Distance"]) { d.gfocus["Mid Distance"] = d.gfocus["Distance"]; d.gfocus["JH Mid Distance"] = d.gfocus["Distance"]; }
+    } else {
+      G["Mid Distance"] = TT_800.map(t => ({t}));
+      d.gfocus["Mid Distance"] = "Timed Thursday"; d.gfocus["JH Mid Distance"] = "Timed Thursday";
+    }
+    d.combos.forEach(cb => { if ((cb.groups||[]).includes("Mid Distance") && !(cb.groups||[]).includes("Sprints")) cb.groups = cb.groups.filter(g => g!=="Mid Distance"); });
+    d.combos = d.combos.filter(cb => (cb.groups||[]).length);
+  }));
 }
 function groupItems(d, g, lv){
   const it = [...((d.groups||{})[g]||[])];
@@ -5707,11 +5767,21 @@ const views = {
     const head = `${back}<div class="stack"><div><div class="eyebrow">Coaches only · <a href="#coaches" onclick="signOut();return false">Sign out</a></div><h1>Coaches</h1></div>
       <div class="seg" role="group" aria-label="Coach tools">${tabs.map(([k,l])=>`<button type="button" aria-pressed="${ctab===k}" onclick="ctab='${k}';render()">${l}</button>`).join("")}</div>`;
     const strip = h => String(h).split(back).join("");
-    const fold = (title, html, open) => `<details class="panel" ${open?"open":""}><summary><b>${title}</b></summary><div style="margin-top:8px">${html}</div></details>`;
-    const body = ctab==="tthu" ? (window.TT ? TT.coachTab() : `<p class="note">Loading…</p>`) + views._sptEdit()
-      : ctab==="intel" ? (window.IX ? IX.view() : `<p class="note">Loading…</p>`)
-      : ctab==="settings" ? views._warmEdit() + loginsView() + views._liftVid()
-      : (window.AT ? AT.coachTab() : `<p class="note">Loading…</p>`) + views._sheets() + fold("Recruiting list", strip(views.recruiting())) + fold("Data log", strip(views.data()))
+    // Dec 4 (Coach Witt): every section in a coach tab is a dropdown, so the tabs don't scroll forever.
+    // Open/closed is remembered on this device; closed sections aren't built at all (faster).
+    const fold = (key, title, sub, build) => { const open = cfOpen(key);
+      return `<details class="cfold" ${open?"open":""} ontoggle="cfToggle('${key}',this.open)"><summary><span class="cf-t">${title}</span>${sub?`<span class="cf-s">${sub}</span>`:""}</summary>${open ? `<div class="cf-b stack">${build()}</div>` : ""}</details>`; };
+    const loading = `<p class="note">Loading…</p>`;
+    const body = ctab==="tthu" ? fold("tthu", "Timed Thursday", "Record, rank, publish: 10m flies", () => window.TT ? TT.coachTab() : loading)
+          + fold("sptest", "Speed tests", "10m, 20m, flying 20, broad jump, start rating", () => views._sptEdit())
+      : ctab==="intel" ? (window.IX ? IX.view() : loading)
+      : ctab==="settings" ? fold("warmups", "Warm-ups", "Sprinter, distance and event warm-ups", () => views._warmEdit())
+          + fold("logins", "Hub Logins", "Who's opening the hub", () => loginsView())
+          + fold("liftvid", "Lift videos", "Video links for each exercise", () => views._liftVid())
+      : fold("attend", "Attendance", "Who's here today", () => window.AT ? AT.coachTab() : loading)
+        + fold("sheets", "Practice sheets", "Print run sheets for each group", () => views._sheets())
+        + fold("recruit", "Recruiting list", "", () => strip(views.recruiting()))
+        + fold("data", "Data log", "", () => strip(views.data()))
         + `<p class="note" style="margin:0">Groups: open a kid's page from Athletes. Workouts, results, recruiting and mentor changes: message Claude.</p>`;
     return head + body + `</div>`;
   },
@@ -6398,13 +6468,13 @@ const views = {
           ${MD.phases.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table></div></div>
         <div class="panel"><h2>Junior high: same workout, different dosage, individualized pace</h2>
           <p style="margin:0 0 8px">JH runners train with the same drills, words, and lifts as the high school, at JH volume. An elite 7th or 8th grader keeps progressing, a new 6th grader isn't overwhelmed, and everyone shows up to freshman year already knowing the system.</p>
-          <p class="sp-banner" style="margin:0 0 8px"><b>2026–27 JH dates:</b> no JH sessions Nov 30 – Dec 6 · <b>7th–8th graders start Tue Dec 8</b> (Tue/Thu) · winter break Dec 21 – Jan 3 (optional) · <b>6th graders start Tue Jan 5</b> (Dev Week 1, tentative). Distance and sprint groups are split from day one. Full plan: <a href="#jhprogram">JH Program</a>.</p>
+          <p class="sp-banner" style="margin:0 0 8px"><b>2026–27 JH dates:</b> no JH sessions Nov 30 – Dec 6 · <b>7th–8th graders start Tue Dec 8</b> (Tue/Thu) · winter break Dec 21 – Jan 3 (optional) · <b>6th graders start Tue Jan 5</b> (tentative). Winter Tue/Thu: JH does the HS sessions at the JH dose (fewer reps, less time); 800 runners run distance Tuesday and Timed Thursday on Thursday. Full plan: <a href="#jhprogram">JH Program</a>.</p>
           <div class="tbl"><table><thead><tr><th>Level</th><th>Who</th><th>Easy run</th><th>Long run</th></tr></thead><tbody>
             <tr><td><b>Developing [C]</b></td><td>New runners, limited training history, other-sport athletes, run/walk welcome</td><td class="mono">10–15 min or run/walk</td><td class="mono">15–20 min</td></tr>
             <tr><td><b>Intermediate [B]</b></td><td>Basic running foundation; handles consistent easy running</td><td class="mono">15–25 min</td><td class="mono">20–30 min</td></tr>
             <tr><td><b>Advanced [A]</b></td><td>Experienced, consistently trained, recovers well (never assigned by race time or age)</td><td class="mono">20–30 min</td><td class="mono">30–40 min</td></tr></tbody></table></div>
           <p class="note" style="margin:6px 0 10px">Starting guidelines, not mileage targets. Experienced runners may keep their established volume with a coach's OK; longer runs (45–60 min) are earned through history, consistency and recovery, never assigned by the calendar. A fast PR never adds mileage by itself.</p>
-          <div class="cols"><div><h3 style="margin:0 0 6px">Season</h3><ul class="exp"><li><b>Jan 5 – Feb 14</b> · Foundation (Development Weeks 1–6)</li><li><b>Feb 15 →</b> · Development (controlled aerobic reps; JH start date: confirm)</li><li><b>Mar</b> · Event development; 800 and 1600 branch on Thursdays from Mar 29</li><li><b>Apr</b> · Competition</li><li><b>May</b> · Championship taper</li></ul></div>
+          <div class="cols"><div><h3 style="margin:0 0 6px">Season</h3><ul class="exp"><li><b>Dec 8 – Feb 14</b> · Winter conditioning: HS sessions at the JH dose</li><li><b>Feb 15 →</b> · Development (controlled aerobic reps; JH start date: confirm)</li><li><b>Mar</b> · Event development; 800 and 1600 branch on Thursdays from Mar 29</li><li><b>Apr</b> · Competition</li><li><b>May</b> · Championship taper</li></ul></div>
             <div><h3 style="margin:0 0 6px">Championship path</h3><ul class="exp"><li>Apr 15 · Lafayette Tecumseh (home): baseline times</li><li>Apr 19 · BC / Wea / West Lafayette</li><li>Apr 30 · <b>Bison Invitational</b> (home, top two per event)</li><li>May 3 &amp; 6 · Seeger, Delphi</li><li>May 10 · <b>WCJC Championships</b></li><li>May 15 · Regional at Avon (qualifiers)</li><li>May 22 · <b>MS State Finals</b>, Indiana State</li></ul></div></div>
           <p class="note" style="margin:8px 0 0"><b>Controlled aerobic</b> reps are not automatically threshold. Only advanced runners with reliable paces push toward Tempo. Advanced JH runners the coaches invite can join HS warm-ups, drills, and strength coaching on Tuesdays and still run JH reps. Runners who don't qualify for regional or state get a season wrap-up, not more taper.</p></div>
         <div class="panel"><h2>Speed vs. aerobic, by event</h2>
@@ -6484,7 +6554,10 @@ const views = {
     else if (mdtab==="research") body = h2ResearchHTML();
     else if (mdtab==="speed") body = h2SpeedHTML();
     else if (mdtab==="crossover") {
-      body = `<div class="panel"><h2>Why distance runners sprint</h2><p style="margin:0">Daniels builds the engine; Holler keeps the speed. Crossover days are the Holler part of the distance plan: short, fast, fully recovered, never extra fatigue.</p></div>
+      body = `<div class="panel" style="border-left:4px solid var(--gold)"><div class="eyebrow">Winter conditioning · Dec 8 – Feb 11</div><h2>800 runners: distance Tuesday, Timed Thursday Thursday</h2>
+          <p style="margin:0 0 6px"><b>Every 800 runner (Mid Distance group, HS and JH) runs the Distance workout on Tuesday and our Timed Thursday sprint workout on Thursday</b>: sprinter warm-up, 3 × 10m flies through the gates, rankings and PRs posted, then the team lift if they didn't lift Tuesday.</p>
+          <p class="note" style="margin:0">Why: the 800 is a speed event too. One short, fully recovered max-velocity day a week builds speed reserve without costing the aerobic work. Hybrid 800/1600 runners in the Distance group stay with distance both days.</p></div>
+        <div class="panel"><h2>Why distance runners sprint</h2><p style="margin:0">Daniels builds the engine; Holler keeps the speed. Crossover days are the Holler part of the distance plan: short, fast, fully recovered, never extra fatigue.</p></div>
         <p class="lede" style="margin:0">Optional speed sessions for distance runners. Each one <b>replaces</b> part of a day or rides on an easy run. None is an extra hard session. The distance plan stays about 80% Daniels: aerobic base, tempo, intervals, reps, and long runs are untouched.</p>
         <div class="tbl"><table class="mdtbl"><thead><tr><th>When</th><th>Adaptation</th><th>Who</th><th>Workout</th><th>Recovery</th><th>Replaces</th><th>Meets nearby</th><th>Coach notes</th></tr></thead><tbody>
           ${MD.xo.map(x=>`<tr><td><b>${esc(x.when)}</b></td><td>${esc(x.ad)}</td><td>${esc(x.who)}</td><td>${esc(x.wk)}</td><td>${esc(x.rec)}</td><td>${esc(x.repl)}</td><td>${esc(x.meet)}</td><td>${esc(x.note)}</td></tr>`).join("")}</tbody></table></div>
@@ -6796,6 +6869,11 @@ function render(){
   thmIcon(); LI_ATH = null;
   try { enhanceAbbr(document.getElementById("view")); } catch(e) { console.warn("abbr", e); }
 }
+// ---- Coaches tab dropdowns: remembered per device ----
+const CF_DEFAULT = {attend:true, tthu:true};
+let CF = {}; try { CF = JSON.parse(localStorage.getItem("hub-cfold") || "{}") || {}; } catch(e) { CF = {}; }
+function cfOpen(k){ return k in CF ? !!CF[k] : !!CF_DEFAULT[k]; }
+function cfToggle(k, open){ if (cfOpen(k) === !!open) return; CF[k] = !!open; try { localStorage.setItem("hub-cfold", JSON.stringify(CF)); } catch(e) {} render(); }
 // ---- Hub Logins: log when a runner who picked their name opens the hub (coaches excluded) ----
 // Honor system: there's no athlete login, so this shows whose name was picked on a device.
 const VLOG_GAP = 20 * 60 * 1000; // same runner + same page logs at most once every 20 min
@@ -7028,14 +7106,14 @@ if (SB) {
 <script src="meetflow.js?v=12-01a"></script>
 <script src="relays.js?v=12-02a"></script>
 <script src="attendance.js?v=12-02a"></script>
-<script src="timedthu.js?v=12-03z"></script>
+<script src="timedthu.js?v=12-04a"></script>
 <script src="reportcard.js?v=12-02d"></script>
-<script src="runsheet.js?v=12-03h"></script>
+<script src="runsheet.js?v=12-04a"></script>
 <script src="intelligence.js?v=12-01a"></script>
-<script src="sprints.js?v=12-03w"></script>
+<script src="sprints.js?v=12-04a"></script>
 <script src="sprint2.js?v=12-01h"></script>
 <script src="exlib.js?v=12-03w"></script>
-<script src="jh.js?v=12-01b"></script>
+<script src="jh.js?v=12-04a"></script>
 <script src="throws.js?v=12-03y"></script>
 <script src="legacy.js?v=11-30p"></script>
 </body>

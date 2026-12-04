@@ -53,8 +53,9 @@ const SPR = ["Sprints","Hurdles","Long Jump","High Jump","Pole Vault","Triple Ju
 let SRC = null, DATA = {sessions:{}};
 const data = () => { const bk = window.HUB_BYKEY || null, v = bk && bk.timedthu; if (v !== SRC) { SRC = v; DATA = (v && v.sessions) ? JSON.parse(JSON.stringify(v)) : {sessions:{}}; } return DATA; };
 const A = id => ATHLETES.find(a=>a.id===id);
-// Who runs Timed Thursday: HS + JH sprinters/hurdlers/jumpers, plus JH 800 runners (JH Mid Distance group; Coach Witt, Dec 3). HS 800 runners stay with distance.
-const ttOK = a => !!a && ((a.cats||[]).some(c=>SPR.includes(c)) || (a.level==="JH" && typeof planGroup==="function" && planGroup(a)==="Mid Distance"));
+// Who runs Timed Thursday: HS + JH sprinters/hurdlers/jumpers, plus every 800 runner, HS and JH (Mid Distance group).
+// Coach Witt, Dec 4: 800 runners do distance on Tuesday and Timed Thursday on Thursday.
+const ttOK = a => !!a && ((a.cats||[]).some(c=>SPR.includes(c)) || (typeof planGroup==="function" && planGroup(a)==="Mid Distance"));
 const num = v => { const s = String(v==null?"":v).trim(); if (!/^\d{0,2}(?::\d{1,2})?(?:\.\d+)?$/.test(s) || !s) return NaN; const t = s.split(":").reduce((a,x)=>a*60+parseFloat(x),0); return t>0 && isFinite(t) ? t : NaN; };
 const isMis = v => /^(x|mis|misread)$/i.test(String(v||"").trim());
 const fmtT = t => !isFinite(t) ? "—" : t >= 60 ? `${Math.floor(t/60)}:${(t%60).toFixed(2).padStart(5,"0")}` : t.toFixed(2);
