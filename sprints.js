@@ -725,18 +725,18 @@ const JH_NO = new Set(["fly20","pvcarry","pvplant","tjbound","tjhsj"]);   // not
    Thu = Timed Thursday (Record. Rank. Publish.), then the team lift for hurdlers/jumpers. One lift a week per sprinter.
    Pogos and broad jumps live in the 20-step warm-up only. JH 7th–8th sprinters follow the HS sessions. */
 const XF_DOSE = {JH:"JH: low end of the reps, low box, stop at the first sloppy rep."};
-const XF = (x, p, n) => row("X-Factor · " + x, p, {i:"max", xf:true, r:"full rest, walk back", n: n || ""});
-const XF_WEEKS = {
-  2:[XF("Explosive high skips","2×20m","Skip for height: big arm swing, tall posture."), XF("Fast Flutter Leg","2×20m each leg","Holler's fast leg: tall, quick cycle every few steps, strike under the hip."), XF("Box Jumps","2×3","Low box. Soft landing on top, step down."), ],
-  3:[XF("Box Jumps","3×3","Step down, never jump down."), XF("Explosive single-leg RDL to knee drive","2×5 each leg"), XF("Fast Flutter Leg","2×20m each leg")],
-  6:[XF("Fast Flutter Leg","2×20m each leg","Testing week: light."), XF("Box Jumps","2×3")],
-  7:[XF("Tennis ball single-leg pogos","2×8 each leg"), XF("Supported band-resisted block drives","2×4 sec each leg","Stable supports only."), XF("Fast Flutter Leg","2×20m each leg")],
-  8:[XF("Auditory reaction knee drives","2×4 each leg","Deload week: low volume."), XF("Box Jumps","2×3")],
-  9:[XF("Reactive drop jumps","2×3","Approved athletes: 6–12 in box. Everyone else: snap-down and stick."), XF("Single-leg wicket hops","1 pass × 5–10m each leg"), XF("Explosive high skips","2×20m")],
-  10:[XF("Elevated supported single-leg ankle rebounds","2×8 each leg"), XF("Standing resisted knee-drive runs","2×5 sec"), XF("Fast Flutter Leg","2×20m each leg")],
-  11:[XF("Banded upright toe hops","2×10 contacts"), XF("Kneeling-to-standing jumps","2×3","Advanced and optional: padded surface."), XF("Explosive high skips","2×20m")],
-  12:[XF("Reactive drop jumps","2×3","Approved athletes only; others snap-down and stick."), XF("Fast Flutter Leg","2×20m each leg")],
-  13:[XF("Explosive high skips","2×20m"), XF("Box Jumps","2×3")]
+const XF = (x, p, n, n2) => row("X-Factor · " + x, p, {i:"max", xf:true, r:"full rest, walk back", n: [n, n2].filter(Boolean).join(" ")});
+const XF_WEEKS = {   // new drills every week (Coach Witt, Dec 3: keep it fun). Large bands: we have them. Mini-band drills from January.
+  2:[XF("Box Jumps","2×3","Low box. Soft landing on top, step down."), XF("Band-resisted acceleration march","2×15m","Large band around the hips, partner holds. Lean and drive."), XF("Fast Flutter Leg","2×20m each leg","Holler's fast leg: tall, quick cycle every few steps.")],
+  3:[XF("Standing resisted knee-drive runs","2×5 sec","Large band from behind. Fast feet, stay tall."), XF("Kneeling-to-standing jumps","2×3","On a mat. Explode up to your feet."), XF("Explosive high skips","2×20m","Skip for height: big arm swing.")],
+  6:[XF("Tennis ball single-leg pogos","2×8 each leg","Bounce on one foot; tap the ball with your hand each hop.","Testing week: light."), XF("Fast Flutter Leg","2×20m each leg")],
+  7:[XF("Band-resisted acceleration march","2×15m","Partner holds the band. Lean and drive."), XF("Banded upright toe hops","2×10 contacts","Stiff ankles, quick off the ground."), XF("Box Jumps","3×3","A little higher box if last time looked easy.")],
+  8:[XF("Banded auditory reaction knee drive","2×4 each leg","Drive the knee on the coach's clap.","Deload week: short and sharp."), XF("Bilateral glute bridge pogos","2×6 sec")],
+  9:[XF("Supported band-resisted block drives","2×4 sec each leg","Hands on a wall or rail, band around the hips."), XF("Single-leg wicket hops","1 pass × 5–10m each leg"), XF("Explosive high skips","2×20m")],
+  10:[XF("Standing resisted knee-drive runs","2×5 sec","Band from behind. Fast feet, tall."), XF("Elevated supported single-leg ankle rebounds","2×8 each leg"), XF("Kneeling-to-standing jumps","2×3")],
+  11:[XF("Banded explosive plantarflexion pulses","2×5 sec","Point the toes hard against the band, fast."), XF("Standing banded single-leg drive-down","2×6 each leg","Snap the foot down and back, like hitting the track."), XF("Fast Flutter Leg","2×20m each leg")],
+  12:[XF("Reactive drop jumps","2×3","Approved athletes: 6–12 in box. Everyone else: snap-down and stick."), XF("Explosive single-leg RDL to knee drive","2×5 each leg"), XF("Box Jumps","2×3")],
+  13:[XF("Supported band-resisted block drives","2×4 sec each leg"), XF("Explosive high skips","2×20m"), XF("Fast Flutter Leg","2×20m each leg")]
 };
 (function hollerWeek(){
   // Dec 3 (Coach Witt): technique is ALWAYS Tuesday. Sprinters lift once a week, Tue OR Thu:
