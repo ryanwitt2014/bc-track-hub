@@ -963,7 +963,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-04v";
+const HUB_VERSION = "12-04w";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -6017,7 +6017,8 @@ const views = {
       : ctab==="settings" ? fold("warmups", "Warm-ups", "Sprinter, distance and event warm-ups", () => views._warmEdit())
           + fold("logins", "Hub Logins", "Who's opening the hub", () => loginsView())
           + fold("liftvid", "Lift videos", "Video links for each exercise", () => views._liftVid())
-      : fold("attend", "Attendance", "Who's here today", () => window.AT ? AT.coachTab() : loading)
+      : fold("engage", "Hub engagement", "Are they hooked? Visits, active time, own-time visits", () => engView())
+        + fold("attend", "Attendance", "Who's here today", () => window.AT ? AT.coachTab() : loading)
         + fold("goals", "Season goals", "Girls win HCC · school record chances", () => goalsView())
         + fold("relaylab", "Relay Lab", "Fastest 4 and leg order for each relay", () => relayLabCoach())
         + fold("grades", "Buy-in grades", "Coaches only: who's following the plan", () => window.RC && RC.coachTab ? RC.coachTab() : loading)
@@ -7153,7 +7154,7 @@ function goalsView(){
     <div class="tbl"><table><thead><tr><th>Event</th><th>Record</th><th>Our best</th><th>Gap</th><th>Plan</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 // ---- Coaches tab dropdowns: remembered per device ----
-const CF_DEFAULT = {attend:true, tthu:true};
+const CF_DEFAULT = {engage:true, attend:true, tthu:true};
 let CF = {}; try { CF = JSON.parse(localStorage.getItem("hub-cfold") || "{}") || {}; } catch(e) { CF = {}; }
 function cfOpen(k){ return k in CF ? !!CF[k] : !!CF_DEFAULT[k]; }
 function cfToggle(k, open){ if (cfOpen(k) === !!open) return; CF[k] = !!open; try { localStorage.setItem("hub-cfold", JSON.stringify(CF)); } catch(e) {} render(); }
@@ -7181,6 +7182,59 @@ function logVisit(){
 }
 setTimeout(logVisit, 4000); // wait for coach sign-in to settle so coaches aren't counted
 window.addEventListener("hashchange", () => setTimeout(logVisit, 300));
+// ---- Active time (Dec 4 · Coach Witt): only seconds when the tab is on screen AND the kid scrolled/tapped/typed in the last 60 s ----
+const ACT = {secs:0, last:0, page:"hub", off:false};
+["scroll","pointerdown","keydown","touchstart","wheel"].forEach(ev => window.addEventListener(ev, () => { ACT.last = Date.now(); }, {passive:true, capture:true}));
+function actFlush(){
+  try {
+    const n = Math.min(300, Math.round(ACT.secs)), page = ACT.page; ACT.secs = 0;
+    if (ACT.off || n < 5 || !SB || !me || /^(coach:|c:)/.test(me) || coachOK() || !ATHLETES.some(a => a.id === me)) return;
+    SB.from("hub_active").insert({ath: me, page, secs: n}).then(r => { if (r && r.error) { if (/hub_active|relation|schema/i.test(r.error.message)) ACT.off = true; } }, () => {});
+  } catch(e) {}
+}
+setInterval(() => { if (document.visibilityState === "visible" && Date.now() - ACT.last < 60000) ACT.secs += 1; }, 1000);
+setInterval(actFlush, 45000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") actFlush(); });
+window.addEventListener("pagehide", actFlush);
+window.addEventListener("hashchange", () => { actFlush(); ACT.page = visitPage(); ACT.last = Date.now(); });
+// ---- Coaches → Today → Hub engagement ----
+const ENG = {state:"idle", d:null, err:"", at:0};
+async function loadEng(){
+  if (!SB || !canPost) return; ENG.state = "loading"; ENG.err = "";
+  try { const r = await withTimeout(SB.rpc("hub_engagement"), 15000); if (r.error) throw r.error; ENG.d = r.data; ENG.state = "ok"; ENG.at = Date.now(); }
+  catch(e) { ENG.state = "err"; ENG.err = (e && e.message) || String(e); }
+  render();
+}
+function engView(){
+  if (ENG.state === "idle" || (ENG.state === "ok" && Date.now() - ENG.at > 300000)) { setTimeout(loadEng, 0); if (ENG.state === "idle") ENG.state = "loading"; }
+  if (ENG.state === "loading" && !ENG.d) return `<p class="note" style="margin:0">Loading…</p>`;
+  if (ENG.state === "err" && !ENG.d) return /hub_engagement|function|relation|schema cache|does not exist/i.test(ENG.err)
+    ? `<p style="margin:0">One-time setup: in Supabase, open <b>SQL Editor</b>, paste <code>supabase/hub_engagement.sql</code>, and click <b>Run</b>. Then tap Refresh.</p><div class="ed-save" style="border:0;padding-top:8px"><button type="button" class="btn" onclick="loadEng()">Refresh</button></div>`
+    : `<p class="ed-msg err" style="margin:0">Couldn't load: ${esc(ENG.err)}</p><div class="ed-save" style="border:0;padding-top:8px"><button type="button" class="btn" onclick="loadEng()">Try again</button></div>`;
+  const D = ENG.d || {}, roster = Math.max(ATHLETES.filter(onTeam).length, D.kids_total || 0);
+  const hrs = s => s >= 3600 ? (s/3600).toFixed(1) + " hr" : Math.round(s/60) + " min";
+  const perKid = D.active_kids_7d ? Math.round(D.secs_7d / D.active_kids_7d / 60) : 0;
+  const ownPct = D.visits_7d ? Math.round(100 * D.own_time_7d / D.visits_7d) : 0;
+  const tile = (big, lbl, sub) => `<div class="panel" style="padding:12px;min-width:0"><div style="font:800 30px/1 var(--display);color:var(--accent)">${big}</div><div style="font-weight:700;margin-top:4px">${lbl}</div>${sub ? `<div class="muted" style="font-size:12px;margin-top:2px">${sub}</div>` : ""}</div>`;
+  const days = D.daily_14d || [], mx = Math.max(1, ...days.map(x => x.kids));
+  const bars = days.length ? `<div style="display:flex;gap:3px;align-items:flex-end;height:64px;margin-top:4px">${days.map(x => { const dt = new Date(x.d + "T12:00:00"), wk = dt.getDay()===0 || dt.getDay()===6;
+      return `<div title="${dt.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}: ${x.kids} kids, ${x.visits} visits" style="flex:1;height:${Math.max(3, 64*x.kids/mx)}px;background:${wk?"var(--gold)":"var(--accent)"};border-radius:3px 3px 0 0"></div>`; }).join("")}</div>
+    <div class="muted" style="font-size:11px;display:flex;justify-content:space-between"><span>14 days ago</span><span>kids per day · <span style="color:var(--gold)">■</span> weekend</span><span>today</span></div>` : "";
+  const top = (D.top_pages_7d || []).map(p => esc(visPageName(p))).join(" · ");
+  const top5 = Object.entries(D.secs_by_ath_7d || {}).sort((a,b) => b[1]-a[1]).slice(0,5).map(([id,s]) => { const a = ATHLETES.find(x=>x.id===id); return a ? `${esc(a.name)} <span class="muted">${hrs(s)}</span>` : ""; }).filter(Boolean).join(" · ");
+  return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">
+      ${tile((D.visits_total||0).toLocaleString(), "Kid visits, all time", `${D.visits_7d||0} in the last 7 days`)}
+      ${tile(`${D.kids_7d||0}<span style="font-size:16px;color:var(--muted)"> / ${roster}</span>`, "Kids on the hub this week", `${D.kids_total||0} have ever opened it`)}
+      ${tile(hrs(D.secs_7d||0), "Active time this week", `${perKid ? `~${perKid} min per kid · ` : ""}${hrs(D.secs_total||0)} all time`)}
+      ${tile(`${ownPct}%`, "Visits on their own time", `${D.own_time_7d||0} of ${D.visits_7d||0} this week: weekends or outside 3–6 PM`)}
+      ${tile(D.kids_3days_7d||0, "Habit kids", "On the hub 3+ different days this week")}
+    </div>
+    ${bars}
+    ${top ? `<p class="note" style="margin:8px 0 0"><b>Most visited this week:</b> ${top}</p>` : ""}
+    ${top5 ? `<p class="note" style="margin:4px 0 0"><b>Most active this week:</b> ${top5}</p>` : ""}
+    <p class="note" style="margin:6px 0 0">Active time only counts while the hub is on screen <i>and</i> the kid scrolled, tapped or typed in the last minute, so a page left open doesn't count. Only kids who picked their name on a device are counted; coaches never are.
+      <button type="button" class="rl-x" onclick="loadEng()">${ENG.state==="loading" ? "Refreshing…" : "Refresh"}</button></p>`;
+}
 const VIS = {state:"idle", rows:[], recent:[], err:"", at:0, lv:"JH", sort:"last"};
 try { VIS.lv = localStorage.getItem("hub-vis-lv") || "JH"; } catch(e) {}
 async function loadVisits(){
