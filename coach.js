@@ -380,7 +380,7 @@ function trackScore(D){
   const flat = ath.flatMap(([id, a]) => Object.entries(a.stats).filter(([, s]) => s.imp != null && s.imp <= 0 && s.n >= 3).map(([e, s]) => { const ok = a.res[e].filter(r => r.v != null); return `<li>${nm(id, a.name)} · ${esc(D.evn[e] || e)}: best was the first meet, <b class="mono">${esc(ok[0].mk)}</b>; after that <span class="mono">${ok.slice(1).map(r => esc(r.mk)).join(", ")}</span></li>`; }));
   return `<div class="panel"><h2 style="margin:0">Is it working?</h2>${scoreList(items)}</div>
     <div class="cw-grid2">${trendChart(D, "G")}${trendChart(D, "B")}</div>
-    ${attention(flat, "Everyone with 3+ meets improved in every event.")}`;
+`;
 }
 function xcScore(D, pk, PA, runners, f, M){
   const X = D.metrics, pc = (a, b) => b ? Math.round(a / b * 100) : 0;
@@ -399,7 +399,7 @@ function xcScore(D, pk, PA, runners, f, M){
     return `<div class="panel"><div class="eyebrow">${GN[g]}</div><h3 style="margin:2px 0 8px">Top-5 average vs. the state standard</h3>${lineChart(pts, "low", {label: GN[g] + " top-5 average", fmt: f, base: P ? P.std : null, baseLabel: P ? "state standard " + P.stdTxt.replace(".0", "") : ""})}</div>`; };
   return `<div class="panel"><h2 style="margin:0">Is it working?</h2>${scoreList(items)}</div>
     <div class="cw-grid2">${line("B")}${line("G")}</div>
-    ${attention(flat, "Every runner with 3+ races got faster.")}`;
+`;
 }
 
 /* ---------- Development: cross country ---------- */
