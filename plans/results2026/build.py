@@ -100,6 +100,10 @@ def parse_people(path, g):
 
 parse_people(f"{RAW}/boys.txt", "B")
 parse_people(f"{RAW}/girls.txt", "G")
+# athletic.net grade errors (coach-confirmed): Case Bramer was an 8th grader in spring 2026 (9th now)
+GRADE_FIX = {"Case Bramer": 8}
+for a in ATH.values():
+    if a["name"] in GRADE_FIX: a["gr"] = GRADE_FIX[a["name"]]
 
 # ---- relays ----
 RELAYS = []
