@@ -297,7 +297,8 @@ const STR = {
   spring:{n:"March–May · Maintenance", ex:[["Trap-bar deadlift","2×3"],["Split squat","2×4 each"],["Single-leg RDL","2×6 each"],["Split-squat isometric","2×20–30 s each"],["Upper push + pull","2×5"],["Med-ball throws","2×3"]],
     note:"1–2 short sessions a week, heavy lower-body work on HIGH days only, 2–3 min between heavier sets, never to failure. Nothing heavy within 48 hours of a priority meet; no Nordics or new exercises in congested meet weeks or near championships. Hurdlers and jumpers with big event loads do less."},
 };
-STR.dec3.ex = STR.dec.ex.map(([n,p]) => [n, String(p).replace(/^\d(?:–\d)?(?=\s*[×x])/, "3")]);
+STR.dec3.ex = STR.dec.ex.map(([n,p]) => [n, String(p).replace(/^\d(?:–\d)?(?=\s*[×x])/, "3")])
+  .filter(([n]) => !/^Trap-bar deadlift/.test(n));   // Coach Witt, Dec 6: regular DB deadlift is in Tuesday X-Factor this week
 const STR_MOD = {red:"Reduced volume: one fewer set on each lift.", light:"Light: 2 sets, no new loads.", mod:"Moderate: normal sets, no new maxes, stop fresh.", intro:"Introductory: technique first, light loads."};
 
 /* ---------- the winter calendar: Dec 1, 2026 – Feb 28, 2027 (13 weeks, Mon–Sun) ----------
@@ -730,7 +731,8 @@ const JH_NO = new Set(["fly20","pvcarry","pvplant","tjbound","tjhsj"]);   // not
 const XF_DOSE = {JH:"JH: low end of the reps, low box, stop at the first sloppy rep."};
 const XF = (x, p, n, n2) => row("X-Factor · " + x, p, {i:"max", xf:true, r:"full rest, walk back", n: [n, n2].filter(Boolean).join(" ")});
 const XF_WEEKS = {   // new drills every week (Coach Witt, Dec 3: keep it fun). Large bands: we have them. Mini-band drills from January.
-  2:[XF("Box Jumps","2×3","Low box. Soft landing on top, step down."), XF("Band-resisted acceleration march","2×15m","Large band around the hips, partner holds. Lean and drive."), XF("Fast Flutter Leg","2×20m each leg","Holler's fast leg: tall, quick cycle every few steps.")],
+  2:[XF("Block 1 · Resistance band explosive high knees","3×12 count","Block 1: go through all 3 drills back to back, 3 rounds."), XF("Block 1 · Flutter kicks on yoga ball","3×12 count"), XF("Block 1 · Resistance band Dru Hills","3×12 count"),
+     XF("Block 2 · Heavy dumbbell deadlift","3×5","Block 2: go through all 3 back to back, 3 rounds. Heavy but clean: flat back."), XF("Block 2 · Box jump","3×5","Soft landing on top, step down."), XF("Block 2 · Fast arms","3×10 sec","Max-speed arm action.")],
   3:[XF("Standing resisted knee-drive runs","2×5 sec","Large band from behind. Fast feet, stay tall."), XF("Kneeling-to-standing jumps","2×3","On a mat. Explode up to your feet."), XF("Explosive high skips","2×20m","Skip for height: big arm swing.")],
   6:[XF("Tennis ball single-leg pogos","2×8 each leg","Bounce on one foot; tap the ball with your hand each hop.","Testing week: light."), XF("Fast Flutter Leg","2×20m each leg")],
   7:[XF("Band-resisted acceleration march","2×15m","Partner holds the band. Lean and drive."), XF("Banded upright toe hops","2×10 contacts","Stiff ankles, quick off the ground."), XF("Box Jumps","3×3","A little higher box if last time looked easy.")],
