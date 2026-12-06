@@ -71,7 +71,7 @@ function evCard(x, e){
   const rows = rs.map(r => {
     let pr = false;
     if (r.v != null){ if (run == null) run = r.v; else if (isField(e) ? r.v > run : r.v < run){ pr = true; run = r.v; } }
-    return `<tr><td>${esc(M[r.m].s)}</td><td>${r.pl ? ord(r.pl) : "—"}</td><td class="mk">${esc(r.mk)}${pr ? ` <span class="r26-pr" title="New season best">★</span>` : ""}</td></tr>`;
+    return `<tr><td><a href="${esc(M[r.m].url)}" target="_blank" rel="noopener">${esc(M[r.m].s)}</a></td><td>${r.pl ? ord(r.pl) : "—"}</td><td class="mk">${esc(r.mk)}${pr ? ` <span class="r26-pr" title="New season best">★</span>` : ""}</td></tr>`;
   }).join("");
   const yoy = s.yoy ? ` · vs ${s.yoy.yr}: <span class="${s.yoy.pct >= 0 ? "r26-up" : "r26-dn"}">${pctTxt(s.yoy.pct)}</span> <span class="muted">(${esc(s.yoy.mk)})</span>` : "";
   return `<div class="r26-ev"><h3>${esc(evName(e))}<span>${esc(s.best)}</span></h3>
@@ -165,12 +165,12 @@ function metrics(){
 }
 
 function page(){
-  return `${back}<div class="stack"><div class="bar"><div><div class="eyebrow">Junior high · Spring 2026</div><h1>2026 JH Season</h1></div></div>
+  return `${back}<div class="stack"><div class="bar"><div><div class="eyebrow">Junior high · Spring 2026</div><h1>2026 JH Season</h1></div><a class="btn sm" href="#sheet26">Printable one-pager →</a></div>
     <div class="panel" style="border:2px solid var(--gold)"><div class="eyebrow">Headline</div><h2 style="margin:2px 0 4px">${nmN("Lillian Weigle")}: 2× JH All-State</h2>
       <p style="margin:0">4th in the 800 (2:22.96) and 6th in the 1600 (5:09.00) at the IJH State Finals, both new BC junior high school records. Regional champion in both.</p></div>
     <div><h2 style="margin-bottom:10px">Honors</h2>${honorsBoard()}</div>
     <div><h2 style="margin-bottom:10px">Meet results &amp; team scores</h2><div class="tbl"><table><thead><tr><th>Date</th><th>Meet</th><th>Girls</th><th>Boys</th></tr></thead><tbody>
-      ${D.team.map(t => { const m = M[t.m]; return `<tr><td class="mono">${m.d.slice(5).replace("-", "/")}</td><td>${esc(m.n)}</td><td>${t.gWin ? `<b>${esc(t.G)}</b>` : esc(t.G)}</td><td>${t.bWin ? `<b>${esc(t.B)}</b>` : esc(t.B)}</td></tr>`; }).join("")}</tbody></table></div>
+      ${D.team.map(t => { const m = M[t.m]; return `<tr><td class="mono">${m.d.slice(5).replace("-", "/")}</td><td><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.n)}</a></td><td>${t.gWin ? `<b>${esc(t.G)}</b>` : esc(t.G)}</td><td>${t.bWin ? `<b>${esc(t.B)}</b>` : esc(t.B)}</td></tr>`; }).join("")}</tbody></table></div>
       <p class="note" style="margin:6px 0 0">Regional and State scores are the girls' points (Lillian Weigle).</p></div>
     <div><h2 style="margin-bottom:10px">2026 top marks</h2>${topMarks()}</div>
     ${metrics()}

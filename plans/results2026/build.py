@@ -288,7 +288,9 @@ TEAM = [  # team scores (coach's notes; regional/state are girls' points)
     {"m": "state", "G": "29th of 62 · 8", "B": "—"},
 ]
 
-out = {"meets": [{"d": d, "k": k, "s": s, "n": n} for d, k, s, n in MEETS], "team": TEAM, "athletes": ATH, "relays": RELAYS,
+URL = {"tec": "658950/results", "quad": "659976/results", "inv": "663658/results", "seeg": "665339/teamscores", "del": "666182/results",
+       "wcjc": "667350/results", "reg": "666640/results", "state": "667634/results"}
+out = {"meets": [{"d": d, "k": k, "s": s, "n": n, "url": "https://www.athletic.net/TrackAndField/meet/" + URL[k]} for d, k, s, n in MEETS], "team": TEAM, "athletes": ATH, "relays": RELAYS,
        "top": TOP, "metrics": METRICS, "evn": EVN, "sr": {"G-800": True, "G-1600": True}}
 json.dump(out, open(OUT, "w"), separators=(",", ":"))
 print("athletes", len(ATH), "unlinked", [a["name"] for a in ATH.values() if not a["linked"]], "relays", len(RELAYS))

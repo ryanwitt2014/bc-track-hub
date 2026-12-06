@@ -969,7 +969,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-06a";
+const HUB_VERSION = "12-06d";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -2012,6 +2012,8 @@ const SECTIONS = [
   {id:"postseason", g:"results", name:"Postseason", blurb:"HS sectional and regional team scores by year"},
   {id:"halloffame", g:"results", name:"Hall of Fame", blurb:"Our legacy: girls state runner-ups, boys and girls sectional titles (under construction)"},
   {id:"letters", g:"results", name:"Letters", blurb:"Varsity letter points: 30 to letter"},
+  {id:"coachrec", g:"coach", cnav:true, name:"Coach Record", blurb:"Coach Witt's record: season W-L, teams beaten, honors"},
+  {id:"develop", g:"coach", cnav:true, name:"Development", blurb:"Relays and kids improving through the season, past bests, and a summary for the AD"},
   {id:"coverage", g:"coach", coach:true, name:"Coverage", blurb:"Two athletes in every event"},
   {id:"data", g:"coach", coach:true, name:"Data Log", blurb:"Workout logs, splits, PRs and goals per athlete"},
   {id:"gear", g:"more", name:"Gear", blurb:"Team store, shoe fitting, spikes, group runs"},
@@ -7561,6 +7563,7 @@ if (SB) {
 <script src="jh.js?v=12-04i"></script>
 <script src="throws.js?v=12-05b"></script>
 <script src="legacy.js?v=11-30p"></script>
-<script src="results2026.js?v=12-06c"></script>
+<script src="results2026.js?v=12-06d"></script>
+<script src="coach.js?v=12-06d"></script>
 </body>
 </html>
