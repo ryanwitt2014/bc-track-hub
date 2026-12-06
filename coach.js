@@ -362,7 +362,7 @@ function scoreList(items){
     <div class="cw-how"><b>How it's figured:</b> ${it.how}${it.lv ? `<br><b>Rating:</b> ${it.lv}` : ""}</div></details>`; }).join("")}</div>`;
 }
 function attention(rows, empty){
-  return `<div class="panel"><h2 style="margin:0">Didn't improve this season</h2><p class="note" style="margin:2px 0 8px">Kids whose best came in their first race, or who got slower. Worth a look at training, event fit, or health.</p>
+  return `<div class="panel"><h2 style="margin:0">Didn't improve this season</h2><p class="note" style="margin:2px 0 8px">Only events with 3+ marks: the season best came at the first meet and was never beaten. Events with one mark aren't counted here or in the improving numbers. Worth a look at training, event fit, or health.</p>
     ${rows.length ? `<ul style="margin:0;padding-left:18px">${rows.join("")}</ul>` : `<p style="margin:0">${empty}</p>`}</div>`;
 }
 function trackScore(D){
@@ -377,7 +377,7 @@ function trackScore(D){
     {how: "Athletes with 3+ marks in an event. The share whose season best came on or after May 7 (Delphi, WCJC, Regional, State).", lv: "Working 50%+ \u00b7 Watch 35\u201349% \u00b7 Needs work under 35%", q: "Are we peaking at the end?", v: `${pc(X.late.late, X.late.n)}% of bests in the last 3 weeks`, goal: "50%+", st: lvl(pc(X.late.late, X.late.n), 50, 35)},
     {how: "A relays only (our fastest team in each meet; B relays never count). First race of the season vs. the best.", lv: "Working = every relay faster \u00b7 Watch = at least half \u00b7 Needs work = fewer than half", q: "Are the main relays faster?", v: `${relUp} of ${X.relays.length}`, goal: "all", st: relUp === X.relays.length ? "good" : relUp * 2 >= X.relays.length ? "ok" : "bad"},
   ];
-  const flat = ath.flatMap(([id, a]) => Object.entries(a.stats).filter(([, s]) => s.imp != null && s.imp <= 0 && s.n >= 3).map(([e, s]) => `<li>${nm(id, a.name)} · ${esc(D.evn[e] || e)} <span class="mono">${esc(s.first)} → ${esc(s.best)}</span> <span class="muted">(${s.n} meets)</span></li>`));
+  const flat = ath.flatMap(([id, a]) => Object.entries(a.stats).filter(([, s]) => s.imp != null && s.imp <= 0 && s.n >= 3).map(([e, s]) => { const ok = a.res[e].filter(r => r.v != null); return `<li>${nm(id, a.name)} · ${esc(D.evn[e] || e)}: best was the first meet, <b class="mono">${esc(ok[0].mk)}</b>; after that <span class="mono">${ok.slice(1).map(r => esc(r.mk)).join(", ")}</span></li>`; }));
   return `<div class="panel"><h2 style="margin:0">Is it working?</h2>${scoreList(items)}</div>
     <div class="cw-grid2">${trendChart(D, "G")}${trendChart(D, "B")}</div>
     ${attention(flat, "Everyone with 3+ meets improved in every event.")}`;
@@ -394,7 +394,7 @@ function xcScore(D, pk, PA, runners, f, M){
     {how: "Gap between our 1st and 5th girl at each meet: first meet vs. tightest later gap.", lv: "Working 30s+ tighter \u00b7 Watch 10\u201329s \u00b7 Needs work under 10s", q: "Is the girls pack tightening?", v: `${f(gap("G"))} tighter`, goal: "30s+", st: lvl(gap("G"), 30, 10)},
     {how: "Runners with 3+ races. The share whose season best came in the last 3 meets (WCJC, Fountain Central, State).", lv: "Working 60%+ \u00b7 Watch 40\u201359% \u00b7 Needs work under 40%", q: "Are we peaking at the end?", v: `${X.late} of ${X.lateN} ran their best in the last 3 meets`, goal: "60%+", st: lvl(pc(X.late, X.lateN), 60, 40)},
   ];
-  const flat = runners.filter(([, a]) => a.stats.n >= 3 && a.stats.drop <= 0).map(([id, a]) => `<li>${nm(id, a.name)} <span class="mono">${esc(a.stats.first)} → ${esc(a.stats.best)}</span> <span class="muted">(${a.stats.n} races; best at ${esc(M[a.stats.bestM].s)})</span></li>`);
+  const flat = runners.filter(([, a]) => a.stats.n >= 3 && a.stats.drop <= 0).map(([id, a]) => `<li>${nm(id, a.name)}: best was the first race, <b class="mono">${esc(a.res[0].mk)}</b>; after that <span class="mono">${a.res.slice(1).map(r => esc(r.mk)).join(", ")}</span></li>`);
   const line = g => { const P = PA[g]; const pts = pk(g).map(p => ({x: ab(M[p.m]), v: p.avg, txt: p.avgTxt, tip: `${M[p.m].n}: top-5 avg ${p.avgTxt}`})); if (P) pts.push({x: "PR avg", v: P.avg, txt: P.avgTxt, tip: "Top-5 season PR average"});
     return `<div class="panel"><div class="eyebrow">${GN[g]}</div><h3 style="margin:2px 0 8px">Top-5 average vs. the state standard</h3>${lineChart(pts, "low", {label: GN[g] + " top-5 average", fmt: f, base: P ? P.std : null, baseLabel: P ? "state standard " + P.stdTxt.replace(".0", "") : ""})}</div>`; };
   return `<div class="panel"><h2 style="margin:0">Is it working?</h2>${scoreList(items)}</div>
