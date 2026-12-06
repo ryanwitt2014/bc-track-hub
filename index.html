@@ -969,7 +969,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-06y";
+const HUB_VERSION = "12-06z";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -5885,6 +5885,7 @@ const views = {
       ${todayHTML()}
       ${goalHTML()}
       ${meX ? hubWeekHTML(meX) : ""}
+      ${meX && window.GP ? GP.hubCard(meX) : ""}
       ${meX && window.LG ? LG.hubCard(meX) : ""}
       ${meX || coachM ? "" : `<div>
       <div class="anetrow">${["JH","HS"].map(l=>`<a class="anet" href="${anetTeam(l)}" target="_blank" rel="noopener"><b>Athletic.net</b> ${ANET_TEAMS[l].name} ↗</a>`).join("")}</div></div>`}
@@ -6057,6 +6058,7 @@ const views = {
           + fold("logins", "Hub Logins", "Who's opening the hub", () => loginsView())
           + fold("liftvid", "Lift videos", "Video links for each exercise", () => views._liftVid())
       : fold("attend", "Attendance", "Who's here today", () => window.AT ? AT.coachTab() : loading)
+        + fold("goalplan", "0.1% Goals", "Formula goals for every kid · select and send", () => window.GP ? GP.coachTab() : loading)
         + fold("goals", "Season goals", "Girls win HCC · school record chances", () => goalsView())
         + fold("relaylab", "Relay Lab", "Fastest 4 and leg order for each relay", () => relayLabCoach())
         + fold("grades", "Buy-in grades", "Coaches only: who's following the plan", () => window.RC && RC.coachTab ? RC.coachTab() : loading)
@@ -7103,8 +7105,9 @@ const views = {
       <div class="panel"><h2>Best marks &amp; goals</h2>${a.level==="JH"&&evs.some(e=>{const m=markRank(a,e);return m&&m.hs;})?`<p class="hs-note"><span class="hs-tag">★ Top 3 overall</span> = top 3 of all ${a.g==="B"?"boys":"girls"} in the program, high school included.</p>`:""}<div class="prgrid">
         ${evs.map(e=>{ const m = markRank(a,e); return `<div class="pr ${m&&m.hs?"pr-hs":""}"><div class="ev">${esc(evn(e))}</div><div class="mk">${esc(a.prs[e]||"—")}</div>${a.pri&&a.pri[e]?`<div class="when2">${esc(a.pri[e])}</div>`:""}
           ${m?`<div class="rank"><span class="rk ${m.r===1?"r1":m.r<=3?"r3":""}">${ordinalTag(m,a)}</span>${m.hs?`<span class="hs-tag" title="Rank among all ${a.g==="B"?"boys":"girls"}, HS and JH">★ Top 3 overall · #${m.hs.r} of ${m.hs.n}</span>`:""}</div>`:""}
-          <div class="gl">Goal <b>${esc(a.goals[e]||"—")}</b></div></div>`; }).join("")}
+          <div class="gl">Goal <b>${esc(a.goals[e]||(window.GP?GP.goalFor(a,e):"")||"—")}</b></div></div>`; }).join("")}
       </div></div>
+      ${window.GP ? GP.panel(a) : ""}
       ${(()=>{ if(!(a.cats.includes("Distance")||a.cats.includes("Mid Distance"))) return ""; const b = athleteVdot(a); if(!b) return ""; const p = paceSet(b.V);
         return `<div class="panel"><div class="bar"><h2>Training paces</h2><span class="muted">VDOT ${b.V.toFixed(1)} · from ${esc(evn(b.k))} ${esc(b.mk)}</span></div>
           <div class="prgrid">${[["Easy","/mi",`${p.easy[0]}–${p.easy[1]}`],["Tempo","/mi",p.tempo],["Tempo","/400",p.tempo400],["Interval","/400",p.int400],["Interval","/800",p.int800],["Rep","/200",p.rep200],["Rep","/400",p.rep400]]
@@ -7593,6 +7596,7 @@ if (SB) {
 <script src="jh.js?v=12-04i"></script>
 <script src="throws.js?v=12-05b"></script>
 <script src="legacy.js?v=11-30p"></script>
+<script src="goals.js?v=12-06a"></script>
 <script src="results2026.js?v=12-06j"></script>
 <script src="xc2026.js?v=12-06v"></script>
 <script src="coach.js?v=12-06v"></script>
