@@ -14,7 +14,7 @@ MEETS = [  # grid column order
     ("2026-09-22", "cc", "City/County", "Greater Lafayette City/County", "https://www.athletic.net/CrossCountry/meet/285456/info"),
     ("2026-09-26", "wcjc", "WCJC", "WCJC Championships", "https://www.athletic.net/CrossCountry/meet/286322/info"),
     ("2026-09-29", "fc", "Fountain Central", "Fountain Central JH Invitational", "https://www.athletic.net/CrossCountry/meet/286788/info"),
-    ("2026-10-03", "state", "State", "IMSCCC State Meet", ""),
+    ("2026-10-03", "state", "State", "IMSCCC State Meet", "https://www.athletic.net/CrossCountry/meet/286643/info"),
 ]
 BC = "Benton Central"
 TEAMS = {  # finish order, points; type reg = counts for W-L
