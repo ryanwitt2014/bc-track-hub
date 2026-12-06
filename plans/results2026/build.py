@@ -48,6 +48,8 @@ def mdy(s):
 
 # coach-confirmed bad marks, left out everywhere
 MISTIMES = {("Luke Rayman", "200", "2026-04-16")}
+# coach-confirmed bad marks from earlier seasons (mismeasured / mistimed)
+PRIOR_BAD = {("Gideon Fisher", "LJ", 2025), ("Jude Burke", "200", 2025)}
 
 # ---- hub ids ----
 hub = open(HUB, encoding="utf-8").read()
@@ -93,6 +95,7 @@ def parse_people(path, g):
             if "Indoor" in c[0]: continue
             yr = int(c[0].split()[0]); v = val(ev, c[2].strip())
             if v is None or yr >= 2026: continue
+            if (cur["name"], ev, yr) in PRIOR_BAD: continue
             pr = cur["prior"].setdefault(ev, {})
             prev = pr.get(yr)
             better = prev is None or ((v > prev["v"]) if ev in FIELD else (v < prev["v"]))
