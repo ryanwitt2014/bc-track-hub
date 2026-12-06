@@ -138,7 +138,7 @@ function coachrec(){
   const regQ = d ? new Set(Object.values(d.athletes).filter(a => (a.hon||[]).some(h => h.k === "regq" || h.k === "regc")).map(a => a.name)).size : 0;
   const beat = Object.entries(opp).filter(([, T]) => T.G.w + T.B.w > 0).sort((x, y) => (y[1].G.w + y[1].B.w) - (x[1].G.w + x[1].B.w) || x[0].localeCompare(y[0]));
   const recCell = o => { const w = o.w, l = o.l, cw = o.cfw || 0, cl = o.cfl || 0; return (w + l) ? `<span class="${w > l ? "cw-w" : w < l ? "cw-l" : ""}">${w}–${l}</span>` : `<span class="muted">—</span>`; };
-  return `${back}<div class="stack"><div class="bar"><div><div class="eyebrow">Coach Ryan Witt · Benton Central</div><h1>Coaching Record</h1></div><a class="btn sm" href="#develop">Development →</a></div>
+  return `${back}<div class="stack"><div class="bar"><div><div class="eyebrow">Coach Ryan Witt · Benton Central</div><h1>Coaching Record</h1></div><div class="cw-sel"><a class="btn sm" href="#sheet26">Track one-pager</a><a class="btn sm" href="#sheetxc26">XC one-pager</a><a class="btn sm" href="#develop">Development →</a></div></div>
     <div class="panel"><div class="eyebrow">Career</div><h2>${SEASONS.length} season${SEASONS.length > 1 ? "s" : ""} as head coach</h2>
       ${recTiles(rows)}
       <div class="cw-tiles">
@@ -375,7 +375,7 @@ function xcDevelop(L, cur){
     ${rows.map(([id, a]) => `<tr><td>${nm(id, a.name)} <span class="muted">${a.gr ? a.gr + "th" : ""}</span></td><td class="mono">${esc(a.stats.first)}</td><td class="mono"><b>${esc(a.stats.best)}</b></td><td class="mono">${a.stats.drop > 0 ? `<span class="cw-w">−${f(a.stats.drop)} (${a.stats.pct}%)</span>` : "—"}</td><td>${a.stats.n}</td><td>${a.stats.sbs}</td><td>${esc(M[a.stats.bestM].s)}</td></tr>`).join("")}</tbody></table></div>
     <p class="note" style="margin:6px 0 0">Grade = fall 2026. 3K for every race.</p></div>`;
   return `${back}<div class="stack cw-print"><div class="bar"><div><div class="eyebrow">Coach Ryan Witt · athlete development</div><h1>Development</h1></div>
-      <div class="cw-sel no-print"><label>Season <select onchange="CW.yr=this.value;render()">${L.map(x => `<option value="${x.key}" ${x.key === cur.key ? "selected" : ""}>${esc(x.label)}</option>`).join("")}</select></label><a class="btn sm" href="#coachrec">Coaching record →</a></div></div>
+      <div class="cw-sel no-print"><label>Season <select onchange="CW.yr=this.value;render()">${L.map(x => `<option value="${x.key}" ${x.key === cur.key ? "selected" : ""}>${esc(x.label)}</option>`).join("")}</select></label><a class="btn sm" href="#sheetxc26">Printable one-pager</a><a class="btn sm" href="#coachrec">Coaching record →</a></div></div>
     ${ad}
     <div><h2 style="margin-bottom:10px">Team through the season</h2><div class="cw-grid2">${pack("B")}${pack("G")}</div><p class="note" style="margin:6px 0 0">Meets: WL/Klon = vs West Lafayette &amp; Klondike · Mav = Mav Stampede · Ren = Rensselaer · LCC = Central Catholic Invite · City/Co = City/County · FC = Fountain Central.</p></div>
     ${kid}${table}</div>`;
@@ -431,7 +431,55 @@ function sheet26(){
   </div></div>`;
 }
 
+/* ---------- printable XC one-pager ---------- */
+function sheetxc26(){
+  if (!window.XC26) return `${back}<p>XC results not loaded.</p>`;
+  const D = XC26.data, f = XC26.fmt, M = Object.fromEntries(D.meets.map(m => [m.k, m])), S = SEASONS.find(x => x.xc), PA = D.metrics.prAvg;
+  const mn = k => M[k].url ? `<a href="${esc(M[k].url)}" target="_blank" rel="noopener">${esc(M[k].n)}</a>` : esc(M[k].n);
+  const cell = (m, g) => { const L = m[g];
+    if (!Array.isArray(L)) return L.pl ? `<b>${ord(L.pl)} of ${L.of}</b> · ${L.pts}` : `<span class="mut">${esc(L.note)}</span>`;
+    const i = L.findIndex(x => x[0] === BC), s = `${ord(i + 1)} of ${L.length} · ${L[i][1]}`; return i === 0 ? `<b>${s}</b>` : s; };
+  const R = Object.entries(D.runners), pick = (g, k) => R.filter(([, a]) => a.g === g && (a.hon || []).some(h => h.k === k));
+  const allc = g => pick(g, "allc").sort((x, y) => parseInt(x[1].hon.find(h => h.k === "allc").note) - parseInt(y[1].hon.find(h => h.k === "allc").note))
+    .map(([id, a]) => `${nm(id, a.name)} <span class="mut">(${parseInt(a.hon.find(h => h.k === "allc").note)})</span>`).join(", ");
+  const top = g => R.filter(([, a]) => a.g === g).sort((x, y) => toS(x[1].stats.best) - toS(y[1].stats.best)).slice(0, 7);
+  const toS = t => { const [m, sec] = t.split(":"); return +m * 60 + +sec; };
+  const pack = g => (D.pack[g] || []).map(p => `<td style="text-align:center${p.avg < PA[g].std ? ";font-weight:700;color:#004631" : ""}">${p.avgTxt}</td>`).join("");
+  const mk = D.meets.filter(m => (D.pack.B || []).some(p => p.m === m.k));
+  return `${back}<div class="stack"><div class="bar no-print"><div><div class="eyebrow">Printable · Letter</div><h1>2026 JH XC One-Pager</h1></div><div class="cw-sel"><button type="button" class="btn primary" onclick="window.print()">Print / Save PDF</button><a class="btn sm" href="#develop" onclick="CW.yr='2026-XC'">XC development</a></div></div>
+  <div class="sh26">
+    <div class="sh26-head"><img src="icons/logo-full.png" alt="Benton Central Bison"><div><div class="k">Benton Central Junior High Cross Country</div><h1>2026 Season in Review</h1></div></div>
+    <div class="sh26-top">
+      <div><div class="sh26-hero"><div class="t">STATE QUALIFIERS</div><div class="n">Boys team · 36th of 54</div>
+        <div>Top-5 PR avg <b>${PA.B.avgTxt}</b><br><span style="font-size:12px">${f(PA.B.std - PA.B.avg)} under the 12:15 standard</span></div>
+        <div style="border-top:1px solid #004631;margin-top:6px;padding-top:4px;font-size:12px">${nmN2(D, "Josie Adams")} qualified as an individual</div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+          <div style="border:2px solid #004631;border-radius:6px;padding:6px 8px"><b style="font:800 24px var(--display);color:#004631">2nd</b><br><span style="font-size:12px">Boys · WCJC</span></div>
+          <div style="border:2px solid #004631;border-radius:6px;padding:6px 8px"><b style="font:800 24px var(--display);color:#004631">7</b><br><span style="font-size:12px">All-Conference</span></div></div></div>
+      <div><h2 style="margin-top:0">Meet results &amp; team scores</h2><table><thead><tr><th>Date</th><th>Meet</th><th>Girls</th><th>Boys</th></tr></thead><tbody>
+        ${S.meets.map(m => `<tr><td>${M[m.k].d.slice(5).replace("-", "/").replace(/^0/, "")}</td><td>${mn(m.k)}</td><td>${cell(m, "G")}</td><td>${cell(m, "B")}</td></tr>`).join("")}
+      </tbody></table></div></div>
+    <h2>Honors</h2>
+    <div class="sh26-cols"><div><ul>
+      <li><b>All-Conference boys</b> (top 15 scoring at WCJC): ${allc("B")}</li>
+      <li><b>All-Conference girls</b>: ${allc("G")}</li></ul></div>
+      <div><ul>
+      <li><b>Individual champion:</b> ${nmN2(D, "Wyatt Weigle")} (6th grade) · Rensselaer 6th grade race, Carroll, Fountain Central</li>
+      <li><b>Team titles:</b> Boys · ${meetLink("car", "Carroll Invitational", S)}, Fountain Central Invitational</li>
+      <li><b>WCJC:</b> boys 2nd, girls 3rd</li></ul></div></div>
+    <h2>Top-5 average by meet <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:12px;color:#56635b">· state team standard: boys 12:15 / girls 13:30 · bold = under the standard</span></h2>
+    <table><thead><tr><th></th>${mk.map(m => `<th style="text-align:center">${esc(ab(m))}</th>`).join("")}<th style="text-align:center">PR avg</th></tr></thead><tbody>
+      <tr><td><b>Boys</b></td>${pack("B")}<td style="text-align:center;font-weight:800;color:#004631">${PA.B.avgTxt}</td></tr>
+      <tr><td><b>Girls</b></td>${pack("G")}${mk.length > (D.pack.G || []).length ? `<td class="mut" style="text-align:center">—</td>`.repeat(mk.length - D.pack.G.length) : ""}<td style="text-align:center;font-weight:800">${PA.G.avgTxt}</td></tr>
+    </tbody></table>
+    <h2>2026 season bests · 3K</h2>
+    <div class="sh26-cols">${["B","G"].map(g => `<table><thead><tr><th>${GN[g]}</th><th>Gr</th><th style="text-align:right">Best</th><th style="text-align:right">Drop</th></tr></thead><tbody>${top(g).map(([id, a], i) => `<tr><td>${i + 1}. ${nm(id, a.name)}</td><td>${a.gr || ""}</td><td style="text-align:right"><b>${esc(a.stats.best)}</b></td><td style="text-align:right" class="mut">${a.stats.drop > 0 ? "−" + f(a.stats.drop) : "—"}</td></tr>`).join("")}</tbody></table>`).join("")}</div>
+    <p class="mut" style="margin:8px 0 0;font-size:11.5px">Drop = first race of the season → season best. Full results: <a href="https://www.athletic.net/team/28727/cross-country/2026" target="_blank" rel="noopener">athletic.net</a></p>
+  </div></div>`;
+}
+
 views.coachrec = coachrec;
+views.sheetxc26 = sheetxc26;
 views.develop = develop;
 views.sheet26 = sheet26;
 CW.seasons = SEASONS;
