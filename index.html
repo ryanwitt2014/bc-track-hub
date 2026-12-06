@@ -969,7 +969,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-06x";
+const HUB_VERSION = "12-06y";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -6527,6 +6527,10 @@ const views = {
       <div class="panel"><h2>Middle School Cross Country Nationals</h2><p class="note" style="margin:2px 0 8px">Louisville, KY · Tom Sawyer State Park · 4K course</p><ul style="margin:0;padding-left:18px">
         <li><b>Nelani Render · All-American</b>: 2023 · 19th, 15:25</li>
         <li><a href="#a-hs-lillian-weigle">Lillian Weigle</a>: 2025 · 38th, 15:40 · 2024 · 48th, 15:50 · 2023 · 84th, 16:35</li></ul></div>
+      <div class="panel"><h2 style="margin:0">2026 season photos</h2><p class="note" style="margin:2px 0 10px">Tap a photo to see it full size.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px">
+        ${[["team","Team photo at the Benton Central tent"],["mav-next","Next up: Mav Stampede · Aug 29"],["mav-boys","Mav Stampede: boys 7th of 16"],["mav-girls","Mav Stampede: girls 8th of 14"],["rens","Rensselaer Invitational · Sep 12"],["carroll","Carroll Invitational boys champions · Sep 14"],["fc","Fountain Central Invitational boys champions · Sep 29"],["state","Boys state bound · IMSCCC · Oct 3"]].map(([f, c]) => `<figure style="margin:0"><a href="img/xc2026/${f}.jpg" target="_blank" rel="noopener" style="display:block"><img src="img/xc2026/${f}.jpg" alt="${c}" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block"></a><figcaption style="font-size:13px;margin-top:4px">${c}</figcaption></figure>`).join("")}
+        </div></div>
       <div class="panel"><div class="bar"><h2 style="margin:0">2026 season video</h2><a class="btn sm" href="https://www.facebook.com/reel/2463313394190283/" target="_blank" rel="noopener">Watch on Facebook ↗</a></div>
         <div style="margin-top:10px;display:flex;justify-content:center"><iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent("https://www.facebook.com/reel/2463313394190283/")}&show_text=false&width=640" title="Benton Central JH cross country 2026 season video" style="width:640px;max-width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:var(--chip)" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
         <p class="note" style="margin:6px 0 0;text-align:center">Video not showing? Use the Facebook button. Some browsers block Facebook videos.</p></div>
