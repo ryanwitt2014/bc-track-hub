@@ -130,6 +130,8 @@ function coachrec(){
         <a class="cw-tile" ${jump("cw-season")}><div class="n">${tot.B.w}–${tot.B.l}</div><div class="l">Boys (${pct3(tot.B.w, tot.B.l)})</div></a>
         <a class="cw-tile" href="#results26"><div class="n">${rows.reduce((t, x) => t + x.r.invW, 0)}</div><div class="l">Invitational team title${rows.reduce((t, x) => t + x.r.invW, 0) === 1 ? "" : "s"}</div></a>
         <a class="cw-tile" ${jump("cw-season")}><div class="n">${rows.filter(x => x.r.post.some(p => p.k === "state" && p.team)).length}</div><div class="l">Team state qualifier${rows.filter(x => x.r.post.some(p => p.k === "state" && p.team)).length === 1 ? "" : "s"} (${rows.filter(x => x.r.post.some(p => p.k === "state" && p.team)).map(x => GN[x.g] + " " + x.S.sport.replace("Track & Field", "track").replace("Cross Country", "XC")).join(", ")})</div></a>
+        <a class="cw-tile" href="#develop" onclick="CW.yr='2026-XC'"><div class="n">${window.XC26 ? Object.values(XC26.data.runners).filter(a => (a.hon || []).some(h => h.k === "allc")).length : 0}</div><div class="l">All-Conference (XC)</div></a>
+        <a class="cw-tile" href="#develop" onclick="CW.yr='2026-XC'"><div class="n">${window.XC26 ? Object.values(XC26.data.runners).reduce((t, a) => t + (a.hon || []).filter(h => h.k === "ichamp").length, 0) : 0}</div><div class="l">Individual XC titles</div></a>
         <a class="cw-tile" href="#results26"><div class="n">${hn("allst")}</div><div class="l">JH All-State finishes</div></a>
         <a class="cw-tile" href="#records"><div class="n">${hn("sr")}</div><div class="l">School records broken</div></a>
         <a class="cw-tile" href="#results26"><div class="n">${hn("regc")}</div><div class="l">Regional championships</div></a>
@@ -141,6 +143,7 @@ function coachrec(){
         return `<tr><td>${seasonLink(S)}</td><td>${GN[g]}</td><td class="mono">${r.w}–${r.l}${r.t ? "–" + r.t : ""}</td><td class="mono">${pct3(r.w, r.l)}</td><td>${r.conf ? `${meetLink("wcjc", "WCJC " + ord(r.conf.pl) + " of " + r.conf.of, S)} · ${fmtPts(r.conf.pts)}` : "—"}</td><td>${pp(rg)}</td><td>${pp(sp)}</td></tr>`; }).join("")}
       </tbody></table></div>
       <p class="note" style="margin:6px 0 0">W–L counts every team we beat or lost to in scored regular-season meets (duals, tris, invitationals). Conference, regional and state are places, not wins and losses.</p>
+      ${window.XC26 && XC26.data.metrics.prAvg ? `<p class="note" style="margin:4px 0 0">XC team standard (small-school state): top-5 average under 12:15 boys / 13:30 girls. 2026 top-5 PR averages: boys <b>${XC26.data.metrics.prAvg.B.avgTxt}</b>, girls <b>${XC26.data.metrics.prAvg.G.avgTxt}</b>.</p>` : ""}
       <p class="note" style="margin:4px 0 0">Coming next: ${SEASON_TBD.map(esc).join(" · ")}.</p></div>
     <div class="panel"><h2>Teams we've beaten</h2><div class="tbl"><table><thead><tr><th>Opponent</th><th>Girls</th><th>Boys</th><th>Champ. meets (G / B)</th><th>Meets</th></tr></thead><tbody>
       ${beat.map(([n, T]) => `<tr><td><b>${esc(n)}</b></td><td class="mono">${recCell(T.G)}</td><td class="mono">${recCell(T.B)}</td><td class="mono">${recCell(T.G, true)} / ${recCell(T.B, true)}</td><td>${[...new Map([...T.G.meets, ...T.B.meets].map(x => [x.S.label + x.k, x])).values()].map(x => meetLink(x.k, ((meetOf(x.k, x.S)||{}).s || x.k) + (x.S.xc ? " (XC)" : ""), x.S)).join(", ")}</td></tr>`).join("")}
@@ -192,9 +195,9 @@ function lineChart(pts, up, opts){
   const yl = [up === "high" ? hi - pad : lo + pad, up === "high" ? lo + pad : hi - pad];   // better (top), worse (bottom)
   const yt = v => opts.fmt ? opts.fmt(v) : String(Math.round(v * 10) / 10);
   const path = pts.map((p, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(p.v).toFixed(1)}`).join(" ");
-  const lab = new Set([0, pts.length - 1, vs.indexOf(bestV)]);
+  const lab = new Set([0, pts.length - 1, vs.lastIndexOf(bestV)]);
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:640px;height:auto;display:block;overflow:visible" role="img" aria-label="${esc(opts.label || "Line chart")}">
-    ${opts.base != null ? `<line x1="${L}" x2="${W - Rt}" y1="${Y(opts.base).toFixed(1)}" y2="${Y(opts.base).toFixed(1)}" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"></line><text x="${W - Rt}" y="${(Y(opts.base) - 4).toFixed(1)}" text-anchor="end" font-size="12" fill="var(--muted)">${esc(opts.baseLabel || "")}</text>` : ""}
+    ${opts.base != null ? `<line x1="${L}" x2="${W - Rt}" y1="${Y(opts.base).toFixed(1)}" y2="${Y(opts.base).toFixed(1)}" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"></line><text x="${L + 6}" y="${(Y(opts.base) + 14).toFixed(1)}" text-anchor="start" font-size="12" fill="var(--muted)">${esc(opts.baseLabel || "")}</text>` : ""}
     <line x1="${L}" x2="${L}" y1="${T}" y2="${H - B}" stroke="var(--line)"></line>
     <text x="${L - 6}" y="${T + 4}" text-anchor="end" font-size="12" fill="var(--muted)">${esc(yt(yl[0]))}</text>
     <text x="${L - 6}" y="${H - B}" text-anchor="end" font-size="12" fill="var(--muted)">${esc(yt(yl[1]))}</text>
@@ -311,21 +314,26 @@ function develop(){
 function xcDevelop(L, cur){
   const D = cur.data, X = D.metrics, M = Object.fromEntries(D.meets.map(m => [m.k, m])), f = XC26.fmt;
   const S = SEASONS.find(x => x.xc), rB = seasonRecord(S, "B"), rG = seasonRecord(S, "G");
+  const PA = X.prAvg || {};
   const pk = g => D.pack[g] || [], fst = g => pk(g)[0], bst = g => pk(g).reduce((a, b) => b.avg < a.avg ? b : a, pk(g)[0]);
   const tight = g => pk(g).reduce((a, b) => b.spread < a.spread ? b : a, pk(g)[0]);
   const runners = Object.entries(D.runners);
+  const allc = g => runners.filter(([, a]) => a.g === g && (a.hon || []).some(h => h.k === "allc"));
   const grp = g => runners.filter(([, a]) => a.g === g && a.stats.n > 1);
   const up = g => grp(g).filter(([, a]) => a.stats.drop > 0).length;
   const sixth = runners.filter(([, a]) => a.gr === 6 && a.stats.n > 1);
   const ad = `<div class="panel cw-ad"><div class="bar"><div><div class="eyebrow">For the AD · the short version</div><h2>Cross country: the whole team got faster</h2></div><button type="button" class="btn sm no-print" onclick="window.print()">Print</button></div>
     <h3 style="margin:10px 0 2px">Boys</h3><ul>
-      <li><b>Qualified for the IMSCCC State Meet as a team</b> (${M.state ? "36th of 54" : ""}).</li>
+      <li><b>Qualified for the IMSCCC State Meet as a team</b> (36th of 54). Top-5 PR average <b>${PA.B ? PA.B.avgTxt : ""}</b>, ${PA.B ? f(PA.B.std - PA.B.avg) : ""} under the 12:15 small-school standard; under it at ${PA.B ? PA.B.under + " of " + PA.B.meets : ""} meets.</li>
+      <li><b>${allc("B").length} All-Conference</b> runners (top 15 scoring at WCJC): ${allc("B").map(([id, a]) => nm(id, a.name)).join(", ")}.</li>
+      <li>${nmN2(D, "Wyatt Weigle")} won 3 individual titles as a 6th grader: Rensselaer (6th grade race), Carroll and Fountain Central.</li>
       <li>Top-5 average: <b>${fst("B").avgTxt} → ${bst("B").avgTxt}</b> (${f(fst("B").avg - bst("B").avg)} faster per runner, at ${esc(M[bst("B").m].s)}).</li>
       <li>Pack tightened: 1–5 gap <b>${fst("B").spreadTxt} → ${tight("B").spreadTxt}</b>.</li>
       <li>${rB.invW} invitational titles (${S.meets.filter(m => m.inv && Array.isArray(m.B) && m.B[0][0] === BC).map(m => meetLink(m.k, M[m.k].s, S)).join(", ")}), WCJC runner-up, ${rB.w}–${rB.l} head-to-head.</li>
       <li><b>${up("B")} of ${grp("B").length}</b> boys ran faster than their first race.</li></ul>
     <h3 style="margin:12px 0 2px">Girls</h3><ul>
-      <li>${nmN2(D, "Josie Adams")} qualified for State as an individual.</li>
+      <li>${nmN2(D, "Josie Adams")} qualified for State as an individual. <b>${allc("G").length} All-Conference</b>: ${allc("G").map(([id, a]) => nm(id, a.name)).join(", ")}.</li>
+      <li>Top-5 PR average <b>${PA.G ? PA.G.avgTxt : ""}</b>, ${PA.G ? f(PA.G.avg - PA.G.std) : ""} from the 13:30 team standard. That's the gap to close to race State as a team.</li>
       <li>Top-5 average: <b>${fst("G").avgTxt} → ${bst("G").avgTxt}</b> (${f(fst("G").avg - bst("G").avg)} faster per runner). 1–5 gap <b>${fst("G").spreadTxt} → ${tight("G").spreadTxt}</b>.</li>
       <li>WCJC 3rd, ${rG.w}–${rG.l} head-to-head. <b>${up("G")} of ${grp("G").length}</b> girls ran faster than their first race.</li></ul>
     <h3 style="margin:12px 0 2px">Whole team</h3><ul>
@@ -333,10 +341,13 @@ function xcDevelop(L, cur){
       <li><b>${X.late} of ${X.lateN}</b> runners ran their season best in the last three meets (WCJC, Fountain Central, State).</li>
       <li>${sixth.length} sixth graders raced; median drop ${f(median(sixth.map(([, a]) => a.stats.drop)))}. That's next year's pack.</li></ul>
     <p class="note" style="margin:6px 0 0">Courses differ (LCC and Carroll ran slow for everyone), so the trend matters more than any one meet.</p></div>`;
-  const pack = g => `<div class="panel"><div class="eyebrow">${GN[g]} · top 5</div><h3 style="margin:2px 0 0">Top-5 average, meet by meet</h3><p class="note" style="margin:2px 0 8px">Average 3K time of our first five. Up = faster.</p>
-      ${lineChart(pk(g).map(p => ({x: ab(M[p.m]), v: p.avg, txt: p.avgTxt, tip: `${M[p.m].n}: top-5 avg ${p.avgTxt}, 1–5 gap ${p.spreadTxt}`})), "low", {label: GN[g] + " top-5 average by meet", fmt: f})}
+  const pack = g => { const P = PA[g]; const pts = pk(g).map(p => ({x: ab(M[p.m]), v: p.avg, txt: p.avgTxt, tip: `${M[p.m].n}: top-5 avg ${p.avgTxt}, 1–5 gap ${p.spreadTxt}`}));
+    if (P) pts.push({x: "PR avg", v: P.avg, txt: P.avgTxt, tip: `Average of our top-5 season PRs: ${P.avgTxt}`});
+    return `<div class="panel"><div class="eyebrow">${GN[g]} · top 5</div><h3 style="margin:2px 0 0">Top-5 average vs. the state standard</h3><p class="note" style="margin:2px 0 8px">Average 3K time of our first five at each meet; the last dot averages our top 5 season PRs. Dashed line = small-school state standard${P ? ` (${P.stdTxt.replace(".0", "")})` : ""}. Up = faster.</p>
+      ${lineChart(pts, "low", {label: GN[g] + " top-5 average by meet", fmt: f, base: P ? P.std : null, baseLabel: P ? `state standard ${P.stdTxt.replace(".0", "")}` : ""})}
+      ${P ? `<p class="note" style="margin:4px 0 0">Under the standard at <b>${P.under} of ${P.meets}</b> meets · top-5 PR average <b>${P.avgTxt}</b> (${P.avg < P.std ? `${f(P.std - P.avg)} under` : `${f(P.avg - P.std)} over`}).</p>` : ""}
       <h3 style="margin:12px 0 0">1–5 gap (pack)</h3><p class="note" style="margin:2px 0 8px">Time from our 1st to 5th runner. Up = tighter pack.</p>
-      ${lineChart(pk(g).map(p => ({x: ab(M[p.m]), v: p.spread, txt: p.spreadTxt, tip: `${M[p.m].n}: 1–5 gap ${p.spreadTxt}`})), "low", {h: 160, label: GN[g] + " pack gap by meet", fmt: f})}</div>`;
+      ${lineChart(pk(g).map(p => ({x: ab(M[p.m]), v: p.spread, txt: p.spreadTxt, tip: `${M[p.m].n}: 1–5 gap ${p.spreadTxt}`})), "low", {h: 160, label: GN[g] + " pack gap by meet", fmt: f})}</div>`; };
   const L2 = runners.slice().sort((x, y) => x[1].name.localeCompare(y[1].name));
   if (!CW.xkid || !D.runners[CW.xkid]) CW.xkid = (L2.find(([, a]) => a.name === "Josie Adams") || L2[0])[0];
   const k = D.runners[CW.xkid];

@@ -11,7 +11,7 @@ MEETS = [  # grid column order
     ("2026-09-12", "ren", "Rensselaer", "Rensselaer Invitational", ""),
     ("2026-09-14", "car", "Carroll", "Carroll Invitational", "https://www.athletic.net/CrossCountry/meet/284877/info"),
     ("2026-09-17", "lcc", "LCC Invite", "Lafayette Central Catholic Invitational", "https://in.milesplit.com/meets/775578-lcc-ms-invite-2026/results?type=formatted&event=3000m&division=Complete&view=team"),
-    ("2026-09-23", "cc", "City/County", "Lafayette City/County", ""),
+    ("2026-09-22", "cc", "City/County", "Greater Lafayette City/County", ""),
     ("2026-09-26", "wcjc", "WCJC", "WCJC Championships", "https://www.athletic.net/CrossCountry/meet/286322/info"),
     ("2026-09-29", "fc", "Fountain Central", "Fountain Central JH Invitational", ""),
     ("2026-10-03", "state", "State", "IMSCCC State Meet", ""),
@@ -26,7 +26,8 @@ TEAMS = {  # finish order, points; type reg = counts for W-L
             "G": [["Clinton Central", 32], ["Clinton Prairie", 75], ["Eastern", 80], [BC, 85], ["Acacia Academy", 98]], "gNote": "without Celie Bush"},
     "lcc": {"type": "reg", "B": [["West Lafayette", 25], ["East Tipp", 73], ["Battle Ground", 82], ["Klondike", 122], ["Western", 181], ["Lafayette Central Catholic", 203], [BC, 206], ["Rossville", 260], ["Wea Ridge", 270], ["Clinton Central", 275], ["Southwestern", 293], ["Tecumseh", 318], ["Seeger", 359], ["Faith Christian", 398], ["Wainwright", 421], ["Lafayette Christian", 427], ["Roosevelt", 457]],
             "G": [["West Lafayette", 58], ["Battle Ground", 75], ["East Tipp", 80], ["Clinton Central", 107], ["Tecumseh", 211], ["Lafayette Central Catholic", 231], ["Lafayette Christian", 235], ["Western", 237], ["Klondike", 246], [BC, 250], ["Roosevelt", 260], ["Faith Christian", 276], ["Southwestern", 296], ["Wea Ridge", 317]]},
-    "cc": {"type": "none", "B": {"note": "Team results not entered"}, "G": {"note": "Team results not entered"}},
+    "cc": {"type": "reg", "B": [["West Lafayette", 29], ["East Tipp", 56], ["Battle Ground", 75], ["Klondike", 127], ["Lafayette Central Catholic", 169], [BC, 170], ["Southwestern", 181], ["Wea Ridge", 207], ["Tecumseh", 233], ["Faith Christian", 271], ["Wainwright", 318], ["Lafayette Christian", 367]],
+           "G": [["West Lafayette", 52], ["East Tipp", 58], ["Battle Ground", 71], ["Faith Christian", 160], ["Tecumseh", 163], [BC, 188], ["Klondike", 203], ["Lafayette Central Catholic", 208], ["Fountain Central", 209], ["Wea Ridge", 223], ["Southwestern", 237]]},
     "wcjc": {"type": "champ", "conf": True, "B": [["West Lafayette", 16], [BC, 57], ["Lafayette Central Catholic", 83], ["Rensselaer", 108], ["Tecumseh", 128], ["Roosevelt", 132]],
              "G": [["West Lafayette", 22], ["Rensselaer", 67], [BC, 95], ["Roosevelt", 98], ["Lafayette Central Catholic", 113], ["Tecumseh", 114]]},
     "fc": {"type": "reg", "inv": True, "B": [[BC, 32], ["Bethesda Christian", 41], ["Tecumseh", 98], ["Seeger", 108], ["Parke Heritage", 128], ["South Vermillion", 148], ["Bismarck-Henning", 158], ["Riverton Parke", 189], ["North Vermillion", 254]],
@@ -83,6 +84,11 @@ for a in RUN.values():
     if a["g"] == "B" and any(x["m"] == "state" for x in a["res"]):
         hon(a["name"], "stq", "State qualifier · Boys team", "36th of 54 teams")
 hon("Josie Adams", "stq", "State qualifier · Individual", "IMSCCC State Meet")
+# All-Conference = top 15 scoring position at WCJC (no JV race, so non-scoring runners are left out)
+for n, pl in [("Wyatt Weigle", 7), ("Wesley Weigle", 10), ("Graysson Freeman-Rider", 11), ("Jorge Marcial", 14), ("Luke Rayman", 15), ("Josie Adams", 10), ("Celie Bush", 15)]:
+    hon(n, "allc", "All-Conference · WCJC", f"{pl}{'th' if pl > 3 else {1: 'st', 2: 'nd', 3: 'rd'}[pl]} scoring place")
+for m in [("Rensselaer Invitational", "6th grade race"), ("Carroll Invitational", ""), ("Fountain Central JH Invitational", "")]:
+    hon("Wyatt Weigle", "ichamp", f"Individual champion · {m[0]}", m[1])
 for a in RUN.values(): a["hon"] = HON.get(aid(a["name"]), [])
 
 # metrics
@@ -93,6 +99,13 @@ METRICS = {"runners": len(RUN), "improved": sum(1 for a in ents if a["stats"]["d
            "sbs": sum(a["stats"]["sbs"] for a in RUN.values()),
            "late": sum(1 for a in late if a["stats"]["bestM"] in ("wcjc", "fc", "state")), "lateN": len(late)}
 
+# small-school state standard: team top-5 average under 12:15 (boys) / 13:30 (girls)
+STD = {"B": 735.0, "G": 810.0}
+PRAVG = {}
+for g in "BG":
+    prs = sorted(sec(a["stats"]["best"]) for a in RUN.values() if a["g"] == g)[:5]
+    v = sum(prs) / 5; PRAVG[g] = {"avg": round(v, 1), "avgTxt": fmt(v), "std": STD[g], "stdTxt": fmt(STD[g]), "under": sum(1 for p in PACK[g] if p["avg"] < STD[g]), "meets": len(PACK[g])}
+METRICS["prAvg"] = PRAVG
 out = {"meets": [{"d": d, "k": k, "s": s, "n": n, "url": u} for d, k, s, n, u in MEETS], "teams": TEAMS, "runners": RUN, "pack": PACK, "metrics": METRICS}
 json.dump(out, open(OUT, "w"), separators=(",", ":"))
 print(len(RUN), "runners; unlinked:", [a["name"] for a in RUN.values() if not a["linked"]])
