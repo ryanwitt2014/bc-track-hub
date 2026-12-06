@@ -969,7 +969,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-06u";
+const HUB_VERSION = "12-06v";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -2010,6 +2010,7 @@ const SECTIONS = [
   {id:"results26", g:"results", name:"2026 JH Season", blurb:"Last spring's junior high results: honors, team scores, top marks, and how much kids improved"},
   {id:"conference", g:"results", name:"Conference", blurb:"WCJC and Hoosier Conference team scores by year"},
   {id:"postseason", g:"results", name:"Postseason", blurb:"HS sectional and regional team scores by year"},
+  {id:"xchistory", g:"results", name:"JH XC History", blurb:"Junior high cross country: state qualifiers, All-State runners, nationals and school records"},
   {id:"halloffame", g:"results", name:"Hall of Fame", blurb:"Our legacy: girls state runner-ups, boys and girls sectional titles (under construction)"},
   {id:"letters", g:"results", name:"Letters", blurb:"Varsity letter points: 30 to letter"},
   {id:"coachrec", g:"coach", cnav:true, name:"Coach Record", blurb:"Coach Witt's record: season W-L, teams beaten, honors"},
@@ -6507,6 +6508,27 @@ const views = {
       <div><h2 style="margin-bottom:10px">Benton Central's finish</h2><div class="cols">${K.trend("G",4)}${K.trend("B",4)}</div></div>
       ${K.years(4)}${K.legend}</div>`;
   },
+  xchistory(){
+    const row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`;
+    return `${back}<div class="stack"><div class="bar"><div><div class="eyebrow">Benton Central Junior High</div><h1>Cross Country History</h1></div><a class="btn sm" href="img/jh-xc-history.jpg" target="_blank" rel="noopener">Open full size</a></div>
+      <figure style="margin:0"><img src="img/jh-xc-history.jpg" alt="Benton Central JH cross country history: 10 team state qualifiers, 10 individual state qualifiers, 4 All-State honors, 1 All-American honor. Details below." style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;border-radius:8px;border:1px solid var(--line)"></figure>
+      <div class="cols">
+        <div class="panel"><h2>Team state qualifiers</h2><p class="note" style="margin:2px 0 8px">IMSCCC State Meet · LaVern Gibson Championship Course, Terre Haute</p>
+          <div class="tbl"><table><thead><tr><th>Boys</th><th>Girls</th></tr></thead><tbody>
+          ${row("2017 · 30th","2017 · 30th")}${row("2021 · 18th","2021 · 33rd")}${row("2022 · 23rd","2022 · 26th")}${row("2025 · 60th","2023 · 24th")}${row(`2026 · 36th`,"2024 · 24th")}</tbody></table></div></div>
+        <div class="panel"><h2>All-State runners</h2><ul style="margin:6px 0 0;padding-left:18px">
+          <li><a href="#a-hs-lillian-weigle">Lillian Weigle</a>: 2025 · 5th, 11:06 · 2024 · 7th, 11:11</li>
+          <li>Nelani Render: 2023 · 6th, 11:13</li>
+          <li>Janelle Robson: 2018 · 15th, 11:36</li></ul>
+          <h2 style="margin-top:14px">School records</h2><ul style="margin:6px 0 0;padding-left:18px">
+          <li>Boys: <a href="#a-jh-wyatt-weigle">Wyatt Weigle</a>, 10:41.4 (2026)</li>
+          <li>Girls: <a href="#a-hs-lillian-weigle">Lillian Weigle</a>, 11:00.0 (2025)</li></ul></div>
+      </div>
+      <div class="panel"><h2>Middle School Cross Country Nationals</h2><p class="note" style="margin:2px 0 8px">Louisville, KY · Tom Sawyer State Park · 4K course</p><ul style="margin:0;padding-left:18px">
+        <li><b>Nelani Render · All-American</b>: 2023 · 19th, 15:25</li>
+        <li><a href="#a-hs-lillian-weigle">Lillian Weigle</a>: 2025 · 38th, 15:40 · 2024 · 48th, 15:50 · 2023 · 84th, 16:35</li></ul></div>
+      <p class="note">Totals: 10 team state qualifiers · 10 individual state qualifiers · 4 All-State honors · 1 All-American honor. 2026 season: <a href="#sheetxc26">one-pager</a>.</p></div>`;
+  },
   halloffame(){
     return `${back}<div class="stack"><div class="bar"><div><div class="eyebrow">Benton Central Track &amp; Field</div><h1>Hall of Fame</h1></div></div>
       <div class="panel" style="border:2px dashed var(--gold,#c9a227);text-align:center"><div class="eyebrow">🚧 Under construction</div><p style="margin:6px 0 0">We're building this out: honorees, record holders, state qualifiers and team history are coming soon.</p></div>
@@ -6549,7 +6571,7 @@ const views = {
         <p style="margin-bottom:0"><b>We aren't chasing something that has never been accomplished. We're working to reclaim a standard established by the generations of Bison who came before us.</b></p></div>
       <div class="cols">
         <div class="panel"><div class="eyebrow">Highlights</div><ul style="margin:6px 0 0;padding-left:18px"><li>1993 IHSAA State Runner-Up (girls)</li><li>1994 IHSAA State Runner-Up (girls), 5 points from the title</li><li>10 straight sectional titles, 1992–2001 (girls)</li><li>Christina Smith: 1993 state champion, 800m (2:13.71)</li><li>Kymberly Brooks: 1997 state champion, discus</li><li>Scott Daily: 1972 boys state champion, shot put</li><li>Kierstin Doyle: 7× individual state champion, 1994 Mental Attitude Award</li><li>Kierstin Doyle: IHSAA state meet record, 100m low hurdles (30"), 13.64 (1993). Event discontinued, so the record is permanent.</li><li>12 boys sectional titles since 1973</li><li>7 boys sectional titles in 8 seasons, 1997–2004 (4 straight, 2001–04)</li><li>Boys sectional champs 2012, 2013 and 2022</li></ul></div>
-        <div class="panel"><div class="eyebrow">Coming soon</div><ul style="margin:6px 0 0;padding-left:18px"><li>More Hall of Fame honorees</li><li>Boys state champions &amp; all state qualifiers</li><li>Great teams by year</li></ul><p class="note" style="margin:8px 0 0"><a href="#records">School records →</a></p></div>
+        <div class="panel"><div class="eyebrow">Coming soon</div><ul style="margin:6px 0 0;padding-left:18px"><li>More Hall of Fame honorees</li><li>Boys state champions &amp; all state qualifiers</li><li>Great teams by year</li></ul><p class="note" style="margin:8px 0 0"><a href="#records">School records →</a> · <a href="#xchistory">JH XC history →</a></p></div>
       </div></div>`;
   },
   letters(){
@@ -7565,7 +7587,7 @@ if (SB) {
 <script src="throws.js?v=12-05b"></script>
 <script src="legacy.js?v=11-30p"></script>
 <script src="results2026.js?v=12-06j"></script>
-<script src="xc2026.js?v=12-06r"></script>
-<script src="coach.js?v=12-06u"></script>
+<script src="xc2026.js?v=12-06v"></script>
+<script src="coach.js?v=12-06v"></script>
 </body>
 </html>

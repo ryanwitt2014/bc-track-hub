@@ -546,7 +546,8 @@ function sheetxc26(){
       <div><ul>
       <li><b>Individual champion:</b> ${nmN2(D, "Wyatt Weigle")} (6th grade) · Rensselaer 6th grade race, Carroll, Fountain Central</li>
       <li><b>Team titles:</b> Boys · ${meetLink("car", "Carroll Invitational", S)}, Fountain Central Invitational</li>
-      <li><b>WCJC:</b> boys 2nd, girls 3rd</li></ul></div></div>
+      <li><b>WCJC:</b> boys 2nd, girls 3rd</li>
+      <li><b>School record:</b> ${nmN2(D, "Wyatt Weigle")}, 3K 10:41.4</li></ul></div></div>
     <h2>Top-5 average by meet <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:12px;color:#56635b">· state team standard: boys 12:15 / girls 13:30 · bold = under the standard</span></h2>
     <table><thead><tr><th></th>${mk.map(m => `<th style="text-align:center">${esc(ab(m))}</th>`).join("")}<th style="text-align:center">PR avg</th></tr></thead><tbody>
       <tr><td><b>Boys</b></td>${pack("B")}<td style="text-align:center;font-weight:800;color:#004631">${PA.B.avgTxt}</td></tr>

@@ -87,6 +87,7 @@ hon("Josie Adams", "stq", "State qualifier · Individual", "IMSCCC State Meet")
 # All-Conference = top 15 scoring position at WCJC (no JV race, so non-scoring runners are left out)
 for n, pl in [("Wyatt Weigle", 7), ("Wesley Weigle", 10), ("Graysson Freeman-Rider", 11), ("Jorge Marcial", 14), ("Luke Rayman", 15), ("Josie Adams", 10), ("Celie Bush", 15)]:
     hon(n, "allc", "All-Conference · WCJC", f"{pl}{'th' if pl > 3 else {1: 'st', 2: 'nd', 3: 'rd'}[pl]} scoring place")
+hon("Wyatt Weigle", "sr", "JH XC School Record · 3K", "10:41.4 (Fountain Central)")
 for m in [("Rensselaer Invitational", "6th grade race"), ("Carroll Invitational", ""), ("Fountain Central JH Invitational", "")]:
     hon("Wyatt Weigle", "ichamp", f"Individual champion · {m[0]}", m[1])
 for a in RUN.values(): a["hon"] = HON.get(aid(a["name"]), [])
