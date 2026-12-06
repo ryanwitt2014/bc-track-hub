@@ -26,6 +26,10 @@ a.cw-tile:hover{border-color:var(--accent)}
 .cw-ok{border-left-color:#1f7a3d}.cw-ok .cw-ic{background:#1f7a3d}.cw-ok .cw-st{color:#1f7a3d}
 .cw-warn{border-left-color:#c8730a}.cw-warn .cw-ic{background:#c8730a}.cw-warn .cw-st{color:#a55d05}
 .cw-bad{border-left-color:var(--track)}.cw-bad .cw-ic{background:var(--track)}.cw-bad .cw-st{color:var(--track)}
+.cw-check-d>summary{list-style:none;cursor:pointer}.cw-check-d>summary::-webkit-details-marker{display:none}
+.cw-check-d[open]>summary .cw-st svg{transform:rotate(180deg)}
+.cw-how{margin:6px 0 4px 46px;font-size:14px;line-height:1.45;color:var(--fg)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .cw-more{margin-top:4px}.cw-more>summary{cursor:pointer;font-weight:700;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 .cw-more[open]>summary{margin-bottom:12px}.cw-more>*+*{margin-top:14px}
 .cw-ad{border:2px solid var(--gold)}
@@ -141,12 +145,14 @@ function coachrec(){
   const rows = []; const tot = {G:{w:0,l:0,t:0}, B:{w:0,l:0,t:0}}; const opp = {};
   SEASONS.forEach(S => ["G","B"].forEach(g => { const r = seasonRecord(S, g); rows.push({S, g, r});
     tot[g].w += r.w; tot[g].l += r.l; tot[g].t += r.t;
-    Object.entries(r.opp).forEach(([n, o]) => { const T = opp[n] ||= {G:{w:0,l:0,cw:0,cl:0,meets:[]}, B:{w:0,l:0,cw:0,cl:0,meets:[]}}; ["w","l","cw","cl","cfw","cfl"].forEach(k => T[g][k] = (T[g][k] || 0) + (o[k] || 0)); T[g].meets.push(...o.meets); }); }));
+    Object.entries(r.opp).forEach(([n, o]) => { const T = opp[n] ||= {G:{w:0,l:0,cw:0,cl:0,meets:[]}, B:{w:0,l:0,cw:0,cl:0,meets:[]}}; ["w","l","cw","cl","cfw","cfl"].forEach(k => T[g][k] = (T[g][k] || 0) + (o[k] || 0)); T[g].meets.push(...o.meets);
+      const sp = (T.sp ||= {}), key = (S.xc ? "xc" : "track") + g, Q = (sp[key] ||= {w:0,l:0}); Q.w += o.w; Q.l += o.l; }); }));
   const W = tot.G.w + tot.B.w, L = tot.G.l + tot.B.l;
   const d = R(), hon = {}; if (d) Object.values(d.athletes).forEach(a => (a.hon||[]).forEach(h => (hon[h.k] ||= new Set()).add(a.name + "|" + h.t)));
   const hn = k => hon[k] ? hon[k].size : 0;
   const regQ = d ? new Set(Object.values(d.athletes).filter(a => (a.hon||[]).some(h => h.k === "regq" || h.k === "regc")).map(a => a.name)).size : 0;
-  const beat = Object.entries(opp).filter(([, T]) => T.G.w + T.B.w > 0).sort((x, y) => (y[1].G.w + y[1].B.w) - (x[1].G.w + x[1].B.w) || x[0].localeCompare(y[0]));
+  const beat = Object.entries(opp).filter(([, T]) => T.G.w + T.B.w + T.G.l + T.B.l > 0).sort((x, y) => (y[1].G.w + y[1].B.w) - (x[1].G.w + x[1].B.w) || ((x[1].G.l + x[1].B.l) - (y[1].G.l + y[1].B.l)) || x[0].localeCompare(y[0]));
+  const oppOpen = CW.opp || (CW.opp = {});
   const recCell = o => { const w = o.w, l = o.l, cw = o.cfw || 0, cl = o.cfl || 0; return (w + l) ? `<span class="${w > l ? "cw-w" : w < l ? "cw-l" : ""}">${w}–${l}</span>` : `<span class="muted">—</span>`; };
   return `${back}<div class="stack"><div class="bar"><div><div class="eyebrow">Coach Ryan Witt · Benton Central</div><h1>Coaching Record</h1></div><div class="cw-sel"><a class="btn sm" href="#sheet26">Track one-pager</a><a class="btn sm" href="#sheetxc26">XC one-pager</a><a class="btn sm" href="#develop">Development →</a></div></div>
     <div class="panel"><div class="eyebrow">Career</div><h2>${SEASONS.length} season${SEASONS.length > 1 ? "s" : ""} as head coach</h2>
@@ -169,8 +175,13 @@ function coachrec(){
       <p class="note" style="margin:6px 0 0">W–L counts every team we beat or lost to by team score in the regular season and at the conference meet (duals, tris, invitationals, WCJC). The postseason (regional, state) is places, not wins and losses.</p>
       ${window.XC26 && XC26.data.metrics.prAvg ? `<p class="note" style="margin:4px 0 0">XC team standard (small-school state): top-5 average under 12:15 boys / 13:30 girls. 2026 top-5 PR averages: boys <b>${XC26.data.metrics.prAvg.B.avgTxt}</b>, girls <b>${XC26.data.metrics.prAvg.G.avgTxt}</b>.</p>` : ""}
       <p class="note" style="margin:4px 0 0">Coming next: ${SEASON_TBD.map(esc).join(" · ")}.</p></div>
-    <div class="panel"><h2>Teams we've beaten</h2><div class="tbl"><table><thead><tr><th>Opponent</th><th>Girls</th><th>Boys</th><th>Meets</th></tr></thead><tbody>
-      ${beat.map(([n, T]) => `<tr><td><b>${esc(n)}</b></td><td class="mono">${recCell(T.G)}</td><td class="mono">${recCell(T.B)}</td><td>${[...new Map([...T.G.meets, ...T.B.meets].map(x => [x.S.label + x.k, x])).values()].map(x => meetLink(x.k, ((meetOf(x.k, x.S)||{}).s || x.k) + (x.S.xc ? " (XC)" : ""), x.S)).join(", ")}</td></tr>`).join("")}
+    <div class="panel"><h2>Record vs. other schools</h2><p class="note" style="margin:2px 0 8px">Tap a school to split it into track / XC and girls / boys.</p><div class="tbl"><table><thead><tr><th>School</th><th>Record</th><th style="width:40px"><span class="sr-only">Details</span></th></tr></thead><tbody>
+      ${beat.map(([n, T]) => { const w = T.G.w + T.B.w, l = T.G.l + T.B.l, on = !!oppOpen[n], js = `CW.opp[${esc(JSON.stringify(n))}]=!CW.opp[${esc(JSON.stringify(n))}];render()`;
+        const row = `<tr style="cursor:pointer" onclick="${js}"><td><b>${esc(n)}</b></td><td class="mono">${recCell({w, l})}</td><td><button type="button" class="btn sm" style="padding:0;border:0;background:none" aria-expanded="${on}" aria-label="Show ${esc(n)} by sport and team" onclick="event.stopPropagation();${js}">${caret(on)}</button></td></tr>`;
+        if (!on) return row;
+        const c = (k, lab) => { const Q = (T.sp || {})[k]; return Q && Q.w + Q.l ? `<div class="cw-tile" style="padding:8px 10px"><div class="l">${lab}</div><div class="mono" style="font-size:18px">${recCell(Q)}</div></div>` : ""; };
+        const meets = [...new Map([...T.G.meets, ...T.B.meets].map(x => [x.S.label + x.k, x])).values()].map(x => meetLink(x.k, ((meetOf(x.k, x.S)||{}).s || x.k) + (x.S.xc ? " (XC)" : ""), x.S)).join(", ");
+        return row + `<tr><td colspan="3" style="background:var(--chip)"><div class="cw-tiles" style="margin:4px 0 6px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">${c("trackG","Track · Girls")}${c("trackB","Track · Boys")}${c("xcG","XC · Girls")}${c("xcB","XC · Boys")}</div><div class="note" style="margin:0">Meets: ${meets}</div></td></tr>`; }).join("")}
       </tbody></table></div>
       <p class="note" style="margin:6px 0 0">Every meet we both scored in, track and cross country together; conference meet included. Postseason meets aren't counted as wins or losses. ${rows.flatMap(x => x.r.post.filter(p => p.ahead).map(p => `${x.S.label} ${GN[x.g].toLowerCase()} finished ahead of ${p.ahead} teams at ${esc((meetOf(p.k, x.S)||{}).n || p.k)}`)).join(". ")}.</p></div>
     <div class="panel"><h2>Meet log</h2><div class="tbl"><table><thead><tr><th>Date</th><th>Meet</th><th>Girls</th><th>Boys</th></tr></thead><tbody>
@@ -342,8 +353,9 @@ function develop(){
 const ST = {good: ["Working", "cw-ok", "✓"], ok: ["Watch", "cw-warn", "!"], bad: ["Needs work", "cw-bad", "✗"]};
 const lvl = (v, good, ok, lowBetter) => lowBetter ? (v <= good ? "good" : v <= ok ? "ok" : "bad") : (v >= good ? "good" : v >= ok ? "ok" : "bad");
 function scoreList(items){
-  return `<div class="cw-score">${items.map(it => { const [lab, cls, ic] = ST[it.st]; return `<div class="cw-check ${cls}"><span class="cw-ic" aria-hidden="true">${ic}</span>
-    <div><div class="cw-q">${it.q}</div><div class="cw-v"><b>${it.v}</b> <span class="muted">· goal ${it.goal}</span></div></div><span class="cw-st">${lab}</span></div>`; }).join("")}</div>`;
+  return `<div class="cw-score">${items.map(it => { const [lab, cls, ic] = ST[it.st]; return `<details class="cw-check-d"><summary class="cw-check ${cls}"><span class="cw-ic" aria-hidden="true">${ic}</span>
+    <div><div class="cw-q">${it.q}</div><div class="cw-v"><b>${it.v}</b> <span class="muted">· goal ${it.goal}</span></div></div><span class="cw-st">${lab} ${caret(false)}</span></summary>
+    <div class="cw-how"><b>How it's figured:</b> ${it.how}${it.lv ? `<br><b>Rating:</b> ${it.lv}` : ""}</div></details>`; }).join("")}</div>`;
 }
 function attention(rows, empty){
   return `<div class="panel"><h2 style="margin:0">Didn't improve this season</h2><p class="note" style="margin:2px 0 8px">Kids whose best came in their first race, or who got slower. Worth a look at training, event fit, or health.</p>
@@ -354,12 +366,12 @@ function trackScore(D){
   const by = g => ath.filter(([, a]) => a.g === g).flatMap(([, a]) => Object.values(a.stats).filter(s => s.imp != null));
   const gB = by("B"), gG = by("G"), relUp = X.relays.filter(r => r.d > 0).length;
   const items = [
-    {q: "Do kids get better during the season?", v: `${pc(X.all.improved, X.all.n)}% of events`, goal: "75%+", st: lvl(pc(X.all.improved, X.all.n), 75, 60)},
-    {q: "Girls improving?", v: `${pc(gG.filter(s => s.imp > 0).length, gG.length)}%`, goal: "75%+", st: lvl(pc(gG.filter(s => s.imp > 0).length, gG.length), 75, 60)},
-    {q: "Boys improving?", v: `${pc(gB.filter(s => s.imp > 0).length, gB.length)}%`, goal: "75%+", st: lvl(pc(gB.filter(s => s.imp > 0).length, gB.length), 75, 60)},
-    {q: "Do returners beat last year?", v: `${X.yoy.improved} of ${X.yoy.n}`, goal: "80%+", st: lvl(pc(X.yoy.improved, X.yoy.n), 80, 60)},
-    {q: "Are we peaking at the end?", v: `${pc(X.late.late, X.late.n)}% of bests in the last 3 weeks`, goal: "50%+", st: lvl(pc(X.late.late, X.late.n), 50, 35)},
-    {q: "Are the main relays faster?", v: `${relUp} of ${X.relays.length}`, goal: "all", st: relUp === X.relays.length ? "good" : relUp * 2 >= X.relays.length ? "ok" : "bad"},
+    {how: "Every athlete-event with 2+ marks. Compare the first mark of the season to the season best; it counts as better if the best beat the first mark. Bad or missing marks (DNS, fouls, no time) are left out.", lv: "Working 75%+ \u00b7 Watch 60\u201374% \u00b7 Needs work under 60%", q: "Do kids get better during the season?", v: `${pc(X.all.improved, X.all.n)}% of events`, goal: "75%+", st: lvl(pc(X.all.improved, X.all.n), 75, 60)},
+    {how: "Same as above, girls only.", lv: "Working 75%+ \u00b7 Watch 60\u201374% \u00b7 Needs work under 60%", q: "Girls improving?", v: `${pc(gG.filter(s => s.imp > 0).length, gG.length)}%`, goal: "75%+", st: lvl(pc(gG.filter(s => s.imp > 0).length, gG.length), 75, 60)},
+    {how: "Same as above, boys only.", lv: "Working 75%+ \u00b7 Watch 60\u201374% \u00b7 Needs work under 60%", q: "Boys improving?", v: `${pc(gB.filter(s => s.imp > 0).length, gB.length)}%`, goal: "75%+", st: lvl(pc(gB.filter(s => s.imp > 0).length, gB.length), 75, 60)},
+    {how: "Athletes who did the same event in an earlier season (athletic.net season records). This season's best vs. their most recent earlier-season best. Confirmed bad old marks are left out.", lv: "Working 80%+ \u00b7 Watch 60\u201379% \u00b7 Needs work under 60%", q: "Do returners beat last year?", v: `${X.yoy.improved} of ${X.yoy.n}`, goal: "80%+", st: lvl(pc(X.yoy.improved, X.yoy.n), 80, 60)},
+    {how: "Athletes with 3+ marks in an event. The share whose season best came on or after May 7 (Delphi, WCJC, Regional, State).", lv: "Working 50%+ \u00b7 Watch 35\u201349% \u00b7 Needs work under 35%", q: "Are we peaking at the end?", v: `${pc(X.late.late, X.late.n)}% of bests in the last 3 weeks`, goal: "50%+", st: lvl(pc(X.late.late, X.late.n), 50, 35)},
+    {how: "A relays only (our fastest team in each meet; B relays never count). First race of the season vs. the best.", lv: "Working = every relay faster \u00b7 Watch = at least half \u00b7 Needs work = fewer than half", q: "Are the main relays faster?", v: `${relUp} of ${X.relays.length}`, goal: "all", st: relUp === X.relays.length ? "good" : relUp * 2 >= X.relays.length ? "ok" : "bad"},
   ];
   const flat = ath.flatMap(([id, a]) => Object.entries(a.stats).filter(([, s]) => s.imp != null && s.imp <= 0 && s.n >= 3).map(([e, s]) => `<li>${nm(id, a.name)} · ${esc(D.evn[e] || e)} <span class="mono">${esc(s.first)} → ${esc(s.best)}</span> <span class="muted">(${s.n} meets)</span></li>`));
   return `<div class="panel"><h2 style="margin:0">Is it working?</h2>${scoreList(items)}</div>
@@ -371,12 +383,12 @@ function xcScore(D, pk, PA, runners, f, M){
   const gap = g => { const p = pk(g); return p.length > 1 ? p[0].spread - Math.min(...p.slice(1).map(x => x.spread)) : 0; };
   const std = g => PA[g] ? PA[g].avg - PA[g].std : 0;
   const items = [
-    {q: "Do runners get faster during the season?", v: `${X.improved} of ${X.n}`, goal: "80%+", st: lvl(pc(X.improved, X.n), 80, 65)},
-    {q: "Boys top-5 PR average vs 12:15 standard", v: PA.B ? `${PA.B.avgTxt} (${std("B") <= 0 ? f(-std("B")) + " under" : f(std("B")) + " over"})` : "—", goal: "under", st: lvl(std("B"), 0, 20, true)},
-    {q: "Girls top-5 PR average vs 13:30 standard", v: PA.G ? `${PA.G.avgTxt} (${std("G") <= 0 ? f(-std("G")) + " under" : f(std("G")) + " over"})` : "—", goal: "under", st: lvl(std("G"), 0, 20, true)},
-    {q: "Is the boys pack tightening? (1–5 gap)", v: `${f(gap("B"))} tighter`, goal: "30s+", st: lvl(gap("B"), 30, 10)},
-    {q: "Is the girls pack tightening?", v: `${f(gap("G"))} tighter`, goal: "30s+", st: lvl(gap("G"), 30, 10)},
-    {q: "Are we peaking at the end?", v: `${X.late} of ${X.lateN} ran their best in the last 3 meets`, goal: "60%+", st: lvl(pc(X.late, X.lateN), 60, 40)},
+    {how: "Runners with 2+ races. First 3K of the season vs. season best. Courses differ, so this uses the best, not the last race.", lv: "Working 80%+ \u00b7 Watch 65\u201379% \u00b7 Needs work under 65%", q: "Do runners get faster during the season?", v: `${X.improved} of ${X.n}`, goal: "80%+", st: lvl(pc(X.improved, X.n), 80, 65)},
+    {how: "Average of our 5 fastest boys' season-best 3K times vs. the small-school state team standard (12:15).", lv: "Working = under \u00b7 Watch = up to 20s over \u00b7 Needs work = more than 20s over", q: "Boys top-5 PR average vs 12:15 standard", v: PA.B ? `${PA.B.avgTxt} (${std("B") <= 0 ? f(-std("B")) + " under" : f(std("B")) + " over"})` : "—", goal: "under", st: lvl(std("B"), 0, 20, true)},
+    {how: "Average of our 5 fastest girls' season-best 3K times vs. the small-school state team standard (13:30).", lv: "Working = under \u00b7 Watch = up to 20s over \u00b7 Needs work = more than 20s over", q: "Girls top-5 PR average vs 13:30 standard", v: PA.G ? `${PA.G.avgTxt} (${std("G") <= 0 ? f(-std("G")) + " under" : f(std("G")) + " over"})` : "—", goal: "under", st: lvl(std("G"), 0, 20, true)},
+    {how: "Gap between our 1st and 5th boy at each meet: the first meet's gap vs. the tightest gap later in the season.", lv: "Working 30s+ tighter \u00b7 Watch 10\u201329s \u00b7 Needs work under 10s", q: "Is the boys pack tightening? (1–5 gap)", v: `${f(gap("B"))} tighter`, goal: "30s+", st: lvl(gap("B"), 30, 10)},
+    {how: "Gap between our 1st and 5th girl at each meet: first meet vs. tightest later gap.", lv: "Working 30s+ tighter \u00b7 Watch 10\u201329s \u00b7 Needs work under 10s", q: "Is the girls pack tightening?", v: `${f(gap("G"))} tighter`, goal: "30s+", st: lvl(gap("G"), 30, 10)},
+    {how: "Runners with 3+ races. The share whose season best came in the last 3 meets (WCJC, Fountain Central, State).", lv: "Working 60%+ \u00b7 Watch 40\u201359% \u00b7 Needs work under 40%", q: "Are we peaking at the end?", v: `${X.late} of ${X.lateN} ran their best in the last 3 meets`, goal: "60%+", st: lvl(pc(X.late, X.lateN), 60, 40)},
   ];
   const flat = runners.filter(([, a]) => a.stats.n >= 3 && a.stats.drop <= 0).map(([id, a]) => `<li>${nm(id, a.name)} <span class="mono">${esc(a.stats.first)} → ${esc(a.stats.best)}</span> <span class="muted">(${a.stats.n} races; best at ${esc(M[a.stats.bestM].s)})</span></li>`);
   const line = g => { const P = PA[g]; const pts = pk(g).map(p => ({x: ab(M[p.m]), v: p.avg, txt: p.avgTxt, tip: `${M[p.m].n}: top-5 avg ${p.avgTxt}`})); if (P) pts.push({x: "PR avg", v: P.avg, txt: P.avgTxt, tip: "Top-5 season PR average"});
