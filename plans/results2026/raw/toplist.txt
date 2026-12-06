@@ -1,0 +1,296 @@
+2026 Event Records
+ Mens
+100 Meters
+1.		8		Elijah Justice		14.19	PB	May 7	Benton Central
+2.		8		Gabe Holt		14.20	PB	May 7	Benton Central
+3.		7		Jude Burke		14.95	PB	Apr 16	Tecumseh Dual
+4.		7		Noah Akins		15.07	PB	May 1	Benton Central Invite
+5.		6		Gavin Gobel		15.49	PB	Apr 20	Benton Central Quad
+6.		7		Case Bramer		15.86	PB	Apr 16	Tecumseh Dual
+200 Meters
+1.		7		Luke Rayman		28.52	PB	Apr 16	Tecumseh Dual
+2.		8		Elijah Justice		28.94c	PB	May 7	Benton Central
+3.		8		Gabe Holt		30.04c	PB	May 7	Benton Central
+4.		8		Chris Ingram		31.02	PB	May 4	Seeger Dual
+5.		7		Jude Burke		31.40		May 4	Seeger Dual
+6.		7		Jorge Marcial		31.62	PB	Apr 20	Benton Central Quad
+400 Meters
+1.		8		Chris Ingram		1:04.20	PB	May 11	WCJC Championships
+2.		7		Jorge Marcial		1:08.53	PB	May 11	WCJC Championships
+3.		7		Noah Akins		1:09.96	PB	May 7	Benton Central
+4.		6		Gavin Gobel		1:12.75	PB	Apr 16	Tecumseh Dual
+800 Meters
+1.		8		Landon Dennis		2:29.37	PB	May 16	Indiana State Middle School Regional at Avon
+2.		8		Gideon Fisher		2:41.13	PB	May 11	WCJC Championships
+3.		8		Gabe Ingram		2:51.28	PB	May 1	Benton Central Invite
+4.		8		Jacob Pitstick		2:54.94	PB	May 4	Seeger Dual
+5.		6		Wesley Weigle		2:55.14	PB	May 7	Benton Central
+6.		7		Case Bramer		3:02.93	PB	Apr 16	Tecumseh Dual
+1600 Meters
+1.		8		Landon Dennis		5:32.35	PB	May 11	WCJC Championships
+2.		6		Wesley Weigle		6:03.98	PB	May 11	WCJC Championships
+3.		8		Gideon Fisher		6:09.36	PB	May 4	Seeger Dual
+4.		8		Jacob Pitstick		6:14.32	PB	May 7	Benton Central
+100m Hurdles - 33" / 0.838m
+1.		7		Luke Rayman		21.81	PB	May 4	Seeger Dual
+2.		6		Gavin Gobel		27.99	PB	May 7	Benton Central
+110m Hurdles - 33" / 0.838m
+1.		7		Luke Rayman		21.06	PB	May 16	Indiana State Middle School Regional at Avon
+2.		6		Gavin Gobel		28.32	PB	May 11	WCJC Championships
+3.		8		Beau Budreau		28.88	PB	Apr 20	Benton Central Quad
+4x100 Relay
+1.	
+8		Elijah Justice
+7		Jude Burke
+7		Jorge Marcial
+8		Gabe Holt
+55.54	PB	May 16	Indiana State Middle School Regional at Avon
+2.	
+8		Elijah Justice
+7		Luke Rayman
+7		Noah Akins
+7		Jude Burke
+59.62	PB	Apr 16	Tecumseh Dual
+3.	
+6		Gavin Gobel
+7		Case Bramer
+7		Noah Akins
+7		Luke Rayman
+1:03.58	PB	Apr 20	Benton Central Quad
+4x400 Relay
+1.	
+8		Landon Dennis
+8		Gideon Fisher
+8		Elijah Justice
+8		Chris Ingram
+4:26.22	PB	May 16	Indiana State Middle School Regional at Avon
+2.	
+8		Landon Dennis
+8		Elijah Justice
+8		Gideon Fisher
+8		Chris Ingram
+4:33.55	PB	Apr 20	Benton Central Quad
+3.	
+8		Landon Dennis
+7		Jorge Marcial
+8		Elijah Justice
+8		Chris Ingram
+4:41.30	PB	May 7	Benton Central
+4.	
+8		Landon Dennis
+8		Elijah Justice
+7		Jorge Marcial
+8		Chris Ingram
+4:50.49	PB	May 4	Seeger Dual
+5.	
+8		Chris Ingram
+8		Gideon Fisher
+8		Jacob Pitstick
+8		Landon Dennis
+5:00.64	PB	Apr 16	Tecumseh Dual
+6.	
+7		Jorge Marcial
+6		Gavin Gobel
+8		Gabe Ingram
+7		Noah Akins
+5:05.12	PB	May 1	Benton Central Invite
+7.	
+8		Gideon Fisher
+8		Gabe Ingram
+7		Case Bramer
+6		Gavin Gobel
+5:09.35	PB	May 7	Benton Central
+8.	
+8		Gideon Fisher
+7		Noah Akins
+8		Gabe Ingram
+6		Gavin Gobel
+5:12.52	PB	May 4	Seeger Dual
+9.	
+8		Gabe Ingram
+7		Case Bramer
+6		Wesley Weigle
+8		Jacob Pitstick
+5:16.63	PB	Apr 20	Benton Central Quad
+10.	
+8		Gabe Ingram
+6		Wesley Weigle
+6		Gavin Gobel
+7		Case Bramer
+5:23.28	PB	Apr 16	Tecumseh Dual
+Shot Put - 4kg
+1.		8		Beau Budreau		28' 10.5"	PB	May 1	Benton Central Invite
+2.		7		Luke Rayman		27' 3.5"	PB	May 1	Benton Central Invite
+3.		7		Logan Pyke		26' 6"	PB	May 4	Seeger Dual
+4.		7		Gabe Devers		23' 7"	PB	May 1	Benton Central Invite
+5.		6		Carter Norris		23' 1"	PB	May 4	Seeger Dual
+Discus - 1kg
+1.		8		Beau Budreau		86' 8"	PB	May 11	WCJC Championships
+2.		7		Gabe Devers		64' 8"	PB	May 11	WCJC Championships
+3.		6		Carter Norris		60' 3"	PB	May 1	Benton Central Invite
+4.		7		Logan Pyke		45' 7"	PB	May 7	Benton Central
+High Jump
+1.		8		Jacob Pitstick		4' 8"	PB	May 4	Seeger Dual
+2.		7		Noah Akins		4' 8"	PB	May 1	Benton Central Invite
+3.		8		Beau Budreau		4' 4"	PB	Apr 20	Benton Central Quad
+4.		6		Wesley Weigle		4' 4"	PB	May 4	Seeger Dual
+5.		6		Clark Tyson		4' 0"	PB	Apr 16	Tecumseh Dual
+Long Jump
+1.		7		Jorge Marcial		14' 4.75"	PB	May 11	WCJC Championships
+2.		7		Jude Burke		13' 10"	PB	May 11	WCJC Championships
+3.		8		Gideon Fisher		12' 0.5"		May 1	Benton Central Invite
+4.		6		Gavin Gobel		11' 8.5"	PB	Apr 20	Benton Central Quad
+ Womens
+100 Meters
+1.		7		Adella Walker		14.26	PB	May 4	Seeger Dual
+2.		8		Delilah Fuller		14.79	PB	May 7	Benton Central
+3.	14	7		Celie Bush		14.97	PB	Apr 16	Tecumseh Dual
+4.		8		Ella Stacy		15.48	PB	May 7	Benton Central
+5.		8		Morgan Chapman		15.67	PB	Apr 16	Tecumseh Dual
+6.		8		Olivia Hall		15.78	PB	May 7	Benton Central
+7.		7		Jordan Hands		16.00	PB	Apr 20	Benton Central Quad
+8.		8		Laila Stewart		16.57	PB	May 7	Benton Central
+9.		7		Destiny Barrera		17.00	PB	May 7	Benton Central
+10.		8		Amari Miller		17.64	PB	Apr 16	Tecumseh Dual
+11.		8		Ella Sims		18.29	PB	May 7	Benton Central
+12.		6		Harlow Lynch		18.46	PB	May 7	Benton Central
+200 Meters
+1.	14	7		Celie Bush		30.08	PB	May 4	Seeger Dual
+2.		7		Adella Walker		30.33	PB	May 4	Seeger Dual
+3.		8		Delilah Fuller		31.25	PB	May 7	Benton Central
+4.		8		Maya Morales		32.81	PB	May 1	Benton Central Invite
+5.		8		Morgan Chapman		33.05	PB	Apr 16	Tecumseh Dual
+6.		8		Olivia Hall		33.37	PB	May 7	Benton Central
+7.		8		Laila Stewart		35.89	PB	Apr 16	Tecumseh Dual
+8.		7		Destiny Barrera		36.93	PB	May 4	Seeger Dual
+9.		6		Harlow Lynch		40.54c	PB	May 7	Benton Central
+400 Meters
+1.	15	8		Lillian Weigle		1:03.58	PB	May 11	WCJC Championships
+2.		8		Maya Morales		1:05.84	PB	May 16	Indiana State Middle School Regional at Avon
+3.		8		Delilah Fuller		1:15.37	PB	May 1	Benton Central Invite
+4.		6		Claire Bauer		1:17.49	PB	May 7	Benton Central
+5.		7		Adella Walker		1:18.74	PB	May 7	Benton Central
+6.		8		Ella Stacy		1:18.76	PB	Apr 20	Benton Central Quad
+7.		6		Tynlee Becker		1:20.95	PB	Apr 20	Benton Central Quad
+8.		6		Harlow Lynch		1:36.78	PB	May 4	Seeger Dual
+400 Meters - Relay Split
+1.	15	8		Lillian Weigle		1:05.5h	PB	May 11	WCJC Championships
+2.		8		Maya Morales		1:08.5h	PB	May 11	WCJC Championships
+3.	14	7		Celie Bush		1:13.2h	PB	May 11	WCJC Championships
+4.		8		River Gobel		1:14.8h	PB	May 11	WCJC Championships
+800 Meters
+1.	15	8		Lillian Weigle		2:22.96	PB	May 23	Indiana Middle School State Championships
+2.		8		River Gobel		2:49.96	PB	May 11	WCJC Championships
+3.		7		Zuria Felker		3:13.42	PB	May 7	Benton Central
+1600 Meters
+1.	15	8		Lillian Weigle		5:09.00	PB	May 23	Indiana Middle School State Championships
+2.		8		River Gobel		6:19.52	PB	May 11	WCJC Championships
+3.		7		Zuria Felker		6:44.67	PB	May 7	Benton Central
+100m Hurdles - 30" / 0.762m
+1.		7		Destiny Barrera		20.77	PB	May 11	WCJC Championships
+2.		6		Claire Bauer		22.29	PB	May 7	Benton Central
+3.		6		Tynlee Becker		22.79	PB	Apr 20	Benton Central Quad
+4.		8		Millie Stinson		22.90	PB	May 1	Benton Central Invite
+4x100 Relay
+1.	
+7		Adella Walker
+8		Ella Stacy
+8		Delilah Fuller
+14	7		Celie Bush
+56.39	PB	May 11	WCJC Championships
+2.	
+7		Adella Walker
+8		Morgan Chapman
+8		Delilah Fuller
+14	7		Celie Bush
+58.04	PB	May 1	Benton Central Invite
+3.	
+7		Adella Walker
+8		Delilah Fuller
+8		Olivia Hall
+14	7		Celie Bush
+59.52	PB	Apr 16	Tecumseh Dual
+4.	
+8		Laila Stewart
+8		Morgan Chapman
+7		Jordan Hands
+8		Olivia Hall
+1:02.04	PB	May 7	Benton Central
+5.	
+8		Ella Stacy
+7		Jordan Hands
+8		Laila Stewart
+8		Olivia Hall
+1:02.57	PB	May 1	Benton Central Invite
+6.	
+8		Millie Stinson
+8		Laila Stewart
+7		Jordan Hands
+8		Olivia Hall
+1:06.95	PB	Apr 20	Benton Central Quad
+7.	
+8		Millie Stinson
+7		Jordan Hands
+8		Laila Stewart
+8		Morgan Chapman
+1:07.96	PB	Apr 16	Tecumseh Dual
+4x400 Relay
+1.	
+8		Maya Morales
+14	7		Celie Bush
+8		River Gobel
+15	8		Lillian Weigle
+4:42.06	PB	May 11	WCJC Championships
+2.	
+8		River Gobel
+8		Maya Morales
+14	7		Celie Bush
+15	8		Lillian Weigle
+4:48.31	PB	May 7	Benton Central
+3.	
+8		River Gobel
+8		Maya Morales
+8		Ella Stacy
+15	8		Lillian Weigle
+5:01.45	PB	Apr 16	Tecumseh Dual
+4.	
+6		Claire Bauer
+7		Zuria Felker
+6		Tynlee Becker
+8		Laila Stewart
+5:27.63	PB	May 7	Benton Central
+5.	
+7		Zuria Felker
+7		Adella Walker
+8		Laila Stewart
+6		Tynlee Becker
+5:37.87	PB	May 1	Benton Central Invite
+6.	
+8		Laila Stewart
+6		Claire Bauer
+7		Zuria Felker
+6		Tynlee Becker
+5:42.01	PB	Apr 20	Benton Central Quad
+7.	
+7		Adella Walker
+6		Tynlee Becker
+7		Zuria Felker
+6		Claire Bauer
+5:53.29	PB	May 4	Seeger Dual
+Shot Put - 6lb
+1.		7		Kaci Howard		29' 11"	PB	Apr 16	Tecumseh Dual
+2.		8		Ella Stacy		29' 9"	PB	May 16	Indiana State Middle School Regional at Avon
+3.		7		Olivia Crowder		17' 11.75"	PB	Apr 16	Tecumseh Dual
+Discus - 1kg
+1.		7		Kaci Howard		76' 8"	PB	May 7	Benton Central
+2.		8		Ella Stacy		53' 5"	PB	Apr 16	Tecumseh Dual
+3.		7		Olivia Crowder		48' 4"	PB	May 7	Benton Central
+High Jump
+1.	14	7		Celie Bush		4' 6"	PB	May 1	Benton Central Invite
+2.		8		Maya Morales		4' 0"	PB	May 7	Benton Central
+3.		6		Tynlee Becker		3' 10"	PB	May 4	Seeger Dual
+Long Jump
+1.		8		Morgan Chapman		10' 11.75"	PB	Apr 20	Benton Central Quad
+2.		8		Delilah Fuller		10' 0.25"	PB	May 7	Benton Central
+3.		8		Olivia Hall		9' 6"	PB	May 7	Benton Central
+4.		8		Laila Stewart		9' 6"	PB	Apr 20	Benton Central Quad

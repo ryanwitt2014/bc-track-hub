@@ -1,0 +1,223 @@
+ Men's Relays
+4x100 Relay
+1	59.62	V F	Elijah Justice
+Luke Rayman
+Noah Akins
+Jude Burke	Tecumseh Dual
+Thu, Apr 16
+5	1:03.58	1 F	Gavin Gobel
+Case Bramer
+Noah Akins
+Luke Rayman	Benton Central Quad
+Mon, Apr 20
+4	58.69	1 F	Elijah Justice
+Jude Burke
+Jorge Marcial
+Gabe Holt	Benton Central Quad
+Mon, Apr 20
+5	58.06	1 F	Elijah Justice
+Jude Burke
+Jorge Marcial
+Gabe Holt	Benton Central Invite
+Fri, May 1
+2	57.68	1 F	Elijah Justice
+Jude Burke
+Jorge Marcial
+Gabe Holt	Seeger Dual
+Mon, May 4
+2	57.20	MS F	Elijah Justice
+Jude Burke
+Jorge Marcial
+Gabe Holt	Benton Central
+Thu, May 7
+5	57.30	V F	Elijah Justice
+Jude Burke
+Jorge Marcial
+Gabe Holt	WCJC Championships
+Mon, May 11
+14	55.54	MS F	Elijah Justice
+Jude Burke
+Jorge Marcial
+Gabe Holt	Indiana State Middle School Regional at Avon
+Sat, May 16
+4x400 Relay
+3	5:00.64	V F	Chris Ingram
+Gideon Fisher
+Jacob Pitstick
+Landon Dennis	Tecumseh Dual
+Thu, Apr 16
+6	5:23.28	V F	Gabe Ingram
+Wesley Weigle
+Gavin Gobel
+Case Bramer	Tecumseh Dual
+Thu, Apr 16
+6	5:16.63	1 F	Gabe Ingram
+Case Bramer
+Wesley Weigle
+Jacob Pitstick	Benton Central Quad
+Mon, Apr 20
+4	4:33.55	1 F	Landon Dennis
+Elijah Justice
+Gideon Fisher
+Chris Ingram	Benton Central Quad
+Mon, Apr 20
+4	4:34.70	1 F	Landon Dennis
+Elijah Justice
+Gideon Fisher
+Chris Ingram	Benton Central Invite
+Fri, May 1
+7	5:05.12	1 F	Jorge Marcial
+Gavin Gobel
+Gabe Ingram
+Noah Akins	Benton Central Invite
+Fri, May 1
+2	4:50.49	1 F	Landon Dennis
+Elijah Justice
+Jorge Marcial
+Chris Ingram	Seeger Dual
+Mon, May 4
+3	5:12.52	1 F	Gideon Fisher
+Noah Akins
+Gabe Ingram
+Gavin Gobel	Seeger Dual
+Mon, May 4
+3	5:09.35	MS F	Gideon Fisher
+Gabe Ingram
+Case Bramer
+Gavin Gobel	Benton Central
+Thu, May 7
+1	4:41.30	MS F	Landon Dennis
+Jorge Marcial
+Elijah Justice
+Chris Ingram	Benton Central
+Thu, May 7
+6	4:33.56	V F	Landon Dennis
+Gideon Fisher
+Elijah Justice
+Chris Ingram	WCJC Championships
+Mon, May 11
+11	4:26.22	MS F	Landon Dennis
+Gideon Fisher
+Elijah Justice
+Chris Ingram	Indiana State Middle School Regional at Avon
+Sat, May 16
+ Women's Relays
+4x100 Relay
+2	59.52	V F	Adella Walker
+Delilah Fuller
+Olivia Hall
+Celie Bush	Tecumseh Dual
+Thu, Apr 16
+4	1:07.96	V F	Millie Stinson
+Jordan Hands
+Laila Stewart
+Morgan Chapman	Tecumseh Dual
+Thu, Apr 16
+4	58.48	1 F	Adella Walker
+Morgan Chapman
+Delilah Fuller
+Celie Bush	Benton Central Quad
+Mon, Apr 20
+8	1:06.95	1 F	Millie Stinson
+Laila Stewart
+Jordan Hands
+Olivia Hall	Benton Central Quad
+Mon, Apr 20
+7	1:02.57	1 F	Ella Stacy
+Jordan Hands
+Laila Stewart
+Olivia Hall	Benton Central Invite
+Fri, May 1
+2	58.04	1 F	Adella Walker
+Morgan Chapman
+Delilah Fuller
+Celie Bush	Benton Central Invite
+Fri, May 1
+1	57.67	1 F	Adella Walker
+Ella Stacy
+Delilah Fuller
+Celie Bush	Seeger Dual
+Mon, May 4
+3	1:04.61	1 F	Laila Stewart
+Morgan Chapman
+Jordan Hands
+Olivia Hall	Seeger Dual
+Mon, May 4
+2	1:02.04	MS F	Laila Stewart
+Morgan Chapman
+Jordan Hands
+Olivia Hall	Benton Central
+Thu, May 7
+1	56.86	MS F	Adella Walker
+Ella Stacy
+Delilah Fuller
+Celie Bush	Benton Central
+Thu, May 7
+4	56.39	V F	Adella Walker
+Ella Stacy
+Delilah Fuller
+Celie Bush	WCJC Championships
+Mon, May 11
+MS F	Adella Walker
+Ella Stacy
+Delilah Fuller
+Celie Bush	Indiana State Middle School Regional at Avon
+Sat, May 16
+4x400 Relay
+2	5:01.45	V F	River Gobel
+Maya Morales
+Ella Stacy
+Lillian Weigle	Tecumseh Dual
+Thu, Apr 16
+4	5:04.31	1 F	River Gobel
+Maya Morales
+Celie Bush
+Lillian Weigle	Benton Central Quad
+Mon, Apr 20
+7	5:42.01	1 F	Laila Stewart
+Claire Bauer
+Zuria Felker
+Tynlee Becker	Benton Central Quad
+Mon, Apr 20
+--		1 F	Relay Team	Benton Central Quad
+Mon, Apr 20
+7	5:37.87	1 F	Zuria Felker
+Adella Walker
+Laila Stewart
+Tynlee Becker	Benton Central Invite
+Fri, May 1
+1	4:48.39	1 F	River Gobel
+Maya Morales
+Celie Bush
+Lillian Weigle	Benton Central Invite
+Fri, May 1
+3	5:53.29	1 F	Adella Walker
+Tynlee Becker
+Zuria Felker
+Claire Bauer	Seeger Dual
+Mon, May 4
+1	5:10.59	1 F	River Gobel
+Maya Morales
+Celie Bush
+Lillian Weigle	Seeger Dual
+Mon, May 4
+3	5:27.63	MS F	Claire Bauer
+Zuria Felker
+Tynlee Becker
+Laila Stewart	Benton Central
+Thu, May 7
+1	4:48.31	MS F	River Gobel
+Maya Morales
+Celie Bush
+Lillian Weigle	Benton Central
+Thu, May 7
+2	4:42.06	V F	Maya Morales
+Celie Bush
+River Gobel
+Lillian Weigle	WCJC Championships
+Mon, May 11
+MS F	River Gobel
+Maya Morales
+Celie Bush
+Lillian Weigle	Indiana State Middle School Regional at Avon
+Sat, May 16

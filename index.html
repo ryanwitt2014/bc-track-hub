@@ -969,7 +969,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-05i";
+const HUB_VERSION = "12-06a";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -2007,6 +2007,7 @@ const SECTIONS = [
   {id:"mindset", g:"train", name:"Mindset", blurb:"Breathing, meditation, visualization, and how we represent BC"},
   {id:"fuel", g:"train", name:"Nutrition", blurb:"What to eat and drink for practice and meets"},
   {id:"records", g:"results", name:"Records", blurb:"HS, JH and elementary school records"},
+  {id:"results26", g:"results", name:"2026 JH Season", blurb:"Last spring's junior high results: honors, team scores, top marks, and how much kids improved"},
   {id:"conference", g:"results", name:"Conference", blurb:"WCJC and Hoosier Conference team scores by year"},
   {id:"postseason", g:"results", name:"Postseason", blurb:"HS sectional and regional team scores by year"},
   {id:"halloffame", g:"results", name:"Hall of Fame", blurb:"Our legacy: girls state runner-ups, boys and girls sectional titles (under construction)"},
@@ -7080,6 +7081,7 @@ const views = {
           <p class="note" style="margin:8px 0 0">${a.level==="HS"?(()=>{ const t = DTAGS[a.id]||{}; return (t.lv?`<span class="tchip">${esc(TAG_CHIP[t.lv])}</span>`:"")+(t.path?`<span class="tchip">${esc(TAG_CHIP[t.path])}</span>`:"")+``; })():""}<a href="#paces">What each pace means →</a></p></div>`; })()}
       ${youthHTML(a)}
       ${mAthleteHTML(a)}
+      ${window.R26 ? R26.panel(a) : ""}
       ${ltAthleteHTML(a)}
       ${myWeekHTML(a)}
       ${sptPanel(a)}
@@ -7559,5 +7561,6 @@ if (SB) {
 <script src="jh.js?v=12-04i"></script>
 <script src="throws.js?v=12-05b"></script>
 <script src="legacy.js?v=11-30p"></script>
+<script src="results2026.js?v=12-06a"></script>
 </body>
 </html>
