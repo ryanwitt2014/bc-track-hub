@@ -125,7 +125,8 @@ function note(G){
 }
 
 // Dec 4 (Coach Witt): grades are COACHES ONLY. Kids see what was prescribed and what they logged, never a grade or grade note.
-const isCoach = () => { try { return !!canPost; } catch(e) { return false; } };
+// Dec 6: a coach "previewing as" an athlete (picked their name) sees exactly the kid view for that athlete: no grades.
+const isCoach = a => { try { if (!canPost) return false; const m = typeof meA === "function" ? meA() : null; return !(m && (!a || m.id === a.id)); } catch(e) { return false; } };
 // One day in "My workouts": what they logged that day, the grade and the note
 const COACH_EMAIL = "rwitt@benton.k12.in.us";
 const attended = (a, ds) => (((window.HUB_BYKEY||{}).attendance||{})[ds]||[]).includes(a.id);
@@ -146,7 +147,7 @@ function waitHTML(a, ds){
 }
 function dayHTML(a, ds){
   const L = (a.log||[]).filter(l => l.iso===ds); if (!L.length) return waitHTML(a, ds);
-  if (!isCoach()) return L.map(l => `<div class="rc-day"><span class="rc-grade c">✓</span><div><div class="hd"><b>You ran:</b> ${esc(l.w||"")} <span class="mono">${esc(splitsText(l))}</span></div></div></div>`).join("");
+  if (!isCoach(a)) return L.map(l => `<div class="rc-day"><span class="rc-grade c">✓</span><div><div class="hd"><b>You ran:</b> ${esc(l.w||"")} <span class="mono">${esc(splitsText(l))}</span></div></div></div>`).join("");
   const lines = prescribed(a, ds);
   return L.map(l => { const G = l.kind==="run" ? grade(a, l, lines) : {none:""};
     return `<div class="rc-day">${G.grade ? `<span class="rc-grade ${cls(G.grade)}">${G.grade==="Needs Improvement" ? "Needs<br>Improvement" : esc(G.grade)}</span>` : `<span class="rc-grade c">✓</span>`}
@@ -160,7 +161,7 @@ window.RC = {grade, prescribed, dayHTML, hasLog:(a, ds) => (a.log||[]).some(l=>l
       d: (([y,m,dd]) => new Date(y,m-1,dd).toLocaleDateString("en-US",{month:"short",day:"numeric"}))(ds.split("-").map(Number))}));
     const L = (a.log||[]).concat(att).sort((x,y)=>(y.iso||"").localeCompare(x.iso||""));
     if (!L.length) return `<div><h2 style="margin-bottom:10px">Workout log</h2><p class="note">No workouts logged yet.</p></div>`;
-    const coach = isCoach();
+    const coach = isCoach(a);
     if (!coach) {   // athlete view: prescribed vs logged, no grades
       const kidRows = L.map(l => { const lines = l.iso ? prescribed(a, l.iso) : [];
         const rx = lines.length ? lines.filter(t=>!/^(Warm-?up|Cool-?down)/i.test(t)).map(t => { const ps = l.att ? [] : linePaces(a, t);
@@ -193,7 +194,7 @@ window.RC = {grade, prescribed, dayHTML, hasLog:(a, ds) => (a.log||[]).some(l=>l
 const RCF = window.RCF = {lv:"HS", per:"season", sort:"low"};
 const short = d => { const [y,m,dd] = d.split("-").map(Number); return new Date(y,m-1,dd).toLocaleDateString("en-US",{month:"short",day:"numeric"}); };
 RC.coachTab = function(){
-  if (!isCoach()) return "";
+  if ((() => { try { return !canPost; } catch(e) { return true; } })()) return "";
   const from = RCF.per==="14" ? (() => { const d = new Date(today); d.setDate(d.getDate()-14); return iso(d); })() : "0000";
   const rows = ATHLETES.filter(a => RCF.lv==="All" || a.level===RCF.lv).map(a => {
     const G = (a.log||[]).filter(l => l.kind==="run" && l.iso && l.iso >= from && l.iso <= iso(today)).map(l => ({l, g: grade(a, l, prescribed(a, l.iso))})).filter(x => x.g && x.g.grade)
