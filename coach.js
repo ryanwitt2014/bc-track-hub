@@ -63,7 +63,7 @@ const CW = window.CW = {yr: "2026-JH", g: "All", grp: "All", sort: "imp"};
 /* ---------- coaching record data ---------- */
 // Team results in finish order with points (null = not known). type: "reg" counts toward W-L; "champ" = place only.
 const SEASONS = [
-  {yr: 2026, sport: "Track & Field", lv: "JH", label: "2026 Junior High Track", results: "results26", meets: [
+  {yr: 2026, sport: "Track & Field", lv: "JH", label: "2026 Junior High Track", results: "results26", dev: "2026-JH", src: () => R(), meets: [
     {k: "tec", type: "reg", G: [["Tecumseh", 70], [BC, 43]], B: [["Tecumseh", null], [BC, 11]]},
     {k: "quad", type: "reg", G: [["West Lafayette", 101], [BC, 52], ["Wea Ridge", 31]], B: [["West Lafayette", 100], ["Wea Ridge", 63], [BC, 21]]},
     {k: "inv", type: "reg", inv: true, G: [[BC, 113], ["Roosevelt", 96], ["Tri-County", 75], ["Lafayette Central Catholic", 42], ["Frontier", 27], ["South Newton", 19]],
@@ -76,15 +76,20 @@ const SEASONS = [
     {k: "state", type: "champ", post: true, G: {pl: 29, of: 62, pts: 8, ahead: 31, tie: 2}, B: {note: "No qualifiers"}},
   ]},
 ];
-const SEASON_TBD = ["Fall 2026 JH cross country: send team results to add it", "Spring 2027 HS + JH track: added meet by meet"];
+// Fall 2026 JH cross country (team results live in xc2026.js)
+if (window.XC26) SEASONS.push({yr: 2026, sport: "Cross Country", lv: "JH", label: "2026 Junior High XC", xc: true, dev: "2026-XC", src: () => XC26.data,
+  meets: XC26.data.meets.map(m => Object.assign({k: m.k}, XC26.data.teams[m.k]))});
+const SEASON_TBD = ["Spring 2027 HS + JH track: added meet by meet", "Fall 2027 cross country"];
 
 const R = () => (window.R26 && R26.data) || null;
-const meetOf = k => { const d = R(); return d ? d.meets.find(m => m.k === k) : null; };
+const meetOf = (k, S) => { S = S || SEASONS[0]; const d = S.src && S.src(); return d ? d.meets.find(m => m.k === k) : null; };
 const A = id => (typeof ATHLETES !== "undefined" ? ATHLETES : []).find(a => a.id === id);
 const nm = (id, name) => { const a = A(id); return a ? `<a href="#a-${id}">${esc(a.name)}</a>` : esc(name); };
 const idOf = name => { const d = R(); if (!d) return ""; const h = Object.entries(d.athletes).find(([, a]) => a.name === name); return h ? h[0] : ""; };
 const nmN = name => nm(idOf(name), name);
-const meetLink = (k, label) => { const m = meetOf(k); return m ? `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(label || m.n)}</a>` : esc(label || k); };
+const meetLink = (k, label, S) => { const m = meetOf(k, S); return m && m.url ? `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(label || m.n)}</a>` : esc(label || (m && m.n) || k); };
+const jump = id => `href="#${location.hash.slice(1) || "coachrec"}" onclick="event.preventDefault();var e=document.getElementById('${id}');if(e)e.scrollIntoView({behavior:'smooth'})"`;
+const seasonLink = S => S.results ? `<a href="#${S.results}">${esc(S.label)}</a>` : `<a href="#develop" onclick="CW.yr='${S.dev}'">${esc(S.label)}</a>`;
 const ord = n => n + (["th","st","nd","rd"][(n%100>10&&n%100<14)?0:Math.min(n%10,4)%4] || "th");
 const pct3 = (w, l) => (w + l) ? (w / (w + l)).toFixed(3).replace(/^0/, "") : "—";
 const GN = {G: "Girls", B: "Boys"};
@@ -95,12 +100,12 @@ function seasonRecord(S, g){
   S.meets.forEach(m => { const L = m[g]; if (!Array.isArray(L)) return;
     const me = L.findIndex(x => x[0] === BC);
     if (m.conf) conf = {pl: me + 1, of: L.length, pts: L[me][1]};
-    if (m.type !== "reg") { L.forEach((x, i) => { if (i === me) return; const o = opp[x[0]] ||= {w:0,l:0,t:0,cw:0,cl:0,meets:[]}; if (i > me) o.cw++; else o.cl++; o.meets.push({k: m.k, win: i > me, champ: true}); }); return; }
+    if (m.type !== "reg") { L.forEach((x, i) => { if (i === me) return; const o = opp[x[0]] ||= {w:0,l:0,t:0,cw:0,cl:0,meets:[]}; if (i > me) o.cw++; else o.cl++; o.meets.push({k: m.k, S, win: i > me, champ: true}); }); return; }
     if (me === 0 && m.inv) invW++;
     L.forEach((x, i) => { if (i === me) return; const o = opp[x[0]] ||= {w:0,l:0,t:0,cw:0,cl:0,meets:[]};
       const tie = x[1] != null && L[me][1] != null && x[1] === L[me][1];
       if (tie) { t++; o.t++; } else if (i > me) { w++; o.w++; } else { l++; o.l++; }
-      o.meets.push({k: m.k, win: i > me, tie}); }); });
+      o.meets.push({k: m.k, S, win: i > me, tie}); }); });
   const post = S.meets.filter(m => m.post).map(m => ({k: m.k, ...m[g]}));
   return {w, l, t, opp, conf, invW, post};
 }
@@ -121,9 +126,10 @@ function coachrec(){
     <div class="panel"><div class="eyebrow">Career</div><h2>${SEASONS.length} season${SEASONS.length > 1 ? "s" : ""} as head coach</h2>
       <div class="cw-tiles">
         <div class="cw-tile"><div class="n">${W}–${L}</div><div class="l">Head-to-head, regular season (${pct3(W, L)})</div></div>
-        <a class="cw-tile" href="#cw-season"><div class="n">${tot.G.w}–${tot.G.l}</div><div class="l">Girls (${pct3(tot.G.w, tot.G.l)})</div></a>
-        <a class="cw-tile" href="#cw-season"><div class="n">${tot.B.w}–${tot.B.l}</div><div class="l">Boys (${pct3(tot.B.w, tot.B.l)})</div></a>
+        <a class="cw-tile" ${jump("cw-season")}><div class="n">${tot.G.w}–${tot.G.l}</div><div class="l">Girls (${pct3(tot.G.w, tot.G.l)})</div></a>
+        <a class="cw-tile" ${jump("cw-season")}><div class="n">${tot.B.w}–${tot.B.l}</div><div class="l">Boys (${pct3(tot.B.w, tot.B.l)})</div></a>
         <a class="cw-tile" href="#results26"><div class="n">${rows.reduce((t, x) => t + x.r.invW, 0)}</div><div class="l">Invitational team title${rows.reduce((t, x) => t + x.r.invW, 0) === 1 ? "" : "s"}</div></a>
+        <a class="cw-tile" ${jump("cw-season")}><div class="n">${rows.filter(x => x.r.post.some(p => p.k === "state" && p.team)).length}</div><div class="l">Team state qualifier${rows.filter(x => x.r.post.some(p => p.k === "state" && p.team)).length === 1 ? "" : "s"} (${rows.filter(x => x.r.post.some(p => p.k === "state" && p.team)).map(x => GN[x.g] + " " + x.S.sport.replace("Track & Field", "track").replace("Cross Country", "XC")).join(", ")})</div></a>
         <a class="cw-tile" href="#results26"><div class="n">${hn("allst")}</div><div class="l">JH All-State finishes</div></a>
         <a class="cw-tile" href="#records"><div class="n">${hn("sr")}</div><div class="l">School records broken</div></a>
         <a class="cw-tile" href="#results26"><div class="n">${hn("regc")}</div><div class="l">Regional championships</div></a>
@@ -131,32 +137,34 @@ function coachrec(){
       </div></div>
     <div class="panel" id="cw-season"><h2>Season by season</h2><div class="tbl"><table><thead><tr><th>Season</th><th>Team</th><th>W–L</th><th>Pct</th><th>Conference</th><th>Regional</th><th>State</th></tr></thead><tbody>
       ${rows.map(({S, g, r}) => { const rg = r.post.find(p => p.k === "reg") || {}, sp = r.post.find(p => p.k === "state") || {};
-        const pp = p => p.pl ? `${meetLink(p.k, ord(p.pl) + " of " + p.of)} · ${p.pts} pts` : `<span class="muted">${esc(p.note || "—")}</span>`;
-        return `<tr><td><a href="#${S.results}">${esc(S.label)}</a></td><td>${GN[g]}</td><td class="mono">${r.w}–${r.l}${r.t ? "–" + r.t : ""}</td><td class="mono">${pct3(r.w, r.l)}</td><td>${r.conf ? `${meetLink("wcjc", "WCJC " + ord(r.conf.pl) + " of " + r.conf.of)} · ${fmtPts(r.conf.pts)}` : "—"}</td><td>${pp(rg)}</td><td>${pp(sp)}</td></tr>`; }).join("")}
+        const pp = p => p.pl ? `${meetLink(p.k, ord(p.pl) + " of " + p.of, S)} · ${p.pts} pts` : `<span class="muted">${esc(p.note || "—")}</span>`;
+        return `<tr><td>${seasonLink(S)}</td><td>${GN[g]}</td><td class="mono">${r.w}–${r.l}${r.t ? "–" + r.t : ""}</td><td class="mono">${pct3(r.w, r.l)}</td><td>${r.conf ? `${meetLink("wcjc", "WCJC " + ord(r.conf.pl) + " of " + r.conf.of, S)} · ${fmtPts(r.conf.pts)}` : "—"}</td><td>${pp(rg)}</td><td>${pp(sp)}</td></tr>`; }).join("")}
       </tbody></table></div>
       <p class="note" style="margin:6px 0 0">W–L counts every team we beat or lost to in scored regular-season meets (duals, tris, invitationals). Conference, regional and state are places, not wins and losses.</p>
       <p class="note" style="margin:4px 0 0">Coming next: ${SEASON_TBD.map(esc).join(" · ")}.</p></div>
     <div class="panel"><h2>Teams we've beaten</h2><div class="tbl"><table><thead><tr><th>Opponent</th><th>Girls</th><th>Boys</th><th>Champ. meets (G / B)</th><th>Meets</th></tr></thead><tbody>
-      ${beat.map(([n, T]) => `<tr><td><b>${esc(n)}</b></td><td class="mono">${recCell(T.G)}</td><td class="mono">${recCell(T.B)}</td><td class="mono">${recCell(T.G, true)} / ${recCell(T.B, true)}</td><td>${[...new Set([...T.G.meets, ...T.B.meets].map(x => x.k))].map(k => meetLink(k, (meetOf(k)||{}).s)).join(", ")}</td></tr>`).join("")}
+      ${beat.map(([n, T]) => `<tr><td><b>${esc(n)}</b></td><td class="mono">${recCell(T.G)}</td><td class="mono">${recCell(T.B)}</td><td class="mono">${recCell(T.G, true)} / ${recCell(T.B, true)}</td><td>${[...new Map([...T.G.meets, ...T.B.meets].map(x => [x.S.label + x.k, x])).values()].map(x => meetLink(x.k, ((meetOf(x.k, x.S)||{}).s || x.k) + (x.S.xc ? " (XC)" : ""), x.S)).join(", ")}</td></tr>`).join("")}
       </tbody></table></div>
-      <p class="note" style="margin:6px 0 0">Head-to-head by team score. At the regional the girls also finished ahead of ${(SEASONS[0].meets.find(m => m.k === "reg").G.ahead)} teams, and ahead of ${(SEASONS[0].meets.find(m => m.k === "state").G.ahead)} at the state finals.</p></div>
+      <p class="note" style="margin:6px 0 0">Head-to-head by team score, track and cross country together. ${rows.flatMap(x => x.r.post.filter(p => p.ahead).map(p => `${x.S.label} ${GN[x.g].toLowerCase()} finished ahead of ${p.ahead} teams at ${esc((meetOf(p.k, x.S)||{}).n || p.k)}`)).join(". ")}.</p></div>
     <div class="panel"><h2>Meet log</h2><div class="tbl"><table><thead><tr><th>Date</th><th>Meet</th><th>Girls</th><th>Boys</th></tr></thead><tbody>
-      ${SEASONS.map(S => S.meets.map(m => { const M = meetOf(m.k) || {d: "", n: m.k}; const c = g => { const L = m[g];
+      ${SEASONS.map(S => `<tr><td colspan="4" style="background:var(--chip);font-weight:700">${seasonLink(S)}</td></tr>` + S.meets.map(m => { const M = meetOf(m.k, S) || {d: "", n: m.k}; const c = g => { const L = m[g];
           if (!Array.isArray(L)) return L.pl ? `${ord(L.pl)} of ${L.of} · ${L.pts}` : `<span class="muted">${esc(L.note || "—")}</span>`;
           const i = L.findIndex(x => x[0] === BC); const won = i === 0;
           const sc = L.length === 2 && L[1-i][1] != null ? `${L[i][1]}–${L[1-i][1]}` : fmtPts(L[i][1]);
           return `${won ? "<b>" : ""}${L.length === 2 ? (won ? "W" : "L") : ord(i + 1) + " of " + L.length} · ${sc}${won ? "</b>" : ""}`; };
-        return `<tr><td class="mono">${esc(M.d.slice(5).replace("-", "/"))}/${String(S.yr).slice(2)}</td><td>${meetLink(m.k)}</td><td>${c("G")}</td><td>${c("B")}</td></tr>`; }).join("")).join("")}
+        return `<tr><td class="mono">${esc(M.d.slice(5).replace("-", "/"))}/${String(S.yr).slice(2)}</td><td>${meetLink(m.k, undefined, S)}</td><td>${c("G")}</td><td>${c("B")}</td></tr>`; }).join("")).join("")}
       </tbody></table></div></div></div>`;
 }
 
 /* ---------- Development page ---------- */
-const DEV = () => { const L = []; if (R()) L.push({key: "2026-JH", label: "2026 · Junior High Track", data: R()}); return L; };
+const DEV = () => { const L = []; if (R()) L.push({key: "2026-JH", label: "2026 · Junior High Track", data: R()}); if (window.XC26) L.push({key: "2026-XC", label: "2026 · JH Cross Country", xc: true, data: XC26.data}); return L; };
 const FIELD = e => ["HJ","LJ","SP","DT"].includes(e);
 const GROUP = {"100":"Sprints","200":"Sprints","400":"Sprints","800":"Distance","1600":"Distance","100H":"Hurdles","110H":"Hurdles","HJ":"Jumps","LJ":"Jumps","SP":"Throws","DT":"Throws"};
 const median = a => { if (!a.length) return 0; const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m-1] + s[m]) / 2; };
 const better = (e, v, w) => FIELD(e) ? (v - w) / w * 100 : (w - v) / w * 100;   // % better than w
 const sgn = p => `${p > 0 ? "+" : ""}${p.toFixed(1)}%`;
+const AB = {tec:"Tec", quad:"WL/Wea", inv:"Invite", seeg:"Seeger", del:"Delphi", wcjc:"WCJC", reg:"Reg", state:"State", tri:"WL/Klon", mav:"Mav", ren:"Ren", car:"Carroll", lcc:"LCC", cc:"City/Co", fc:"FC"};
+const ab = m => AB[m.k] || m.s;
 
 function relayChart(D, key){
   const [g, ev] = key.split("-");
@@ -171,18 +179,61 @@ function relayChart(D, key){
     <p class="note" style="margin:6px 0 0">B relays (a second team in the same race) aren't counted.</p></div>`;
 }
 
+/* dot-and-line chart. pts: [{x (label), v (number), txt, tip, url}] · up: "high" = bigger is better, "low" = smaller is better
+   (smaller-is-better charts draw faster/better higher up). One series: the title names it, no legend. */
+function lineChart(pts, up, opts){
+  opts = opts || {}; if (pts.length < 2) return pts.length ? `<p class="note">One mark: <b>${esc(pts[0].txt)}</b></p>` : "";
+  const W = 440, H = opts.h || 190, L = 50, Rt = 18, T = 20, B = 30;
+  const vs = pts.map(p => p.v); let lo = Math.min(...vs, opts.base ?? Infinity), hi = Math.max(...vs, opts.base ?? -Infinity);
+  const pad = (hi - lo) * 0.12 || 1; lo -= pad; hi += pad;
+  const X = i => L + i * ((W - L - Rt) / (pts.length - 1));
+  const Y = v => { const t = (v - lo) / (hi - lo); return T + (up === "high" ? 1 - t : t) * (H - T - B); };
+  const bestV = up === "high" ? Math.max(...vs) : Math.min(...vs);
+  const yl = [up === "high" ? hi - pad : lo + pad, up === "high" ? lo + pad : hi - pad];   // better (top), worse (bottom)
+  const yt = v => opts.fmt ? opts.fmt(v) : String(Math.round(v * 10) / 10);
+  const path = pts.map((p, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(p.v).toFixed(1)}`).join(" ");
+  const lab = new Set([0, pts.length - 1, vs.indexOf(bestV)]);
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:640px;height:auto;display:block;overflow:visible" role="img" aria-label="${esc(opts.label || "Line chart")}">
+    ${opts.base != null ? `<line x1="${L}" x2="${W - Rt}" y1="${Y(opts.base).toFixed(1)}" y2="${Y(opts.base).toFixed(1)}" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"></line><text x="${W - Rt}" y="${(Y(opts.base) - 4).toFixed(1)}" text-anchor="end" font-size="12" fill="var(--muted)">${esc(opts.baseLabel || "")}</text>` : ""}
+    <line x1="${L}" x2="${L}" y1="${T}" y2="${H - B}" stroke="var(--line)"></line>
+    <text x="${L - 6}" y="${T + 4}" text-anchor="end" font-size="12" fill="var(--muted)">${esc(yt(yl[0]))}</text>
+    <text x="${L - 6}" y="${H - B}" text-anchor="end" font-size="12" fill="var(--muted)">${esc(yt(yl[1]))}</text>
+    <path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"></path>
+    ${pts.map((p, i) => `<g><circle cx="${X(i).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="12" fill="transparent"><title>${esc(p.tip || p.x + ": " + p.txt)}</title></circle>
+      <circle cx="${X(i).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="${p.v === bestV ? 6 : 4.5}" fill="${p.v === bestV ? "var(--gold)" : "var(--accent)"}" stroke="var(--surface)" stroke-width="2" pointer-events="none"></circle>
+      ${lab.has(i) ? `<text x="${X(i).toFixed(1)}" y="${(Y(p.v) - 10).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">${esc(p.txt)}</text>` : ""}
+      <text x="${X(i).toFixed(1)}" y="${H - B + 16}" text-anchor="middle" font-size="12" fill="var(--muted)">${esc(p.x)}</text></g>`).join("")}
+  </svg>`;
+}
+
 function trendChart(D, g){
   const M = D.meets.filter(m => !["reg","state"].includes(m.k));
   const by = {}; Object.values(D.athletes).filter(a => a.g === g).forEach(a => Object.entries(a.res).forEach(([e, rs]) => {
     if (!GROUP[e]) return; const ok = rs.filter(r => r.v != null); if (ok.length < 2) return;
     ok.slice(1).forEach(r => (by[r.m] ||= []).push(better(e, r.v, ok[0].v))); }));
-  const pts = M.filter(m => (by[m.k] || []).length >= 3).map(m => ({m, v: median(by[m.k]), n: by[m.k].length}));
+  const pts = M.filter(m => (by[m.k] || []).length >= 3).map(m => { const v = median(by[m.k]); return {x: ab(m), v, txt: sgn(v), tip: `${m.n}: median ${sgn(v)} vs first race (${by[m.k].length} marks)`}; });
   if (!pts.length) return "";
-  const mx = Math.max(...pts.map(p => p.v), 1);
+  pts.unshift({x: "First", v: 0, txt: "0%", tip: "Each athlete's first mark = 0%"});
   return `<div class="panel"><div class="eyebrow">${GN[g]} · all events</div><h3 style="margin:2px 0 0">How much better than their first race, meet by meet</h3>
-    <p class="note" style="margin:2px 0 0">Median % better than each athlete's own first mark in that event (times and marks of every kid who raced).</p>
-    <div class="cw-chart" role="list">${pts.map(p => `<div class="cw-row" role="listitem" title="${esc(p.m.n)}: median ${sgn(p.v)} across ${p.n} marks"><span class="lab"><a href="${esc(p.m.url)}" target="_blank" rel="noopener">${esc(p.m.s)}</a></span><span class="cw-track" aria-hidden="true"><i style="width:${Math.max(0, p.v / mx * 100).toFixed(1)}%"></i></span><span class="val">${sgn(p.v)} <span class="muted">n=${p.n}</span></span></div>`).join("")}</div>
+    <p class="note" style="margin:2px 0 8px">Median % better than each athlete's own first mark in that event. Up = better.</p>
+    ${lineChart(pts, "high", {label: GN[g] + " median improvement by meet", fmt: v => sgn(v), base: 0, baseLabel: "first race"})}
     <p class="note" style="margin:6px 0 0">Regional and State left out: only qualifiers raced there.</p></div>`;
+}
+
+/* pick a kid: line chart per event */
+function kidCharts(D){
+  const L = Object.entries(D.athletes).filter(([, a]) => Object.keys(a.stats).length).sort((x, y) => x[1].name.localeCompare(y[1].name));
+  if (!CW.kid || !D.athletes[CW.kid]) CW.kid = (L.find(([, a]) => a.name === "Landon Dennis") || L[0])[0];
+  const a = D.athletes[CW.kid], M = Object.fromEntries(D.meets.map(m => [m.k, m]));
+  const toTxt = (e, v) => FIELD(e) ? `${Math.floor(v / 12)}' ${+(v % 12).toFixed(2)}"` : v >= 60 ? `${Math.floor(v / 60)}:${(v % 60).toFixed(2).padStart(5, "0")}` : v.toFixed(2);
+  const evs = ["100","200","400","800","1600","100H","110H","HJ","LJ","SP","DT"].filter(e => a.res[e] && a.res[e].filter(r => r.v != null).length);
+  return `<div class="panel"><div class="bar"><h2>One kid's season</h2><label class="cw-sel no-print">Athlete <select onchange="CW.kid=this.value;render()">${L.map(([id, x]) => `<option value="${id}" ${id === CW.kid ? "selected" : ""}>${esc(x.name)} (${x.g === "G" ? "G" : "B"}, ${x.gr}th)</option>`).join("")}</select></label></div>
+    <p class="note" style="margin:2px 0 8px">${nm(CW.kid, a.name)} · every meet, every event. Up = better, gold dot = season best.</p>
+    <div class="cw-grid2">${evs.map(e => { const rs = a.res[e].filter(r => r.v != null), s = a.stats[e] || {};
+      const prior = ((a.prior || {})[e] || []).map(p => `${p.yr}: ${p.mk}`).join(" · ");
+      return `<div><h3 style="margin:0">${esc(D.evn[e] || e)} <span class="muted" style="font-weight:400;font-size:14px">${esc(s.first || "")} → <b>${esc(s.best || "")}</b>${s.imp ? ` (${sgn(s.imp)})` : ""}</span></h3>
+        ${lineChart(rs.map(r => ({x: ab(M[r.m]), v: r.v, txt: r.mk, tip: `${M[r.m].n}: ${r.mk}${r.pl ? " (" + ord(r.pl) + ")" : ""}`})), FIELD(e) ? "high" : "low", {h: 170, label: `${a.name} ${D.evn[e] || e} by meet`, fmt: v => toTxt(e, v)})}
+        ${prior ? `<p class="note" style="margin:2px 0 0">Earlier seasons: ${esc(prior)}</p>` : ""}</div>`; }).join("")}</div></div>`;
 }
 
 function adCase(D){
@@ -245,14 +296,66 @@ function athTable(D){
 function develop(){
   const L = DEV(); if (!L.length) return `${back}<h1>Development</h1><p class="note">No season data loaded.</p>`;
   const cur = L.find(x => x.key === CW.yr) || L[0], D = cur.data;
+  if (cur.xc) return xcDevelop(L, cur);
   return `${back}<div class="stack cw-print"><div class="bar"><div><div class="eyebrow">Coach Ryan Witt · athlete development</div><h1>Development</h1></div>
       <div class="cw-sel no-print"><label>Season <select onchange="CW.yr=this.value;render()">${L.map(x => `<option value="${x.key}" ${x.key === cur.key ? "selected" : ""}>${esc(x.label)}</option>`).join("")}</select></label><a class="btn sm" href="#coachrec">Coaching record →</a></div></div>
     ${adCase(D)}
     <div><h2 style="margin-bottom:10px">Relays through the season</h2><div class="cw-grid2">${["G-4x100","G-4x400","B-4x100","B-4x400"].map(k => relayChart(D, k)).join("")}</div></div>
     <div><h2 style="margin-bottom:10px">Kids through the season</h2><div class="cw-grid2">${trendChart(D, "G")}${trendChart(D, "B")}</div></div>
+    ${kidCharts(D)}
     ${athTable(D)}
     <p class="note no-print">Each new season shows up in the Season menu once its results are added.</p></div>`;
 }
+
+/* ---------- Development: cross country ---------- */
+function xcDevelop(L, cur){
+  const D = cur.data, X = D.metrics, M = Object.fromEntries(D.meets.map(m => [m.k, m])), f = XC26.fmt;
+  const S = SEASONS.find(x => x.xc), rB = seasonRecord(S, "B"), rG = seasonRecord(S, "G");
+  const pk = g => D.pack[g] || [], fst = g => pk(g)[0], bst = g => pk(g).reduce((a, b) => b.avg < a.avg ? b : a, pk(g)[0]);
+  const tight = g => pk(g).reduce((a, b) => b.spread < a.spread ? b : a, pk(g)[0]);
+  const runners = Object.entries(D.runners);
+  const grp = g => runners.filter(([, a]) => a.g === g && a.stats.n > 1);
+  const up = g => grp(g).filter(([, a]) => a.stats.drop > 0).length;
+  const sixth = runners.filter(([, a]) => a.gr === 6 && a.stats.n > 1);
+  const ad = `<div class="panel cw-ad"><div class="bar"><div><div class="eyebrow">For the AD · the short version</div><h2>Cross country: the whole team got faster</h2></div><button type="button" class="btn sm no-print" onclick="window.print()">Print</button></div>
+    <h3 style="margin:10px 0 2px">Boys</h3><ul>
+      <li><b>Qualified for the IMSCCC State Meet as a team</b> (${M.state ? "36th of 54" : ""}).</li>
+      <li>Top-5 average: <b>${fst("B").avgTxt} → ${bst("B").avgTxt}</b> (${f(fst("B").avg - bst("B").avg)} faster per runner, at ${esc(M[bst("B").m].s)}).</li>
+      <li>Pack tightened: 1–5 gap <b>${fst("B").spreadTxt} → ${tight("B").spreadTxt}</b>.</li>
+      <li>${rB.invW} invitational titles (${S.meets.filter(m => m.inv && Array.isArray(m.B) && m.B[0][0] === BC).map(m => meetLink(m.k, M[m.k].s, S)).join(", ")}), WCJC runner-up, ${rB.w}–${rB.l} head-to-head.</li>
+      <li><b>${up("B")} of ${grp("B").length}</b> boys ran faster than their first race.</li></ul>
+    <h3 style="margin:12px 0 2px">Girls</h3><ul>
+      <li>${nmN2(D, "Josie Adams")} qualified for State as an individual.</li>
+      <li>Top-5 average: <b>${fst("G").avgTxt} → ${bst("G").avgTxt}</b> (${f(fst("G").avg - bst("G").avg)} faster per runner). 1–5 gap <b>${fst("G").spreadTxt} → ${tight("G").spreadTxt}</b>.</li>
+      <li>WCJC 3rd, ${rG.w}–${rG.l} head-to-head. <b>${up("G")} of ${grp("G").length}</b> girls ran faster than their first race.</li></ul>
+    <h3 style="margin:12px 0 2px">Whole team</h3><ul>
+      <li><b>${X.improved} of ${X.n}</b> runners with 2+ races got faster; typical drop <b>${f(X.medianDrop)}</b> over 3K. ${X.sbs} new season bests.</li>
+      <li><b>${X.late} of ${X.lateN}</b> runners ran their season best in the last three meets (WCJC, Fountain Central, State).</li>
+      <li>${sixth.length} sixth graders raced; median drop ${f(median(sixth.map(([, a]) => a.stats.drop)))}. That's next year's pack.</li></ul>
+    <p class="note" style="margin:6px 0 0">Courses differ (LCC and Carroll ran slow for everyone), so the trend matters more than any one meet.</p></div>`;
+  const pack = g => `<div class="panel"><div class="eyebrow">${GN[g]} · top 5</div><h3 style="margin:2px 0 0">Top-5 average, meet by meet</h3><p class="note" style="margin:2px 0 8px">Average 3K time of our first five. Up = faster.</p>
+      ${lineChart(pk(g).map(p => ({x: ab(M[p.m]), v: p.avg, txt: p.avgTxt, tip: `${M[p.m].n}: top-5 avg ${p.avgTxt}, 1–5 gap ${p.spreadTxt}`})), "low", {label: GN[g] + " top-5 average by meet", fmt: f})}
+      <h3 style="margin:12px 0 0">1–5 gap (pack)</h3><p class="note" style="margin:2px 0 8px">Time from our 1st to 5th runner. Up = tighter pack.</p>
+      ${lineChart(pk(g).map(p => ({x: ab(M[p.m]), v: p.spread, txt: p.spreadTxt, tip: `${M[p.m].n}: 1–5 gap ${p.spreadTxt}`})), "low", {h: 160, label: GN[g] + " pack gap by meet", fmt: f})}</div>`;
+  const L2 = runners.slice().sort((x, y) => x[1].name.localeCompare(y[1].name));
+  if (!CW.xkid || !D.runners[CW.xkid]) CW.xkid = (L2.find(([, a]) => a.name === "Josie Adams") || L2[0])[0];
+  const k = D.runners[CW.xkid];
+  const kid = `<div class="panel"><div class="bar"><h2>One runner's season</h2><label class="cw-sel no-print">Runner <select onchange="CW.xkid=this.value;render()">${L2.map(([id, x]) => `<option value="${id}" ${id === CW.xkid ? "selected" : ""}>${esc(x.name)} (${x.g}${x.gr ? ", " + x.gr + "th" : ""})</option>`).join("")}</select></label></div>
+    <p class="note" style="margin:2px 0 8px">${nm(CW.xkid, k.name)} · ${esc(k.stats.first)} → <b>${esc(k.stats.best)}</b>${k.stats.drop > 0 ? ` (−${f(k.stats.drop)})` : ""}. Up = faster, gold dot = season best.</p>
+    ${lineChart(k.res.map(r => ({x: ab(M[r.m]), v: r.v, txt: r.mk, tip: `${M[r.m].n}: ${r.mk}`})), "low", {label: k.name + " 3K by meet", fmt: f})}</div>`;
+  const rows = runners.filter(([, a]) => CW.g === "All" || a.g === CW.g).sort((x, y) => CW.sort === "name" ? x[1].name.localeCompare(y[1].name) : (y[1].stats.pct ?? -1) - (x[1].stats.pct ?? -1));
+  const opt = (v, l, c) => `<option value="${v}" ${v === c ? "selected" : ""}>${l}</option>`;
+  const table = `<div class="panel"><div class="bar"><h2>Every runner</h2><div class="cw-sel no-print"><label>Team <select onchange="CW.g=this.value;render()">${opt("All","All",CW.g)}${opt("G","Girls",CW.g)}${opt("B","Boys",CW.g)}</select></label><label>Sort <select onchange="CW.sort=this.value;render()">${opt("imp","Biggest drop",CW.sort)}${opt("name","Name",CW.sort)}</select></label></div></div>
+    <div class="tbl" style="overflow-x:auto"><table><thead><tr><th>Runner</th><th>First race</th><th>Season best</th><th>Drop</th><th>Races</th><th>Season bests</th><th>Best at</th></tr></thead><tbody>
+    ${rows.map(([id, a]) => `<tr><td>${nm(id, a.name)} <span class="muted">${a.gr ? a.gr + "th" : ""}</span></td><td class="mono">${esc(a.stats.first)}</td><td class="mono"><b>${esc(a.stats.best)}</b></td><td class="mono">${a.stats.drop > 0 ? `<span class="cw-w">−${f(a.stats.drop)} (${a.stats.pct}%)</span>` : "—"}</td><td>${a.stats.n}</td><td>${a.stats.sbs}</td><td>${esc(M[a.stats.bestM].s)}</td></tr>`).join("")}</tbody></table></div>
+    <p class="note" style="margin:6px 0 0">Grade = fall 2026. 3K for every race.</p></div>`;
+  return `${back}<div class="stack cw-print"><div class="bar"><div><div class="eyebrow">Coach Ryan Witt · athlete development</div><h1>Development</h1></div>
+      <div class="cw-sel no-print"><label>Season <select onchange="CW.yr=this.value;render()">${L.map(x => `<option value="${x.key}" ${x.key === cur.key ? "selected" : ""}>${esc(x.label)}</option>`).join("")}</select></label><a class="btn sm" href="#coachrec">Coaching record →</a></div></div>
+    ${ad}
+    <div><h2 style="margin-bottom:10px">Team through the season</h2><div class="cw-grid2">${pack("B")}${pack("G")}</div><p class="note" style="margin:6px 0 0">Meets: WL/Klon = vs West Lafayette &amp; Klondike · Mav = Mav Stampede · Ren = Rensselaer · LCC = Central Catholic Invite · City/Co = City/County · FC = Fountain Central.</p></div>
+    ${kid}${table}</div>`;
+}
+const nmN2 = (D, name) => { const h = Object.entries(D.runners).find(([, a]) => a.name === name); return h ? nm(h[0], name) : esc(name); };
 
 /* ---------- printable one-pager ---------- */
 function sheet26(){

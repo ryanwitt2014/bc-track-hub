@@ -969,7 +969,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-06d";
+const HUB_VERSION = "12-06e";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -7084,6 +7084,7 @@ const views = {
       ${youthHTML(a)}
       ${mAthleteHTML(a)}
       ${window.R26 ? R26.panel(a) : ""}
+      ${window.XC26 ? XC26.panel(a) : ""}
       ${ltAthleteHTML(a)}
       ${myWeekHTML(a)}
       ${sptPanel(a)}
@@ -7564,6 +7565,7 @@ if (SB) {
 <script src="throws.js?v=12-05b"></script>
 <script src="legacy.js?v=11-30p"></script>
 <script src="results2026.js?v=12-06d"></script>
-<script src="coach.js?v=12-06d"></script>
+<script src="xc2026.js?v=12-06e"></script>
+<script src="coach.js?v=12-06e"></script>
 </body>
 </html>
