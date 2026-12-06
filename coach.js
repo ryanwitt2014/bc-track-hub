@@ -121,7 +121,7 @@ function coachrec(){
   const hn = k => hon[k] ? hon[k].size : 0;
   const regQ = d ? new Set(Object.values(d.athletes).filter(a => (a.hon||[]).some(h => h.k === "regq" || h.k === "regc")).map(a => a.name)).size : 0;
   const beat = Object.entries(opp).filter(([, T]) => T.G.w + T.B.w + T.G.cw + T.B.cw > 0).sort((x, y) => (y[1].G.w + y[1].B.w + y[1].G.cw + y[1].B.cw) - (x[1].G.w + x[1].B.w + x[1].G.cw + x[1].B.cw) || x[0].localeCompare(y[0]));
-  const recCell = (o, champ) => { const w = champ ? o.cw : o.w, l = champ ? o.cl : o.l; return (w + l) ? `<span class="${w > l ? "cw-w" : w < l ? "cw-l" : ""}">${w}–${l}</span>` : `<span class="muted">—</span>`; };
+  const recCell = o => { const w = o.w + o.cw, l = o.l + o.cl; return (w + l) ? `<span class="${w > l ? "cw-w" : w < l ? "cw-l" : ""}" title="Regular season ${o.w}–${o.l} · championship meets ${o.cw}–${o.cl}">${w}–${l}</span>${o.cw + o.cl ? ` <span class="muted" style="font-size:12px">(${o.cw}–${o.cl} champ)</span>` : ""}` : `<span class="muted">—</span>`; };
   return `${back}<div class="stack"><div class="bar"><div><div class="eyebrow">Coach Ryan Witt · Benton Central</div><h1>Coaching Record</h1></div><a class="btn sm" href="#develop">Development →</a></div>
     <div class="panel"><div class="eyebrow">Career</div><h2>${SEASONS.length} season${SEASONS.length > 1 ? "s" : ""} as head coach</h2>
       <div class="cw-tiles">
@@ -145,10 +145,10 @@ function coachrec(){
       <p class="note" style="margin:6px 0 0">W–L counts every team we beat or lost to in scored regular-season meets (duals, tris, invitationals). Conference, regional and state are places, not wins and losses.</p>
       ${window.XC26 && XC26.data.metrics.prAvg ? `<p class="note" style="margin:4px 0 0">XC team standard (small-school state): top-5 average under 12:15 boys / 13:30 girls. 2026 top-5 PR averages: boys <b>${XC26.data.metrics.prAvg.B.avgTxt}</b>, girls <b>${XC26.data.metrics.prAvg.G.avgTxt}</b>.</p>` : ""}
       <p class="note" style="margin:4px 0 0">Coming next: ${SEASON_TBD.map(esc).join(" · ")}.</p></div>
-    <div class="panel"><h2>Teams we've beaten</h2><div class="tbl"><table><thead><tr><th>Opponent</th><th>Girls</th><th>Boys</th><th>Champ. meets (G / B)</th><th>Meets</th></tr></thead><tbody>
-      ${beat.map(([n, T]) => `<tr><td><b>${esc(n)}</b></td><td class="mono">${recCell(T.G)}</td><td class="mono">${recCell(T.B)}</td><td class="mono">${recCell(T.G, true)} / ${recCell(T.B, true)}</td><td>${[...new Map([...T.G.meets, ...T.B.meets].map(x => [x.S.label + x.k, x])).values()].map(x => meetLink(x.k, ((meetOf(x.k, x.S)||{}).s || x.k) + (x.S.xc ? " (XC)" : ""), x.S)).join(", ")}</td></tr>`).join("")}
+    <div class="panel"><h2>Teams we've beaten</h2><div class="tbl"><table><thead><tr><th>Opponent</th><th>Girls</th><th>Boys</th><th>Meets</th></tr></thead><tbody>
+      ${beat.map(([n, T]) => `<tr><td><b>${esc(n)}</b></td><td class="mono">${recCell(T.G)}</td><td class="mono">${recCell(T.B)}</td><td>${[...new Map([...T.G.meets, ...T.B.meets].map(x => [x.S.label + x.k, x])).values()].map(x => meetLink(x.k, ((meetOf(x.k, x.S)||{}).s || x.k) + (x.S.xc ? " (XC)" : ""), x.S)).join(", ")}</td></tr>`).join("")}
       </tbody></table></div>
-      <p class="note" style="margin:6px 0 0">Head-to-head by team score, track and cross country together. ${rows.flatMap(x => x.r.post.filter(p => p.ahead).map(p => `${x.S.label} ${GN[x.g].toLowerCase()} finished ahead of ${p.ahead} teams at ${esc((meetOf(p.k, x.S)||{}).n || p.k)}`)).join(". ")}.</p></div>
+      <p class="note" style="margin:6px 0 0">Every meet we both scored in, track and cross country together; "champ" = conference meets included in that record. The career W–L at the top counts regular-season meets only. ${rows.flatMap(x => x.r.post.filter(p => p.ahead).map(p => `${x.S.label} ${GN[x.g].toLowerCase()} finished ahead of ${p.ahead} teams at ${esc((meetOf(p.k, x.S)||{}).n || p.k)}`)).join(". ")}.</p></div>
     <div class="panel"><h2>Meet log</h2><div class="tbl"><table><thead><tr><th>Date</th><th>Meet</th><th>Girls</th><th>Boys</th></tr></thead><tbody>
       ${SEASONS.map(S => `<tr><td colspan="4" style="background:var(--chip);font-weight:700">${seasonLink(S)}</td></tr>` + S.meets.map(m => { const M = meetOf(m.k, S) || {d: "", n: m.k}; const c = g => { const L = m[g];
           if (!Array.isArray(L)) return L.pl ? `${ord(L.pl)} of ${L.of} · ${L.pts}` : `<span class="muted">${esc(L.note || "—")}</span>`;
