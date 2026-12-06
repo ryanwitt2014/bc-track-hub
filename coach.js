@@ -19,6 +19,15 @@ a.cw-tile:hover{border-color:var(--accent)}
 .cw-track i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--accent);min-width:2px}
 .cw-row:hover .cw-track i{filter:brightness(1.15)}
 .cw-grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px}@media (max-width:480px){.cw-grid2{grid-template-columns:1fr}}
+.cw-score{display:grid;gap:8px;margin-top:10px}
+.cw-check{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-left-width:5px;border-radius:8px;padding:8px 12px}
+.cw-ic{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-weight:800;color:#fff}
+.cw-q{font-weight:600}.cw-v{font-size:14px}.cw-st{font-weight:700;font-size:13px;white-space:nowrap}
+.cw-ok{border-left-color:#1f7a3d}.cw-ok .cw-ic{background:#1f7a3d}.cw-ok .cw-st{color:#1f7a3d}
+.cw-warn{border-left-color:#c8730a}.cw-warn .cw-ic{background:#c8730a}.cw-warn .cw-st{color:#a55d05}
+.cw-bad{border-left-color:var(--track)}.cw-bad .cw-ic{background:var(--track)}.cw-bad .cw-st{color:var(--track)}
+.cw-more{margin-top:4px}.cw-more>summary{cursor:pointer;font-weight:700;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.cw-more[open]>summary{margin-bottom:12px}.cw-more>*+*{margin-top:14px}
 .cw-ad{border:2px solid var(--gold)}
 .cw-ad li{margin:5px 0}
 .cw-w{color:#1f7a3d;font-weight:700}.cw-l{color:var(--track);font-weight:700}
@@ -317,12 +326,64 @@ function develop(){
   if (cur.xc) return xcDevelop(L, cur);
   return `${back}<div class="stack cw-print"><div class="bar"><div><div class="eyebrow">Coach Ryan Witt · athlete development</div><h1>Development</h1></div>
       <div class="cw-sel no-print"><label>Season <select onchange="CW.yr=this.value;render()">${L.map(x => `<option value="${x.key}" ${x.key === cur.key ? "selected" : ""}>${esc(x.label)}</option>`).join("")}</select></label><a class="btn sm" href="#coachrec">Coaching record →</a></div></div>
+    ${trackScore(D)}
+    <details class="cw-more"><summary>More detail: AD summary, relays, each kid, every event</summary>
     ${adCase(D)}
     <div><h2 style="margin-bottom:10px">Relays through the season</h2><div class="cw-grid2">${["G-4x100","G-4x400","B-4x100","B-4x400"].map(k => relayChart(D, k)).join("")}</div></div>
     <div><h2 style="margin-bottom:10px">Kids through the season</h2><div class="cw-grid2">${trendChart(D, "G")}${trendChart(D, "B")}</div></div>
     ${kidCharts(D)}
     ${athTable(D)}
+    </details>
     <p class="note no-print">Each new season shows up in the Season menu once its results are added.</p></div>`;
+}
+
+
+/* ---------- simple scorecard: is it working? ---------- */
+const ST = {good: ["Working", "cw-ok", "✓"], ok: ["Watch", "cw-warn", "!"], bad: ["Needs work", "cw-bad", "✗"]};
+const lvl = (v, good, ok, lowBetter) => lowBetter ? (v <= good ? "good" : v <= ok ? "ok" : "bad") : (v >= good ? "good" : v >= ok ? "ok" : "bad");
+function scoreList(items){
+  return `<div class="cw-score">${items.map(it => { const [lab, cls, ic] = ST[it.st]; return `<div class="cw-check ${cls}"><span class="cw-ic" aria-hidden="true">${ic}</span>
+    <div><div class="cw-q">${it.q}</div><div class="cw-v"><b>${it.v}</b> <span class="muted">· goal ${it.goal}</span></div></div><span class="cw-st">${lab}</span></div>`; }).join("")}</div>`;
+}
+function attention(rows, empty){
+  return `<div class="panel"><h2 style="margin:0">Didn't improve this season</h2><p class="note" style="margin:2px 0 8px">Kids whose best came in their first race, or who got slower. Worth a look at training, event fit, or health.</p>
+    ${rows.length ? `<ul style="margin:0;padding-left:18px">${rows.join("")}</ul>` : `<p style="margin:0">${empty}</p>`}</div>`;
+}
+function trackScore(D){
+  const X = D.metrics, ath = Object.entries(D.athletes), pc = (a, b) => b ? Math.round(a / b * 100) : 0;
+  const by = g => ath.filter(([, a]) => a.g === g).flatMap(([, a]) => Object.values(a.stats).filter(s => s.imp != null));
+  const gB = by("B"), gG = by("G"), relUp = X.relays.filter(r => r.d > 0).length;
+  const items = [
+    {q: "Do kids get better during the season?", v: `${pc(X.all.improved, X.all.n)}% of events`, goal: "75%+", st: lvl(pc(X.all.improved, X.all.n), 75, 60)},
+    {q: "Girls improving?", v: `${pc(gG.filter(s => s.imp > 0).length, gG.length)}%`, goal: "75%+", st: lvl(pc(gG.filter(s => s.imp > 0).length, gG.length), 75, 60)},
+    {q: "Boys improving?", v: `${pc(gB.filter(s => s.imp > 0).length, gB.length)}%`, goal: "75%+", st: lvl(pc(gB.filter(s => s.imp > 0).length, gB.length), 75, 60)},
+    {q: "Do returners beat last year?", v: `${X.yoy.improved} of ${X.yoy.n}`, goal: "80%+", st: lvl(pc(X.yoy.improved, X.yoy.n), 80, 60)},
+    {q: "Are we peaking at the end?", v: `${pc(X.late.late, X.late.n)}% of bests in the last 3 weeks`, goal: "50%+", st: lvl(pc(X.late.late, X.late.n), 50, 35)},
+    {q: "Are the main relays faster?", v: `${relUp} of ${X.relays.length}`, goal: "all", st: relUp === X.relays.length ? "good" : relUp * 2 >= X.relays.length ? "ok" : "bad"},
+  ];
+  const flat = ath.flatMap(([id, a]) => Object.entries(a.stats).filter(([, s]) => s.imp != null && s.imp <= 0 && s.n >= 3).map(([e, s]) => `<li>${nm(id, a.name)} · ${esc(D.evn[e] || e)} <span class="mono">${esc(s.first)} → ${esc(s.best)}</span> <span class="muted">(${s.n} meets)</span></li>`));
+  return `<div class="panel"><h2 style="margin:0">Is it working?</h2>${scoreList(items)}</div>
+    <div class="cw-grid2">${trendChart(D, "G")}${trendChart(D, "B")}</div>
+    ${attention(flat, "Everyone with 3+ meets improved in every event.")}`;
+}
+function xcScore(D, pk, PA, runners, f, M){
+  const X = D.metrics, pc = (a, b) => b ? Math.round(a / b * 100) : 0;
+  const gap = g => { const p = pk(g); return p.length > 1 ? p[0].spread - Math.min(...p.slice(1).map(x => x.spread)) : 0; };
+  const std = g => PA[g] ? PA[g].avg - PA[g].std : 0;
+  const items = [
+    {q: "Do runners get faster during the season?", v: `${X.improved} of ${X.n}`, goal: "80%+", st: lvl(pc(X.improved, X.n), 80, 65)},
+    {q: "Boys top-5 PR average vs 12:15 standard", v: PA.B ? `${PA.B.avgTxt} (${std("B") <= 0 ? f(-std("B")) + " under" : f(std("B")) + " over"})` : "—", goal: "under", st: lvl(std("B"), 0, 20, true)},
+    {q: "Girls top-5 PR average vs 13:30 standard", v: PA.G ? `${PA.G.avgTxt} (${std("G") <= 0 ? f(-std("G")) + " under" : f(std("G")) + " over"})` : "—", goal: "under", st: lvl(std("G"), 0, 20, true)},
+    {q: "Is the boys pack tightening? (1–5 gap)", v: `${f(gap("B"))} tighter`, goal: "30s+", st: lvl(gap("B"), 30, 10)},
+    {q: "Is the girls pack tightening?", v: `${f(gap("G"))} tighter`, goal: "30s+", st: lvl(gap("G"), 30, 10)},
+    {q: "Are we peaking at the end?", v: `${X.late} of ${X.lateN} ran their best in the last 3 meets`, goal: "60%+", st: lvl(pc(X.late, X.lateN), 60, 40)},
+  ];
+  const flat = runners.filter(([, a]) => a.stats.n >= 3 && a.stats.drop <= 0).map(([id, a]) => `<li>${nm(id, a.name)} <span class="mono">${esc(a.stats.first)} → ${esc(a.stats.best)}</span> <span class="muted">(${a.stats.n} races; best at ${esc(M[a.stats.bestM].s)})</span></li>`);
+  const line = g => { const P = PA[g]; const pts = pk(g).map(p => ({x: ab(M[p.m]), v: p.avg, txt: p.avgTxt, tip: `${M[p.m].n}: top-5 avg ${p.avgTxt}`})); if (P) pts.push({x: "PR avg", v: P.avg, txt: P.avgTxt, tip: "Top-5 season PR average"});
+    return `<div class="panel"><div class="eyebrow">${GN[g]}</div><h3 style="margin:2px 0 8px">Top-5 average vs. the state standard</h3>${lineChart(pts, "low", {label: GN[g] + " top-5 average", fmt: f, base: P ? P.std : null, baseLabel: P ? "state standard " + P.stdTxt.replace(".0", "") : ""})}</div>`; };
+  return `<div class="panel"><h2 style="margin:0">Is it working?</h2>${scoreList(items)}</div>
+    <div class="cw-grid2">${line("B")}${line("G")}</div>
+    ${attention(flat, "Every runner with 3+ races got faster.")}`;
 }
 
 /* ---------- Development: cross country ---------- */
@@ -377,9 +438,11 @@ function xcDevelop(L, cur){
     <p class="note" style="margin:6px 0 0">Grade = fall 2026. 3K for every race.</p></div>`;
   return `${back}<div class="stack cw-print"><div class="bar"><div><div class="eyebrow">Coach Ryan Witt · athlete development</div><h1>Development</h1></div>
       <div class="cw-sel no-print"><label>Season <select onchange="CW.yr=this.value;render()">${L.map(x => `<option value="${x.key}" ${x.key === cur.key ? "selected" : ""}>${esc(x.label)}</option>`).join("")}</select></label><a class="btn sm" href="#sheetxc26">Printable one-pager</a><a class="btn sm" href="#coachrec">Coaching record →</a></div></div>
+    ${xcScore(D, pk, PA, runners, f, M)}
+    <details class="cw-more"><summary>More detail: AD summary, pack charts, each runner</summary>
     ${ad}
     <div><h2 style="margin-bottom:10px">Team through the season</h2><div class="cw-grid2">${pack("B")}${pack("G")}</div><p class="note" style="margin:6px 0 0">Meets: WL/Klon = vs West Lafayette &amp; Klondike · Mav = Mav Stampede · Ren = Rensselaer · LCC = Central Catholic Invite · City/Co = City/County · FC = Fountain Central.</p></div>
-    ${kid}${table}</div>`;
+    ${kid}${table}</details></div>`;
 }
 const nmN2 = (D, name) => { const h = Object.entries(D.runners).find(([, a]) => a.name === name); return h ? nm(h[0], name) : esc(name); };
 
