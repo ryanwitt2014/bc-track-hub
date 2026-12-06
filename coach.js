@@ -100,12 +100,12 @@ function seasonRecord(S, g){
   S.meets.forEach(m => { const L = m[g]; if (!Array.isArray(L)) return;
     const me = L.findIndex(x => x[0] === BC);
     if (m.conf) conf = {pl: me + 1, of: L.length, pts: L[me][1]};
-    if (m.type !== "reg") { L.forEach((x, i) => { if (i === me) return; const o = opp[x[0]] ||= {w:0,l:0,t:0,cw:0,cl:0,meets:[]}; if (i > me) o.cw++; else o.cl++; o.meets.push({k: m.k, S, win: i > me, champ: true}); }); return; }
+    if (m.type !== "reg" && !m.conf) { L.forEach((x, i) => { if (i === me) return; const o = opp[x[0]] ||= {w:0,l:0,t:0,cw:0,cl:0,meets:[]}; if (i > me) o.cw++; else o.cl++; o.meets.push({k: m.k, S, win: i > me, champ: true}); }); return; }
     if (me === 0 && m.inv) invW++;
     L.forEach((x, i) => { if (i === me) return; const o = opp[x[0]] ||= {w:0,l:0,t:0,cw:0,cl:0,meets:[]};
       const tie = x[1] != null && L[me][1] != null && x[1] === L[me][1];
       if (tie) { t++; o.t++; } else if (i > me) { w++; o.w++; } else { l++; o.l++; }
-      o.meets.push({k: m.k, S, win: i > me, tie}); }); });
+      o.meets.push({k: m.k, S, win: i > me, tie, conf: !!m.conf}); if (m.conf) { o.cfw = (o.cfw || 0) + (i > me ? 1 : 0); o.cfl = (o.cfl || 0) + (i > me ? 0 : 1); } }); });
   const post = S.meets.filter(m => m.post).map(m => ({k: m.k, ...m[g]}));
   return {w, l, t, opp, conf, invW, post};
 }
@@ -115,17 +115,17 @@ function coachrec(){
   const rows = []; const tot = {G:{w:0,l:0,t:0}, B:{w:0,l:0,t:0}}; const opp = {};
   SEASONS.forEach(S => ["G","B"].forEach(g => { const r = seasonRecord(S, g); rows.push({S, g, r});
     tot[g].w += r.w; tot[g].l += r.l; tot[g].t += r.t;
-    Object.entries(r.opp).forEach(([n, o]) => { const T = opp[n] ||= {G:{w:0,l:0,cw:0,cl:0,meets:[]}, B:{w:0,l:0,cw:0,cl:0,meets:[]}}; ["w","l","cw","cl"].forEach(k => T[g][k] += o[k]); T[g].meets.push(...o.meets); }); }));
+    Object.entries(r.opp).forEach(([n, o]) => { const T = opp[n] ||= {G:{w:0,l:0,cw:0,cl:0,meets:[]}, B:{w:0,l:0,cw:0,cl:0,meets:[]}}; ["w","l","cw","cl","cfw","cfl"].forEach(k => T[g][k] = (T[g][k] || 0) + (o[k] || 0)); T[g].meets.push(...o.meets); }); }));
   const W = tot.G.w + tot.B.w, L = tot.G.l + tot.B.l;
   const d = R(), hon = {}; if (d) Object.values(d.athletes).forEach(a => (a.hon||[]).forEach(h => (hon[h.k] ||= new Set()).add(a.name + "|" + h.t)));
   const hn = k => hon[k] ? hon[k].size : 0;
   const regQ = d ? new Set(Object.values(d.athletes).filter(a => (a.hon||[]).some(h => h.k === "regq" || h.k === "regc")).map(a => a.name)).size : 0;
-  const beat = Object.entries(opp).filter(([, T]) => T.G.w + T.B.w + T.G.cw + T.B.cw > 0).sort((x, y) => (y[1].G.w + y[1].B.w + y[1].G.cw + y[1].B.cw) - (x[1].G.w + x[1].B.w + x[1].G.cw + x[1].B.cw) || x[0].localeCompare(y[0]));
-  const recCell = o => { const w = o.w + o.cw, l = o.l + o.cl; return (w + l) ? `<span class="${w > l ? "cw-w" : w < l ? "cw-l" : ""}" title="Regular season ${o.w}–${o.l} · championship meets ${o.cw}–${o.cl}">${w}–${l}</span>${o.cw + o.cl ? ` <span class="muted" style="font-size:12px">(${o.cw}–${o.cl} champ)</span>` : ""}` : `<span class="muted">—</span>`; };
+  const beat = Object.entries(opp).filter(([, T]) => T.G.w + T.B.w > 0).sort((x, y) => (y[1].G.w + y[1].B.w) - (x[1].G.w + x[1].B.w) || x[0].localeCompare(y[0]));
+  const recCell = o => { const w = o.w, l = o.l, cw = o.cfw || 0, cl = o.cfl || 0; return (w + l) ? `<span class="${w > l ? "cw-w" : w < l ? "cw-l" : ""}">${w}–${l}</span>${cw + cl ? ` <span class="muted" style="font-size:12px">(${cw}–${cl} at WCJC)</span>` : ""}` : `<span class="muted">—</span>`; };
   return `${back}<div class="stack"><div class="bar"><div><div class="eyebrow">Coach Ryan Witt · Benton Central</div><h1>Coaching Record</h1></div><a class="btn sm" href="#develop">Development →</a></div>
     <div class="panel"><div class="eyebrow">Career</div><h2>${SEASONS.length} season${SEASONS.length > 1 ? "s" : ""} as head coach</h2>
       <div class="cw-tiles">
-        <div class="cw-tile"><div class="n">${W}–${L}</div><div class="l">Head-to-head, regular season (${pct3(W, L)})</div></div>
+        <div class="cw-tile"><div class="n">${W}–${L}</div><div class="l">Head-to-head, regular season + conference (${pct3(W, L)})</div></div>
         <a class="cw-tile" ${jump("cw-season")}><div class="n">${tot.G.w}–${tot.G.l}</div><div class="l">Girls (${pct3(tot.G.w, tot.G.l)})</div></a>
         <a class="cw-tile" ${jump("cw-season")}><div class="n">${tot.B.w}–${tot.B.l}</div><div class="l">Boys (${pct3(tot.B.w, tot.B.l)})</div></a>
         <a class="cw-tile" href="#results26"><div class="n">${rows.reduce((t, x) => t + x.r.invW, 0)}</div><div class="l">Invitational team title${rows.reduce((t, x) => t + x.r.invW, 0) === 1 ? "" : "s"}</div></a>
@@ -142,13 +142,13 @@ function coachrec(){
         const pp = p => p.pl ? `${meetLink(p.k, ord(p.pl) + " of " + p.of, S)} · ${p.pts} pts` : `<span class="muted">${esc(p.note || "—")}</span>`;
         return `<tr><td>${seasonLink(S)}</td><td>${GN[g]}</td><td class="mono">${r.w}–${r.l}${r.t ? "–" + r.t : ""}</td><td class="mono">${pct3(r.w, r.l)}</td><td>${r.conf ? `${meetLink("wcjc", "WCJC " + ord(r.conf.pl) + " of " + r.conf.of, S)} · ${fmtPts(r.conf.pts)}` : "—"}</td><td>${pp(rg)}</td><td>${pp(sp)}</td></tr>`; }).join("")}
       </tbody></table></div>
-      <p class="note" style="margin:6px 0 0">W–L counts every team we beat or lost to in scored regular-season meets (duals, tris, invitationals). Conference, regional and state are places, not wins and losses.</p>
+      <p class="note" style="margin:6px 0 0">W–L counts every team we beat or lost to by team score in the regular season and at the conference meet (duals, tris, invitationals, WCJC). The postseason (regional, state) is places, not wins and losses.</p>
       ${window.XC26 && XC26.data.metrics.prAvg ? `<p class="note" style="margin:4px 0 0">XC team standard (small-school state): top-5 average under 12:15 boys / 13:30 girls. 2026 top-5 PR averages: boys <b>${XC26.data.metrics.prAvg.B.avgTxt}</b>, girls <b>${XC26.data.metrics.prAvg.G.avgTxt}</b>.</p>` : ""}
       <p class="note" style="margin:4px 0 0">Coming next: ${SEASON_TBD.map(esc).join(" · ")}.</p></div>
     <div class="panel"><h2>Teams we've beaten</h2><div class="tbl"><table><thead><tr><th>Opponent</th><th>Girls</th><th>Boys</th><th>Meets</th></tr></thead><tbody>
       ${beat.map(([n, T]) => `<tr><td><b>${esc(n)}</b></td><td class="mono">${recCell(T.G)}</td><td class="mono">${recCell(T.B)}</td><td>${[...new Map([...T.G.meets, ...T.B.meets].map(x => [x.S.label + x.k, x])).values()].map(x => meetLink(x.k, ((meetOf(x.k, x.S)||{}).s || x.k) + (x.S.xc ? " (XC)" : ""), x.S)).join(", ")}</td></tr>`).join("")}
       </tbody></table></div>
-      <p class="note" style="margin:6px 0 0">Every meet we both scored in, track and cross country together; "champ" = conference meets included in that record. The career W–L at the top counts regular-season meets only. ${rows.flatMap(x => x.r.post.filter(p => p.ahead).map(p => `${x.S.label} ${GN[x.g].toLowerCase()} finished ahead of ${p.ahead} teams at ${esc((meetOf(p.k, x.S)||{}).n || p.k)}`)).join(". ")}.</p></div>
+      <p class="note" style="margin:6px 0 0">Every meet we both scored in, track and cross country together; the conference meet is included and shown in parentheses. Postseason meets aren't counted as wins or losses. ${rows.flatMap(x => x.r.post.filter(p => p.ahead).map(p => `${x.S.label} ${GN[x.g].toLowerCase()} finished ahead of ${p.ahead} teams at ${esc((meetOf(p.k, x.S)||{}).n || p.k)}`)).join(". ")}.</p></div>
     <div class="panel"><h2>Meet log</h2><div class="tbl"><table><thead><tr><th>Date</th><th>Meet</th><th>Girls</th><th>Boys</th></tr></thead><tbody>
       ${SEASONS.map(S => `<tr><td colspan="4" style="background:var(--chip);font-weight:700">${seasonLink(S)}</td></tr>` + S.meets.map(m => { const M = meetOf(m.k, S) || {d: "", n: m.k}; const c = g => { const L = m[g];
           if (!Array.isArray(L)) return L.pl ? `${ord(L.pl)} of ${L.of} · ${L.pts}` : `<span class="muted">${esc(L.note || "—")}</span>`;
