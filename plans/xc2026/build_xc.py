@@ -8,12 +8,12 @@ RAW, HUB, OUT = sys.argv[1:4]
 MEETS = [  # grid column order
     ("2026-08-18", "tri", "WL / Klondike", "vs West Lafayette & Klondike", "https://www.athletic.net/CrossCountry/meet/280010/info"),
     ("2026-08-29", "mav", "Mav Stampede", "Mav Stampede (Wea Ridge)", "https://my.raceresult.com/415092/"),
-    ("2026-09-12", "ren", "Rensselaer", "Rensselaer Invitational", ""),
+    ("2026-09-12", "ren", "Rensselaer", "Rensselaer Invitational", "https://www.athletic.net/CrossCountry/meet/282005/info"),
     ("2026-09-14", "car", "Carroll", "Carroll Invitational", "https://www.athletic.net/CrossCountry/meet/284877/info"),
     ("2026-09-17", "lcc", "LCC Invite", "Lafayette Central Catholic Invitational", "https://in.milesplit.com/meets/775578-lcc-ms-invite-2026/results?type=formatted&event=3000m&division=Complete&view=team"),
-    ("2026-09-22", "cc", "City/County", "Greater Lafayette City/County", ""),
+    ("2026-09-22", "cc", "City/County", "Greater Lafayette City/County", "https://www.athletic.net/CrossCountry/meet/285456/info"),
     ("2026-09-26", "wcjc", "WCJC", "WCJC Championships", "https://www.athletic.net/CrossCountry/meet/286322/info"),
-    ("2026-09-29", "fc", "Fountain Central", "Fountain Central JH Invitational", ""),
+    ("2026-09-29", "fc", "Fountain Central", "Fountain Central JH Invitational", "https://www.athletic.net/CrossCountry/meet/286788/info"),
     ("2026-10-03", "state", "State", "IMSCCC State Meet", ""),
 ]
 BC = "Benton Central"
