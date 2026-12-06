@@ -969,7 +969,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-06s";
+const HUB_VERSION = "12-06t";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -6061,7 +6061,7 @@ const views = {
         + fold("grades", "Buy-in grades", "Coaches only: who's following the plan", () => window.RC && RC.coachTab ? RC.coachTab() : loading)
         + fold("sheets", "Practice sheets", "Print run sheets for each group", () => views._sheets())
         + fold("recruit", "Recruiting list", "", () => strip(views.recruiting()))
-        + fold("data", "Data log", "", () => strip(views.data()))
+        + fold("data", "Data log", "Import from Claude, splits, PRs and goals", () => views._import() + strip(views.data()))
         + `<p class="note" style="margin:0">Groups: open a kid's page from Athletes. Workouts, results, recruiting and mentor changes: message Claude.</p>`;
     return head + body + `</div>`;
   },
