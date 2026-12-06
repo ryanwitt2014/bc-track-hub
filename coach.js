@@ -58,7 +58,7 @@ a.cw-tile:hover{border-color:var(--accent)}
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
 const BC = "Benton Central";
-const CW = window.CW = {yr: "2026-JH", g: "All", grp: "All", sort: "imp"};
+const CW = window.CW = {yr: "2026-JH", g: "All", grp: "All", sort: "imp", rec: ""};
 
 /* ---------- coaching record data ---------- */
 // Team results in finish order with points (null = not known). type: "reg" counts toward W-L; "champ" = place only.
@@ -110,6 +110,19 @@ function seasonRecord(S, g){
   return {w, l, t, opp, conf, invW, post};
 }
 
+
+/* career / track / XC records; tap one to split it into girls and boys */
+function recTiles(rows){
+  const sum = f => { const t = {w:0,l:0,G:{w:0,l:0},B:{w:0,l:0}}; rows.filter(f).forEach(({g, r}) => { t.w += r.w; t.l += r.l; t[g].w += r.w; t[g].l += r.l; }); return t; };
+  const scopes = [["career", "Career", () => true], ["track", "Track & Field", x => !x.S.xc], ["xc", "Cross Country", x => !!x.S.xc]];
+  const tile = ([k, name, f]) => { const t = sum(f), on = CW.rec === k;
+    return `<button type="button" class="cw-tile" style="text-align:left;cursor:pointer;font:inherit;background:${on ? "var(--chip)" : "transparent"};${on ? "border-color:var(--accent)" : ""}" aria-expanded="${on}" onclick="CW.rec=CW.rec==='${k}'?'':'${k}';render()">
+      <div class="n">${t.w}–${t.l}</div><div class="l"><b>${name}</b> · ${pct3(t.w, t.l)} <span class="muted">${on ? "▲" : "▼ girls / boys"}</span></div></button>`; };
+  const open = scopes.find(x => x[0] === CW.rec);
+  const split = open ? (() => { const t = sum(open[2]); return `<div class="cw-tiles" style="margin-top:8px">${["G","B"].map(g => `<div class="cw-tile" style="border-style:dashed"><div class="n">${t[g].w}–${t[g].l}</div><div class="l">${open[1]} · <b>${GN[g]}</b> (${pct3(t[g].w, t[g].l)})</div></div>`).join("")}</div>`; })() : "";
+  return `<div class="cw-tiles">${scopes.map(tile).join("")}</div>${split}
+    <p class="note" style="margin:6px 0 0">Head-to-head by team score: regular season + conference meet. Tap a record to split it into girls and boys.</p>`;
+}
 /* ---------- Coach record page ---------- */
 function coachrec(){
   const rows = []; const tot = {G:{w:0,l:0,t:0}, B:{w:0,l:0,t:0}}; const opp = {};
@@ -124,11 +137,9 @@ function coachrec(){
   const recCell = o => { const w = o.w, l = o.l, cw = o.cfw || 0, cl = o.cfl || 0; return (w + l) ? `<span class="${w > l ? "cw-w" : w < l ? "cw-l" : ""}">${w}–${l}</span>` : `<span class="muted">—</span>`; };
   return `${back}<div class="stack"><div class="bar"><div><div class="eyebrow">Coach Ryan Witt · Benton Central</div><h1>Coaching Record</h1></div><a class="btn sm" href="#develop">Development →</a></div>
     <div class="panel"><div class="eyebrow">Career</div><h2>${SEASONS.length} season${SEASONS.length > 1 ? "s" : ""} as head coach</h2>
+      ${recTiles(rows)}
       <div class="cw-tiles">
-        <div class="cw-tile"><div class="n">${W}–${L}</div><div class="l">Head-to-head, regular season + conference (${pct3(W, L)})</div></div>
-        <a class="cw-tile" ${jump("cw-season")}><div class="n">${tot.G.w}–${tot.G.l}</div><div class="l">Girls (${pct3(tot.G.w, tot.G.l)})</div></a>
-        <a class="cw-tile" ${jump("cw-season")}><div class="n">${tot.B.w}–${tot.B.l}</div><div class="l">Boys (${pct3(tot.B.w, tot.B.l)})</div></a>
-        <a class="cw-tile" href="#results26"><div class="n">${rows.reduce((t, x) => t + x.r.invW, 0)}</div><div class="l">Invitational team title${rows.reduce((t, x) => t + x.r.invW, 0) === 1 ? "" : "s"}</div></a>
+        <a class="cw-tile" ${jump("cw-season")}><div class="n">${rows.reduce((t, x) => t + x.r.invW, 0)}</div><div class="l">Invitational team titles (${rows.filter(x => x.r.invW).map(x => GN[x.g] + " " + (x.S.xc ? "XC" : "track") + (x.r.invW > 1 ? " ×" + x.r.invW : "")).join(", ")})</div></a>
         <a class="cw-tile" ${jump("cw-season")}><div class="n">${rows.filter(x => x.r.post.some(p => p.k === "state" && p.team)).length}</div><div class="l">Team state qualifier${rows.filter(x => x.r.post.some(p => p.k === "state" && p.team)).length === 1 ? "" : "s"} (${rows.filter(x => x.r.post.some(p => p.k === "state" && p.team)).map(x => GN[x.g] + " " + x.S.sport.replace("Track & Field", "track").replace("Cross Country", "XC")).join(", ")})</div></a>
         <a class="cw-tile" href="#develop" onclick="CW.yr='2026-XC'"><div class="n">${window.XC26 ? Object.values(XC26.data.runners).filter(a => (a.hon || []).some(h => h.k === "allc")).length : 0}</div><div class="l">All-Conference (XC)</div></a>
         <a class="cw-tile" href="#develop" onclick="CW.yr='2026-XC'"><div class="n">${window.XC26 ? Object.values(XC26.data.runners).reduce((t, a) => t + (a.hon || []).filter(h => h.k === "ichamp").length, 0) : 0}</div><div class="l">Individual XC titles</div></a>
