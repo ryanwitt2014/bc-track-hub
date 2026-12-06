@@ -88,8 +88,6 @@ def parse_people(path, g):
             v = val(ev, mk)
             if date not in BY_DATE: continue
             if (cur["name"], ev, date) in MISTIMES: continue
-            if ev == "200" and date == "2026-05-07" and mk.endswith("c") and v is not None:
-                v = round(v + 0.24, 2); mk = f"{v:.2f}c"   # hand-timed 200s: athletic.net's team list adds the 0.24 conversion
             cur["res"].setdefault(ev, []).append({"d": date, "m": BY_DATE[date][1], "pl": pl, "mk": mk if v is not None else (mk if mk not in ("0.00",) else "—"), "v": v})
         else:
             if "Indoor" in c[0]: continue
