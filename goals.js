@@ -36,7 +36,7 @@ const css = `
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
 /* ---------- data ---------- */
-const DEF = {rate:0.1, perWeek:4, style:"data", stretch:1.5, as:{}, base:{}, off:{}, msg:"", sends:{}};
+const DEF = {tgt:{}, rate:0.1, perWeek:4, style:"data", stretch:1.5, as:{}, base:{}, off:{}, msg:"", sends:{}};
 let GP_SAVED = JSON.parse(JSON.stringify(DEF));
 const GP = window.GP = {lv:"HS", grp:"All", q:"", sel:{}, draft:null, msg:{kind:"",text:""}, seen:null, seenErr:"", open:{}};
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -87,11 +87,30 @@ const curMark = (a, e) => e==="MPH" ? topMph(a.id) : parse(e, (a.prs||{})[e]);
 function eventsOf(a){
   const ok = e => typeof EV_NAME!=="undefined" && EV_NAME[e] && !/^XC|split/.test(e);
   const asg = typeof assignedEvents==="function" ? assignedEvents(a) : [];
-  const L = [...new Set([...Object.keys(a.prs||{}), ...asg, ...(a.events||[])])].filter(ok);
+  const tg = Object.keys(Object.assign({}, COACH_TGT[a.id]||{}, (P().tgt||{})[a.id]||{}));
+  const L = [...new Set([...Object.keys(a.prs||{}), ...asg, ...(a.events||[]), ...tg])].filter(ok);
   const order = Object.keys(EV_NAME||{}); L.sort((x,y)=>order.indexOf(x)-order.indexOf(y));
   if (isFinite(topMph(a.id))) L.push("MPH");
   return L;
 }
+/* ---------- coach-set season goals (override the formula; the path is solved to land on them at the ★ meet) ---------- */
+// Dec 6 (Coach Witt): Lillian chases the 800 and 3200 school records and sub-5:00 in the 1600; Matthew McKinnis sub-2:00 in the 800.
+// Coaches can change or clear these in the tab (saved in goalplan.tgt, which wins over this list).
+const COACH_TGT = {
+  "hs-lillian-weigle": {"800":{v:"2:13.70", l:"Break the school record (2:13.71)"}, "1600":{v:"4:59.99", l:"Sub 5:00 (school record is 5:05.18)"}, "3200":{v:"11:16.59", l:"Break the school record (11:16.60)"}},
+  "hs-matthew-mckinnis": {"800":{v:"1:59.99", l:"Sub 2:00"}}
+};
+function tgtOf(a, e, p){
+  p = p || P(); const o = ((p.tgt||{})[a.id]||{})[e];
+  const t = o !== undefined ? o : (COACH_TGT[a.id]||{})[e];
+  return t && t.v && isFinite(parse(e, t.v)) ? t : null;
+}
+function recordFor(a, e){
+  const R = ((typeof RECORDS!=="undefined" ? RECORDS : {})[a.level + "-" + (a.g==="G" ? "G" : "B")] || []).find(r => r.key===e);
+  if (!R) return null; const v = parse(e, R.mk); if (!isFinite(v)) return null;
+  return {v: fmt(e, kindOf(e)==="t" ? v - 0.01 : v + 0.25), l: `Break the school record (${R.mk})`};
+}
+
 /* ---------- data-based stretch ---------- */
 // Relative annual improvement of ranked athletes, % (Tønnessen et al. 2015, Table 1), by age 14, 15, 16, 17, 18.
 // Sprints/800 = time drop; jumps = distance gain. No throws in that study, so throws/vault use the long jump curve.
@@ -165,7 +184,18 @@ function checkpoints(a, from){
 }
 /* One kid's ladder for one event (preview, from today) */
 function ladder(a, e, from, p){
-  p = p || P(); const b = baseOf(a, e, p); if (!isFinite(b)) return null;
+  p = p || P(); const b = baseOf(a, e, p), T = tgtOf(a, e, p);
+  if (T) {
+    const cps = checkpoints(a, from), fin = cps.find(x=>x.fin) || cps[cps.length-1], pw = +p.perWeek || 4, tv = parse(e, T.v);
+    if (!fin) return null;
+    const nf = sessions(from, fin.d, pw);
+    if (!isFinite(b)) return {base:"No mark yet", r:0, tgt:T.l, why:`${T.l} · coach goal · first race sets the starting point`,
+      lad: cps.map(c => ({d:c.d, l:c.l, fin:c===fin, n:sessions(from, c.d, pw), v: c.d >= fin.d ? T.v : "—"}))};
+    const mult = kindOf(e)==="t" ? b / tv : tv / b, r = mult > 1 && nf ? (Math.pow(mult, 1/nf) - 1) * 100 : 0;
+    return {base: fmt(e, b), r: Math.round(r*1000)/1000, tgt:T.l, why:`${T.l} · coach goal`,
+      lad: cps.map(c => { const n = sessions(from, c.d, pw); return {d:c.d, l:c.l, fin:c===fin, n, v: c.d >= fin.d || !r ? T.v : fmt(e, apply(e, b, n, r))}; })};
+  }
+  if (!isFinite(b)) return null;
   const r = rateFor(a, e, b, from, p), pw = +p.perWeek || 4;
   return {base: fmt(e, b), r: Math.round(r*1000)/1000, why: why(a, e, b, p), lad: checkpoints(a, from).map(c => ({d:c.d, l:c.l, fin:!!c.fin, n:sessions(from, c.d, pw), v:fmt(e, apply(e, b, sessions(from, c.d, pw), r))}))};
 }
@@ -187,7 +217,7 @@ GP.panel = function(a, compact){
   const s = a && sentTo(a.id); if (!s || !s.ev || !Object.keys(s.ev).length) return "";
   const evs = Object.keys(s.ev);
   const body = evs.map(e => { const L = s.ev[e], g = seasonGoal(L), cur = curMark(a, e), nx = L.lad.find(x => x.d >= todayIso());
-    const head = `<p style="margin:8px 0 4px"><b>${esc(evName(e))}</b> <span class="muted">· now ${esc(isFinite(cur)?fmt(e,cur):L.base)}${g?` → ${esc(g.l)} ${esc(g.v)}`:""}${L.r?` · ${L.r}% better each practice`:""}</span></p>`;
+    const head = `<p style="margin:8px 0 4px"><b>${esc(evName(e))}</b> <span class="muted">· now ${esc(isFinite(cur)?fmt(e,cur):L.base)}${g?` → ${esc(g.l)} ${esc(g.v)}`:""}${L.r?` · ${L.r}% better each practice`:""}</span></p>${L.tgt?`<p class="gp-q" style="margin:0 0 4px">🎯 ${esc(L.tgt)}</p>`:""}`;
     if (compact) return `<div class="gp-ev"><span>${esc(evName(e))} <b>${esc(isFinite(cur)?fmt(e,cur):L.base)}</b></span>${nx?`<span>${esc(fmtDay(nx.d))} goal <b>${esc(nx.v)}</b></span>`:""}${g?`<span>${esc(g.l)} <b>${esc(g.v)}</b></span>`:""}</div>`;
     return head + ladTable(a, e, L, true); }).join(compact ? "" : "");
   return `<section class="panel"><div class="bar"><div><div class="eyebrow">From Coach Witt · ${esc(fmtDay(s.at))}</div><h2>My 0.1% goals</h2></div>${canPost?`<a class="btn sm" href="#coaches" onclick="ctab='today';GP.lv='${a.level}'">Edit</a>`:""}</div>
@@ -252,12 +282,15 @@ GP.coachTab = function(){
     return `<div class="gp-row ${on?"on":""}"><div class="gp-top"><input type="checkbox" aria-label="Select ${esc(a.name)}" ${on?"checked":""} ${pre.length?"":"disabled"} onchange="GP.pick('${a.id}',this.checked)">
         <a href="#a-${a.id}"><b>${esc(a.name)}</b></a><span class="muted" style="font-size:13px">${a.level} · ${a.grade??""}${a.grade?"th":""}${ar?` · ${esc(STRETCH[ar])}`:""}</span>${tag}
         <button type="button" class="btn sm" style="margin-left:auto" onclick="GP.tog('${a.id}')">${open?"Hide":"Path & edit"}</button></div>
-      <div class="gp-ev">${pre.length ? pre.map(x => { const g = seasonGoal(x.L); return `<span>${esc(evName(x.e))} <b>${esc(x.L.base)}</b> → <b>${esc(g?g.v:"—")}</b> <span class="muted">${x.L.r}%/practice</span></span>`; }).join("") : `<span class="note">No marks yet. Open "Path &amp; edit" and type a starting mark.</span>`}</div>
+      <div class="gp-ev">${pre.length ? pre.map(x => { const g = seasonGoal(x.L); return `<span>${esc(evName(x.e))} <b>${esc(x.L.base)}</b> → <b>${esc(g?g.v:"—")}</b> ${x.L.r?`<span class="muted">${x.L.r}%/practice</span>`:""}${x.L.tgt?" 🎯":""}</span>`; }).join("") : `<span class="note">No marks yet. Open "Path &amp; edit" and type a starting mark.</span>`}</div>
       ${open ? `<div class="stack" style="gap:8px">
         <div class="gp-ctl"><label>Goal level for ${esc(first(a.name))}<select onchange="GP.arSet('${a.id}',this.value)"><option value="">Team setting (${esc(STRETCH[styleOf({id:"_"}, p)])})</option>${["1","1.5","2","f"].map(v=>[v,STRETCH[v]]).map(([v,l])=>`<option value="${v}" ${ar===v?"selected":""}>${l}</option>`).join("")}</select></label></div>
         ${evs.map(e => { const L = ladder(a, e, from), o = ((p.base[a.id]||{})[e])||"", cur = curMark(a, e), onE = evOn(a, e);
           return `<div><div class="gp-top"><label class="gp-top" style="gap:6px"><input type="checkbox" ${onE?"checked":""} onchange="GP.evTog('${a.id}','${e}',this.checked)"><b>${esc(evName(e))}</b></label>
             <span class="muted" style="font-size:13px">Best ${esc(isFinite(cur)?fmt(e,cur):"—")}</span>
+            ${(() => { const T = tgtOf(a, e), rec = recordFor(a, e);
+              return `<label class="muted" style="font-size:13px;display:flex;gap:6px;align-items:center">Season goal <input class="gp-in" placeholder="formula" value="${esc(T?T.v:"")}" onchange="GP.tgtSet('${a.id}','${e}',this.value)"></label>
+              ${rec ? `<button type="button" class="btn sm" onclick="GP.recSet('${a.id}','${e}')">School record</button>` : ""}`; })()}
             <label class="muted" style="font-size:13px;display:flex;gap:6px;align-items:center">Start from <input class="gp-in" placeholder="${esc(isFinite(cur)?fmt(e,cur):(kindOf(e)==="f"?`15' 0"`:"2:30.00"))}" value="${esc(o)}" onchange="GP.baseSet('${a.id}','${e}',this.value)"></label></div>
             ${onE && L ? `<p class="note" style="margin:2px 0 4px">${esc(L.why)} → ${L.r}% better each practice</p>` + ladTable(a, e, L, false) : ""}</div>`; }).join("")}</div>` : ""}</div>`; }).join("");
   const seg = (k, opts) => `<div class="seg" role="group">${opts.map(v=>`<button type="button" aria-pressed="${GP[k]===v}" onclick="GP.${k}='${v}';render()">${v}</button>`).join("")}</div>`;
@@ -284,6 +317,10 @@ const dirty = () => { GP.msg = {kind:"", text:"Changed. Send, or Save settings."
 GP.set = (k, v) => { const d = D(); if (k==="msg") d.msg = String(v).trim(); else if (k==="style") d.style = v==="formula" ? "formula" : "data"; else if (k==="stretch") d.stretch = +v || 1.5; else { const n = parseFloat(v); if (isFinite(n) && n > 0) d[k] = k==="perWeek" ? Math.min(7, Math.round(n)) : Math.min(2, n); } dirty(); render(); };
 GP.arSet = (id, v) => { const d = D(); d.as = d.as || {}; if (STRETCH[v]) d.as[id] = v; else delete d.as[id]; dirty(); render(); };
 GP.baseSet = (id, e, v) => { const d = D(); v = String(v).trim(); const b = d.base[id] = d.base[id] || {}; if (v && isFinite(parse(e, v))) b[e] = v; else delete b[e]; if (!Object.keys(b).length) delete d.base[id]; dirty(); render(); };
+GP.tgtSet = (id, e, v, l) => { const d = D(); d.tgt = d.tgt || {}; const m = d.tgt[id] = d.tgt[id] || {}; v = String(v||"").trim();
+  if (v && !isFinite(parse(e, v))) { GP.msg = {kind:"err", text:"That goal mark doesn't look right."}; render(); return; }
+  m[e] = v ? {v, l: l || (((COACH_TGT[id]||{})[e]||{}).v===v ? COACH_TGT[id][e].l : `Goal: ${v}`)} : {v:"", l:""}; dirty(); render(); };
+GP.recSet = (id, e) => { const a = A(id), r = a && recordFor(a, e); if (r) GP.tgtSet(id, e, r.v, r.l); };
 GP.evTog = (id, e, on) => { const d = D(); const L = new Set(d.off[id]||[]); if (on) L.delete(e); else L.add(e); if (L.size) d.off[id] = [...L]; else delete d.off[id]; dirty(); render(); };
 GP.pick = (id, on) => { if (on) GP.sel[id] = true; else delete GP.sel[id]; render(); };
 GP.all = on => { shown().forEach(a => { if (on && eventsOf(a).some(e => evOn(a, e) && ladder(a, e, todayIso()))) GP.sel[a.id] = true; else if (!on) delete GP.sel[a.id]; }); render(); };
@@ -298,7 +335,7 @@ GP.send = async function(){
   const d = clone(D()), from = todayIso(), at = new Date().toISOString(); let n = 0;
   d.sends = d.sends || {};
   ATHLETES.filter(a => GP.sel[a.id]).forEach(a => {
-    const ev = {}; eventsOf(a).filter(e => evOn(a, e, d)).forEach(e => { const L = ladder(a, e, from, d); if (L) ev[e] = {base:L.base, r:L.r, lad:L.lad.map(x=>({d:x.d, l:x.l, v:x.v, fin:x.fin||undefined}))}; });
+    const ev = {}; eventsOf(a).filter(e => evOn(a, e, d)).forEach(e => { const L = ladder(a, e, from, d); if (L) ev[e] = {base:L.base, r:L.r, tgt:L.tgt||undefined, lad:L.lad.map(x=>({d:x.d, l:x.l, v:x.v, fin:x.fin||undefined}))}; });
     if (!Object.keys(ev).length) return;
     d.sends[a.id] = {id: from.replace(/-/g,"") + "-" + Math.random().toString(36).slice(2,6), at, from, style: styleOf(a, d), perWeek: +d.perWeek||4, msg: d.msg||"", ev}; n++;
   });
