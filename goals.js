@@ -5,7 +5,11 @@
    Coaches → Today → 0.1% Goals: preview every kid's ladder, change the rate / baseline / events, tick some or all, press Send.
    Sending snapshots each kid's ladder so it doesn't drift; the kid gets a pop-up the next time they open the Hub (if they've picked
    their name), plus a "My 0.1% goals" card on the Hub home and their athlete page. "Seen" comes from hub_visits (page "goal:<id>").
-   Hub key "goalplan": {rate, perWeek, ar:{id:rate}, base:{id:{ev:mark}}, off:{id:[ev]}, msg, sends:{id:{id, at, from, rate, perWeek, msg, ev:{ev:{base, lad:[{d, l, v}]}}}}} */
+   Dec 6 (evening): goals are data-based by default. Each kid's season gain = how much ranked athletes of that age/sex improve in a year
+   (Tønnessen et al. 2015, PLoS ONE, Table 1) × how far the kid is from the Indiana state-meet standard (2024 IHSAA, 9th place at State)
+   × the stretch level (1×, 1.5×, 2×). That gain is spread over the practices to the ★ meet as a per-practice rate (1.00x^n), capped at the
+   0.1% formula, so newer kids far from state level can still get the full 0.1% path while a Lillian or Drake gets a smaller, real stretch.
+   Hub key "goalplan": {rate, perWeek, style:"data"|"formula", stretch:1|1.5|2, as:{id:"1"|"1.5"|"2"|"f"}, base:{id:{ev:mark}}, off:{id:[ev]}, msg, sends:{id:{id, at, from, rate, perWeek, msg, ev:{ev:{base, lad:[{d, l, v}]}}}}} */
 (function(){
 "use strict";
 const css = `
@@ -32,7 +36,7 @@ const css = `
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
 /* ---------- data ---------- */
-const DEF = {rate:0.1, perWeek:4, ar:{}, base:{}, off:{}, msg:"", sends:{}};
+const DEF = {rate:0.1, perWeek:4, style:"data", stretch:1.5, as:{}, base:{}, off:{}, msg:"", sends:{}};
 let GP_SAVED = JSON.parse(JSON.stringify(DEF));
 const GP = window.GP = {lv:"HS", grp:"All", q:"", sel:{}, draft:null, msg:{kind:"",text:""}, seen:null, seenErr:"", open:{}};
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -88,8 +92,48 @@ function eventsOf(a){
   if (isFinite(topMph(a.id))) L.push("MPH");
   return L;
 }
+/* ---------- data-based stretch ---------- */
+// Relative annual improvement of ranked athletes, % (Tønnessen et al. 2015, Table 1), by age 14, 15, 16, 17, 18.
+// Sprints/800 = time drop; jumps = distance gain. No throws in that study, so throws/vault use the long jump curve.
+const NORM = {spr:{B:[3.7,1.3,2.3,1.4,0.7], G:[2.0,0.2,1.0,0.8,0.2]}, run:{B:[4.5,4.1,2.7,1.9,1.4], G:[2.6,1.6,1.2,1.2,0.4]},
+  lj:{B:[9.0,5.6,4.4,2.9,2.5], G:[4.1,2.4,1.8,1.1,0.4]}, hj:{B:[8.1,4.3,3.6,2.5,1.9], G:[3.6,2.4,1.8,0.6,0.5]}};
+// Indiana state standard (2024 IHSAA, avg of 9th place at State over 3 years). 3200 converted from the 3000. Seconds / inches.
+const STD = {B:{"100":10.99,"200":22.19,"400":49.16,"800":114.87,"1600":257.64,"3200":592.3,"110H":14.84,"300H":39.46,HJ:76,PV:174,LJ:264.5,SP:674.75,DT:1956},
+  G:{"100":12.24,"200":25.40,"400":58.17,"800":135.53,"1600":300.45,"3200":698.5,"100H":14.91,"300H":45.78,HJ:64,PV:138,LJ:216.75,SP:496.25,DT:1494}};
+const STRETCH = {"1":"Realistic","1.5":"Stretch","2":"Big stretch","f":"Pure 0.1% formula"};
+function normPct(a, e){
+  const g = a.g==="G" ? "G" : "B", gr = +a.grade || 9;
+  const i = Math.max(0, Math.min(4, gr - 8)), young = gr <= 6 ? 1.5 : gr === 7 ? 1.25 : 1;   // 8th → age 14 row … 12th → age 18
+  const N = k => NORM[k][g][i];
+  const v = /^(100|200)$/.test(e) || e==="MPH" ? N("spr") : e==="400" ? (N("spr")+N("run"))/2 : /^(800|1600|3200)$/.test(e) ? N("run")
+    : /H$/.test(e) ? (N("spr")+N("lj"))/2 : e==="HJ" ? N("hj") : N("lj");
+  return Math.max(0.5, v) * young;
+}
+// How close the kid is to state level (1 = the state standard). Top speed uses their 100 if they have one.
+function perfRatio(a, e, b){
+  const g = a.g==="G" ? "G" : "B";
+  if (e==="MPH") { const t = parse("100", (a.prs||{})["100"]); return isFinite(t) ? Math.min(1.1, STD[g]["100"]/t) : 0.85; }
+  const s = STD[g][e]; if (!s || !isFinite(b)) return 0.85;
+  return kindOf(e)==="t" ? s / b : b / s;
+}
+// Season gain (fraction) for one kid in one event
+function seasonGain(a, e, b, st){
+  const r = perfRatio(a, e, b), L = Math.max(0.8, Math.min(a.level==="JH" ? 3 : 5, Math.pow(1 / Math.max(r, 0.5), kindOf(e)==="f" ? 3 : 6)));   // field marks spread wider than times
+  return Math.max(0.5 * st, normPct(a, e) * L * st) / 100;
+}
+const styleOf = (a, p) => { p = p || P(); const o = (p.as||{})[a.id]; return o || (p.style==="formula" ? "f" : String(p.stretch || 1.5)); };
+// Per-practice rate (%) for one kid/event so the ★ checkpoint lands on the season gain; never above the 0.1% formula
+function rateFor(a, e, b, from, p){
+  p = p || P(); const cap = +p.rate || 0.1, st = styleOf(a, p);
+  if (st === "f") return cap;
+  const cps = checkpoints(a, from), fin = cps.find(x=>x.fin) || cps[cps.length-1]; if (!fin) return cap;
+  const n = sessions(from, fin.d, +p.perWeek || 4); if (!n) return cap;
+  const g = seasonGain(a, e, b, +st), mult = kindOf(e)==="f" ? 1 + g : 1 / (1 - Math.min(g, 0.5));
+  return Math.min(cap, (Math.pow(mult, 1/n) - 1) * 100);
+}
+const why = (a, e, b, p) => { const st = styleOf(a, p); if (st==="f") return "0.1% formula";
+  const r = perfRatio(a, e, b); return `${Math.round(r*100)}% of state level · ranked ${a.grade??""}${a.grade?"th":""}-graders gain ~${normPct(a,e).toFixed(1)}%/yr · ${STRETCH[st]}`; };
 const baseOf = (a, e, p) => { const o = ((p||P()).base[a.id]||{})[e]; const v = o ? parse(e, o) : curMark(a, e); return v; };
-const rateOf = (a, p) => { p = p || P(); const r = parseFloat((p.ar||{})[a.id]); return isFinite(r) ? r : (+p.rate || 0.1); };
 const evOn = (a, e, p) => !(((p||P()).off[a.id])||[]).includes(e);
 
 /* ---------- checkpoints through the season ---------- */
@@ -122,8 +166,8 @@ function checkpoints(a, from){
 /* One kid's ladder for one event (preview, from today) */
 function ladder(a, e, from, p){
   p = p || P(); const b = baseOf(a, e, p); if (!isFinite(b)) return null;
-  const r = rateOf(a, p), pw = +p.perWeek || 4;
-  return {base: fmt(e, b), lad: checkpoints(a, from).map(c => ({d:c.d, l:c.l, fin:!!c.fin, n:sessions(from, c.d, pw), v:fmt(e, apply(e, b, sessions(from, c.d, pw), r))}))};
+  const r = rateFor(a, e, b, from, p), pw = +p.perWeek || 4;
+  return {base: fmt(e, b), r: Math.round(r*1000)/1000, why: why(a, e, b, p), lad: checkpoints(a, from).map(c => ({d:c.d, l:c.l, fin:!!c.fin, n:sessions(from, c.d, pw), v:fmt(e, apply(e, b, sessions(from, c.d, pw), r))}))};
 }
 const seasonGoal = L => L && L.lad.length ? (L.lad.find(x=>x.fin) || L.lad[L.lad.length-1]) : null;
 
@@ -143,12 +187,12 @@ GP.panel = function(a, compact){
   const s = a && sentTo(a.id); if (!s || !s.ev || !Object.keys(s.ev).length) return "";
   const evs = Object.keys(s.ev);
   const body = evs.map(e => { const L = s.ev[e], g = seasonGoal(L), cur = curMark(a, e), nx = L.lad.find(x => x.d >= todayIso());
-    const head = `<p style="margin:8px 0 4px"><b>${esc(evName(e))}</b> <span class="muted">· now ${esc(isFinite(cur)?fmt(e,cur):L.base)}${g?` → ${esc(g.l)} ${esc(g.v)}`:""}</span></p>`;
+    const head = `<p style="margin:8px 0 4px"><b>${esc(evName(e))}</b> <span class="muted">· now ${esc(isFinite(cur)?fmt(e,cur):L.base)}${g?` → ${esc(g.l)} ${esc(g.v)}`:""}${L.r?` · ${L.r}% better each practice`:""}</span></p>`;
     if (compact) return `<div class="gp-ev"><span>${esc(evName(e))} <b>${esc(isFinite(cur)?fmt(e,cur):L.base)}</b></span>${nx?`<span>${esc(fmtDay(nx.d))} goal <b>${esc(nx.v)}</b></span>`:""}${g?`<span>${esc(g.l)} <b>${esc(g.v)}</b></span>`:""}</div>`;
     return head + ladTable(a, e, L, true); }).join(compact ? "" : "");
   return `<section class="panel"><div class="bar"><div><div class="eyebrow">From Coach Witt · ${esc(fmtDay(s.at))}</div><h2>My 0.1% goals</h2></div>${canPost?`<a class="btn sm" href="#coaches" onclick="ctab='today';GP.lv='${a.level}'">Edit</a>`:""}</div>
     ${s.msg ? `<p class="gp-q">${esc(s.msg)}</p>` : ""}
-    <p class="note" style="margin:0 0 4px">Just 0.1% better every practice, ${s.perWeek} practices a week. Stay healthy and it compounds.</p>
+    <p class="note" style="margin:0 0 4px">A tiny bit better every practice, ${s.perWeek} practices a week. Stay healthy and it compounds.</p>
     <div style="display:grid;gap:6px">${body}</div></section>`;
 };
 GP.hubCard = a => GP.panel(a, true);
@@ -163,7 +207,7 @@ function maybePop(){
     const evs = Object.keys(s.ev||{}); if (!evs.length) return;
     const el = document.createElement("div"); el.id = "nudge";
     el.innerHTML = `<div class="ndg-card" role="dialog" aria-modal="true" aria-labelledby="gp-t"><div class="eyebrow">Coach Witt</div><h2 id="gp-t">Your 0.1% goals, ${esc(first(a.name))} 🦬</h2>
-      ${s.msg ? `<p>${esc(s.msg)}</p>` : `<p>Get just 0.1% better every practice. Stay healthy. Don't let today ruin tomorrow.</p>`}
+      ${s.msg ? `<p>${esc(s.msg)}</p>` : `<p>Get a tiny bit better every practice. Stay healthy. Don't let today ruin tomorrow.</p>`}
       <div class="gp-ev" style="margin:6px 0 10px">${evs.map(e => { const g = seasonGoal(s.ev[e]); return `<span>${esc(evName(e))} <b>${esc(s.ev[e].base)}</b> → <b>${esc(g?g.v:"")}</b>${g?` <span class="muted">${esc(g.l)}</span>`:""}</span>`; }).join("")}</div>
       <div class="ndg-btns"><a class="btn" id="gp-see" href="#a-${a.id}">See my path</a><button type="button" class="btn primary" id="gp-ok">Got it</button></div></div>`;
     document.body.appendChild(el);
@@ -204,24 +248,26 @@ GP.coachTab = function(){
     const pre = evs.filter(e => evOn(a, e)).map(e => ({e, L: ladder(a, e, from)})).filter(x => x.L);
     const seen = s && GP.seen && GP.seen[a.id + "|" + s.id];
     const tag = !s ? "" : `<span class="gp-tag sent">Sent ${esc(fmtDay(s.at))}</span>${seen ? `<span class="gp-tag seen">Seen ✓</span>` : `<span class="gp-tag old">Not opened yet</span>`}`;
-    const ar = (p.ar||{})[a.id];
+    const ar = (p.as||{})[a.id];
     return `<div class="gp-row ${on?"on":""}"><div class="gp-top"><input type="checkbox" aria-label="Select ${esc(a.name)}" ${on?"checked":""} ${pre.length?"":"disabled"} onchange="GP.pick('${a.id}',this.checked)">
-        <a href="#a-${a.id}"><b>${esc(a.name)}</b></a><span class="muted" style="font-size:13px">${a.level} · ${a.grade??""}${a.grade?"th":""}${ar?` · ${esc(ar)}%`:""}</span>${tag}
+        <a href="#a-${a.id}"><b>${esc(a.name)}</b></a><span class="muted" style="font-size:13px">${a.level} · ${a.grade??""}${a.grade?"th":""}${ar?` · ${esc(STRETCH[ar])}`:""}</span>${tag}
         <button type="button" class="btn sm" style="margin-left:auto" onclick="GP.tog('${a.id}')">${open?"Hide":"Path & edit"}</button></div>
-      <div class="gp-ev">${pre.length ? pre.map(x => { const g = seasonGoal(x.L); return `<span>${esc(evName(x.e))} <b>${esc(x.L.base)}</b> → <b>${esc(g?g.v:"—")}</b></span>`; }).join("") : `<span class="note">No marks yet. Open "Path &amp; edit" and type a starting mark.</span>`}</div>
+      <div class="gp-ev">${pre.length ? pre.map(x => { const g = seasonGoal(x.L); return `<span>${esc(evName(x.e))} <b>${esc(x.L.base)}</b> → <b>${esc(g?g.v:"—")}</b> <span class="muted">${x.L.r}%/practice</span></span>`; }).join("") : `<span class="note">No marks yet. Open "Path &amp; edit" and type a starting mark.</span>`}</div>
       ${open ? `<div class="stack" style="gap:8px">
-        <div class="gp-ctl"><label>Rate for ${esc(first(a.name))}<select onchange="GP.arSet('${a.id}',this.value)"><option value="">Team rate (${r}%)</option>${[0.025,0.05,0.075,0.1,0.15,0.2].map(v=>`<option value="${v}" ${String(ar)===String(v)?"selected":""}>${v}% a practice</option>`).join("")}</select></label></div>
+        <div class="gp-ctl"><label>Goal level for ${esc(first(a.name))}<select onchange="GP.arSet('${a.id}',this.value)"><option value="">Team setting (${esc(STRETCH[styleOf({id:"_"}, p)])})</option>${["1","1.5","2","f"].map(v=>[v,STRETCH[v]]).map(([v,l])=>`<option value="${v}" ${ar===v?"selected":""}>${l}</option>`).join("")}</select></label></div>
         ${evs.map(e => { const L = ladder(a, e, from), o = ((p.base[a.id]||{})[e])||"", cur = curMark(a, e), onE = evOn(a, e);
           return `<div><div class="gp-top"><label class="gp-top" style="gap:6px"><input type="checkbox" ${onE?"checked":""} onchange="GP.evTog('${a.id}','${e}',this.checked)"><b>${esc(evName(e))}</b></label>
             <span class="muted" style="font-size:13px">Best ${esc(isFinite(cur)?fmt(e,cur):"—")}</span>
             <label class="muted" style="font-size:13px;display:flex;gap:6px;align-items:center">Start from <input class="gp-in" placeholder="${esc(isFinite(cur)?fmt(e,cur):(kindOf(e)==="f"?`15' 0"`:"2:30.00"))}" value="${esc(o)}" onchange="GP.baseSet('${a.id}','${e}',this.value)"></label></div>
-            ${onE && L ? ladTable(a, e, L, false) : ""}</div>`; }).join("")}</div>` : ""}</div>`; }).join("");
+            ${onE && L ? `<p class="note" style="margin:2px 0 4px">${esc(L.why)} → ${L.r}% better each practice</p>` + ladTable(a, e, L, false) : ""}</div>`; }).join("")}</div>` : ""}</div>`; }).join("");
   const seg = (k, opts) => `<div class="seg" role="group">${opts.map(v=>`<button type="button" aria-pressed="${GP[k]===v}" onclick="GP.${k}='${v}';render()">${v}</button>`).join("")}</div>`;
   return `<div class="stack" style="gap:10px">
     <p class="gp-q">Trees don't grow all the way to heaven. But what if you got just 0.1% better every practice, never got hurt, and never let today ruin tomorrow?<br><b>Practice the disciplined pursuit of less, not the undisciplined pursuit of more.</b></p>
     <div class="panel" style="margin:0"><div class="gp-math">${(1+r/100).toFixed(4).replace(/0+$/,"")}<sup>${yr}</sup> = ${mult.toFixed(3)}</div>
-      <p class="note" style="margin:0">${r}% better × ${pw} practices a week = ${yr} sessions a year. Times use speed (a 20.00 mph sprinter becomes ${(20*mult).toFixed(2)} mph), so race times drop and jumps/throws/mph go up. Every kid's path counts from the day you send it.</p>
-      <div class="gp-ctl">${ctl("rate","% better each practice",90,0.025)}${ctl("perWeek","Practices a week",80,1)}</div></div>
+      <p class="note" style="margin:0">That's the ceiling: ${r}% better × ${pw} practices a week. With <b>data-based</b> goals, each kid's rate is set by their grade and how close they are to the Indiana state standard: newer kids far from state level get close to the full ${r}%, while a kid already near state level gets a smaller, real stretch. Ranked high schoolers improve about 0.5–4% a year in sprints and distance and more in jumps and throws (Tønnessen et al. 2015). Every path counts from the day you send it.</p>
+      <div class="gp-ctl"><label>Goals<select onchange="GP.set('style',this.value)"><option value="data" ${p.style!=="formula"?"selected":""}>Data-based (grade + level)</option><option value="formula" ${p.style==="formula"?"selected":""}>Pure 0.1% formula for everyone</option></select></label>
+        ${p.style!=="formula" ? `<label>Stretch<select onchange="GP.set('stretch',this.value)">${["1","1.5","2"].map(v=>`<option value="${v}" ${String(p.stretch||1.5)===v?"selected":""}>${STRETCH[v]} (${v}× typical)</option>`).join("")}</select></label>` : ""}
+        ${ctl("rate","Most per practice (%)",90,0.025)}${ctl("perWeek","Practices a week",80,1)}</div></div>
     <div class="gp-ctl">${seg("lv",["HS","JH","All"])}${seg("grp",Object.keys(GRP))}<label>Find<input type="search" value="${esc(GP.q)}" oninput="GP.q=this.value" onchange="render()" placeholder="Name"></label></div>
     <label class="gp-top" style="gap:8px"><input type="checkbox" ${allSel?"checked":""} onchange="GP.all(this.checked)"> <b>Select all shown</b> <span class="muted">(${list.length})</span></label>
     <div class="gp-list">${rows || `<p class="note">Nobody matches.</p>`}</div>
@@ -235,8 +281,8 @@ GP.coachTab = function(){
 
 /* ---------- actions ---------- */
 const dirty = () => { GP.msg = {kind:"", text:"Changed. Send, or Save settings."}; };
-GP.set = (k, v) => { const d = D(); if (k==="msg") d.msg = String(v).trim(); else { const n = parseFloat(v); if (isFinite(n) && n > 0) d[k] = k==="perWeek" ? Math.min(7, Math.round(n)) : Math.min(2, n); } dirty(); render(); };
-GP.arSet = (id, v) => { const d = D(); d.ar = d.ar || {}; if (v) d.ar[id] = +v; else delete d.ar[id]; dirty(); render(); };
+GP.set = (k, v) => { const d = D(); if (k==="msg") d.msg = String(v).trim(); else if (k==="style") d.style = v==="formula" ? "formula" : "data"; else if (k==="stretch") d.stretch = +v || 1.5; else { const n = parseFloat(v); if (isFinite(n) && n > 0) d[k] = k==="perWeek" ? Math.min(7, Math.round(n)) : Math.min(2, n); } dirty(); render(); };
+GP.arSet = (id, v) => { const d = D(); d.as = d.as || {}; if (STRETCH[v]) d.as[id] = v; else delete d.as[id]; dirty(); render(); };
 GP.baseSet = (id, e, v) => { const d = D(); v = String(v).trim(); const b = d.base[id] = d.base[id] || {}; if (v && isFinite(parse(e, v))) b[e] = v; else delete b[e]; if (!Object.keys(b).length) delete d.base[id]; dirty(); render(); };
 GP.evTog = (id, e, on) => { const d = D(); const L = new Set(d.off[id]||[]); if (on) L.delete(e); else L.add(e); if (L.size) d.off[id] = [...L]; else delete d.off[id]; dirty(); render(); };
 GP.pick = (id, on) => { if (on) GP.sel[id] = true; else delete GP.sel[id]; render(); };
@@ -252,9 +298,9 @@ GP.send = async function(){
   const d = clone(D()), from = todayIso(), at = new Date().toISOString(); let n = 0;
   d.sends = d.sends || {};
   ATHLETES.filter(a => GP.sel[a.id]).forEach(a => {
-    const ev = {}; eventsOf(a).filter(e => evOn(a, e, d)).forEach(e => { const L = ladder(a, e, from, d); if (L) ev[e] = {base:L.base, lad:L.lad.map(x=>({d:x.d, l:x.l, v:x.v, fin:x.fin||undefined}))}; });
+    const ev = {}; eventsOf(a).filter(e => evOn(a, e, d)).forEach(e => { const L = ladder(a, e, from, d); if (L) ev[e] = {base:L.base, r:L.r, lad:L.lad.map(x=>({d:x.d, l:x.l, v:x.v, fin:x.fin||undefined}))}; });
     if (!Object.keys(ev).length) return;
-    d.sends[a.id] = {id: from.replace(/-/g,"") + "-" + Math.random().toString(36).slice(2,6), at, from, rate: rateOf(a, d), perWeek: +d.perWeek||4, msg: d.msg||"", ev}; n++;
+    d.sends[a.id] = {id: from.replace(/-/g,"") + "-" + Math.random().toString(36).slice(2,6), at, from, style: styleOf(a, d), perWeek: +d.perWeek||4, msg: d.msg||"", ev}; n++;
   });
   if (!n) { GP.msg = {kind:"err", text:"Nobody selected has a mark to build from."}; render(); return; }
   if (await write(d, `Sent to ${n} athlete${n===1?"":"s"}. They'll see it the next time they open the Hub.`)) GP.sel = {};
