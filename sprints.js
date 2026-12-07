@@ -731,6 +731,7 @@ const JH_NO = new Set(["fly20","pvcarry","pvplant","tjbound","tjhsj"]);   // not
 const XF_DOSE = {JH:"JH: low end of the reps, low box, stop at the first sloppy rep."};
 const XF = (x, p, n, n2) => row("X-Factor · " + x, p, {i:"max", xf:true, r:"full rest, walk back", n: [n, n2].filter(Boolean).join(" ")});
 const XFB = (b, list, rounds, n) => row("X-Factor · " + b, rounds || "3 rounds", {i:"max", xf:true, r:"full rest between rounds", list, n: n || "Circuit: go through all 3 back to back, then repeat. 3 times through."});
+const XF_ONLY = {2:true};   // Dec 6 (Coach Witt): week of Dec 7 Tuesday = warm-up → X-Factor → technique / lift (no starts or wall drills)
 const XF_WEEKS = {   // new drills every week (Coach Witt, Dec 3: keep it fun). Large bands: we have them. Mini-band drills from January.
   // Dec 6 (Coach Witt): each block is one circuit — all 3 drills back to back, 3 times through.
   2:[XFB("Block 1", ["Resistance band explosive high knees · 12 count","Flutter kicks on yoga ball · 12 count","Resistance band Dru Hills · 12 count"]),
@@ -761,7 +762,7 @@ const XF_WEEKS = {   // new drills every week (Coach Witt, Dec 3: keep it fun). 
   const THU_T = "Option for anyone who lifted Tuesday: event technique instead of the weight room. Short, quality reps with a coach. Count your jumps and stop when the reps get sloppy.";
   const liftRow = (str, n, flex) => str && Object.assign({}, str, {n: [str.n||"", n].filter(Boolean).join(" ")}, flex ? {flex:true} : {});
   const techRow = rows => rows.find(r => r && r.tech) || HJT;
-  const tueRows = (rows, xf, str, tech) => [...rows.filter(r => r && r.wu), ...rows.filter(r => isSpeed(r) && !r.cut), ...xf.map(r => Object.assign({}, r)),
+  const tueRows = (rows, xf, str, tech, only) => [...rows.filter(r => r && r.wu), ...(only ? [] : rows.filter(r => isSpeed(r) && !r.cut)), ...xf.map(r => Object.assign({}, r)),
     Object.assign({}, tech, {x:"Hurdle / jump technique (hurdlers + jumpers)"}), liftRow(str, TUE_N)].filter(Boolean);
   const thuRows = (rows, str, tech) => { const k = rows.filter(keepThu);
     return [...k.filter(r => !isCool(r)), liftRow(str, THU_N, true), Object.assign({}, tech || HJT, {x:"Option: hurdle / hurdle / HJ / LJ / PV technique (instead of the lift)", n: THU_T}), ...k.filter(isCool)].filter(Boolean); };
@@ -771,7 +772,7 @@ const XF_WEEKS = {   // new drills every week (Coach Witt, Dec 3: keep it fun). 
     ["out","in"].forEach(env => {
       const T = w.tue[env], H = w.thu[env]; if (!T || !H) return;
       const s2 = (H.find(r => r && r.str)) || str, tech = techRow(H) || techRow(T);
-      w.tue[env] = tueRows(T, XF_WEEKS[w.n]||[], s2, tech);
+      w.tue[env] = tueRows(T, XF_WEEKS[w.n]||[], s2, tech, XF_ONLY[w.n]);
       w.thu[env] = thuRows(H, s2, tech);
     });
   });
@@ -780,7 +781,7 @@ const XF_WEEKS = {   // new drills every week (Coach Witt, Dec 3: keep it fun). 
     const wk = x => { const d = parseD(x.start); d.setDate(d.getDate()+6); return iso(d); }; const w = SP_WEEKS_HS.find(x => ds >= x.start && ds <= wk(x)); const dow = (parseD(ds).getDay()+6)%7;
     const str = L.find(r => r && r.str) || (w && STR_OF[w.start]);
     if (dow===3) v.sess.out = thuRows(L, str, techRow(L));
-    if (dow===1 && w) v.sess.out = tueRows(L, XF_WEEKS[w.n]||[], str, techRow(L));
+    if (dow===1 && w) v.sess.out = tueRows(L, XF_WEEKS[w.n]||[], str, techRow(L), XF_ONLY[w.n]);
   });
   // JH sprinters follow the HS sessions (same warm-up, same Tue/Thu); JH dose note after the warm-up and on X-Factor rows
   // Dec 4 (Coach Witt): ALL JH sprinters (6th graders from Jan 5 too) do the HS session. Same drills, same order; JH reps or times down.
@@ -895,7 +896,7 @@ function rowsHTML(rows, mo, env, g, a){
     if (r.lift) return `<tr><td colspan="3"><span class="nm">${esc(r.x)}: ${esc((typeof LIFTS!=="undefined" && LIFTS[r.lift] ? LIFTS[r.lift].name : r.lift))}</span> <span class="mono">${esc(r.p)}</span>${typeof liftHTML==="function" ? liftHTML(r.lift) : ""}</td></tr>`;
     if (r.tech) return `<tr><td colspan="3"><span class="nm">${esc(r.x)}</span> <span class="mono">${esc(r.p)}</span>${r.n ? `<div class="note" style="margin:2px 0 0">${esc(r.n)}</div>` : ""}${techBlocks(mo, env, g, a)}</td></tr>`;
     const it = INT[r.i];
-    return `<tr><td class="nm">${drillLink(r.d, r.x)}${r.g?` ${r.g.map(chip).join("")}`:""}${it?`<span class="sp-int ${it[1]}">${esc(it[0])}</span>`:""}${jlChip(r)}${r.list?`<ol class="sub" style="margin:2px 0 0 18px;padding:0">${r.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}${r.n?`<span class="sub">${esc(r.n)}</span>`:""}${r.tt?`<span class="sub"><a href="#timed">Timed Thursday board →</a></span>`:""}${r.cut && (isHJ || g==="All")?`<span class="sp-cut">H/J: skip this set on days with a full hurdle or jump technical session.</span>`:""}</td>
+    return `<tr><td class="nm">${drillLink(r.d, r.x)}${r.g?` ${r.g.map(chip).join("")}`:""}${it?`<span class="sp-int ${it[1]}">${esc(it[0])}</span>`:""}${jlChip(r)}${r.list?r.list.map((x,k)=>`<span class="sub" style="color:var(--fg)"><b>${k+1}.</b> ${esc(x)}</span>`).join(""):""}${r.n?`<span class="sub">${esc(r.n)}</span>`:""}${r.tt?`<span class="sub"><a href="#timed">Timed Thursday board →</a></span>`:""}${r.cut && (isHJ || g==="All")?`<span class="sp-cut">H/J: skip this set on days with a full hurdle or jump technical session.</span>`:""}</td>
       <td class="rx">${esc(r.p)}</td><td class="rest">${r.r?esc(r.r):""}</td></tr>`; }).join("")}</tbody></table>`;
 }
 /* ---------- one day: plan + coach changes ---------- */
@@ -1343,6 +1344,7 @@ const jlTag = r => r.jl ? ` [${r.jl.length===1 ? "Level "+r.jl[0]+" only" : "Lev
 const liftLine = r => { const L = typeof LIFTS!=="undefined" && LIFTS[r.lift]; return L ? `${r.x || L.name}${r.p?" ("+r.p+")":""}: ${(L.rows||L.ex||[]).map(e=>Array.isArray(e)?e.slice(0,2).join(" "):e).join(", ")}` : (r.x || r.lift); };
 const plain = r => r.wu ? `Standard ${CUR_LV==="JH"?"junior high":"sprint"} warm-up: ${WU_TIME[CUR_LV]}` : r.lift ? liftLine(r) : r.str ? `Weight room (${STR[r.str].n}, 30–35 min${r.mod?"; "+STR_MOD[r.mod].replace(/\.$/,"").replace(/:/g," ·"):""}): ${STR[r.str].ex.map(e=>e[0]+" "+e[1]).join(", ")}` : `${r.x}${r.p?": "+r.p:""}${r.r?" · rest "+r.r:""}${r.i&&INT[r.i]?" · "+INT[r.i][0]:""}${r.g?" ("+r.g.join("/")+")":""}${jlTag(r)}`;
 const SG = ["Sprints","Hurdles","Long Jump","High Jump","Pole Vault"];
+const listLines = r => (r.list||[]).map((x,k) => `${k+1}. ${x}`);   // X-Factor blocks: the circuit's drills, numbered
 function printLine(r){
   if (r.wu) return CUR_LV==="JH" ? "Junior high warm-up (8–12 min): easy movement → dynamic mobility → A-march / skips / ankling → build-ups" : "Standard sprint warm-up (12–15 min): easy movement → dynamic mobility → A-skips / ankling / dribbles → build-ups → event prep";
   if (r.lift) return liftLine(r) + ". Technique first, never to failure.";
@@ -1382,7 +1384,7 @@ function simpleItems(i, LV, d){
   } else if (isCoach(i)) {
     const env = i.forceIn ? "in" : SP.env, rows = env==="in" ? (i.sess.in||i.sess.out) : i.sess.out;
     if (i.forceIn) out.push(it("Indoors today (hallway/gym)"));
-    rows.filter(r=>!r.tech).forEach(r => out.push(it(simpleRow(r))));
+    rows.filter(r=>!r.tech).forEach(r => { out.push(it(simpleRow(r))); listLines(r).forEach(x => out.push(it(x))); });
     if (!rows.some(r=>r.wu || (JHL && /warm-up/i.test(r.x||"")))) out.unshift(it("Warm-up: sprint warm-up"));
     if (!(JHL && rows.some(r=>/^cool-?down/i.test(r.x||"")))) out.push(it("Cool-down: general stretching / mobility"));   // JH rows already end with their cooldown
     if (JHL && i.w && (i.w.ea || i.w.st==="tent")) out.unshift(it(ST[i.w.st][0]));
@@ -1443,7 +1445,7 @@ SP.inject = function(w, opt){
     } else if (isCoach(i)) {
       const env = i.forceIn ? "in" : SP.env, rows = env==="in" ? (i.sess.in||i.sess.out) : i.sess.out;
       items.push({t:(env==="in" ? "Indoor plan (hallway/gym)" : "Outdoor plan (track)") + (i.forceIn ? ": moved indoors today" : ""), lv:LV});
-      items = items.concat(rows.filter(r=>!r.tech).filter(r=>!JHL || !SP.jl || SP.jl==="All" || P || levelOK(r)).map(r => ({t: P ? printLine(r) : plain(r), lv:LV})));
+      items = items.concat(rows.filter(r=>!r.tech).filter(r=>!JHL || !SP.jl || SP.jl==="All" || P || levelOK(r)).flatMap(r => [{t: P ? printLine(r) : plain(r), lv:LV}, ...listLines(r).map(t => ({t, lv:LV}))]));
       if (P) {
         const other = env==="in" ? i.sess.out : i.sess.in;
         if (other && !i.forceIn) items.push({t:"Indoor version (hallway/gym): " + other.filter(r=>!r.wu && !r.tech && !r.str && !r.lift).map(r=>`${r.x} ${r.p||""}`.trim() + jlTag(r)).join("; ") + ". " + (JHL ? "Junior high indoor accelerations 5–15m" : "Indoor accelerations 10–20m") + " only with traction, a clear lane and stopping room.", lv:LV});
