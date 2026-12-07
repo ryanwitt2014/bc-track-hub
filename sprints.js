@@ -730,9 +730,11 @@ const JH_NO = new Set(["fly20","pvcarry","pvplant","tjbound","tjhsj"]);   // not
    Pogos and broad jumps live in the 20-step warm-up only. All JH sprinters follow the HS sessions (JH dose). */
 const XF_DOSE = {JH:"JH: low end of the reps, low box, stop at the first sloppy rep."};
 const XF = (x, p, n, n2) => row("X-Factor · " + x, p, {i:"max", xf:true, r:"full rest, walk back", n: [n, n2].filter(Boolean).join(" ")});
+const XFB = (b, list, rounds, n) => row("X-Factor · " + b, rounds || "3 rounds", {i:"max", xf:true, r:"full rest between rounds", list, n: n || "Circuit: go through all 3 back to back, then repeat. 3 times through."});
 const XF_WEEKS = {   // new drills every week (Coach Witt, Dec 3: keep it fun). Large bands: we have them. Mini-band drills from January.
-  2:[XF("Block 1 · Resistance band explosive high knees","3×12 count","Block 1: go through all 3 drills back to back, 3 rounds."), XF("Block 1 · Flutter kicks on yoga ball","3×12 count"), XF("Block 1 · Resistance band Dru Hills","3×12 count"),
-     XF("Block 2 · Heavy dumbbell deadlift","3×5","Block 2: go through all 3 back to back, 3 rounds. Heavy but clean: flat back."), XF("Block 2 · Box jump","3×5","Soft landing on top, step down."), XF("Block 2 · Fast arms","3×10 sec","Max-speed arm action.")],
+  // Dec 6 (Coach Witt): each block is one circuit — all 3 drills back to back, 3 times through.
+  2:[XFB("Block 1", ["Resistance band explosive high knees · 12 count","Flutter kicks on yoga ball · 12 count","Resistance band Dru Hills · 12 count"]),
+     XFB("Block 2", ["Heavy dumbbell deadlift · 5 (heavy but clean, flat back)","Box jump · 5 (soft landing on top, step down)","Fast arms · 10 sec (max-speed arm action)"])],
   3:[XF("Standing resisted knee-drive runs","2×5 sec","Large band from behind. Fast feet, stay tall."), XF("Kneeling-to-standing jumps","2×3","On a mat. Explode up to your feet."), XF("Explosive high skips","2×20m","Skip for height: big arm swing.")],
   6:[XF("Tennis ball single-leg pogos","2×8 each leg","Bounce on one foot; tap the ball with your hand each hop.","Testing week: light."), XF("Fast Flutter Leg","2×20m each leg")],
   7:[XF("Band-resisted acceleration march","2×15m","Partner holds the band. Lean and drive."), XF("Banded upright toe hops","2×10 contacts","Stiff ankles, quick off the ground."), XF("Box Jumps","3×3","A little higher box if last time looked easy.")],
@@ -893,7 +895,7 @@ function rowsHTML(rows, mo, env, g, a){
     if (r.lift) return `<tr><td colspan="3"><span class="nm">${esc(r.x)}: ${esc((typeof LIFTS!=="undefined" && LIFTS[r.lift] ? LIFTS[r.lift].name : r.lift))}</span> <span class="mono">${esc(r.p)}</span>${typeof liftHTML==="function" ? liftHTML(r.lift) : ""}</td></tr>`;
     if (r.tech) return `<tr><td colspan="3"><span class="nm">${esc(r.x)}</span> <span class="mono">${esc(r.p)}</span>${r.n ? `<div class="note" style="margin:2px 0 0">${esc(r.n)}</div>` : ""}${techBlocks(mo, env, g, a)}</td></tr>`;
     const it = INT[r.i];
-    return `<tr><td class="nm">${drillLink(r.d, r.x)}${r.g?` ${r.g.map(chip).join("")}`:""}${it?`<span class="sp-int ${it[1]}">${esc(it[0])}</span>`:""}${jlChip(r)}${r.n?`<span class="sub">${esc(r.n)}</span>`:""}${r.tt?`<span class="sub"><a href="#timed">Timed Thursday board →</a></span>`:""}${r.cut && (isHJ || g==="All")?`<span class="sp-cut">H/J: skip this set on days with a full hurdle or jump technical session.</span>`:""}</td>
+    return `<tr><td class="nm">${drillLink(r.d, r.x)}${r.g?` ${r.g.map(chip).join("")}`:""}${it?`<span class="sp-int ${it[1]}">${esc(it[0])}</span>`:""}${jlChip(r)}${r.list?`<ol class="sub" style="margin:2px 0 0 18px;padding:0">${r.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}${r.n?`<span class="sub">${esc(r.n)}</span>`:""}${r.tt?`<span class="sub"><a href="#timed">Timed Thursday board →</a></span>`:""}${r.cut && (isHJ || g==="All")?`<span class="sp-cut">H/J: skip this set on days with a full hurdle or jump technical session.</span>`:""}</td>
       <td class="rx">${esc(r.p)}</td><td class="rest">${r.r?esc(r.r):""}</td></tr>`; }).join("")}</tbody></table>`;
 }
 /* ---------- one day: plan + coach changes ---------- */
@@ -1030,7 +1032,7 @@ SP.print = function(wi, day){
       if (r.lift) { const L = (typeof LIFTS!=="undefined" && LIFTS[r.lift]) || {name:r.lift, ex:[]}; return `<tr><td><b>${esc(r.x)}</b> · ${esc(L.name)}</td><td>${esc(r.p)}</td><td>${esc(L.rest||"30–60 sec")}</td><td>${L.ex.map(e=>esc(e[0]+" "+e[1])).join("; ")}</td></tr>`; }
       if (r.str) { const s = STR[r.str]; return `<tr><td><b>Strength</b> · ${esc(s.n)}</td><td>30–35 min</td><td></td><td>${s.ex.map(e=>esc(e[0]+" "+e[1])).join("; ")}${r.mod?". "+esc(STR_MOD[r.mod]):""}</td></tr>`; }
       if (r.tech) return `<tr><td><b>${esc(r.x)}</b></td><td>${esc(r.p)}</td><td></td><td>S1/S2: ${esc((SPRINT_TECH[w.mo]||[]).map(x=>x[0]).join("; "))}<br>H: ${esc((HURDLE_TECH[w.mo]||[]).map(x=>x[0]+" "+x[1]).join("; "))}<br>J: ${esc(Object.entries(JUMPS).map(([k,J])=>k+": "+(J.mo[w.mo]||[]).join(", ")).join(" | "))}</td></tr>`;
-      return `<tr><td><b>${esc(r.x)}</b>${r.i&&INT[r.i]?` (${esc(INT[r.i][0])})`:""}</td><td>${esc(r.p)}</td><td>${esc(r.r||"")}</td><td>${r.g?esc(r.g.join("/")):"All"}${r.jl?" · Level "+r.jl[0]+(r.jl.length>1?"+":" only"):""}${r.cut?" · H/J may skip":""}${r.n?" · "+esc(r.n):""}</td></tr>`; }).join("")}</table>`; };
+      return `<tr><td><b>${esc(r.x)}</b>${r.i&&INT[r.i]?` (${esc(INT[r.i][0])})`:""}</td><td>${esc(r.p)}</td><td>${esc(r.r||"")}</td><td>${r.g?esc(r.g.join("/")):"All"}${r.jl?" · Level "+r.jl[0]+(r.jl.length>1?"+":" only"):""}${r.cut?" · H/J may skip":""}${r.list?" · "+r.list.map((x,k)=>`${k+1}. ${esc(x)}`).join(" → "):""}${r.n?" · "+esc(r.n):""}</td></tr>`; }).join("")}</table>`; };
   const html = `<!doctype html><html><head><meta charset="utf-8"><title>Session plan · ${esc(day)} ${esc(fmt(addDays(w.start, DAYN.indexOf(day))))}</title>
     <style>body{font:13px/1.4 system-ui,sans-serif;margin:24px;color:#111}h1{font-size:20px;margin:0}h2{font-size:15px;margin:16px 0 6px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #bbb;padding:5px 7px;text-align:left;vertical-align:top}th{background:#eee}.n{margin-top:12px;font-size:12px}</style></head><body>
     <h1>BC ${CUR_LV==="JH"?"Junior High ":""}Sprints, Hurdles &amp; Jumps · Week ${w.n} · ${esc(day)} ${esc(fmt(addDays(w.start, DAYN.indexOf(day))))}</h1>
@@ -1065,8 +1067,8 @@ SP.runBlocks = function(ds, lv, env){ return withLv(lv==="JH" ? "JH" : "HS", () 
       "Hurdles: " + (HURDLE_TECH[w.mo]||[]).map(x=>x[0]+" "+x[1]).join("; "),
       ...Object.entries(JUMPS||{}).map(([k,v]) => k + ": " + ((v.mo||{})[w.mo]||[]).join("; ")).filter(x => !/: $/.test(x))], ...(r.n ? {tip: r.n} : {})};
     const it = INT[r.i];
-    const min = minOf(r.p) || (r.tt ? 15 : Math.max(3, Math.round(repsOf(r.p) * (restMin(r.r) + 0.3))));
-    return {name: r.x + (it ? " · " + it[0] : ""), t: (minOf(r.p) ? r.p : "~" + min + " min"), rx: [r.p + (r.r ? " · rest " + r.r : "")].concat(r.g ? ["Groups: " + r.g.join("/")] : []), tip: [r.n||"", r.cut ? "Hurdlers/jumpers may skip this set on a full-approach day." : ""].filter(Boolean).join(" ")};
+    const min = minOf(r.p) || (r.list ? 10 : r.tt ? 15 : Math.max(3, Math.round(repsOf(r.p) * (restMin(r.r) + 0.3))));
+    return {name: r.x + (it ? " · " + it[0] : ""), t: (minOf(r.p) ? r.p : "~" + min + " min"), rx: (r.list ? r.list.map((x,k)=>`${k+1}. ${x}`) : []).concat([r.p + (r.r ? " · rest " + r.r : "")]).concat(r.g ? ["Groups: " + r.g.join("/")] : []), tip: [r.n||"", r.cut ? "Hurdlers/jumpers may skip this set on a full-approach day." : ""].filter(Boolean).join(" ")};
   });
   return {title: dayTitle(i), sub: hlOf(i) + " day · " + (indoor ? "Indoor version" : "Outdoor version"), obj: (w && w.focus) || "", dur: DUR[i.dn] || "", blocks,
     safety: "Max effort with full recovery: 2–3 min after short accelerations, ~3 min between timed flies, 4–6 min after longer flies. Indoors: only with traction, clear lanes and stopping room. Stop a rep if mechanics fall apart."};
