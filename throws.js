@@ -487,7 +487,7 @@ function dayCard(p, lv){
       <span class="sp-lb ${L[1]}">${esc(L[0])}</span></div></div>
     <h2 class="sp-dtitle">${esc(p.title)}</h2>${facts}${body}</div>`;
 }
-const defaultSel = () => { const t = iso(today); return t < START ? START : t > END ? END : t; };
+const defaultSel = () => { const t = iso((typeof planDay !== "undefined" ? planDay : today)); return t < START ? START : t > END ? END : t; };
 function calView(){
   const lv = TH.lv;
   if (!TH.sel || TH.sel < START || TH.sel > END) TH.sel = defaultSel();

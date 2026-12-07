@@ -817,7 +817,7 @@ const addDays = (s,n) => { const d = parseD(s); d.setDate(d.getDate()+n); return
 const fmt = d => d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
 const dateOf = (w, day) => addDays(w.start, day==="Tue"?1:3);
 function curWeekIdx(){
-  const t = today;
+  const t = (typeof planDay !== "undefined" ? planDay : today);   // Sunday → next week
   const i = SP_WEEKS.findIndex(w => t >= parseD(w.start) && t < addDays(w.start,7));
   if (i>=0) return i;
   if (t < parseD(SP_WEEKS[0].start)) return 0;
@@ -1073,7 +1073,7 @@ SP.runBlocks = function(ds, lv, env){ return withLv(lv==="JH" ? "JH" : "HS", () 
 }); };
 /* ---------- views ---------- */
 function defaultSel(){
-  const t = iso(today), first = PROGRAM_START, last = iso(addDays(SP_WEEKS[SP_WEEKS.length-1].start, 6));
+  const t = iso((typeof planDay !== "undefined" ? planDay : today)), first = PROGRAM_START, last = iso(addDays(SP_WEEKS[SP_WEEKS.length-1].start, 6));
   return t < first ? first : t > last ? last : t;
 }
 function calendarView(){

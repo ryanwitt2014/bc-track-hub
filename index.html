@@ -969,7 +969,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-06z";
+const HUB_VERSION = "12-06z2";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -2026,16 +2026,18 @@ const NAV_GROUPS = [["team","Team"],["train","Train"],["results","Results"],["mo
 const shortName = n => { const p = String(n).trim().split(/\s+/); return p.length>1 ? p[0]+" "+p[p.length-1][0]+"." : n; };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const today = new Date(); today.setHours(0,0,0,0);
+// Dec 6 (Coach Witt): weeks run Mon–Sun, but on Sunday the workout pages open on the NEXT week. planDay = today, or Monday when today is Sunday.
+const planDay = (() => { const d = new Date(today); if (d.getDay() === 0) d.setDate(d.getDate() + 1); return d; })();
 const parseD = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y,m-1,d); };
 const fmtD = s => parseD(s).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
 let level = "JH";
 try { level = localStorage.getItem("hub-level") || "JH"; } catch(e) {}
 const sortedWeeks = () => WORKOUTS.filter(w=>w && typeof w.start==="string" && Array.isArray(w.days)).sort((a,b)=>a.start.localeCompare(b.start));
-const startedWeeks = () => sortedWeeks().filter(w => parseD(w.start) <= today);
-const nextWeek = () => sortedWeeks().find(w => parseD(w.start) > today) || null;
+const startedWeeks = () => sortedWeeks().filter(w => parseD(w.start) <= planDay);
+const nextWeek = () => sortedWeeks().find(w => parseD(w.start) > planDay) || null;
 // Every posted week is open to everyone so runners can click ahead.
 const visibleWeeks = () => sortedWeeks();
-const currentWeek = () => { const st = startedWeeks(); const w = st[st.length-1]; return w && (today - parseD(w.start))/864e5 < 7 ? w : null; };
+const currentWeek = () => { const st = startedWeeks(); const w = st[st.length-1]; return w && (planDay - parseD(w.start))/864e5 < 7 ? w : null; };
 const weekNum = w => sortedWeeks().findIndex(x=>x.start===w.start)+1;
 const weekLabel = w => "Week of " + parseD(w.start).toLocaleDateString("en-US",{month:"short",day:"numeric"});
 let weekIdx = null; // null = current week
@@ -7590,11 +7592,11 @@ if (SB) {
 <script src="reportcard.js?v=12-06a"></script>
 <script src="runsheet.js?v=12-04x"></script>
 <script src="intelligence.js?v=12-01a"></script>
-<script src="sprints.js?v=12-06a"></script>
+<script src="sprints.js?v=12-06b"></script>
 <script src="sprint2.js?v=12-04i"></script>
 <script src="exlib.js?v=12-03w"></script>
 <script src="jh.js?v=12-04i"></script>
-<script src="throws.js?v=12-05b"></script>
+<script src="throws.js?v=12-06a"></script>
 <script src="legacy.js?v=11-30p"></script>
 <script src="goals.js?v=12-06a"></script>
 <script src="results2026.js?v=12-06j"></script>
