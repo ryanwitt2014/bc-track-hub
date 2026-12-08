@@ -3020,7 +3020,7 @@ async function coachPwTry(e, v){
   if (SB && !canPost) { try { const r = await withTimeout(SB.auth.signInWithPassword({email: COACH_ACCOUNT, password: val.trim()}), 20000); if (!r.error) await checkCoach(r.data.session); } catch(err) {} }
 }
 let talk = null; // {rid, heat, by, done}
-const meName = () => !me ? "" : me.startsWith("c:") ? me.slice(2) : (ATHLETES.find(a=>a.id===me)||{}).name||"";
+const meName = () => !me ? "" : /^(coach:|c:)/.test(me) ? me.replace(/^(coach:|c:)/, "") : (ATHLETES.find(a=>a.id===me)||{}).name||"";
 function talkOpen(rid){ talk = {rid, heat:3, by: meName(), sent:false}; render(); setTimeout(()=>document.getElementById("tk-panel")?.scrollIntoView({behavior:"smooth",block:"center"}),0); }
 function talkLink(){ const r = REC.list.find(x=>x.id===talk.rid); return RECRUIT_FORM.replace("RECRUIT_NAME", encodeURIComponent(r.name)).replace("ATHLETE_NAME", encodeURIComponent(talk.by.trim())).replace(/=3(&|$)/, `=${talk.heat}$1`); }
 function talkText(){ const r = REC.list.find(x=>x.id===talk.rid); return `Recruiting: ${talk.by.trim()} talked to ${r.name} · ${SCALE[talk.heat].l} (${talk.heat}/5)`; }
@@ -4258,7 +4258,7 @@ function myMeet(a){ return SCHEDULE.filter(m => (m.level===a.level || !m.level) 
 const relDay = dt => { const n = Math.round((dt - today)/864e5); return n===0 ? "Today" : n===1 ? "Tomorrow" : dt.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"}); };
 
 // ---- Coach mode on the hub: pick a coach name and Today becomes your to-do list ----
-const meCoach = () => (me||"").startsWith("coach:") ? (STAFF.find(s=>s.name===me.slice(6)) || null) : null;
+const meCoach = () => /^(coach:|c:)/.test(me||"") ? (STAFF.find(s=>s.name===me.replace(/^(coach:|c:)/, "")) || null) : null;
 const coachLast = s => s.name.split(" ").slice(-1)[0];
 // One-time items from planning chats, per coach (check them off; added tasks save the same way)
 const TODO_SEED = {"Ryan Witt":[
@@ -7622,7 +7622,8 @@ function kidDaySecs(views, active){
   const out = {}; new Set([...Object.keys(V), ...Object.keys(M)]).forEach(k => { out[k] = Math.max(M[k] || 0, V[k] ? estSecs(V[k]) : 0); });
   return out;   // {"ath|yyyy-m-d": seconds}
 }
-const isWitt = () => !!canPost && (me||"") === "coach:Ryan Witt";
+// Dec 8: the Recruiting name picker saves coaches as "c:Name", the Home picker as "coach:Name" — accept both
+const isWitt = () => !!canPost && (me||"").replace(/^(coach:|c:)/, "") === "Ryan Witt" && /^(coach:|c:)/.test(me||"");
 const VH = {id:null, state:"idle", v:[], a:[], err:""};
 async function visHist(id){
   if (!isWitt()) return; VH.id = id; VH.state = "loading"; VH.err = ""; render();
@@ -7738,7 +7739,7 @@ function loginsView(){
           <ol style="margin:8px 0 0">${nogf.map(x => `<li>${esc(x.a.name)} <span class="muted">· ${esc(x.a.level)} ${x.a.grade} · ${(SIGN[x.a.id]||{}).ff ? "in Final Forms" : "not in Final Forms"}</span> <button type="button" class="btn sm" onclick="hubUnlock('${esc(x.a.id)}')">Unlock</button></li>`).join("")}</ol>
           <p class="note" style="margin:6px 0 0">These kids see a lock screen with the sign-up form until you unlock them. Unlock = you've confirmed they filled out the Google Form (it checks their Google Form box in Sign-ups). ${UNL.msg ? esc(UNL.msg) : ""}</p></details>` : ""; })()}
       ${isWitt() ? histHTML() : ""}
-      ${isWitt() ? `<p class="note" style="margin:8px 0 0">Tap a name to see that kid's full history.</p>` : !/^coach:/.test(me||"") ? `<p class="note" style="margin:8px 0 0">Coach Witt: pick your name (Ryan Witt) on the Hub home to see each kid's full history here.</p>` : ""}
+      ${isWitt() ? `<p class="note" style="margin:8px 0 0">Tap a name to see that kid's full history.</p>` : !/^(coach:|c:)/.test(me||"") ? `<p class="note" style="margin:8px 0 0">Coach Witt: pick your name (Ryan Witt) on the Hub home to see each kid's full history here.</p>` : ""}
       <div class="tbl" style="margin-top:10px"><table><thead><tr><th>Athlete</th><th>Grade</th><th>Last seen</th><th>Days, last 7</th><th>Visits</th><th>Last page</th></tr></thead><tbody>${rows}</tbody></table></div>
       ${recent.length ? `<h3 style="margin:16px 0 6px">Recent activity</h3><ul class="steps" style="margin:0">${recent.map(r => `<li><span><b>${esc(nm(r.ath))}</b> · ${esc(visPageName(r.page))} <span class="muted">· ${esc(visAgo(r.at))}</span></span></li>`).join("")}</ul>` : ""}
       <p class="note" style="margin:12px 0 0">Counts once a runner picks their name on a device (the hub remembers it after that). It's the honor system: it shows whose name was picked, not proof it was them. Coaches aren't counted.</p>`);
