@@ -44,15 +44,15 @@ function attendance(){ const at = (window.HUB_BYKEY || {}).attendance || {}, by 
 
 R.weekly = async function(){
   const {v, act} = await pull(), F = flies(), AT = attendance(), rows = {};
-  const key = (id, wk) => { const k = id + "|" + wk; return rows[k] = rows[k] || {id, wk, visits:0, days:new Set(), own:0, mine:0, secs:0, prac:0, fly:[]}; };
-  v.forEach(x => { const r = key(x.ath, monday(localDate(x.at))); r.visits++; r.days.add(localDate(x.at)); if (ownTime(x.at)) r.own++; if (x.page === "my-page") r.mine++; });
+  const key = (id, wk) => { const k = id + "|" + wk; return rows[k] = rows[k] || {id, wk, visits:0, days:new Set(), own:0, mine:0, secs:0, prac:0, fly:[], vv:{}}; };
+  v.forEach(x => { const r = key(x.ath, monday(localDate(x.at))); r.visits++; (r.vv[localDate(x.at)] = r.vv[localDate(x.at)] || []).push(x); r.days.add(localDate(x.at)); if (ownTime(x.at)) r.own++; if (x.page === "my-page") r.mine++; });
   act.forEach(x => { key(x.ath, monday(localDate(x.at))).secs += x.secs || 0; });
   Object.entries(AT.by).forEach(([id, ds]) => ds.forEach(d => { key(id, monday(d)).prac++; }));
   Object.entries(F).forEach(([id, L]) => L.forEach(f => { key(id, monday(f.d)).fly.push(f); }));
   const list = Object.values(rows).filter(r => A(r.id).name).sort((a, b) => a.wk.localeCompare(b.wk) || (A(a.id).name || "").localeCompare(A(b.id).name || ""));
-  const head = ["week_start_mon", ...WHO, "hub_visits", "days_opened", "own_time_visits", "own_page_visits", "active_minutes", "practices_attended", "fly10_best_s", "fly10_avg_mph", "fly10_setup"];
+  const head = ["week_start_mon", ...WHO, "hub_visits", "days_opened", "own_time_visits", "own_page_visits", "active_minutes", "est_minutes", "practices_attended", "fly10_best_s", "fly10_avg_mph", "fly10_setup"];
   save(`hub-research-weekly-${stamp()}.csv`, csv(head, list.map(r => { const b = r.fly.length ? r.fly.reduce((m, f) => f.best < m.best ? f : m) : null;
-    return [r.wk, ...who(r.id), r.visits, r.days.size, r.own, r.mine, (r.secs / 60).toFixed(1), r.prac, b ? b.best.toFixed(2) : "", b ? b.mph.toFixed(2) : "", b ? b.setup : ""]; })));
+    return [r.wk, ...who(r.id), r.visits, r.days.size, r.own, r.mine, (r.secs / 60).toFixed(1), (Math.max(r.secs, Object.values(r.vv).reduce((t, d) => t + (typeof estSecs==="function" ? estSecs(d) : 0), 0)) / 60).toFixed(1), r.prac, b ? b.best.toFixed(2) : "", b ? b.mph.toFixed(2) : "", b ? b.setup : ""]; })));
   return list.length;
 };
 R.raw = async function(){
@@ -80,7 +80,7 @@ R.html = function(){
       <button type="button" class="btn sm" onclick="RESEARCH.go('raw')" ${R.busy ? "disabled" : ""}>Raw visits + active time</button>
       <button type="button" class="btn sm" onclick="RESEARCH.go('snapshot')" ${R.busy ? "disabled" : ""}>Full Hub snapshot</button>
     </div>
-    <p class="note" style="margin:6px 0 0">Weekly table: one row per athlete per week (Mon start) with visits, days opened, own-time visits, own-page visits, active minutes, practices attended and that week's best 10m fly and average MPH. Snapshot: every saved Hub list (results, attendance, Timed Thursday, logs, goals) as of today.</p>
+    <p class="note" style="margin:6px 0 0">Weekly table: one row per athlete per week (Mon start) with visits, days opened, own-time visits, own-page visits, measured and estimated minutes, practices attended and that week's best 10m fly and average MPH. Snapshot: every saved Hub list (results, attendance, Timed Thursday, logs, goals) as of today.</p>
     ${R.msg ? `<p class="note" style="margin:6px 0 0" role="status">${esc(R.msg)}</p>` : ""}</details>`;
 };
 })();

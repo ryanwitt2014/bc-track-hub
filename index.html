@@ -7365,21 +7365,44 @@ function logVisit(){
 }
 setTimeout(logVisit, 4000); // wait for coach sign-in to settle so coaches aren't counted
 window.addEventListener("hashchange", () => setTimeout(logVisit, 300));
-// ---- Active time (Dec 4 · Coach Witt): only seconds when the tab is on screen AND the kid scrolled/tapped/typed in the last 60 s ----
-const ACT = {secs:0, last:0, page:"hub", off:false};
-["scroll","pointerdown","keydown","touchstart","wheel"].forEach(ev => window.addEventListener(ev, () => { ACT.last = Date.now(); }, {passive:true, capture:true}));
-function actFlush(){
+// ---- Active time (Dec 4, reworked Dec 7 · Coach Witt) ----
+// Counts a second when the Hub is ON SCREEN (minimized, another app, or the phone locked = it stops: Page Visibility API)
+// and the kid has touched, scrolled or typed in the last 3 minutes (room to read a workout without touching).
+// Each stay on one page is capped at 20 minutes. Unsent seconds are saved on the phone and sent next time,
+// and the send on minimize uses a keep-alive request so iPhones don't drop it.
+const ACT = {secs:0, last:Date.now(), page:"hub", off:false, onPage:0};
+const ACT_IDLE = 180000, ACT_CAP = 20 * 60;
+["scroll","pointerdown","keydown","touchstart","wheel","mousemove"].forEach(ev => window.addEventListener(ev, () => { ACT.last = Date.now(); }, {passive:true, capture:true}));
+const actWho = () => SB && me && !/^(coach:|c:)/.test(me) && !coachOK() && ATHLETES.some(a => a.id === me);
+function actSend(row, keep){
+  if (keep && window.HUB_CONFIG && window.fetch) {   // survives the app being closed or minimized
+    try { fetch(HUB_CONFIG.url + "/rest/v1/hub_active", {method:"POST", keepalive:true, headers:{"apikey":HUB_CONFIG.anonKey, "Authorization":"Bearer " + HUB_CONFIG.anonKey, "Content-Type":"application/json", "Prefer":"return=minimal"}, body:JSON.stringify(row)}).catch(()=>{}); return; } catch(e) {}
+  }
+  SB.from("hub_active").insert(row).then(r => { if (r && r.error) { console.warn("active log", r.error.message); if (/does not exist|schema cache/i.test(r.error.message)) ACT.off = true; } }, () => {});
+}
+function actFlush(keep){
   try {
-    const n = Math.min(300, Math.round(ACT.secs)), page = ACT.page; ACT.secs = 0;
-    if (ACT.off || n < 5 || !SB || !me || /^(coach:|c:)/.test(me) || coachOK() || !ATHLETES.some(a => a.id === me)) return;
-    SB.from("hub_active").insert({ath: me, page, secs: n}).then(r => { if (r && r.error) { console.warn("active log", r.error.message); if (/does not exist|schema cache/i.test(r.error.message)) ACT.off = true; } }, () => {});
+    let n = Math.round(ACT.secs); const page = ACT.page;
+    if (ACT.off || !actWho()) { ACT.secs = 0; return; }
+    if (n < 5 && !keep) return;                              // tiny bits roll into the next send instead of being dropped
+    ACT.secs = 0; if (n < 1) return;
+    while (n > 0) { const k = Math.min(300, n); actSend({ath: me, page, secs: k}, keep); n -= k; }
+    try { localStorage.removeItem("hub-act-pend"); } catch(e) {}
   } catch(e) {}
 }
-setInterval(() => { if (document.visibilityState === "visible" && Date.now() - ACT.last < 60000) ACT.secs += 1; }, 1000);
-setInterval(actFlush, 45000);
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") actFlush(); });
-window.addEventListener("pagehide", actFlush);
-window.addEventListener("hashchange", () => { actFlush(); ACT.page = visitPage(); ACT.last = Date.now(); });
+// Seconds not sent yet are kept on the phone (in case the app is killed) and sent on the next open
+function actSave(){ try { if (ACT.secs >= 1 && actWho()) localStorage.setItem("hub-act-pend", JSON.stringify({ath: me, page: ACT.page, secs: Math.round(ACT.secs), at: Date.now()})); } catch(e) {} }
+setTimeout(() => { try { const p = JSON.parse(localStorage.getItem("hub-act-pend") || "null"); localStorage.removeItem("hub-act-pend");
+  if (p && p.ath === me && p.secs >= 1 && Date.now() - p.at < 3 * 864e5 && actWho()) actSend({ath: p.ath, page: p.page, secs: Math.min(300, p.secs)}); } catch(e) {} }, 6000);
+setInterval(() => {
+  if (document.visibilityState !== "visible" || Date.now() - ACT.last > ACT_IDLE || ACT.onPage >= ACT_CAP) return;
+  ACT.secs += 1; ACT.onPage += 1; if (ACT.secs % 10 === 0) actSave();
+}, 1000);
+setInterval(() => actFlush(false), 30000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { actSave(); actFlush(true); } else ACT.last = Date.now(); });
+window.addEventListener("pagehide", () => { actSave(); actFlush(true); });
+window.addEventListener("pageshow", () => { ACT.last = Date.now(); });
+window.addEventListener("hashchange", () => { actFlush(false); ACT.page = visitPage(); ACT.onPage = 0; ACT.last = Date.now(); });
 // Coach button: proves the database accepts minute rows (saves a 1-second test row, then deletes it).
 async function engTest(){
   ENG.test = "Checking…"; render();
@@ -7502,6 +7525,13 @@ function visPageName(p){
   const s = SECTIONS.find(x => x.id === p); return s ? s.name : p;
 }
 // ---- Dec 7 (Coach Witt): per-kid visit history, Coach Witt only (signed in as a coach AND picked "Ryan Witt" as your name) ----
+// Estimated time from page-to-page clicks (works for every visit ever logged, even before minute tracking):
+// time on a page = gap until their next page, capped at 20 min; a gap over 30 min = new session, last page gets 1 min.
+function estSecs(views){
+  const t = views.map(x => +new Date(x.at)).sort((a, b) => a - b); let s = 0;
+  t.forEach((x, i) => { const g = i + 1 < t.length ? (t[i+1] - x) / 1000 : Infinity; s += g <= 1800 ? Math.min(g, 1200) : 60; });
+  return s;
+}
 const isWitt = () => !!canPost && (me||"") === "coach:Ryan Witt";
 const VH = {id:null, state:"idle", v:[], a:[], err:""};
 async function visHist(id){
@@ -7526,13 +7556,15 @@ function histHTML(){
   const totS = VH.a.reduce((t, x) => t + (x.secs || 0), 0), first = VH.v.length ? VH.v[VH.v.length - 1].at : null;
   const looked = {}; VH.v.forEach(x => { if (/^a:/.test(x.page)) looked[x.page.slice(2)] = (looked[x.page.slice(2)] || 0) + 1; });
   const lookTxt = Object.entries(looked).sort((p, q) => q[1] - p[1]).map(([id, n]) => { const b = ATHLETES.find(z => z.id === id); return `${esc(b ? b.name : id)}${n > 1 ? " ×" + n : ""}`; }).join(" · ");
-  const list = Object.entries(days).sort((p, q) => q[1].t - p[1].t).map(([d, o]) => `<li><b>${esc(d)}</b> <span class="muted">· ${o.v.length} page${o.v.length===1?"":"s"}${o.s ? " · " + Math.max(1, Math.round(o.s/60)) + " active min" : ""}</span>
-      <div style="font-size:13px;margin-top:2px">${o.v.slice().reverse().map(x => `${esc(tm(x.at))} ${esc(visPageName(x.page))}`).join(" → ")}</div></li>`).join("");
+  const list = Object.entries(days).sort((p, q) => q[1].t - p[1].t).map(([d, o]) => { const e = Math.max(o.s, o.v.length ? estSecs(o.v) : 0);
+      return `<li><b>${esc(d)}</b> <span class="muted">· ${o.v.length} page${o.v.length===1?"":"s"} · ~${Math.max(1, Math.round(e/60))} min${o.s ? " (" + Math.max(1, Math.round(o.s/60)) + " measured)" : ""}</span>
+      <div style="font-size:13px;margin-top:2px">${o.v.slice().reverse().map(x => `${esc(tm(x.at))} ${esc(visPageName(x.page))}`).join(" → ")}</div></li>`; }).join("");
+  const estTot = Object.values(days).reduce((t, o) => t + Math.max(o.s, o.v.length ? estSecs(o.v) : 0), 0);
   return `<div class="panel" id="vh" style="margin-top:10px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap"><h3 style="margin:0">${esc(a.name)} · history</h3>${close}</div>
-    <p class="note" style="margin:4px 0 8px">First visit ${first ? esc(day(first) + " " + tm(first)) : "—"} · ${VH.v.length} page views · ${Math.round(totS/60)} active min total · <a href="#a-${esc(VH.id)}">Open their page</a></p>
+    <p class="note" style="margin:4px 0 8px">First visit ${first ? esc(day(first) + " " + tm(first)) : "—"} · ${VH.v.length} page views · ~${Math.round(estTot/60)} min on the Hub (${Math.round(totS/60)} measured) · <a href="#a-${esc(VH.id)}">Open their page</a></p>
     ${lookTxt ? `<p style="margin:0 0 8px"><b>Athletes they looked at:</b> ${lookTxt}</p>` : ""}
     <ul class="steps" style="margin:0">${list || "<li>No visits yet.</li>"}</ul>
-    <p class="note" style="margin:8px 0 0">Same page within 20 minutes counts once. Looking at other athletes is tracked from Dec 7 on; earlier visits just say "Another athlete."</p></div>`;
+    <p class="note" style="margin:8px 0 0">~ min = the better of measured minutes and an estimate from their clicks (time until their next page, up to 20 min a page). Measured minutes only count while the Hub is on screen, stop when they minimize it or lock the phone, and cap at 20 min a page. Looking at other athletes is tracked from Dec 7 on.</p></div>`;
 }
 const UNL = {open:false, msg:""};
 async function hubUnlock(id){
@@ -7738,6 +7770,6 @@ if (SB) {
 <script src="results2026.js?v=12-06j"></script>
 <script src="xc2026.js?v=12-06v"></script>
 <script src="coach.js?v=12-06v"></script>
-<script src="research.js?v=12-07a"></script>
+<script src="research.js?v=12-07b"></script>
 </body>
 </html>
