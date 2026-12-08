@@ -206,7 +206,7 @@ const HS = {
 /* ---- JH: same patterns, fewer sets, lighter, low-intensity plyos. 7th–8th from Dec 8, 6th from Jan 5 ---- */
 const JH = {
   tue:{
-   2:{e:[S("Standing broad jumps","2 × 3","Stick every landing."),S("Medicine ball chest passes","2 × 5","Light ball.")], s:[S("Goblet squats","1 × 10","Light dumbbell or bodyweight. Learn the setup."),S("Push-ups","1 × 6–10","Incline is fine.")], first:true},
+   2:{e:[S("Medicine ball chest passes","3 × 5"),S("Medicine ball slams","3 × 5"),S("Band external rotations","3 × 12"),S("Farmer's carries","3 × 20 yd")], s:[S("Goblet squats","3 × 8")], first:true, full:true},   // Dec 7 (Coach Witt): JH does the same full session as HS
    3:{e:[S("Standing broad jumps","2 × 3","Stick every landing."),S("Medicine ball chest passes","2 × 5","Light ball."),S("Medicine ball slams","2 × 5","Light ball.")], s:[S("Goblet squats","2 × 10"),S("Push-ups","2 × 6–10"),S("Dumbbell Romanian deadlift","1–2 × 10","Light."),S("Dumbbell rows","2 × 10")], a:[S("Dead bugs","2 × 8"),S("Farmer's carries","2 × 20 yd","Light.")]},
    6:{t:TESTS_JH, s:[S("Goblet squats","2 × 10"),S("Push-ups","2 × 6–10")], note:"6th graders: first day. Orientation and the movement check instead of tests."},
    7:{e:[S("Standing broad jumps","2 × 3"),S("Medicine ball chest passes","2 × 5"),S("Medicine ball slams","2 × 5")], s:[S("Goblet squats","2 × 8"),S("Push-ups","2 × 8"),S("Dumbbell Romanian deadlift","2 × 8"),S("Dumbbell rows","2 × 8")], a:[S("Reverse lunges","2 × 6/leg","Bodyweight."),S("Dead bugs","2 × 8")]},
@@ -236,7 +236,7 @@ const THX = {
  HS:{
   tue:{
    1:[S("Medicine ball chest passes","3 × 5"),S("Medicine ball slams","3 × 5"),S("Band external rotations","2 × 12"),S("Farmer's carries","3 × 20 yd")],
-   2:[S("Medicine ball chest passes","3 × 5"),S("Medicine ball slams","3 × 5"),S("Band external rotations","2 × 12"),S("Farmer's carries","3 × 20 yd")],
+   2:[S("Medicine ball chest passes","3 × 5"),S("Medicine ball slams","3 × 5"),S("Band external rotations","3 × 12"),S("Farmer's carries","3 × 20 yd")],   // Dec 7: 3 sets on everything
    3:[S("Standing broad jumps","3 × 3","Stick every landing."),S("Medicine ball slams","3 × 5"),S("Band external rotations","2 × 12"),S("Farmer's carries","3 × 20 yd")],
    6:[S("Dumbbell or barbell bench press","3 × 8","Record working weight, reps and RPE. Same variation every test."),S("Dumbbell row","3 × 8/arm"),S("Band external rotations","2 × 12")],
    7:[S("Medicine ball shot put-style press","3 × 4/side","New this week."),S("Medicine ball chest passes","3 × 5"),S("Dumbbell or barbell bench press","3 × 6"),S("Dumbbell row","3 × 8/arm"),S("Band external rotations","2 × 12")],
@@ -256,7 +256,7 @@ const THX = {
    11:[S("Rotational medicine ball scoop toss","3 × 3/side","Lighter on purpose: arrive at Feb 15 fresh."),S("Dumbbell overhead press","3 × 5"),S("Band face pulls","2 × 12")]}},
  JH:{
   tue:{
-   2:[],
+   2:[S("Medicine ball chest passes","3 × 5"),S("Medicine ball slams","3 × 5"),S("Band external rotations","3 × 12"),S("Farmer's carries","3 × 20 yd")],   // Dec 7: same as HS
    3:[S("Medicine ball chest passes","2 × 5","Light ball."),S("Medicine ball slams","2 × 5","Light ball."),S("Farmer's carries","2 × 20 yd","Light.")],
    6:[],
    7:[S("Medicine ball chest passes","2 × 5","Light ball."),S("Medicine ball slams","2 × 5","Light ball.")],
@@ -367,9 +367,9 @@ function session(p, lv){
   if (src.t) blocks.push({k:"test", n:"B · Testing", t: J ? "20–25 min" : "35–40 min", rows:src.t});
   if (sharedLift(src)) {
     const R2 = src.rounds > 1 ? src.rounds : 0;   // e.g. Dec 3: the whole throws block twice
-    if (src.e) blocks.push({k:"thx", n:"B · Throws block (throwers only)" + (R2 ? ` · do it ${R2} times through` : ""), t: R2 ? "25–30 min" : B ? (J ? "5–8 min" : "10 min") : (J ? "8–10 min" : "15 min"),
+    if (src.e) blocks.push({k:"thx", n:"B · Throws block (throwers only)" + (R2 ? ` · do it ${R2} times through` : ""), t: R2 ? "25–30 min" : B ? (J && !src.full ? "5–8 min" : "10 min") : (J && !src.full ? "8–10 min" : "15 min"),
       rows: B ? src.e.filter((r,i) => i<2 || /external rotation|face pull/i.test(r[0])) : src.e, rest: J ? "60 sec" : "60–90 sec on med ball throws, 45–60 sec on the rest"});
-    if (!src.lift.none) blocks.push({k:"team", n:"C · Team lift (whole team)", t: J ? "15 min" : src.t ? "15–20 min" : "25–30 min",
+    if (!src.lift.none) blocks.push({k:"team", n:"C · Team lift (whole team)", t: J && !src.full ? "15 min" : src.t ? "15–20 min" : "25–30 min",
       rows: B && !J ? src.s.slice(0, 4) : src.s, rest: J ? "45–60 sec" : "2–3 min on the heavier sets, 60–90 sec on the rest", lift: src.lift});
   } else {
   if (src.e) blocks.push({k:"exp", n:"B · Explosive development", t: B ? (J ? "8 min" : "10 min") : (J ? "10–12 min" : dn==="tue" ? "15 min" : "20 min"),

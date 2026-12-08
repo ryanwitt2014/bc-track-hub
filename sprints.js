@@ -280,7 +280,7 @@ const STR = {
   spring:{n:"March–May · Maintenance", ex:[["Trap-bar deadlift","2×3"],["Split squat","2×4 each"],["Single-leg RDL","2×6 each"],["Split-squat isometric","2×20–30 s each"],["Upper push + pull","2×5"],["Med-ball throws","2×3"]],
     note:"1–2 short sessions a week, heavy lower-body work on HIGH days only, 2–3 min between heavier sets, never to failure. Nothing heavy within 48 hours of a priority meet; no Nordics or new exercises in congested meet weeks or near championships. Hurdlers and jumpers with big event loads do less."},
 };
-STR.dec3.ex = STR.dec.ex.map(([n,p]) => [n, String(p).replace(/^\d(?:–\d)?(?=\s*[×x])/, "3")])
+STR.dec3.ex = STR.dec.ex.map(([n,p]) => [n, String(p).replace(/\b\d(?:–\d)?(?=\s*[×x])/g, "3")])   // every set count → 3 (incl. "2×20 s" side plank)
   .filter(([n]) => !/^Trap-bar deadlift/.test(n));   // Coach Witt, Dec 6: regular DB deadlift is in Tuesday X-Factor this week
 const STR_MOD = {red:"Reduced volume: one fewer set on each lift.", light:"Light: 2 sets, no new loads.", mod:"Moderate: normal sets, no new maxes, stop fresh.", intro:"Introductory: technique first, light loads."};
 
