@@ -7860,5 +7860,18 @@ if (SB) {
 <script src="coach.js?v=12-06v"></script>
 <script src="research.js?v=12-07d"></script>
 <script src="search.js?v=12-07a"></script>
+<script>
+// Dec 7 (Coach Witt): the December 3-set team lift just says "Lift" on screen and on printed sheets.
+// Display-only: the data keeps its full name so lift lookups still work.
+(function(){
+  const RE = /Team lift(?: \(whole team\))?\s*(?:\(December, 3 sets\)|·\s*December · Movement quality \(3 sets\))/gi;
+  const fix = n => { if (n.nodeType === 3) { if (RE.test(n.nodeValue)) { RE.lastIndex = 0; n.nodeValue = n.nodeValue.replace(RE, "Lift"); } RE.lastIndex = 0; return; }
+    if (n.nodeType !== 1 || /^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(n.nodeName)) return;
+    const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let t; while ((t = w.nextNode())) fix(t); };
+  fix(document.body);
+  new MutationObserver(ms => ms.forEach(m => { if (m.type === "characterData") fix(m.target); else m.addedNodes.forEach(fix); }))
+    .observe(document.body, {childList:true, subtree:true, characterData:true});
+})();
+</script>
 </body>
 </html>
