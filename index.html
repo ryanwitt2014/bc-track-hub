@@ -7394,7 +7394,8 @@ function engView(){
     ${top5 ? `<p class="note" style="margin:4px 0 0"><b>Most active this week:</b> ${top5}</p>` : ""}
     ${!(D.secs_total > 0) ? `<p style="margin:8px 0 0"><button type="button" class="btn sm" onclick="engTest()">Check minute tracking</button> <span class="note">${esc(ENG.test || "No minutes yet? Tap to test.")}</span></p>` : ""}
     <p class="note" style="margin:6px 0 0">Active time only counts while the hub is on screen <i>and</i> the kid scrolled, tapped or typed in the last minute, so a page left open doesn't count. Only kids who picked their name on a device are counted; coaches never are.
-      <button type="button" class="rl-x" onclick="loadEng()">${ENG.state==="loading" ? "Refreshing…" : "Refresh"}</button></p>`;
+      <button type="button" class="rl-x" onclick="loadEng()">${ENG.state==="loading" ? "Refreshing…" : "Refresh"}</button></p>
+    ${window.RESEARCH ? RESEARCH.html() : ""}`;
 }
 const VIS = {state:"idle", rows:[], recent:[], err:"", at:0, lv:"JH", sort:"last"};
 try { VIS.lv = localStorage.getItem("hub-vis-lv") || "JH"; } catch(e) {}
@@ -7619,5 +7620,6 @@ if (SB) {
 <script src="results2026.js?v=12-06j"></script>
 <script src="xc2026.js?v=12-06v"></script>
 <script src="coach.js?v=12-06v"></script>
+<script src="research.js?v=12-07a"></script>
 </body>
 </html>
