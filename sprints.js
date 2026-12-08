@@ -762,8 +762,8 @@ const XF_WEEKS = {   // new drills every week (Coach Witt, Dec 3: keep it fun). 
   });
   // Dec 7 (Coach Witt): Tue Dec 8 = no hurdle / jump technique; everyone lifts after X-Factor, then we bring hurdles + PV poles inside
   SP_WEEKS_HS.filter(w => w.n===2 && w.tue).forEach(w => ["out","in"].forEach(env => { const L = w.tue[env]; if (!L) return;
-    w.tue[env] = L.map(r => r && r.tech ? row("Equipment: grab hurdles and pole vault poles", "End of practice", {i:"tech", n:"Bring them inside for future practices."})
-      : r && r.str ? Object.assign({}, r, {n:"Everyone lifts today, right after X-Factor."}) : r); }));
+    const M = L.filter(r => !(r && r.tech)).map(r => r && r.str ? Object.assign({}, r, {n:"Everyone lifts today, right after X-Factor."}) : r);
+    w.tue[env] = [...M, row("Equipment: grab hurdles and pole vault poles", "End of practice", {i:"tech", n:"After the weight room: bring them inside for future practices."})]; }));
   // dated revisions (SP_REV): same rules
   Object.entries(SP_REV.HS).forEach(([ds, v]) => { const L = (v.sess||{}).out; if (!L) return;
     const wk = x => { const d = parseD(x.start); d.setDate(d.getDate()+6); return iso(d); }; const w = SP_WEEKS_HS.find(x => ds >= x.start && ds <= wk(x)); const dow = (parseD(ds).getDay()+6)%7;
@@ -1060,7 +1060,7 @@ SP.runBlocks = function(ds, lv, env){ return withLv(lv==="JH" ? "JH" : "HS", () 
     return {name: r.x + (it ? " · " + it[0] : ""), t: (minOf(r.p) ? r.p : "~" + min + " min"), rx: (r.list ? r.list.map((x,k)=>`${k+1}. ${x}`) : []).concat([r.p + (r.r ? " · rest " + r.r : "")]).concat(r.g ? ["Groups: " + r.g.join("/")] : []), tip: [r.n||"", r.cut ? "Hurdlers/jumpers may skip this set on a full-approach day." : ""].filter(Boolean).join(" ")};
   });
   return {title: dayTitle(i), sub: hlOf(i) + " day · " + (indoor ? "Indoor version" : "Outdoor version"), obj: (w && w.focus) || "", dur: DUR[i.dn] || "", blocks,
-    safety: "Max effort with full recovery: 2–3 min after short accelerations, ~3 min between timed flies, 4–6 min after longer flies. Indoors: only with traction, clear lanes and stopping room. Stop a rep if mechanics fall apart."};
+    safety: rows.some(r => r && (r.tt || /fl(y|ies|ying)/i.test(r.x||""))) ? "Max effort with full recovery: 2–3 min after short accelerations, ~3 min between timed flies, 4–6 min after longer flies. Indoors: only with traction, clear lanes and stopping room. Stop a rep if mechanics fall apart." : ""};   // Dec 7: timing/fly reminder only on fly days
 }); };
 /* ---------- views ---------- */
 function defaultSel(){
