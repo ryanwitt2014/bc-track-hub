@@ -218,27 +218,10 @@ const DRILLS = {
 const CATS_ORDER = ["Warm-up & mechanics","Acceleration","Max velocity","Power","Speed endurance","Hurdles","Jumps"];
 
 /* ---------- standard warm-up ---------- */
-const WARMUP_HS = [   // same list as Coaches → Edit Warm-ups → Sprinters
-  ["Easy jog","400m",""],
-  ["Leg swings","",""],
-  ["A-march","",""],
-  ["A-skips","",""],
-  ["A-switch / double taps","",""],
-  ["B-skips","",""],
-  ["Straight-leg bound","",""],
-  ["Mario bound","",""],
-  ["Single-leg jumps","",""],
-  ["Broad jumps","",""],
-  ["Fish / pogo, forward and reverse","",""],
-  ["Carioca","",""],
-  ["High knees","",""],
-  ["Butt kicks","",""],
-  ["Scoops","",""],
-  ["Ankle circles","",""],
-  ["Toes","",""],
-  ["Heels","",""],
-  ["Heel-toe glide","",""],
-  ["Strides","x 4",""],
+const WARMUP_HS = [   // same list as the Warm-ups page → Sprinters (Dec 7)
+  ["Leg swings","",""],["A-march","",""],["A-skips","",""],["A-switch / double taps","",""],["B-skips","",""],["Single-leg C-skips","",""],
+  ["Straight-leg bound","",""],["Mario bound","",""],["Single-leg jumps","",""],["Dru Hills","",""],["Broad jumps","",""],["Invisible box jumps","",""],
+  ["Fish / pogo, forward and reverse","",""],["Toes","",""],
   ["Jumpers","","Add your event warm-up from the Warm-ups page."],
 ];
 
@@ -477,7 +460,7 @@ const WARMUP_JH = [
   ["Ankling","1 min","2×10m, quiet quick feet."],
   ["Build-ups","1–2 min","2×20–30m at 70% then 80%. Indoors 2×10m easy, or skip them if stopping room is short."],
 ];
-const WU_TIME = {HS:"15–20 min", JH:"15–20 min"};   // JH 7th–8th do the same 20-step warm-up as HS (Dec 3)
+const WU_TIME = {HS:"15–20 min", JH:"15–20 min"};   // JH 7th–8th do the same warm-up as HS (Dec 3)
 const DUR_JH = {Mon:"35–45 min", Tue:"45–65 min", Wed:"35–45 min", Thu:"45–65 min", Fri:"45–60 min"};
 const ST_JH = {vol:["Home days are always optional.","sp-banner"],
   break:["Holiday: no required practices. Everything this week is optional; family and travel come first. Missed sessions are never made up.","sp-banner brk"],
@@ -727,7 +710,7 @@ const JH_NO = new Set(["fly20","pvcarry","pvplant","tjbound","tjhsj"]);   // not
 /* ---------- Coach Witt, Dec 3: the Holler week ----------
    Tue = starts + X-Factor + hurdle/jump technique; pure sprinters join the team lift (with distance + throws).
    Thu = Timed Thursday (Record. Rank. Publish.), then the team lift for hurdlers/jumpers. One lift a week per sprinter.
-   Pogos and broad jumps live in the 20-step warm-up only. All JH sprinters follow the HS sessions (JH dose). */
+   Pogos and broad jumps live in the warm-up only. All JH sprinters follow the HS sessions (JH dose). */
 const XF_DOSE = {JH:"JH: low end of the reps, low box, stop at the first sloppy rep."};
 const XF = (x, p, n, n2) => row("X-Factor · " + x, p, {i:"max", xf:true, r:"full rest, walk back", n: [n, n2].filter(Boolean).join(" ")});
 const XFB = (b, list, rounds, n) => row("X-Factor · " + b, rounds || "3 rounds", {i:"max", xf:true, r:"full rest between rounds", list, n: n || "Circuit: go through all 3 back to back, then repeat. 3 times through."});
@@ -1345,13 +1328,15 @@ const jlTag = r => r.jl ? ` [${r.jl.length===1 ? "Level "+r.jl[0]+" only" : "Lev
 const liftLine = r => { const L = typeof LIFTS!=="undefined" && LIFTS[r.lift]; return L ? `${r.x || L.name}${r.p?" ("+r.p+")":""}: ${(L.rows||L.ex||[]).map(e=>Array.isArray(e)?e.slice(0,2).join(" "):e).join(", ")}` : (r.x || r.lift); };
 const plain = r => r.wu ? `Standard ${CUR_LV==="JH"?"junior high":"sprint"} warm-up: ${WU_TIME[CUR_LV]}` : r.lift ? liftLine(r) : r.str ? `Weight room (${STR[r.str].n}, 30–35 min${r.mod?"; "+STR_MOD[r.mod].replace(/\.$/,"").replace(/:/g," ·"):""}): ${STR[r.str].ex.map(e=>e[0]+" "+e[1]).join(", ")}` : `${r.x}${r.p?": "+r.p:""}${r.r?" · rest "+r.r:""}${r.i&&INT[r.i]?" · "+INT[r.i][0]:""}${r.g?" ("+r.g.join("/")+")":""}${jlTag(r)}`;
 const SG = ["Sprints","Hurdles","Long Jump","High Jump","Pole Vault"];
+// "3 valid timed reps each" → "3 × flying 10m, timed" (was printing "10mvalid timed reps each")
+const flyTail = t => { t = String(t||"").trim().replace(/^valid timed reps each\b/i, "timed").replace(/^[,·]\s*/, ""); return t ? ", " + t : ""; };
 const listLines = r => (r.list||[]).map((x,k) => `${k+1}. ${x}`);   // X-Factor blocks: the circuit's drills, numbered
 function printLine(r){
-  if (r.wu) return CUR_LV==="JH" ? "Junior high warm-up (8–12 min): easy movement → dynamic mobility → A-march / skips / ankling → build-ups" : "Standard sprint warm-up (12–15 min): easy movement → dynamic mobility → A-skips / ankling / dribbles → build-ups → event prep";
+  if (r.wu) return CUR_LV==="JH" ? "Junior high warm-up (8–12 min): easy movement → dynamic mobility → A-march / skips / ankling → build-ups" : "Sprint warm-up (" + WU_TIME.HS + "): " + WARMUP_HS.filter(x => x[0]!=="Jumpers").map(x => x[0]).join(" → ") + ". Jumpers add their event warm-up.";
   if (r.lift) return liftLine(r) + ". Technique first, never to failure.";
   if (r.str) { const s = STR[r.str]; return `Weight room · ${s.n} (30–35 min): ${s.ex.map(e=>e[0]+" "+e[1]).join(" · ")}. Rest 60–90 s on the first two lifts, 30–45 s on the rest. ${r.mod?STR_MOD[r.mod]+" ":""}${s.note}`; }
   let p = r.p || "", m, q;
-  if ((m = r.x.match(/flying (\d+)m/i)) && (q = p.match(/^(\d+(?:–\d+)?)\s*(?:reps?)?(.*)$/))) p = `${q[1]}×flying ${m[1]}m${q[2]}`;
+  if ((m = r.x.match(/flying (\d+)m/i)) && (q = p.match(/^(\d+(?:–\d+)?)\s*(?:reps?)?(.*)$/))) p = `${q[1]}×flying ${m[1]}m${flyTail(q[2])}`;
   else if ((m = r.x.match(/^Timed (\d+)m starts/i)) && (q = p.match(/^(\d+(?:–\d+)?)\s*(?:attempts?)?(.*)$/))) p = `${q[1]}×${m[1]}m${q[2]}`;
   return `${r.x}${p?": "+p:""}${r.r?" · rest "+r.r:""}${r.i&&INT[r.i]?" · "+INT[r.i][0]:""}${r.g?" ("+r.g.join("/")+" only)":""}${r.cut?" · H/J may skip":""}${jlTag(r)}${r.n?" · "+r.n:""}`;
 }
@@ -1364,7 +1349,7 @@ const tplLines = T => [
   ...(T.steps ? (T.rounds ? [`${T.rounds} rounds:`] : []).concat(T.steps.map(([n,p,c])=>`${n}: ${p}${c?" · "+c:""}`)) : []),
   ...(T.rest ? [T.rest] : []), ...(T.end ? [T.end] : [])];
 /* ---------- Simple lines (Workouts page, athlete week, calendar): warm-up / reps / "View lifts" / cool-down, nothing else ---------- */
-const SWN = k => ({dec:"Dec", jan:"Jan", feb:"Feb", spring:"Spring", sA:"Winter A", sB:"Winter B"})[k] || k;
+const SWN = k => ({dec:"December", dec3:"December, 3 sets", jan:"January", feb:"February", spring:"Spring", sA:"Winter A", sB:"Winter B"})[k] || k;
 const GTAG = {S1:"S1", S2:"S2", S3:"S3", H:"Hurdles", J:"Jumps"};
 const sTag = r => { const g = (r.g||[]).filter(x=>GTAG[x]).map(x=>`[${GTAG[x]}]`); const l = r.jl ? [`[Level ${r.jl.length===1 ? r.jl[0] : r.jl[0]+"+"}]`] : []; return g.concat(l).join(" ") + (g.length||l.length ? " " : ""); };
 function simpleRow(r){
@@ -1372,7 +1357,7 @@ function simpleRow(r){
   if (r.lift) { const L = typeof LIFTS!=="undefined" && LIFTS[r.lift]; return L ? L.name.split(" · ")[0] : r.x || r.lift; }
   if (r.str) return `Team Lift (${SWN(r.str)})`;
   let p = r.p || "", m, q;
-  if ((m = r.x.match(/flying (\d+)m/i)) && (q = p.match(/^(\d+(?:–\d+)?)\s*(?:reps?)?(.*)$/))) return `${sTag(r)}${q[1]} × flying ${m[1]}m${q[2]}${r.r?" · rest "+r.r:""}`;
+  if ((m = r.x.match(/flying (\d+)m/i)) && (q = p.match(/^(\d+(?:–\d+)?)\s*(?:reps?)?(.*)$/))) return `${sTag(r)}${q[1]} × flying ${m[1]}m${flyTail(q[2])}${r.r?" · rest "+r.r:""}`;
   return `${sTag(r)}${r.x}${p?": "+p:""}${r.r && !/walk back$/.test(r.r) ? " · rest "+r.r : r.r ? " · "+r.r : ""}`;
 }
 function simpleItems(i, LV, d){

@@ -1190,6 +1190,15 @@ const V = q => "https://www.youtube.com/results?search_query=" + encodeURICompon
 const SEASON_START = "2026-12-01";
 let WORKOUTS = [], RAW_STARTS = [];
 
+// Dec 7 (Coach Witt): the sprinter warm-up, in order (no jog, carioca, high knees, butt kicks, scoops, ankle circles, heels or strides)
+const SPRINT_WU_V = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+const SPRINT_WU = [
+  {t:"Leg swings", d:"", url:SPRINT_WU_V("leg swings warm up sprinters")},{t:"A-march", d:"", url:SPRINT_WU_V("A march drill")},{t:"A-skips", d:"", url:SPRINT_WU_V("A skip drill")},
+  {t:"A-switch / double taps", d:""},{t:"B-skips", d:"", url:SPRINT_WU_V("B skip drill")},{t:"Single-leg C-skips", d:"", url:SPRINT_WU_V("C skip drill sprinters")},
+  {t:"Straight-leg bound", d:"", url:SPRINT_WU_V("straight leg bound drill")},{t:"Mario bound", d:""},{t:"Single-leg jumps", d:""},
+  {t:"Dru Hills", d:"", url:SPRINT_WU_V("Dru Hills sprint drill")},{t:"Broad jumps", d:"", url:SPRINT_WU_V("standing broad jump")},{t:"Invisible box jumps", d:"", url:SPRINT_WU_V("invisible box jumps drill")},
+  {t:"Fish / pogo, forward and reverse", d:"", url:SPRINT_WU_V("pogo hops drill")},{t:"Toes", d:""},
+  {t:"Jumpers: add your event warm-up from the Warm-ups page", d:"", link:"#warmups"}];
 let WARMUPS = {
   stretch: null, // filled from STRETCH_DEFAULT below
   practice:[
@@ -1210,7 +1219,7 @@ let WARMUPS = {
     {t:"Strides", d:"4 x 80m @ 80%"},
   ],
   sprint:[
-    {t:"Easy jog", d:"400m"},{t:"Leg swings", d:"", url:V("leg swings warm up sprinters")},{t:"A-march", d:"", url:V("A march drill")},{t:"A-skips", d:"", url:V("A skip drill")},{t:"A-switch / double taps", d:""},{t:"B-skips", d:"", url:V("B skip drill")},{t:"Straight-leg bound", d:"", url:V("straight leg bound drill")},{t:"Mario bound", d:""},{t:"Single-leg jumps", d:""},{t:"Broad jumps", d:"", url:V("standing broad jump")},{t:"Fish / pogo, forward and reverse", d:"", url:V("pogo hops drill")},{t:"Carioca", d:"", url:V("carioca drill")},{t:"High knees", d:"", url:V("high knees drill")},{t:"Butt kicks", d:""},{t:"Scoops", d:""},{t:"Ankle circles", d:""},{t:"Toes", d:""},{t:"Heels", d:""},{t:"Heel-toe glide", d:""},{t:"Strides", d:"x 4"},{t:"Jumpers: add your event warm-up from the Warm-ups page", d:"", link:"#warmups"},
+    ...SPRINT_WU.map(x => Object.assign({}, x)),
   ],
   sprintjh:[
     {t:"Easy movement", d:"3 min"},
@@ -3347,6 +3356,7 @@ function normDistWarm(){
     (d.combos||[]).forEach(cb => { if ((cb.groups||[]).some(g => g==="Distance" || g==="Mid Distance") && !(cb.groups||[]).some(g => g==="Sprints")) cb.items = fix(cb.items); }); }));
   if (WARMUPS && Array.isArray(WARMUPS.distance)) WARMUPS.distance = WARMUPS.distance.filter(x => !/ankling|pogo/i.test(x.t||""));   // no ankling, no pogos
   if (WARMUPS) WARMUPS.cooldown = [{t:"General stretching / mobility", d:"5–10 min"}];   // every program's cool-down
+  if (WARMUPS) WARMUPS.sprint = SPRINT_WU.map(x => Object.assign({}, x));   // Dec 7: the code list wins over any older saved copy
   (WORKOUTS||[]).forEach(w => (w.days||[]).forEach(d => { let ds = ""; try { ds = iso(dayDate(w, d.day)); } catch(e) {}
     ["Distance","Mid Distance"].forEach(g => { const arr = d.groups && d.groups[g]; if (!arr) return;
       d.groups[g] = arr.map(i => /^\s*cool-?down\b/i.test(i.t||"") ? Object.assign({}, i, {t:"Cool-down: general stretching / mobility, 5–10 min"}) : i);
@@ -3357,9 +3367,9 @@ function normDistWarm(){
 }
 /* Dec 4 (Coach Witt): no rules/approval warnings anywhere ("confirm with the AD", "if limited contact is approved", "tentative", IHSAA notes).
    Strips them from whatever is posted in the plan: whole warning sentences and (parenthetical) asides. */
-const RULE_RE = /limited[- ]contact|school[- ]approv|approved by|ihsaa|\bthe AD\b|athletic (director|department)|district policy|tentative|pending school|sport-specific (drills|work|training)|no sprint-specific|if permitted|where permitted|is permitted/i;
+const RULE_RE = /limited[- ]contact|school[- ]approv|approved by|ihsaa|\bthe AD\b|athletic (director|department)|district policy|confirm with (?:the )?AD\b|tentative|pending school|sport-specific (drills|work|training)|no sprint-specific|if permitted|where permitted|is permitted/i;
 function noRules(x){
-  let t = String(x||"").replace(/\s*\([^)]*(?:limited[- ]contact|school[- ]approv|ihsaa|the AD\b|athletic director|district policy|tentative|permitted)[^)]*\)/ig, "");
+  let t = String(x||"").replace(/\s*\([^)]*(?:limited[- ]contact|school[- ]approv|ihsaa|the AD\b|with AD\b|athletic director|district policy|tentative|permitted)[^)]*\)/ig, "");
   t = t.split(/(?<=[.!?])\s+/).map(p => p.split(/\s*·\s*/).filter(q => !RULE_RE.test(q)).join(" · ")).filter(Boolean).join(" ");
   return t.replace(/\s*·\s*$/,"").replace(/\s{2,}/g," ").trim();
 }
@@ -3385,7 +3395,7 @@ const JH_SPEED_THU = ["2026-12-10","2027-01-07","2027-01-21","2027-02-04"];
 const isWinterCoachDay = (ds, day) => (day==="Tue" || day==="Thu") && ds >= WINTER_ALIGN.from && ds <= WINTER_ALIGN.to && !(ds >= WINTER_ALIGN.brk[0] && ds <= WINTER_ALIGN.brk[1]);
 const TT_800 = [
   "Timed Thursday with the sprinters: every HS 800 (Hybrid) runner. Record. Rank. Publish.",
-  "Warm-up: the sprinter warm-up (all 20 steps, ends with 4 strides)",
+  "Warm-up: the sprinter warm-up",
   "Timed Thursday: 3 × 10m flies through the speed gates (20m run-in), walk back about 3 min between reps. Best rep gets ranked; PRs and MPH get posted.",
   "After the flies: team lift if you didn't lift Tuesday. Lifted Tuesday? Optional light lift (2 sets, no soreness) or you're done.",
   "Cool-down: general stretching / mobility, 5–10 min"];
@@ -7595,7 +7605,7 @@ if (SB) {
 <script src="reportcard.js?v=12-06a"></script>
 <script src="runsheet.js?v=12-04x"></script>
 <script src="intelligence.js?v=12-01a"></script>
-<script src="sprints.js?v=12-07a"></script>
+<script src="sprints.js?v=12-07b"></script>
 <script src="sprint2.js?v=12-04i"></script>
 <script src="exlib.js?v=12-03w"></script>
 <script src="jh.js?v=12-04i"></script>
