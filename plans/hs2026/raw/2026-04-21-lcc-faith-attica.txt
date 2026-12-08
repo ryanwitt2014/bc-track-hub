@@ -1,0 +1,329 @@
+Boys 100 Meter Dash
+
+PLACE ATHLETE TEAM MARK PTS HEAT
+1 Mason Meister SR Lafayette Central Catholic 11.51 10 3
+2 Eli Thompson SO Lafayette Central Catholic 11.86 8 3
+3 Noah Smith SR Lafayette Central Catholic 11.91 6 3
+4 Ezra Church JR Faith Christian School 12.12 5 3
+5 Ezreall Roberson FR Benton Central 12.24 4 2
+6 Eliyjah Roberson SO Benton Central 12.35 3 3
+7 Gunner Payne SO Attica 12.37 2 3
+8 Matthew Drake JR Benton Central 12.39 1 2
+9 Kayden Wade SO Benton Central 12.48 2
+10 Haydon Snowden SO Attica 12.50 3
+11 Tyler Schmidt FR Lafayette Central Catholic 12.65 3
+12 William Schenke SO Faith Christian School 13.20 2
+13 Samuel Roeske SO Faith Christian School 14.41 2
+14 Kian Yeary SO Benton Central 15.01 1
+15 Otoniel Padilla-Aquino SO Benton Central 15.07 1
+16 Addai Skidmore SO Faith Christian School 15.09 2
+17 William Eberle FR Attica 15.32 1
+Girls 100 Meter Dash
+
+PLACE ATHLETE TEAM MARK PTS HEAT
+1 Kenzie Goff SO Attica 13.46 10 2
+2 Maddie Peterson SR Benton Central 13.59 8 2
+3 Sarah Switzer JR Lafayette Central Catholic 13.89 6 2
+4 Kylie Leung SO Faith Christian School 13.97 5 2
+5 Riley Sowders FR Benton Central 14.19 4 2
+6 Kendall Gephart JR Benton Central 14.33 3 2
+7 Paige Renfrow SO Benton Central 14.46 2 2
+8 Prezlee Slinker SR Attica 14.87 1 2
+9 Sophie McCain SR Faith Christian School 14.94 1
+10 Lexi Lux JR Faith Christian School 15.08 1
+11 Paola Vazquez-Chavez FR Lafayette Central Catholic 15.15 1
+12 Brianna Mendoza FR Benton Central 15.63 1
+13 Veda Duttlinger SO Benton Central 15.72 1
+14 Millie Pozos JR Faith Christian School 16.30 1
+Boys 200 Meter Dash
+
+PLACE ATHLETE TEAM MARK PTS HEAT
+1 Eliyjah Roberson SO Benton Central 24.07 10 3
+2 Gary Collier SR Lafayette Central Catholic 24.25 8 3
+3 Noah Smith SR Lafayette Central Catholic 24.35 6 3
+4 Emik Tashkenbaev SO Faith Christian School 24.74 5 3
+5 Tyler Schmidt FR Lafayette Central Catholic 25.02 4 3
+6 Alex Glotzbach JR Benton Central 25.02 3 2
+7 Kayden Wade SO Benton Central 25.62 2 2
+8 Christian McCain SO Faith Christian School 26.06 1 3
+9 William Schenke SO Faith Christian School 26.88 2
+10 Noah Byers Lafayette Central Catholic 28.58 3
+11 Samuel Roeske SO Faith Christian School 30.13 2
+12 Addai Skidmore SO Faith Christian School 30.95 2
+13 Otoniel Padilla-Aquino SO Benton Central 31.30 2
+14 William Eberle FR Attica 32.00 2
+15 Kian Yeary SO Benton Central 32.65 1
+Girls 200 Meter Dash
+
+PLACE ATHLETE TEAM MARK PTS HEAT
+1 Allison Caplinger JR Faith Christian School 27.13 10 3
+2 Sarah Switzer JR Lafayette Central Catholic 27.91 8 3
+3 Sarah Lambeck FR Benton Central 29.23 6 3
+4 Jiaya Miao JR Faith Christian School 29.48 5 3
+5 Ava Hands SO Benton Central 29.72 4 3
+6 Paige Renfrow SO Benton Central 29.97 3 3
+7 Patience Bice SR Benton Central 30.68 2 2
+8 Sophie McCain SR Faith Christian School 30.83 1 3
+9 Kendall Gephart JR Benton Central 30.93 3
+10 Adie King JR Faith Christian School 30.98 2
+11 Lexi Lux JR Faith Christian School 31.60 1
+12 Grace Cary FR Faith Christian School 31.93 2
+13 Brianna Mendoza FR Benton Central 32.18 1
+14 Zoe Butzke SO Benton Central 32.93 2
+15 Millie Pozos JR Faith Christian School 33.67 2
+Boys 400 Meter Dash
+
+PLACE ATHLETE TEAM MARK PTS HEAT
+1 Alex Glotzbach JR Benton Central 54.24 10 2
+2 Andrew Dawalt SR Faith Christian School 55.24 8 2
+3 Peyton Thayer SR Benton Central 56.10 6 2
+4 Josh Herter SO Faith Christian School 57.00 5 2
+5 Benjamin Zamora SR Lafayette Central Catholic 57.75 4 2
+6 Rocco Falcon FR Attica 58.11 3 1
+7 Sawyer Shidler FR Lafayette Central Catholic 1:02.77 2 1
+8 Parker VanAllen JR Benton Central 1:03.12 1 1
+9 Samuel Penn SO Lafayette Central Catholic 1:05.90 2
+10 Kian Yeary SO Benton Central 1:16.03 1
+11 Eli Foster SO Attica 1:17.13 2
+Girls 400 Meter Dash
+
+PLACE ATHLETE TEAM MARK PTS HEAT
+1 Allison Caplinger JR Faith Christian School 1:02.19 10 2
+2 Maddie Peterson SR Benton Central 1:04.80 8 2
+3 Sarah Switzer JR Lafayette Central Catholic 1:04.96 6 2
+4 Sarah Lambeck FR Benton Central 1:09.51 5 2
+5 Ava Hands SO Benton Central 1:09.54 4 2
+6 Adie King JR Faith Christian School 1:10.80 3 2
+7 Tessa Claus SO Faith Christian School 1:15.18 2 1
+8 Parker Thayer FR Faith Christian School 1:26.43 1 1
+9 Elira Bexheti FR Attica 1:44.34 1
+Boys 800 Meter Run
+
+PLACE ATHLETE TEAM MARK PTS
+1 Hunter Lehe SO Faith Christian School 2:11.31 10
+2 Harvey Camp FR Faith Christian School 2:18.41 8
+3 Jonah Fleming SR Benton Central 2:19.95 6
+4 Colin Carpenter SR Lafayette Central Catholic 2:28.82 5
+5 Sam Fleming JR Benton Central 2:29.80 4
+6 Zach Meister SO Faith Christian School 2:29.84 3
+7 Brady Clark SR Faith Christian School 2:35.70 2
+8 Chayse Crowder FR Attica 3:18.91 1
+Girls 800 Meter Run
+
+PLACE ATHLETE TEAM MARK PTS
+1 Kimberly Caplinger FR Faith Christian School 2:27.31 10
+2 Loralei Rayman SO Benton Central 2:35.60 8
+3 Harlo Holder FR Benton Central 2:38.35 6
+4 Diana Escalera FR Lafayette Central Catholic 2:39.58 5
+5 Maggie Rayman FR Benton Central 2:44.88 4
+6 Yaritza Torres-Muro SO Lafayette Central Catholic 3:02.88 3
+7 Margaret Cunningham FR Attica 3:20.16 2
+8 Grace Durham FR Faith Christian School 3:32.63 1
+Boys 1600 Meter Run
+
+PLACE ATHLETE TEAM MARK PTS
+1 Hunter Lehe SO Faith Christian School 5:00.50 10
+2 Owen Seeley SR Lafayette Central Catholic 5:23.43 8
+3 Max Smitley JR Faith Christian School 5:25.51 6
+4 Jonas Fuller SO Faith Christian School 5:28.07 5
+5 Sam Fleming JR Benton Central 5:28.73 4
+Girls 1600 Meter Run
+
+PLACE ATHLETE TEAM MARK PTS
+1 Loralei Rayman SO Benton Central 5:37.02 10
+2 Lilli Roeske SO Faith Christian School 6:22.59 8
+3 Margaret Cunningham FR Attica 7:14.93 6
+Boys 3200 Meter Run
+
+PLACE ATHLETE TEAM MARK PTS
+1 Rocco Falcon FR Attica 11:31.41 10
+2 Jordan Dowden JR Lafayette Central Catholic 11:45.66 8
+3 Jamison Dowden FR Lafayette Central Catholic 12:01.73 6
+4 Adler Payne FR Benton Central 13:58.90 5
+Girls 3200 Meter Run
+
+PLACE ATHLETE TEAM MARK PTS
+1 Harlo Holder FR Benton Central 12:24.85 10
+2 Madi Walkup 8 Faith Christian School 13:15.90 8
+Girls 100 Meter Hurdles
+
+PLACE ATHLETE TEAM MARK PTS
+1 Keagan Strickland SR Benton Central 17.76 10
+2 Morgan Gudeman JR Faith Christian School 18.63 8
+3 Olivia Heath FR Lafayette Central Catholic 19.54 6
+4 Ainsley Herron JR Faith Christian School 20.08 5
+5 Reagan Wickes JR Faith Christian School 20.23 4
+6 Avilyn Martin FR Attica 20.38 3
+7 Zoe Butzke SO Benton Central 22.11 2
+Boys 110 Meter Hurdles
+
+PLACE ATHLETE TEAM MARK PTS
+1 Cruz Curillo SO Lafayette Central Catholic 23.71 10
+2 Eli Foster SO Attica 24.67 8
+Boys 300 Meter Hurdles
+
+PLACE ATHLETE TEAM MARK PTS
+1 Guirdelensky Auguste FR Faith Christian School 54.66 10
+2 Calvin Smitley FR Faith Christian School 56.18 8
+3 Cruz Curillo SO Lafayette Central Catholic 58.95 6
+Girls 300 Meter Hurdles
+
+PLACE ATHLETE TEAM MARK PTS
+1 Riley Sowders FR Benton Central 52.86 10
+2 Morgan Gudeman JR Faith Christian School 55.35 8
+3 Olive Budreau JR Benton Central 57.70 6
+4 Paige Perez JR Lafayette Central Catholic 57.91 5
+5 Laurana Dillon JR Benton Central 58.09 4
+6 Reagan Wickes JR Faith Christian School 1:00.71 3
+7 Ainsley Herron JR Faith Christian School 1:05.70 2
+Boys 4x100 Meter Relay
+
+PLACE TEAM MARK PTS
+1 Lafayette Central Catholic 45.03 10
+2 Faith Christian School 47.40 8
+3 Benton Central 47.41 6
+4 Attica 48.44 5
+Girls 4x100 Meter Relay
+
+PLACE TEAM MARK PTS
+1 Benton Central 55.70 10
+2 Faith Christian School 56.25 8
+3 Attica 56.27 6
+4 Faith Christian School 1:02.32
+Boys 4x800 Meter Relay
+
+PLACE TEAM MARK PTS
+1 Lafayette Central Catholic 9:48.24 10
+2 Benton Central 9:50.04 8
+3 Faith Christian School 10:06.80 6
+4 Attica 13:13.24 5
+Girls 4x800 Meter Relay
+
+PLACE TEAM MARK PTS
+1 Benton Central 11:20.82 10
+2 Faith Christian School 13:31.83 8
+Boys High Jump
+
+PLACE ATHLETE TEAM MARK PTS
+1 Tyler Schmidt FR Lafayette Central Catholic 5-8 10
+2 Jacob Hill SR Faith Christian School 5-6 8
+3 Guirdelensky Auguste FR Faith Christian School 5-4 6
+4 Cole Bellemo FR Attica 5-2 5
+5 Otoniel Padilla-Aquino SO Benton Central 4-6 4
+Girls High Jump
+
+PLACE ATHLETE TEAM MARK PTS
+1 Olivia Heath FR Lafayette Central Catholic 4-10 10
+2 Keagan Strickland SR Benton Central 4-8 8
+3 Taylor Hill FR Faith Christian School 4-8 6
+4 Avilyn Martin FR Attica 4-6 5
+5 Paige Perez JR Lafayette Central Catholic 4-6 4
+6 Gracelyn Vredenburgh FR Attica 4-2 3
+7 Maggie Rayman FR Benton Central 4-0 2
+8 Riley Sowders FR Benton Central 4-0 1
+9 Zoe Butzke SO Benton Central 4-0
+Boys Long Jump
+
+PLACE ATHLETE TEAM MARK PTS
+1 Jacob Hill SR Faith Christian School 16-8 10
+2 Ezreall Roberson FR Benton Central 16-1 8
+3 Kayden Wade SO Benton Central 15-7 6
+4 Matthew Drake JR Benton Central 14-7 5
+5 Jackson Newkirk JR Lafayette Central Catholic 14-4.5 4
+6 Guirdelensky Auguste FR Faith Christian School 14-1 3
+7 Parker VanAllen JR Benton Central 14-1 2
+8 Gunner Payne SO Attica 13-11.5 1
+9 Ezra Church JR Faith Christian School 13-11
+10 Haydon Snowden SO Attica 13-9
+11 Cole Bellemo FR Attica 12-7.5
+Girls Long Jump
+
+PLACE ATHLETE TEAM MARK PTS
+1 Patience Bice SR Benton Central 13-7.5 10
+2 Sarah Lambeck FR Benton Central 12-11 8
+3 Kenzie Goff SO Attica 12-7 6
+4 Taylor Hill FR Faith Christian School 12-2 5
+5 Josephine Reising FR Faith Christian School 10-5 4
+6 Kelsey Olehy JR Faith Christian School 10-2.5 3
+7 Gracelyn Vredenburgh FR Attica 8-6 2
+Boys Discus
+
+PLACE ATHLETE TEAM MARK PTS
+1 Denton Simmons SR Attica 120-2 10
+2 Logan Hoaks SR Benton Central 116-6 8
+3 Bransen Jones SO Benton Central 116-5 6
+4 Dominic Dean JR Benton Central 114-7 5
+5 Aramis Martinez SR Benton Central 112-11 4
+6 Carson Brost FR Benton Central 97-5 3
+7 Miguel Cabrera JR Lafayette Central Catholic 92-10 2
+8 Nathan Delgatto SO Lafayette Central Catholic 92-10 1
+9 Zane Hall SO Faith Christian School 89-3
+10 Dominick Delgatto JR Lafayette Central Catholic 89-2
+11 Peyton Loy SO Attica 88-5
+12 Joe Schnerre SO Lafayette Central Catholic 85-8
+13 Liam Miller FR Faith Christian School 73-1
+14 Josiah Barnett JR Attica 68-9
+15 Hayden Pitts SO Attica 64-6
+16 Ethan Hood FR Benton Central 59-11
+Girls Discus
+
+PLACE ATHLETE TEAM MARK PTS HEAT
+1 Sophia Zarate SR Benton Central 122-0 10 2
+2 Ashira Dean SO Benton Central 96-5 8 2
+3 Paola Vazquez-Chavez FR Lafayette Central Catholic 90-10 6 2
+4 Lydia VanDame SR Faith Christian School 80-10 5 2
+5 Anna Claus JR Faith Christian School 77-0 4 2
+6 Kenzie Oswald FR Benton Central 76-4 3 2
+7 Mariana Casas Munoz FR Lafayette Central Catholic 74-9 2 2
+8 Azlee Reynolds JR Benton Central 70-5 1 2
+9 Jordan Jablonski SO Lafayette Central Catholic 67-9 1
+10 Veda Duttlinger SO Benton Central 65-0 2
+11 Briseis Dean FR Benton Central 64-3 2
+12 Cailey Jones FR Benton Central 59-2 2
+13 Grace Roberts FR Faith Christian School 49-9 1
+14 Lillian Irwin SR Attica 47-6 1
+15 Isabel Aldridge SO Attica 46-10 1
+16 Jowenna Kamau SO Lafayette Central Catholic 42-7 1
+17 Emily Mullendore FR Benton Central 40-3 1
+18 Serenity Hill FR Attica 39-5 1
+Boys Shot Put
+
+PLACE ATHLETE TEAM MARK PTS
+1 Zachariah Sheckler SR Attica 43-9 10
+2 Denton Simmons SR Attica 38-9 8
+3 Aramis Martinez SR Benton Central 37-0 6
+4 Logan Hoaks SR Benton Central 36-10 5
+5 Dominic Dean JR Benton Central 36-1 4
+6 Dominick Delgatto JR Lafayette Central Catholic 36-0 3
+7 Zane Hall SO Faith Christian School 35-8 2
+8 Anthony Askren SO Attica 35-0.5 1
+9 Bransen Jones SO Benton Central 32-11
+10 Carson Brost FR Benton Central 32-4
+11 Nathan Delgatto SO Lafayette Central Catholic 31-7
+12 Miguel Cabrera JR Lafayette Central Catholic 29-11.5
+13 Hayden Pitts SO Attica 28-7
+14 Liam Miller FR Faith Christian School 25-6
+15 Joe Schnerre SO Lafayette Central Catholic 25-0.5
+16 Ethan Hood FR Benton Central 24-4
+Girls Shot Put
+
+PLACE ATHLETE TEAM MARK PTS HEAT
+1 Sophia Zarate SR Benton Central 32-5.5 10 2
+2 Azlee Reynolds JR Benton Central 28-11 8 2
+3 Ashira Dean SO Benton Central 27-1 6 2
+4 Mariana Casas Munoz FR Lafayette Central Catholic 26-7.5 5 2
+5 Sarah Hoey JR Lafayette Central Catholic 25-10 4 2
+6 Anna Claus JR Faith Christian School 25-9 3 2
+7 Lydia VanDame SR Faith Christian School 25-2 2 2
+8 Briseis Dean FR Benton Central 24-5.5 1 2
+9 Kenzie Oswald FR Benton Central 24-4 2
+10 Paola Vazquez-Chavez FR Lafayette Central Catholic 23-5.5 2
+11 Lillian Irwin SR Attica 23-1 1
+12 Aubrey Bartkowiak SR Attica 22-6 2
+13 Cailey Jones FR Benton Central 20-3 1
+14 Jordan Jablonski SO Lafayette Central Catholic 18-10.5 1
+15 Grace Roberts FR Faith Christian School 18-5.5 1
+16 Jowenna Kamau SO Lafayette Central Catholic 18-4 1
+17 Serenity Hill FR Attica 17-3 1
+18 Emily Mullendore FR Benton Central 15-4 1
+19 Elira Bexheti FR Attica 14-3 1
