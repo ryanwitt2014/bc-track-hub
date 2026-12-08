@@ -109,6 +109,9 @@ h3{font-size:19px;font-weight:600}
 #hub-lock{position:fixed;inset:0;z-index:9999;background:var(--bg,#fff);display:grid;place-items:center;padding:20px;overflow:auto}
 #hub-lock .lk-card{max-width:440px;width:100%;background:var(--surface,#fff);border:1px solid var(--line,#ccc);border-radius:14px;padding:22px}
 #hub-lock h2{margin:4px 0 8px}
+#hub-lock .lk-must{background:#b3261e;color:#fff;border-radius:10px;padding:12px 14px;margin:10px 0 12px;font:800 18px/1.3 var(--body);text-align:center;letter-spacing:.01em}
+#hub-lock .lk-steps{margin:0 0 12px;padding-left:22px;font-size:16px;line-height:1.45}#hub-lock .lk-steps li{margin:0 0 6px}
+#hub-lock .lk-go{display:block;text-align:center;font-size:18px;padding:14px 16px}
 .vh .vh-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
 .vh-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:12px 0 4px}
 .vh-tile{background:var(--chip);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
@@ -1164,7 +1167,9 @@ const ATHLETES = [
   {"id": "jh-kayden-siddens", "name": "Kayden Siddens", "level": "JH", "g": "B", "grade": 7, "cats": ["Mid Distance", "Sprints", "Hurdles", "Long Jump", "High Jump", "Pole Vault", "Shot Put", "Discus"], "events": [], "prs": {}, "goals": {}, "log": [], "meets": [], "pri": {}, "isNew": true},
   // Nov 30, 2026: joining (told Coach Witt directly); Google Form still to come
   {"id": "hs-aldrin-castro-montero", "name": "Aldrin Castro-Montero", "level": "HS", "g": "B", "grade": 9, "cats": ["Mid Distance"], "events": [], "prs": {}, "goals": {}, "log": [], "meets": [], "pri": {}, "isNew": true, "aka": ["Aldrin Montero"]},
-  {"id": "hs-sydney-groves", "name": "Sydney Groves", "level": "HS", "g": "G", "grade": 10, "cats": [], "events": [], "prs": {}, "goals": {}, "log": [], "meets": [], "pri": {}, "isNew": true}
+  {"id": "hs-sydney-groves", "name": "Sydney Groves", "level": "HS", "g": "G", "grade": 10, "cats": [], "events": [], "prs": {}, "goals": {}, "log": [], "meets": [], "pri": {}, "isNew": true},
+  // Dec 8, 2026: Google Form (first year, events not sure yet; Science Olympiad, Super Mileage, Academic Super Bowl in winter)
+  {"id": "hs-ian-atkinson", "name": "Ian Atkinson", "level": "HS", "g": "B", "grade": 9, "cats": [], "events": [], "prs": {}, "goals": {}, "log": [], "meets": [], "pri": {}, "isNew": true}
 ];
 // Coach Witt, Dec 3: off the roster (transferred, homeschooled, or fake form entries). Kept out even if a saved roster add lists them.
 const ROSTER_OUT = ["hs-jose","hs-olivia-hall","jh-lena-hall","jh-zyana-felker","jh-zuria-felker","jh-violet-emerich","hs-ashira-dean"];
@@ -2011,7 +2016,8 @@ const RECRUITS_SEED = [
   {"id": "kyler-stillbower", "name": "Kyler Stillbower", "lvl": "JH", "g": "B", "grade": 6, "sport": "", "status": "open", "src": "Interest form: named by Emmerson Church"},
   {"id": "aaron-kerkhoff", "name": "Aaron Kerkhoff", "lvl": "JH", "g": "B", "grade": 7, "sport": "", "status": "open", "src": "Interest form: named by Wesley Weigle"},
   {"id": "landon-deblaso", "name": "Landon Deblaso", "lvl": "JH", "g": "B", "grade": 7, "sport": "", "status": "open", "src": "Interest form: named by Wesley Weigle"},
-  {"id": "carlie-johnson", "name": "Carlie Johnson", "lvl": "HS", "g": "G", "grade": null, "sport": "", "status": "open", "src": "Interest form: named by Cecelia Fisher"}
+  {"id": "carlie-johnson", "name": "Carlie Johnson", "lvl": "HS", "g": "G", "grade": null, "sport": "", "status": "open", "src": "Interest form: named by Cecelia Fisher"},
+  {"id": "jace-jones", "name": "Jace Jones", "lvl": "HS", "g": "B", "grade": null, "sport": "", "status": "open", "src": "Interest form: named by Ian Atkinson"}
 ];
 /* ========= END DATA ========= */
 
@@ -2973,10 +2979,16 @@ function applyLock(){
   if (!el) { el = document.createElement("div"); el.id = "hub-lock"; document.body.appendChild(el); }
   document.documentElement.style.overflow = "hidden";
   el.innerHTML = `<div class="lk-card" role="dialog" aria-modal="true" aria-labelledby="lk-t"><div class="eyebrow">Benton Central Track &amp; Field</div>
-    <h2 id="lk-t">Hey ${esc(first)}! One step first.</h2>
-    <p>Fill out the track sign-up form to get into the Hub.</p>
-    ${SIGNUP_FORM_URL ? `<p><a class="btn primary" href="${esc(SIGNUP_FORM_URL)}" target="_blank" rel="noopener">Open the sign-up form</a></p>` : `<p><b>Ask Coach Witt for the sign-up form link.</b></p>`}
-    <p class="note">After you fill it out, Coach Witt will unlock the Hub for you. Check back later.</p>
+    <h2 id="lk-t">Hey ${esc(first)}, you're locked out.</h2>
+    <div class="lk-must">You MUST sign up on the Google Form to get into the Hub.</div>
+    <ol class="lk-steps">
+      <li><b>Open the sign-up form</b> (button below) and fill out every question.</li>
+      <li><b>Submit it.</b> Picking your name here does NOT sign you up.</li>
+      <li><b>Coach Witt unlocks you</b> once he sees your form. Then tap "Check again."</li>
+    </ol>
+    ${SIGNUP_FORM_URL ? `<p><a class="btn primary lk-go" href="${esc(SIGNUP_FORM_URL)}" target="_blank" rel="noopener">Sign up here: open the Google Form</a></p>
+    <p class="note" style="word-break:break-all">Link: <a href="${esc(SIGNUP_FORM_URL)}" target="_blank" rel="noopener">${esc(SIGNUP_FORM_URL)}</a></p>` : `<p><b>Ask Coach Witt for the sign-up form link.</b></p>`}
+    <p class="note"><b>No form = no Hub.</b> Every athlete has to sign up, even returners.</p>
     <p class="note">Not ${esc(first)}? Tell Coach Witt.</p>
     <p><button type="button" class="btn sm" onclick="location.reload()">Check again</button></p></div>`;
 }
@@ -3065,10 +3077,10 @@ const REC_MARKS = {
 };
 const recMarksHTML = r => { const M = REC_MARKS[r.id]; return M && M.length ? `<div class="rec-marks">🏃 Ran before: ${M.map(([e,m,w])=>`<b>${esc(EV_NAME[e]||e)} ${esc(m)}</b>${w?` <span class="muted">(${esc(w)})</span>`:""}`).join(" · ")}</div>` : ""; };
 // Recruits who've joined (sent to Claude): marked "Joined" the first time a coach is signed in, so recruiters get credit.
-const REC_JOINED = ["aldrin-castro-montero", "sydney-groves"];
+const REC_JOINED = ["aldrin-castro-montero", "sydney-groves", "ian-atkinson"];
 let rjBusy = false;
 // New recruits named on interest forms after the saved recruit list existed (added once, on coach sign-in)
-const REC_ADD = ["carlie-johnson", "hannah-wetli"];
+const REC_ADD = ["carlie-johnson", "hannah-wetli", "jace-jones"];
 async function persistRecJoined(){
   if (rjBusy || !canPost || !SB || !window.HUB_BYKEY) return;
   const todo = REC.list.filter(r => REC_JOINED.includes(r.id) && r.status === "open");
@@ -5756,7 +5768,7 @@ async function ifSave(){
 }
 // Form rows sent to Claude: saved into the coach-only "interest" key (and the Google Form box checked) the first time a coach is signed in.
 // Each batch runs once (tracked in interest._imports). Re-sending a kid just refreshes their answers.
-const FORM_BATCHES = [{key:"2026-12-07-form", tsv:"12/7/2026 18:29:27\t\tAlexander Glotzbach\t12th\tYes\tMid Distance (800m, 400m)\tYes\tNo\tNo\tNo because I'm currently in basketball right now\tYes\tMatthew McKinnis, Rowan Heim, Miles Cooley"}, {key:"2026-12-01c-form", tsv:"12/1/2026 11:47:39\t\tHunter Mikesworth\t8th\tNo- this will be my first year\tThrows (Shot Put) (Discus)\tNo\tNo\tNo\tidk\tNot yet\tidk"}, {key:"2026-12-01b-form", tsv:"12/1/2026 9:31:45\t\tMaddux Ziembo\t6th\tYes\tSprints (200m, 100m), Long Jump\tYes\t\tYes\tDepending on schedule\tNot yet\t"}, {key:"2026-12-01-form", tsv:"12/1/2026 8:34:52\t\tCecelia Fisher\t10th\tYes\tDistance (3200m, 1600m), Mid Distance (800m, 400m), Pole Vault\tYes\tNo\t\tNo, I am currently busy with wrestling season.\tYes\tCarlie Johnson"}, {key:"2026-11-30-form", tsv:"11/29/2026 20:25:25\t\tPaige Renfrow\t11th\tYes\tSprints (200m, 100m)\tNo\tNo\tNo\tYes\tYes\tIdk\n11/30/2026 8:36:43\t\tlogan.hansen\t10th\tNo- this will be my first year\tNot sure yet\tNo\tNo\tNo\tsure\tYes\ttristan\n11/29/2026 17:17:05\t\tJordan Hands\t8th\tYes\tSprints (200m, 100m)\tNo\tNo\tNo\tyes\tYes\tDarby Reynolds\n11/29/2026 17:26:05\t\tEmily Mullendore\t10th\tYes\tThrows (Shot Put) (Discus)\tNo\tNo\tNo\tI might or might not be busy then not sure\tYes\tn/a\n11/29/2026 15:17:35\t\tOlivia Crowder\t8th\tYes\tThrows (Shot Put) (Discus), Not sure yet\tYes\tNo\tNo\tYes\tYes\tGraysson Freeman\n11/29/2026 15:18:21\t\tMargaret rayman\t10th\tYes\tDistance (3200m, 1600m), Mid Distance (800m, 400m)\tYes\tNo\tNo\tI have swimming during the times\tYes\tN/A"}, {key:"2026-11-30b-form", tsv:"11/30/2026 11:43:49\t\tKendall Gephart\t12th\tYes\tSprints (200m, 100m), Hurdles (100/110m, 300m)\tNo\tNo\tNo\tNot sure, I work so its hard to be able too, my employer is strict on my work schedule.\tYes\tn/a"}, {key:"2026-11-30c-form", tsv:"11/30/2026 13:01:50\t\tAldrin Castro-Montero\t9th\tNo- this will be my first year\tMid Distance (800m, 400m)\tNo\tNo\tNo\tYes\tNot yet\tNo one that I know of.\n11/30/2026 13:08:29\t\tLouie Pyke\t11th\tYes\tDistance (3200m, 1600m), Mid Distance (800m, 400m)\tNo\tNo\tNo\tYes\tYes\tCameron Glotzbach"}, {key:"2026-11-30d-form", tsv:"11/30/2026 19:20:56\t\tCameron Glotzbach\t11th\tYes\tMid Distance (800m, 400m)\tNo\tYes\tNo\tNo, I already have quite a few things that I do during the winter and would not like to try to fit in more to do.\tYes\tMason Pyke, Alex Glotzbach"}];
+const FORM_BATCHES = [{key:"2026-12-08-form", tsv:"12/8/2026 10:44:15\t\tIan Atkinson\t9th\tNo- this will be my first year\tNot sure yet\tNo\tYes\tNo\tI am but I have Science Olyimiad, Super mileage, And math and social studies acidemic super bowl.\tYes\tJace Jones"}, {key:"2026-12-07-form", tsv:"12/7/2026 18:29:27\t\tAlexander Glotzbach\t12th\tYes\tMid Distance (800m, 400m)\tYes\tNo\tNo\tNo because I'm currently in basketball right now\tYes\tMatthew McKinnis, Rowan Heim, Miles Cooley"}, {key:"2026-12-01c-form", tsv:"12/1/2026 11:47:39\t\tHunter Mikesworth\t8th\tNo- this will be my first year\tThrows (Shot Put) (Discus)\tNo\tNo\tNo\tidk\tNot yet\tidk"}, {key:"2026-12-01b-form", tsv:"12/1/2026 9:31:45\t\tMaddux Ziembo\t6th\tYes\tSprints (200m, 100m), Long Jump\tYes\t\tYes\tDepending on schedule\tNot yet\t"}, {key:"2026-12-01-form", tsv:"12/1/2026 8:34:52\t\tCecelia Fisher\t10th\tYes\tDistance (3200m, 1600m), Mid Distance (800m, 400m), Pole Vault\tYes\tNo\t\tNo, I am currently busy with wrestling season.\tYes\tCarlie Johnson"}, {key:"2026-11-30-form", tsv:"11/29/2026 20:25:25\t\tPaige Renfrow\t11th\tYes\tSprints (200m, 100m)\tNo\tNo\tNo\tYes\tYes\tIdk\n11/30/2026 8:36:43\t\tlogan.hansen\t10th\tNo- this will be my first year\tNot sure yet\tNo\tNo\tNo\tsure\tYes\ttristan\n11/29/2026 17:17:05\t\tJordan Hands\t8th\tYes\tSprints (200m, 100m)\tNo\tNo\tNo\tyes\tYes\tDarby Reynolds\n11/29/2026 17:26:05\t\tEmily Mullendore\t10th\tYes\tThrows (Shot Put) (Discus)\tNo\tNo\tNo\tI might or might not be busy then not sure\tYes\tn/a\n11/29/2026 15:17:35\t\tOlivia Crowder\t8th\tYes\tThrows (Shot Put) (Discus), Not sure yet\tYes\tNo\tNo\tYes\tYes\tGraysson Freeman\n11/29/2026 15:18:21\t\tMargaret rayman\t10th\tYes\tDistance (3200m, 1600m), Mid Distance (800m, 400m)\tYes\tNo\tNo\tI have swimming during the times\tYes\tN/A"}, {key:"2026-11-30b-form", tsv:"11/30/2026 11:43:49\t\tKendall Gephart\t12th\tYes\tSprints (200m, 100m), Hurdles (100/110m, 300m)\tNo\tNo\tNo\tNot sure, I work so its hard to be able too, my employer is strict on my work schedule.\tYes\tn/a"}, {key:"2026-11-30c-form", tsv:"11/30/2026 13:01:50\t\tAldrin Castro-Montero\t9th\tNo- this will be my first year\tMid Distance (800m, 400m)\tNo\tNo\tNo\tYes\tNot yet\tNo one that I know of.\n11/30/2026 13:08:29\t\tLouie Pyke\t11th\tYes\tDistance (3200m, 1600m), Mid Distance (800m, 400m)\tNo\tNo\tNo\tYes\tYes\tCameron Glotzbach"}, {key:"2026-11-30d-form", tsv:"11/30/2026 19:20:56\t\tCameron Glotzbach\t11th\tYes\tMid Distance (800m, 400m)\tNo\tYes\tNo\tNo, I already have quite a few things that I do during the winter and would not like to try to fit in more to do.\tYes\tMason Pyke, Alex Glotzbach"}];
 let frBusy = false;
 async function persistFormRows(){
   const bk = window.HUB_BYKEY;
