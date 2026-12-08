@@ -64,10 +64,10 @@ function distBlocks(lines){
     }
     const dur = (t.match(/\d+(?:\s*[–-]\s*\d+)?\s*min/)||[""])[0];
     const hm = t.match(/^([^:(]+?)\s*(\(([^)]*)\))?\s*:\s*(.*)$/), head = (hm ? hm[1] : t.split(/[:(]/)[0]).trim();
-    if (!dur && cur && !/^(Drills|Strides|Athletic development|Jump|Weight room|Core|Distance strength)/i.test(t)) { cur.tip = (cur.tip ? cur.tip + " " : "") + t; return; }
+    if (!dur && cur && !/^(Drills|Strides|Athletic development|Jump|Weight room|Team lift|Core|Distance strength)/i.test(t)) { cur.tip = (cur.tip ? cur.tip + " " : "") + t; return; }
     cur = {name: head.length > 48 ? head.slice(0,48)+"…" : head, t: dur || "~5 min", rx: [hm ? hm[4] : t], tip: hm && hm[3] && !/\d+\s*min/.test(hm[3]) ? hm[3][0].toUpperCase() + hm[3].slice(1) + "." : ""};
     if (hm && hm[3] && /\d+\s*min/.test(hm[3]) && !dur) cur.t = hm[3];
-    if (/weight room/i.test(t)) { const L = liftFor(t); if (L) { cur.rx = [L.name].concat(L.ex.map(e => e[0]+" "+e[1])); cur.rest = L.rest || ""; cur.tip = L.note || ""; } }
+    if (/weight room|team lift/i.test(t)) { const L = liftFor(t) || (typeof liftCode==="function" && typeof LIFTS!=="undefined" && LIFTS[liftCode(t)]) || null; if (L) { cur.rx = [L.name].concat(L.ex.map(e => e[0]+" "+e[1])); cur.rest = L.rest || ""; cur.tip = L.note || ""; } }
     B.push(cur);
   });
   B.forEach(b => { if (b.variants) b.rx = b.variants.concat(b.rx||[]); });
@@ -78,7 +78,7 @@ function distPlan(ds, lv){
   const dl = distLines(f.d, "Distance", lv), ml = distLines(f.d, "Mid Distance", lv);
   if (!dl.length && !ml.length) return {none:"No Distance workout posted for this date."};
   const B = distBlocks(dl.length ? dl : ml), M = dl.length && ml.length ? distBlocks(ml) : [];
-  if (M.length) {
+  if (M.length && ds >= "2027-02-15") {   // Dec 7 (Coach Witt): no Mid Distance version on run sheets in winter (800s run the Distance workout)
     if (M.length === B.length) B.forEach((b,i) => { const a = b.rx.join("|"), m = M[i].rx.join("|"); if (a !== m) b.rx = b.rx.map(x => "Distance " + x).concat(M[i].rx.map(x => "Mid " + x)); });
     else B.push({name:"Mid Distance version", t:"", rx: ml, tip:"Mid distance kids follow these lines instead."});
   }
@@ -142,8 +142,10 @@ function distFlow(P, ds, lv){
   const RUN = {"2026-12-03":"25–40 min (based on current conditioning) at E pace"};
   if (RUN[ds]) { const isRun = b => b.variants || /\b(easy|aerobic|long)?\s*run\b/i.test(b.name) && !/warm|cool/i.test(b.name);
     const at = P.blocks.findIndex(isRun); if (at >= 0) { P.blocks = P.blocks.filter((b, k) => k===at || !isRun(b)); P.blocks[at] = {name:"Easy run", t:"25–40 min", rx:[RUN[ds]]}; } }
+  // Dec 7 (Coach Witt): winter distance sheets always carry the lifts (the team lift if nothing else is posted)
+  if (!wrOn() && ds < "2027-02-15" && !P.blocks.some(b => /weight room|team lift|strength|lift/i.test(b.name))) { const T = teamLift(ds, lv); if (T) { T.name = "Weight room · Team Lift"; P.blocks.push(T); } }
   if (wrOn()) {
-    let i = P.blocks.findIndex(b => /weight room|strength/i.test(b.name)), wr = i >= 0 ? P.blocks.splice(i, 1)[0] : teamLift(ds, lv);
+    let i = P.blocks.findIndex(b => /weight room|team lift|strength/i.test(b.name)), wr = i >= 0 ? P.blocks.splice(i, 1)[0] : teamLift(ds, lv);
     const ad = P.blocks.findIndex(b => /^athletic development/i.test(b.name)); if (wr && ad >= 0) { const A = P.blocks.splice(ad, 1)[0]; wr.rx = wr.rx.concat((A.rx||[]).join(", ").replace(/^[^:]*:\s*/, "").split(/,\s*(?=[A-Z])/).filter(Boolean)); }   // weight-room work stays in the weight room
     if (wr) { wr.tip = ["Start here: weight room with the Throwers while the Sprinters run flys. Light, controlled reps; one easy warm-up set before each lift.", wr.tip].filter(Boolean).join(" ");
       P.blocks.unshift(wr); const w = P.blocks.findIndex(b => /warm-?up/i.test(b.name)); if (w > 1) P.blocks.splice(1, 0, P.blocks.splice(w, 1)[0]);
