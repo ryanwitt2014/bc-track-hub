@@ -6168,7 +6168,7 @@ const views = {
     const loading = `<p class="note">Loading…</p>`;
     // Dec 4: Timed Thursday is the only speed test (its Test dropdown holds the other types); the separate Speed tests editor is gone.
     const body = ctab==="tthu" ? (window.TT ? TT.coachTab() : loading)
-      : ctab==="intel" ? (window.IX ? IX.view() : loading)
+      : ctab==="intel" ? (window.PF ? fold("points", "Points finder", "Marks that would have scored at each meet last year · untapped events", () => PF.view()) : "") + (window.IX ? IX.view() : loading)
       : ctab==="settings" ? fold("warmups", "Warm-ups", "Sprinter, distance and event warm-ups", () => views._warmEdit())
           + fold("logins", "Hub Logins", "Who's opening the hub", () => loginsView())
           + fold("liftvid", "Lift videos", "Video links for each exercise", () => views._liftVid())
@@ -7873,6 +7873,7 @@ if (SB) {
 <script src="xc2026.js?v=12-06v"></script>
 <script src="hs2026.js?v=12-08q"></script>
 <script src="hs26view.js?v=12-08e"></script>
+<script src="points.js?v=12-08a"></script>
 <script src="coach.js?v=12-06v"></script>
 <script src="research.js?v=12-07d"></script>
 <script src="search.js?v=12-07a"></script>
