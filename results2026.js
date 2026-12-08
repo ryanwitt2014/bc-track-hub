@@ -169,6 +169,7 @@ function page(){
   return `${back}<div class="stack"><div class="bar"><div><div class="eyebrow">Junior high · Spring 2026</div><h1>2026 JH Season</h1></div><a class="btn sm" href="#sheet26">Printable one-pager →</a></div>
     <div class="panel" style="border:2px solid var(--gold)"><div class="eyebrow">Headline</div><h2 style="margin:2px 0 4px">${nmN("Lillian Weigle")}: 2× JH All-State</h2>
       <p style="margin:0">4th in the 800 (2:22.96) and 6th in the 1600 (5:09.00) at the IJH State Finals, both new BC junior high school records. Regional champion in both.</p></div>
+    ${typeof jh26Media==="function" ? jh26Media() : ""}
     <div><h2 style="margin-bottom:10px">Honors</h2>${honorsBoard()}</div>
     <div><h2 style="margin-bottom:10px">Meet results &amp; team scores</h2><div class="tbl"><table><thead><tr><th>Date</th><th>Meet</th><th>Girls</th><th>Boys</th></tr></thead><tbody>
       ${D.team.map(t => { const m = M[t.m]; return `<tr><td class="mono">${m.d.slice(5).replace("-", "/")}</td><td><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.n)}</a></td><td>${t.gWin ? `<b>${esc(t.G)}</b>` : esc(t.G)}</td><td>${t.bWin ? `<b>${esc(t.B)}</b>` : esc(t.B)}</td></tr>`; }).join("")}</tbody></table></div>
