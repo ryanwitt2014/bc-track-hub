@@ -151,6 +151,14 @@ function distFlow(P, ds, lv){
   }
   return P;
 }
+// Dec 7 (Coach Witt): week of Dec 7 every lift is 3 sets on every run sheet (distance, sprints, throws; HS and JH)
+function threeSetWeek(P, ds){
+  if (!P || !P.blocks || !(ds >= "2026-12-07" && ds <= "2026-12-13")) return P;
+  const lift = b => /weight room|team lift|strength|lift|core|athletic development|throws block/i.test(b.name || "");
+  const to3 = x => String(x).replace(/(^|[\s:(·,])(?:1|2)(?:\s*[–-]\s*[23])?(\s*[×x]\s*\d)/g, "$13$2").replace(/(^|[\s:(·,])up to [234](\s*[×x])/ig, "$13$2");
+  P.blocks.forEach(b => { if (lift(b)) b.rx = (b.rx||[]).map(to3); });
+  return P;
+}
 function sprFlow(P){
   if (!P || !P.blocks) return P;
   let fi = P.blocks.findIndex(b => /fly|timed thursday/i.test(b.name));
@@ -221,6 +229,7 @@ function page(area, ds, lv){
   let P = useHubWarmups(area, lv, area==="dist" ? distPlan(ds, lv) : area==="spr" ? (window.SP && SP.runBlocks ? SP.runBlocks(ds, lv, RS.env) : {none:"Sprint plan not loaded"}) : (window.TH && TH.runBlocks ? TH.runBlocks(ds, lv) : {none:"Throws plan not loaded"}));
   P = area==="dist" ? distFlow(P, ds, lv) : area==="spr" ? sprFlow(P) : thrFlow(P);
   P = scrubLC(P);
+  P = threeSetWeek(P, ds);
   if (P && P.blocks) P.blocks.forEach(b => { if (/cool-?down/i.test(b.name)) { b.name = "Cool-down"; b.rx = ["General stretching / mobility"]; b.tip = ""; b.rest = ""; } });
   const head = `<h1>BC ${lv==="JH" ? "Junior High" : "High School"} · ${esc(A.n)}</h1>
     <div class="rs-sub">${esc(fmtDay(ds))}${P.title ? " · <b>" + esc(P.title) + "</b>" : ""}${P.sub ? " · " + esc(P.sub) : ""}</div>
