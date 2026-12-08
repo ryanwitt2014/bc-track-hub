@@ -4630,7 +4630,9 @@ async function voSet(id, V, why){
 }
 const sheetLine = t => { const {tags, text} = splitTags(t); return (tags.length ? "(" + tags.map(x=>TAG_CHIP[x]||x).join(", ") + ") " : "") + text; };
 function sheetHTML({dateLabel, dayName, focus, cat, lv, items, d, date}){
-  const levels = lv==="Both" ? ["HS","JH"] : [lv];
+  // Dec 7 (Coach Witt): distance/mid pace sheets list HS and JH together until the Feb 15 split
+  const together = PACE_CATS.has(cat) && iso(date || today) < "2027-02-15";
+  const levels = lv==="Both" || together ? ["HS","JH"] : [lv];
   const wOn = winterOn(date) && WINTER.ids.length;
   let kids = levels.flatMap(l=>groupRoster(l, cat)).filter(a => !wOn || isWinter(a));
   // Dec 7 (Coach Witt): pace sheets list only kids who've already been to practice (attendance or a logged workout), fastest → slowest
@@ -4674,7 +4676,7 @@ function sheetHTML({dateLabel, dayName, focus, cat, lv, items, d, date}){
   return `<section class="sheet ${dense}">
     <div class="sh-head">
       <div><div class="sh-brand">Benton Central Track &amp; Field · Practice Sheet</div>
-        <div class="sh-title">${esc(cat)} · ${lv==="Both"?"HS + JH":lv}${wOn?" · Winter conditioning":""}</div></div>
+        <div class="sh-title">${esc(cat)} · ${lv==="Both" || together ?"HS + JH":lv}${wOn?" · Winter conditioning":""}</div></div>
       <div class="sh-meta"><div><b>${esc(dateLabel)}</b></div><div>Coach: ______________</div></div>
     </div>
     <div class="sh-work"><div><b>Focus:</b> ${esc(focus||"—")}</div>
@@ -7632,7 +7634,7 @@ if (SB) {
 <script src="attendance.js?v=12-02a"></script>
 <script src="timedthu.js?v=12-04x"></script>
 <script src="reportcard.js?v=12-06a"></script>
-<script src="runsheet.js?v=12-07a"></script>
+<script src="runsheet.js?v=12-07b"></script>
 <script src="intelligence.js?v=12-01a"></script>
 <script src="sprints.js?v=12-07e"></script>
 <script src="sprint2.js?v=12-04i"></script>

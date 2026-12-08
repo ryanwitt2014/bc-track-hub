@@ -180,7 +180,8 @@ function flyGrid(){
       ${Array.from({length:12}, (_, i) => `<tr><td class="ck">${i+1}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join("")}</tbody></table>`;
 }
 function seenKids(ds, lv){   // distance kids who've already been to practice this winter (attendance, or a logged workout)
-  const pool = ATHLETES.filter(a => a.level===lv && (a.cats||[]).some(c => AREAS.dist.cats.includes(c)));
+  const both = ds < "2027-02-15";   // Dec 7 (Coach Witt): HS + JH on one pace list until the Feb 15 split
+  const pool = ATHLETES.filter(a => (both || a.level===lv) && (a.cats||[]).some(c => AREAS.dist.cats.includes(c)));
   const att = ((window.HUB_BYKEY||{}).attendance) || {}, from = "2026-12-01", ids = new Set();
   Object.entries(att).forEach(([d, arr]) => { if (d >= from && d <= ds) (arr||[]).forEach(id => ids.add(id)); });
   pool.forEach(a => { if ((a.log||[]).some(l => (l.iso||"") >= from && (l.iso||"") <= ds)) ids.add(a.id); });
