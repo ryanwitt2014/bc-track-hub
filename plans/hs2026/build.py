@@ -29,8 +29,12 @@ MEETS = [
              "G": [["Kankakee Valley", 122.5, 1], ["Benton Central", 74, 2], ["Twin Lakes", 54, 3], ["Hebron", 53, 4], ["Rensselaer Central", 51.5, 5], ["South Newton", 39, 6], ["North Judson-San Pierre", 23, 7], ["Delphi Community", 7, 8]]},
    "scoreNote": "Unofficial team scores computed from results (as sent by Coach Witt). A few relay rows in the paste look like B/other-section entries mixed in (girls 4x400, boys 4x800); kept in field as-is",
    "raw": "2026-04-24-twin-lakes-relays.txt", "fmt": "full"},
+  {"d": "2026-04-28", "dateNote": "date not confirmed (after the Apr 24 Twin Lakes Relays; the 2025 version was Apr 28-30)", "k": "quad3",
+   "s": "Sheridan / CP / Delphi", "n": "Sheridan, Clinton Prairie, Delphi, Benton Central", "host": "",
+   "scoreNote": "No team scores yet. Results list places 1-4 only (others '-'); most times are to the second",
+   "raw": "2026-04-sheridan-cp-delphi.txt", "fmt": "list"},
 ]
-TEAMS = ["Rensselaer Central", "Kankakee Valley", "North Judson-San Pierre", "Hebron", "Delphi Community", "Lafayette Central Catholic", "Faith Christian School", "Attica", "Lafayette Jefferson", "Twin Lakes", "Benton Central", "Fountain Central", "North Newton", "South Newton", "Seeger", "Covington"]
+TEAMS = ["Sheridan", "Clinton Prairie", "Delphi", "Rensselaer Central", "Kankakee Valley", "North Judson-San Pierre", "Hebron", "Delphi Community", "Lafayette Central Catholic", "Faith Christian School", "Attica", "Lafayette Jefferson", "Twin Lakes", "Benton Central", "Fountain Central", "North Newton", "South Newton", "Seeger", "Covington"]
 # name fixes for typos in the pasted results
 FIX = {"Madeline Maddie) Peter": "Maddie Peterson", "Keegan Strickland": "Keagan Strickland"}
 EV = {"100 Meter Dash":"100","200 Meter Dash":"200","400 Meter Dash":"400","800 Meter Run":"800","1600 Meter Run":"1600","3200 Meter Run":"3200",
@@ -55,7 +59,33 @@ out = []
 for M in MEETS:
     L = [l.strip() for l in open(os.path.join(ROOT, "raw", M["raw"])).read().splitlines()]
     i, rows, field = 0, [], []
-    if M.get("fmt") == "full":
+    if M.get("fmt") == "list":   # "Boys 100m Athlete: Team: Result: Place:" sections, rows "Name Team Result Place" (relays: "- Team Result Place")
+        TABBR = {"CP": "Clinton Prairie", "Delphi": "Delphi Community"}
+        def ev(n):
+            n = re.sub(r"\b(relay|run|dash)\b", "", n.lower()).replace("meter", "").strip()
+            n = re.sub(r"^(\d+)m\b", r"\1", n).strip()
+            return {"100":"100","200":"200","400":"400","800":"800","1600":"1600","3200":"3200","110 hurdles":"110H","100 hurdles":"100H","300 hurdles":"300H",
+                    "4x100":"4x100","4x200":"4x200","4x400":"4x400","4x800":"4x800","4x800m":"4x800","4x100m":"4x100","4x400m":"4x400",
+                    "high jump":"HJ","long jump":"LJ","pole vault":"PV","shot":"SP","shot put":"SP","discus":"DT"}.get(n)
+        txt = open(os.path.join(ROOT, "raw", M["raw"])).read()
+        parts = re.split(r"(?i)\b(boys|girls)\s+(.+?)\s+Athlete:\s*Team:\s*Result:\s*Place:", txt)
+        mk = r"(\d+'[\d.]+\"|\d+:\d+(?:\.\d+)?|\d+\.\d+)"
+        tre = "|".join(sorted(["Benton Central", "Sheridan", "CP", "Delphi"], key=len, reverse=True))
+        for k in range(1, len(parts), 3):
+            g, e = parts[k][0].upper(), ev(parts[k+1])
+            if not e: print("skip section:", parts[k+1]); continue
+            for m in re.finditer(r"(-|[A-Z][\w.'\- ]*?)\s+(" + tre + r")\s+" + mk + r"\s*(\d+|-)?(?=\s|$|[A-Z])", parts[k+2]):
+                who, team, mark, pl = m.group(1).strip(), TABBR.get(m.group(2), m.group(2)), m.group(3), m.group(4)
+                if "'" in mark: f, inch = mark.rstrip('"').split("'"); mark = f"{f}-{inch}"
+                fieldev = e in ("HJ","LJ","PV","SP","DT")
+                r = {"g": g, "e": e, "pl": int(pl) if pl and pl != "-" else None, "m": mark, "v": feet(mark) if fieldev else secs(mark)}
+                if team == "Benton Central":
+                    if who == "-": r["relay"] = True; r["legs"] = None
+                    else: r.update({"name": who, "cls": None, "gr": None, "id": ath.get(who.lower())})
+                    rows.append(r)
+                else: field.append(r | ({"team": team} if who == "-" else {"name": who, "team": team}))
+        L = []
+    elif M.get("fmt") == "full":
         g = e = None
         div = "V"; cols = []; tally = {}
         for l in L:
