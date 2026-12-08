@@ -26,12 +26,12 @@ const st = document.createElement("style"); st.textContent = css; document.head.
 const FIELD0 = new Set(["HJ","LJ","PV","SP","DT"]);
 const FIELD = {has: e => FIELD0.has(String(e).replace(/i$/, ""))};
 const OUT = ["100","200","400","800","1600","3200","100H","110H","300H","HJ","LJ","PV","SP","DT"];
-const NAME = {"100":"100m","200":"200m","400":"400m","800":"800m","1600":"1600m","3200":"3200m","100H":"100m Hurdles","110H":"110m Hurdles","300H":"300m Hurdles","HJ":"High Jump","LJ":"Long Jump","PV":"Pole Vault","SP":"Shot Put","DT":"Discus","55":"55m","55H":"55m Hurdles"};
+const NAME = {"100":"100m","200":"200m","400":"400m","800":"800m","1600":"1600m","3200":"3200m","100H":"100m Hurdles","110H":"110m Hurdles","300H":"300m Hurdles","HJ":"High Jump","LJ":"Long Jump","PV":"Pole Vault","SP":"Shot Put","DT":"Discus","55":"55m","60":"60m","55H":"55m Hurdles"};
 // indoor marks get their own cards (key "200i" etc.) and never replace outdoor PRs
-const IN = ["55","55H","200","400","800","1600","3200","HJ","LJ","PV","SP"].map(e => e + "i");
+const IN = ["55","60","55H","200","400","800","1600","3200","HJ","LJ","PV","SP"].map(e => e + "i");
 const ORDER = OUT.concat(IN);
 const base = k => k.replace(/i$/, "");
-OUT.concat(["55","55H"]).forEach(e => NAME[e + "i"] = (NAME[e] || e) + " (indoor)");
+OUT.concat(["55","60","55H"]).forEach(e => NAME[e + "i"] = (NAME[e] || e) + " (indoor)");
 const DIV = {JV:"JV", "V-sec":"Heats", FR:"Frosh", prelim:"Prelim"};
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const md = d => `${+d.slice(5,7)}/${+d.slice(8,10)}`;

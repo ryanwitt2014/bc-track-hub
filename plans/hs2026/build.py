@@ -9,6 +9,10 @@ MEETS = [
    "scoreNote": "Indoor individual meet, no team scores. Indoor marks are kept apart from outdoor PRs", "raw": "2026-03-06-wl-individuals-indoor.txt", "fmt": "full"},
   {"d": "2026-03-12", "k": "wlhsr", "s": "WL HSR Qualifier (indoor)", "n": "2026 West Lafayette Hoosier State Relays Qualifier (indoor)", "host": "West Lafayette", "type": "indoor", "indoor": True,
    "scoreNote": "Indoor HSR qualifier, no team result used", "raw": "2026-03-12-wl-hsr-qualifier.txt", "fmt": "full"},
+  {"d": "2026-03-28", "k": "hsrf", "s": "HSR Finals (indoor)", "n": "2026 Hoosier State Relays Small School Finals (indoor)", "host": "", "type": "indoor", "indoor": True,
+   "url": "https://hsr.iatccc.org/wp-content/uploads/2026/03/2026-HSR-Small-School-Results.pdf",
+   "scoreNote": "Only BC entry in the official results PDF: Maddie Peterson, girls 60m prelims. BC not in the team rankings",
+   "manual": [{"g": "G", "e": "60", "pl": 20, "m": "8.31", "div": "prelim", "name": "Maddie Peterson", "cls": "SR"}]},
   {"d": "2026-04-07", "k": "seeg3", "s": "Seeger 3-way", "n": "Benton Central, Covington, Seeger 3-way", "host": "Seeger",
    "teams": {"B": [["Seeger", 281.5, 1], ["Benton Central", 130.5, 2], ["Covington", 48, 3]], "G": [["Benton Central", 278, 1], ["Seeger", 119, 2], ["Covington", 57, 3]]},
    "scoreNote": "Unofficial team scores computed from results (as sent by Coach Witt). Full all-teams results replace the earlier BC-only paste (2026-04-07-seeger-3way.txt)",
@@ -90,7 +94,10 @@ for M in MEETS:
     L = [l.strip() for l in open(os.path.join(ROOT, "raw", M["raw"])).read().splitlines()] if M.get("raw") else []
     i, rows, field = 0, [], []
     if L and L[0].startswith("ys "): L[0] = "Bo" + L[0]   # first header lost its "Bo" in the copy
-    if M.get("fmt") == "hytek":   # Hy-Tek printout: "Girls Results 100 Meters Finals", rows " 1 Name 12 Team 12.18a", relays " 1 Team 47.78a" + leg lines
+    if M.get("manual"):
+        for r in M["manual"]: rows.append(dict(r, v=secs(r["m"]) if ":" in r["m"] or "." in r["m"] else feet(r["m"]), gr=CLS.get(r.get("cls")), id=ath.get(r["name"].lower())))
+        L = []
+    elif M.get("fmt") == "hytek":   # Hy-Tek printout: "Girls Results 100 Meters Finals", rows " 1 Name 12 Team 12.18a", relays " 1 Team 47.78a" + leg lines
         HN = {"100 Meters":"100","200 Meters":"200","400 Meters":"400","800 Meters":"800","1600 Meters":"1600","3200 Meters":"3200","100m Hurdles":"100H","110m Hurdles":"110H",
               "300m Hurdles":"300H","4x100 Relay":"4x100","4x200 Relay":"4x200","4x400 Relay":"4x400","4x800 Relay":"4x800","Shot Put":"SP","Discus":"DT","High Jump":"HJ","Long Jump":"LJ","Pole Vault":"PV"}
         e = None
@@ -237,7 +244,7 @@ for M in MEETS:
             T = sorted([r for r in rows if r.get("relay") and r["g"] == g and r["e"] == e], key=lambda r: r["v"])
             if len(T) > 1:
                 for j, r in enumerate(T): r["team"] = "AB"[min(j, 1)]
-    out.append({k: v for k, v in M.items() if k not in ("raw", "fmt", "sql", "gOnly")} | {"rows": rows} | ({"field": field} if field else {}))
+    out.append({k: v for k, v in M.items() if k not in ("raw", "fmt", "sql", "gOnly", "manual")} | {"rows": rows} | ({"field": field} if field else {}))
     print(M["s"], len(rows), "rows;", "no roster match:", sorted({r["name"] for r in rows if "name" in r and not r["id"]}))
 
 js = f"""/* BC Track Hub · 2026 High School season results (spring 2026), Benton Central athletes only.
