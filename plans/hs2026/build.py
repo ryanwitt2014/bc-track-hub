@@ -52,7 +52,7 @@ MEETS = [
    "scoreNote": "From the scouting load (MileSplit). Team scores = official (points sum matches all 11 team totals)"},
   {"d": "2026-05-21", "k": "secb", "s": "Sectional (boys)", "n": "IHSAA Sectional 14 (Boys) at West Lafayette", "host": "West Lafayette", "type": "post", "gOnly": "B",
    "url": "https://in.milesplit.com/meets/735006-ihsaa-sectional-14-boys-2026", "sql": "IHSAA Sectional 14 (Boys)",
-   "scoreNote": "From the scouting load (MileSplit). Team scores computed from the places (10-8-6-5-4-3-2-1)"},
+   "scoreNote": "From the scouting load (MileSplit). Team scores computed from the places; match the team scores Coach Witt sent (BC 8th, tied with Rossville, 15)"},
 ]
 TEAMS = ["West Lafayette", "Western", "Hamilton Heights", "Logansport", "Tipton", "Hanover Central", "Sheridan", "Clinton Prairie", "Delphi", "Rensselaer Central", "Kankakee Valley", "North Judson-San Pierre", "Hebron", "Delphi Community", "Lafayette Central Catholic", "Faith Christian School", "Attica", "Lafayette Jefferson", "Twin Lakes", "Benton Central", "Fountain Central", "North Newton", "South Newton", "Seeger", "Covington"]
 # name fixes for typos in the pasted results
