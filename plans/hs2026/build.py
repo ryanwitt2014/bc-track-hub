@@ -53,10 +53,14 @@ MEETS = [
   {"d": "2026-05-21", "k": "secb", "s": "Sectional (boys)", "n": "IHSAA Sectional 14 (Boys) at West Lafayette", "host": "West Lafayette", "type": "post", "gOnly": "B",
    "url": "https://in.milesplit.com/meets/735006-ihsaa-sectional-14-boys-2026", "sql": "IHSAA Sectional 14 (Boys)",
    "scoreNote": "From the scouting load (MileSplit). Team scores computed from the places; match the team scores Coach Witt sent (BC 8th, tied with Rossville, 15)"},
+  {"d": "2026-05-26", "k": "regg", "s": "Regional (girls)", "n": "IHSAA Girls Regional 4 at Lafayette Jefferson", "host": "Lafayette Jefferson", "type": "post",
+   "teams": {"G": [["Carmel", 116, 1], ["Hamilton Southeastern", 78, 2], ["Westfield", 56, 3], ["Harrison (West Lafayette)", 54, 4], ["Noblesville", 54, 4], ["Fishers", 49, 6], ["Hamilton Heights", 35, 7], ["Western", 30, 8], ["Northwestern", 28, 9], ["Guerin Catholic", 24, 10], ["Kokomo", 16, 11], ["West Lafayette", 15, 12], ["Faith Christian", 14, 13], ["Cass", 11, 14], ["North White", 11, 14], ["Lafayette Jefferson", 6, 16], ["Crawfordsville", 6, 16], ["Benton Central", 5, 18], ["Clinton Central", 3, 19], ["Lapel", 3, 19], ["McCutcheon", 3, 19], ["Frontier", 2, 22], ["Lafayette Central Catholic", 2, 22], ["Logansport", 2, 22], ["Tri-County", 1, 25]]},
+   "scoreNote": "Team scores from the meet's team rankings (as sent by Coach Witt). Results are FAT (the 'a' suffix dropped)",
+   "raw": "2026-05-26-girls-regional.txt", "fmt": "hytek"},
 ]
 TEAMS = ["West Lafayette", "Western", "Hamilton Heights", "Logansport", "Tipton", "Hanover Central", "Sheridan", "Clinton Prairie", "Delphi", "Rensselaer Central", "Kankakee Valley", "North Judson-San Pierre", "Hebron", "Delphi Community", "Lafayette Central Catholic", "Faith Christian School", "Attica", "Lafayette Jefferson", "Twin Lakes", "Benton Central", "Fountain Central", "North Newton", "South Newton", "Seeger", "Covington"]
 # name fixes for typos in the pasted results
-FIX = {"Madeline Maddie) Peter": "Maddie Peterson", "Keegan Strickland": "Keagan Strickland", "Cece Fisher": "Cecelia Fisher"}
+FIX = {"Madeline (Maddie) Peterso": "Maddie Peterson", "Madeline Maddie) Peter": "Maddie Peterson", "Keegan Strickland": "Keagan Strickland", "Cece Fisher": "Cecelia Fisher"}
 EV = {"100 Meter Dash":"100","200 Meter Dash":"200","400 Meter Dash":"400","800 Meter Run":"800","1600 Meter Run":"1600","3200 Meter Run":"3200",
       "100 Meter Hurdles":"100H","110 Meter Hurdles":"110H","300 Meter Hurdles":"300H","High Jump":"HJ","Long Jump":"LJ","Pole Vault":"PV",
       "Shot Put":"SP","Discus":"DT","4x100 Meter Relay":"4x100","4x200 Meter Relay":"4x200","4x400 Meter Relay":"4x400","4x800 Meter Relay":"4x800",
@@ -79,7 +83,32 @@ out = []
 for M in MEETS:
     L = [l.strip() for l in open(os.path.join(ROOT, "raw", M["raw"])).read().splitlines()] if M.get("raw") else []
     i, rows, field = 0, [], []
-    if M.get("sql"):   # results already loaded into scouting: read them back out of supabase/migrations/002_load_2026_hs_results.sql
+    if M.get("fmt") == "hytek":   # Hy-Tek printout: "Girls Results 100 Meters Finals", rows " 1 Name 12 Team 12.18a", relays " 1 Team 47.78a" + leg lines
+        HN = {"100 Meters":"100","200 Meters":"200","400 Meters":"400","800 Meters":"800","1600 Meters":"1600","3200 Meters":"3200","100m Hurdles":"100H","110m Hurdles":"110H",
+              "300m Hurdles":"300H","4x100 Relay":"4x100","4x200 Relay":"4x200","4x400 Relay":"4x400","4x800 Relay":"4x800","Shot Put":"SP","Discus":"DT","High Jump":"HJ","Long Jump":"LJ","Pole Vault":"PV"}
+        e = None
+        for l in L:
+            h = re.match(r"(Boys|Girls) Results (.+?)(?: (Finals|Preliminaries))?$", l)
+            if h: g, e, div = h.group(1)[0], HN.get(h.group(2)), ("prelim" if h.group(3) == "Preliminaries" else None); continue
+            if not e: continue
+            m = re.match(r"(\d+) (.+) (\d+:\d+\.\d+|\d+\.\d+|\d+-[\d.]+)a?$", l)
+            if not m: continue
+            pl, body, mark = int(m.group(1)), m.group(2), m.group(3)
+            if RELAY(e): who, gr, team = None, None, body
+            else:
+                b = body.split(); gi = next(k for k in range(1, len(b)) if re.fullmatch(r"\d{1,2}", b[k]))
+                who, gr, team = FIX.get(" ".join(b[:gi]), " ".join(b[:gi])), int(b[gi]), " ".join(b[gi+1:])
+            fieldev = e in ("HJ","LJ","PV","SP","DT")
+            if fieldev and re.fullmatch(r"\d+-\d+\.\d0", mark): mark = mark[:-1].rstrip("0").rstrip(".")   # 48-8.50 -> 48-8.5
+            r = {"g": g, "e": e, "pl": pl, "m": mark, "v": feet(mark) if fieldev else secs(mark)}
+            if div: r["div"] = div
+            if team == "Benton Central":
+                if who is None: r["relay"] = True; r["legs"] = None
+                else: r.update({"name": who, "cls": {9:"FR",10:"SO",11:"JR",12:"SR"}.get(gr), "gr": gr, "id": ath.get(who.lower())})
+                rows.append(r)
+            else: field.append(r | ({"team": team} if who is None else {"name": who, "team": team}))
+        L = []
+    elif M.get("sql"):   # results already loaded into scouting: read them back out of supabase/migrations/002_load_2026_hs_results.sql
         SQL = open(os.path.join(REPO, "supabase", "migrations", "002_load_2026_hs_results.sql")).read()
         a = SQL.index("-- " + M["sql"] + " ·"); b = SQL.find("\n-- ", a + 5); part = SQL[a: b if b > 0 else None]
         RE = {"F": None, "P": "prelim"}; tot = {}
