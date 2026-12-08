@@ -717,9 +717,9 @@ const XFB = (b, list, rounds, n) => row("X-Factor · " + b, rounds || "3 rounds"
 const XF_ONLY = {2:true};   // Dec 6 (Coach Witt): week of Dec 7 Tuesday = warm-up → X-Factor → technique / lift (no starts or wall drills)
 const XF_WEEKS = {   // new drills every week (Coach Witt, Dec 3: keep it fun). Large bands: we have them. Mini-band drills from January.
   // Dec 6 (Coach Witt): each block is one circuit — all 3 drills back to back, 3 times through.
-  // Dec 7 (Coach Witt): new order; flutter kicks out, fast arms closes both blocks; deadlift up to 10
+  // Dec 7 (Coach Witt): new order; Block 1 ends with fast arms, Block 2 with seated yoga ball flutter kicks; deadlift up to 10
   2:[XFB("Block 1", ["Resistance band Dru Hills · 12 count","Resistance band explosive high knees · 12 count","Fast arms · 10 sec (max-speed arm action)"]),
-     XFB("Block 2", ["Heavy dumbbell deadlift · 10 (heavy but clean, flat back)","Box jump · 5 (soft landing on top, step down)","Fast arms · 10 sec (max-speed arm action)"])],
+     XFB("Block 2", ["Heavy dumbbell deadlift · 10 (heavy but clean, flat back)","Box jump · 5 (soft landing on top, step down)","Seated yoga ball flutter kicks · 12 count"])],
   3:[XF("Standing resisted knee-drive runs","2×5 sec","Large band from behind. Fast feet, stay tall."), XF("Kneeling-to-standing jumps","2×3","On a mat. Explode up to your feet."), XF("Explosive high skips","2×20m","Skip for height: big arm swing.")],
   6:[XF("Tennis ball single-leg pogos","2×8 each leg","Bounce on one foot; tap the ball with your hand each hop.","Testing week: light."), XF("Fast Flutter Leg","2×20m each leg")],
   7:[XF("Band-resisted acceleration march","2×15m","Partner holds the band. Lean and drive."), XF("Banded upright toe hops","2×10 contacts","Stiff ankles, quick off the ground."), XF("Box Jumps","3×3","A little higher box if last time looked easy.")],
