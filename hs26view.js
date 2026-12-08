@@ -23,9 +23,15 @@ const css = `
 `;
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
-const FIELD = new Set(["HJ","LJ","PV","SP","DT"]);
-const ORDER = ["100","200","400","800","1600","3200","100H","110H","300H","HJ","LJ","PV","SP","DT"];
-const NAME = {"100":"100m","200":"200m","400":"400m","800":"800m","1600":"1600m","3200":"3200m","100H":"100m Hurdles","110H":"110m Hurdles","300H":"300m Hurdles","HJ":"High Jump","LJ":"Long Jump","PV":"Pole Vault","SP":"Shot Put","DT":"Discus"};
+const FIELD0 = new Set(["HJ","LJ","PV","SP","DT"]);
+const FIELD = {has: e => FIELD0.has(String(e).replace(/i$/, ""))};
+const OUT = ["100","200","400","800","1600","3200","100H","110H","300H","HJ","LJ","PV","SP","DT"];
+const NAME = {"100":"100m","200":"200m","400":"400m","800":"800m","1600":"1600m","3200":"3200m","100H":"100m Hurdles","110H":"110m Hurdles","300H":"300m Hurdles","HJ":"High Jump","LJ":"Long Jump","PV":"Pole Vault","SP":"Shot Put","DT":"Discus","55":"55m","55H":"55m Hurdles"};
+// indoor marks get their own cards (key "200i" etc.) and never replace outdoor PRs
+const IN = ["55","55H","200","400","800","1600","3200","HJ","LJ","PV","SP"].map(e => e + "i");
+const ORDER = OUT.concat(IN);
+const base = k => k.replace(/i$/, "");
+OUT.concat(["55","55H"]).forEach(e => NAME[e + "i"] = (NAME[e] || e) + " (indoor)");
 const DIV = {JV:"JV", "V-sec":"Heats", FR:"Frosh", prelim:"Prelim"};
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const md = d => `${+d.slice(5,7)}/${+d.slice(8,10)}`;
@@ -46,9 +52,10 @@ function marksFor(a){
   const names = [a.fullName || a.name, a.name, ...(a.aka || [])].map(x => (x || "").toLowerCase());
   const out = {};
   H.meets.forEach(M => (M.rows || []).forEach(r => {
-    if (r.relay || r.v == null || !ORDER.includes(r.e)) return;
+    const k = M.indoor ? r.e + "i" : r.e;
+    if (r.relay || r.v == null || !ORDER.includes(k)) return;
     if (!(r.id === a.id || (!r.id && names.includes((r.name || "").toLowerCase())))) return;
-    (out[r.e] ||= []).push(Object.assign({meet: M}, r));
+    (out[k] ||= []).push(Object.assign({meet: M}, r));
   }));
   Object.values(out).forEach(L => L.sort((p, q) => p.meet.d.localeCompare(q.meet.d)));
   return out;
@@ -62,6 +69,7 @@ function applyPRs(){
   ATH().filter(a => a.level === "HS").forEach(a => {
     const M = marksFor(a);
     Object.entries(M).forEach(([e, L]) => {
+      if (!OUT.includes(e)) return;   // indoor marks never replace outdoor PRs
       const b = bestOf(e, L); if (!b) return;
       a.prs = a.prs || {}; a.pri = a.pri || {};
       const old = a.prs[e], ov = prVal(e, old);
@@ -124,7 +132,7 @@ function panel(a){
   const prs = Object.keys(a._h26pr || {});
   return `<div class="panel"><div class="bar"><div><div class="eyebrow">High school · Spring 2026</div><h2>2026 HS season</h2></div><span class="muted">${nMeets} meet${nMeets === 1 ? "" : "s"} so far</span></div>
     ${prs.length ? `<div>${prs.map(e => `<span class="h26-pr">PR found · ${NAME[e]} ${esc(bestOf(e, M[e]).m)}</span>`).join("")}</div>` : ""}
-    <p class="note" style="margin:8px 0 0">Graph: higher = better, gold dot = season best, hollow dot = JV or frosh race. ★ = new season best that meet.</p>
+    <p class="note" style="margin:8px 0 0">Indoor events have their own graphs. Graph: higher = better, gold dot = season best, hollow dot = JV or frosh race. ★ = new season best that meet.</p>
     <div class="h26-evs">${evs.map(e => evCard(a, e, M[e])).join("")}</div></div>`;
 }
 
