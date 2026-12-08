@@ -7180,7 +7180,6 @@ const views = {
   },
   team(){
     return `${back}<div class="stack"><div><div class="eyebrow">Benton Central Track &amp; Field</div><h1>Team</h1></div>
-      ${jh26Media()}
       <div><h2 style="margin-bottom:10px">Coaching staff</h2><div class="staff">${STAFF.map(c=>`<div class="panel ${c.name?"":"open"}"><div class="eyebrow">${esc(c.role)}</div><h3>${c.name?esc(c.name):"To be named"}</h3></div>`).join("")}</div></div>
       <div><h2 style="margin-bottom:10px">How we run</h2><div class="cols">${PHILOSOPHY.map(x=>`<div class="panel"><h3>${esc(x.h)}</h3><p style="margin:6px 0 0">${esc(x.p)}</p></div>`).join("")}</div></div>
       <div class="cols">
@@ -7332,11 +7331,12 @@ function goalsView(){
 }
 // ---- 2026 JH team photo + season video (Coach Witt, Dec 7): Team page and the 2026 JH Season page ----
 const JH26_VIDEO = "r5Vp09HosfY";
-function jh26Media(){
-  return `<div class="panel jh26m"><div class="eyebrow">Junior high · Spring 2026</div><h2 style="margin:2px 0 10px">Our 2026 JH team</h2>
-    <div class="jh26-grid"><img src="img/team-2026-jh.jpg" alt="2026 Benton Central junior high track and field team on Mallory Field" loading="lazy">
-      <div class="jh26-vid"><iframe src="https://www.youtube-nocookie.com/embed/${JH26_VIDEO}" title="2026 BC junior high track and field season video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>
-    <p class="note" style="margin:8px 0 0"><a href="https://www.youtube.com/watch?v=${JH26_VIDEO}" target="_blank" rel="noopener">▶ Watch the 2026 season video on YouTube</a></p></div>`;
+function jh26Media(){   // same look as the JH XC History page: a photo panel and a video panel
+  return `<div class="panel jh26m"><h2 style="margin:0">2026 team photo</h2><p class="note" style="margin:2px 0 10px">Tap the photo to see it full size.</p>
+      <a href="img/team-2026-jh.jpg" target="_blank" rel="noopener"><img src="img/team-2026-jh.jpg" alt="2026 Benton Central junior high track and field team on Mallory Field" loading="lazy" style="width:100%;height:auto;border-radius:10px;display:block"></a></div>
+    <div class="panel jh26m"><div class="bar"><h2 style="margin:0">2026 season video</h2><a class="btn sm" href="https://www.youtube.com/watch?v=${JH26_VIDEO}" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
+      <div class="jh26-vid" style="margin-top:10px"><iframe src="https://www.youtube-nocookie.com/embed/${JH26_VIDEO}" title="2026 BC junior high track and field season video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <p class="note" style="margin:6px 0 0;text-align:center">Video not showing? Use the YouTube button.</p></div>`;
 }
 // ---- Daily pop-up for athletes (Dec 4 · Coach Witt): shows once a day the next time a kid opens the hub or changes pages ----
 // To change it: edit NUDGE (new id = shows again right away). It stops showing after "until". Coaches never see it.
@@ -7512,7 +7512,7 @@ function engView(){
   const top = (D.top_pages_7d || []).map(p => esc(visPageName(p))).join(" · ");
   const top5 = Object.entries(D.secs_by_ath_7d || {}).sort((a,b) => b[1]-a[1]).slice(0,5).map(([id,s]) => { const a = ATHLETES.find(x=>x.id===id); return a ? `${esc(a.name)} <span class="muted">${hrs(s)}</span>` : ""; }).filter(Boolean).join(" · ");
   return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">
-      ${tile(`${(D.visits_total||0).toLocaleString()}<span style="font-size:15px;color:var(--muted)"> visits</span><br>${ENG.allSecs != null ? hrs(ENG.allSecs) : "…"}<span style="font-size:15px;color:var(--muted)"> on the Hub</span>`, "All time", `Running totals since launch · ${D.visits_7d||0} visits in the last 7 days · v12-07m`)}
+      ${tile(`${(D.visits_total||0).toLocaleString()}<span style="font-size:15px;color:var(--muted)"> visits</span><br>${ENG.allSecs != null ? hrs(ENG.allSecs) : "…"}<span style="font-size:15px;color:var(--muted)"> on the Hub</span>`, "All time", `Running totals since launch · ${D.visits_7d||0} visits in the last 7 days · v12-07n`)}
       ${tile(hrs(D.secs_7d||0), "Active time this week", `${perKid ? `~${perKid} min per kid · ` : ""}${hrs(D.secs_total||0)} all time`)}
       ${ENG.est ? tile(hrs(ENG.est.this), "Time on the Hub this week", `Sun–today, all kids · last week ${hrs(ENG.est.last)} · measured only: ${hrs(ENG.est.mThis)}`) : ""}
       ${tile(`${ownPct}%`, "Visits on their own time", `${D.own_time_7d||0} of ${D.visits_7d||0} this week: weekends or outside 3–6 PM`)}
@@ -7855,7 +7855,7 @@ if (SB) {
 <script src="throws.js?v=12-07c"></script>
 <script src="legacy.js?v=11-30p"></script>
 <script src="goals.js?v=12-06c"></script>
-<script src="results2026.js?v=12-07a"></script>
+<script src="results2026.js?v=12-07b"></script>
 <script src="xc2026.js?v=12-06v"></script>
 <script src="coach.js?v=12-06v"></script>
 <script src="research.js?v=12-07d"></script>
