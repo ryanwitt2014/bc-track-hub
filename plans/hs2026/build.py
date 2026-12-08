@@ -47,6 +47,12 @@ MEETS = [
    "teams": {"B": [["Benton Central", 250, 1], ["Logansport", 242, 2]], "G": [["Benton Central", 306, 1], ["Logansport", 193, 2]]},
    "scoreNote": "Unofficial team scores computed from results with 10-8-6-5-4-3-2-1 scoring (as sent by Coach Witt); BC won both",
    "raw": "2026-05-12-logansport.txt", "fmt": "full"},
+  {"d": "2026-05-19", "k": "secg", "s": "Sectional (girls)", "n": "IHSAA Sectional 14 (Girls) at Harrison", "host": "Harrison", "type": "post", "gOnly": "G",
+   "url": "https://in.milesplit.com/meets/735092-ihsaa-sectional-14-girls-2026", "sql": "IHSAA Sectional 14 (Girls)",
+   "scoreNote": "From the scouting load (MileSplit). Team scores = official (points sum matches all 11 team totals)"},
+  {"d": "2026-05-21", "k": "secb", "s": "Sectional (boys)", "n": "IHSAA Sectional 14 (Boys) at West Lafayette", "host": "West Lafayette", "type": "post", "gOnly": "B",
+   "url": "https://in.milesplit.com/meets/735006-ihsaa-sectional-14-boys-2026", "sql": "IHSAA Sectional 14 (Boys)",
+   "scoreNote": "From the scouting load (MileSplit). Team scores computed from the places (10-8-6-5-4-3-2-1)"},
 ]
 TEAMS = ["West Lafayette", "Western", "Hamilton Heights", "Logansport", "Tipton", "Hanover Central", "Sheridan", "Clinton Prairie", "Delphi", "Rensselaer Central", "Kankakee Valley", "North Judson-San Pierre", "Hebron", "Delphi Community", "Lafayette Central Catholic", "Faith Christian School", "Attica", "Lafayette Jefferson", "Twin Lakes", "Benton Central", "Fountain Central", "North Newton", "South Newton", "Seeger", "Covington"]
 # name fixes for typos in the pasted results
@@ -71,9 +77,36 @@ def feet(mark):
 
 out = []
 for M in MEETS:
-    L = [l.strip() for l in open(os.path.join(ROOT, "raw", M["raw"])).read().splitlines()]
+    L = [l.strip() for l in open(os.path.join(ROOT, "raw", M["raw"])).read().splitlines()] if M.get("raw") else []
     i, rows, field = 0, [], []
-    if M.get("fmt") == "list":   # "Boys 100m Athlete: Team: Result: Place:" sections, rows "Name Team Result Place" (relays: "- Team Result Place")
+    if M.get("sql"):   # results already loaded into scouting: read them back out of supabase/migrations/002_load_2026_hs_results.sql
+        SQL = open(os.path.join(REPO, "supabase", "migrations", "002_load_2026_hs_results.sql")).read()
+        a = SQL.index("-- " + M["sql"] + " ·"); b = SQL.find("\n-- ", a + 5); part = SQL[a: b if b > 0 else None]
+        RE = {"F": None, "P": "prelim"}; tot = {}
+        for mm in re.finditer(r",'(\{\"event\".*?\})','", part):
+            j = json.loads(mm.group(1).replace("''", "'")); e = EV.get(j["event"])
+            if not e: continue
+            fieldev = e in ("HJ","LJ","PV","SP","DT"); mark = j["mark"]
+            try: v = feet(mark) if fieldev else secs(mark)
+            except Exception: continue
+            r = {"g": j["gender"], "e": e, "pl": int(j["place"]) if str(j.get("place","")).isdigit() else None, "m": mark, "v": v}
+            if RE.get(j.get("round")): r["div"] = RE[j["round"]]
+            if j.get("points"): r["pts"] = float(j["points"]); tot[j["school"]] = tot.get(j["school"], 0) + float(j["points"])
+            team = j["school"]
+            if team == "Benton Central":
+                if RELAY(e): r["relay"] = True; r["legs"] = None
+                else:
+                    who = FIX.get(j["athlete"], j["athlete"]); gr = int(j["grade"]) if str(j.get("grade","")).isdigit() else None
+                    r.update({"name": who, "cls": {9:"FR",10:"SO",11:"JR",12:"SR"}.get(gr), "gr": gr, "id": ath.get(who.lower())})
+                rows.append(r)
+            else: field.append(r | ({"team": team} if RELAY(e) else {"name": j["athlete"], "team": team}))
+        T = sorted(tot.items(), key=lambda x: -x[1]); pl = 0; last = None
+        for k, (team, pts) in enumerate(T):
+            if pts != last: pl, last = k + 1, pts
+            T[k] = [team, int(pts) if pts == int(pts) else pts, pl]
+        M["teams"] = {M["gOnly"]: T}
+        L = []
+    elif M.get("fmt") == "list":   # "Boys 100m Athlete: Team: Result: Place:" sections, rows "Name Team Result Place" (relays: "- Team Result Place")
         TABBR = {"CP": "Clinton Prairie", "Delphi": "Delphi Community"}
         def ev(n):
             n = re.sub(r"\b(relay|run|dash)\b", "", n.lower()).replace("meter", "").strip()
@@ -168,7 +201,7 @@ for M in MEETS:
             T = sorted([r for r in rows if r.get("relay") and r["g"] == g and r["e"] == e], key=lambda r: r["v"])
             if len(T) > 1:
                 for j, r in enumerate(T): r["team"] = "AB"[min(j, 1)]
-    out.append({k: v for k, v in M.items() if k not in ("raw", "fmt")} | {"rows": rows} | ({"field": field} if field else {}))
+    out.append({k: v for k, v in M.items() if k not in ("raw", "fmt", "sql", "gOnly")} | {"rows": rows} | ({"field": field} if field else {}))
     print(M["s"], len(rows), "rows;", "no roster match:", sorted({r["name"] for r in rows if "name" in r and not r["id"]}))
 
 js = f"""/* BC Track Hub · 2026 High School season results (spring 2026), Benton Central athletes only.
@@ -181,15 +214,17 @@ js = f"""/* BC Track Hub · 2026 High School season results (spring 2026), Bento
    Generated by plans/hs2026/build.py from the pastes in plans/hs2026/raw/. Rebuild instead of hand-editing.
    2026 HS team record: Coach Witt was NOT the HS head coach in 2026, so this never counts toward his coaching record (coach.js).
    type "relays" = relay-format invitational; HS26.record() keeps those in their own category (record().relays), apart from duals/tris/quads (record().dual); type "conf" (Hoosier Conference) goes in record().conf.
+   type "post" (sectional/regional/state) counts only as places (record().post), never wins/losses.
    teams[g] = [[team, points or null, place or null], ...]. HS26.record() = head-to-head W-L by gender: by place when known
    (BC 1st beats everyone), else by points; opponents we can't settle yet are listed in pending, not counted. */
 window.HS26 = {{coach: "not Coach Witt (2026 HS)", countsForCoachRecord: false, meets: {json.dumps(out, separators=(',', ':'))}}};
 window.HS26.record = function(){{
   // duals / tris / quads and relay invitationals (type "relays") are kept as separate records
   const blank = () => ({{w: 0, l: 0, t: 0, beat: {{}}, lostTo: {{}}, pending: []}});
-  const R = {{dual: {{G: blank(), B: blank()}}, relays: {{G: blank(), B: blank()}}, conf: {{G: blank(), B: blank()}}}};
+  const R = {{dual: {{G: blank(), B: blank()}}, relays: {{G: blank(), B: blank()}}, conf: {{G: blank(), B: blank()}}, post: {{G: [], B: []}}}};
   window.HS26.meets.forEach(m => ["G", "B"].forEach(g => {{
     const T = (m.teams || {{}})[g]; if (!T) return; const bc = T.find(x => x[0] === "Benton Central"); if (!bc) return;
+    if (m.type === "post") {{ R.post[g].push({{meet: m.s, place: bc[2], of: T.length, pts: bc[1]}}); return; }}
     const r = R[m.type === "relays" ? "relays" : m.type === "conf" ? "conf" : "dual"][g];
     T.forEach(([team, pts, pl]) => {{ if (team === "Benton Central") return;
       let res = null;   // 1 win, -1 loss, 0 tie
