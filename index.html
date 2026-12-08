@@ -105,7 +105,8 @@ h3{font-size:19px;font-weight:600}
 .bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 /* tables */
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
-.stack > .panel,.stack > .cfold{min-width:0}  /* let wide tables scroll inside their panel instead of widening the page */
+.stack > .panel,.stack > .cfold{min-width:0}
+button.linkish{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:2px}  /* let wide tables scroll inside their panel instead of widening the page */
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
@@ -7308,8 +7309,8 @@ const VLOG_GAP = 20 * 60 * 1000; // same runner + same page logs at most once ev
 function visitPage(){
   const h = (location.hash || "#hub").slice(1);
   if (!h || h === "hub") return "hub";
-  if (h.startsWith("a-")) return h.slice(2) === me ? "my-page" : "athlete";
-  if (h.startsWith("m-")) return "meet";
+  if (h.startsWith("a-")) return h.slice(2) === me ? "my-page" : ("a:" + h.slice(2)).slice(0, 40);   // Dec 7: which athlete they looked at
+  if (h.startsWith("m-")) return ("m:" + h.slice(2)).slice(0, 40);
   return (h.split(/[/?&]/)[0] || "hub").slice(0, 40);
 }
 function logVisit(){
@@ -7456,7 +7457,43 @@ function visAgo(t){
 }
 function visPageName(p){
   if (p === "hub") return "Home"; if (p === "my-page") return "Their own page"; if (p === "athlete") return "Another athlete"; if (p === "meet") return "A meet";
+  if (/^a:/.test(p)) { const a = ATHLETES.find(x => x.id === p.slice(2)); return "Looked at " + (a ? a.name : "another athlete"); }
+  if (/^m:/.test(p)) return "A meet";
+  if (/^goal:/.test(p)) return "Their 0.1% goals";
   const s = SECTIONS.find(x => x.id === p); return s ? s.name : p;
+}
+// ---- Dec 7 (Coach Witt): per-kid visit history, Coach Witt only (signed in as a coach AND picked "Ryan Witt" as your name) ----
+const isWitt = () => !!canPost && (me||"") === "coach:Ryan Witt";
+const VH = {id:null, state:"idle", v:[], a:[], err:""};
+async function visHist(id){
+  if (!isWitt()) return; VH.id = id; VH.state = "loading"; VH.err = ""; render();
+  try {
+    const [v, a] = await Promise.all([withTimeout(SB.from("hub_visits").select("page,at").eq("ath", id).order("at", {ascending:false}).limit(1000), 15000),
+      withTimeout(SB.from("hub_active").select("page,secs,at").eq("ath", id).order("at", {ascending:false}).limit(5000), 15000)]);
+    if (v.error) throw v.error; VH.v = v.data || []; VH.a = (a && !a.error && a.data) || []; VH.state = "ok";
+  } catch(e) { VH.state = "err"; VH.err = (e && e.message) || String(e); }
+  render(); setTimeout(() => { const el = document.getElementById("vh"); if (el) el.scrollIntoView({block:"start"}); }, 50);
+}
+function histHTML(){
+  if (!VH.id) return "";
+  const a = ATHLETES.find(x => x.id === VH.id) || {name: VH.id};
+  const close = `<button type="button" class="btn sm" onclick="VH.id=null;render()">Close</button>`;
+  if (VH.state === "loading") return `<div class="panel" id="vh"><h3 style="margin:0">${esc(a.name)}</h3><p class="note">Loading…</p></div>`;
+  if (VH.state === "err") return `<div class="panel" id="vh"><h3 style="margin:0">${esc(a.name)}</h3><p class="ed-msg err">Couldn't load: ${esc(VH.err)}</p>${close}</div>`;
+  const day = t => new Date(t).toLocaleDateString("en-US", {weekday:"short", month:"short", day:"numeric"});
+  const tm = t => new Date(t).toLocaleTimeString("en-US", {hour:"numeric", minute:"2-digit"});
+  const days = {}; VH.v.forEach(x => { (days[day(x.at)] = days[day(x.at)] || {v:[], s:0, t:new Date(x.at)}).v.push(x); });
+  VH.a.forEach(x => { const k = day(x.at); (days[k] = days[k] || {v:[], s:0, t:new Date(x.at)}).s += x.secs || 0; });
+  const totS = VH.a.reduce((t, x) => t + (x.secs || 0), 0), first = VH.v.length ? VH.v[VH.v.length - 1].at : null;
+  const looked = {}; VH.v.forEach(x => { if (/^a:/.test(x.page)) looked[x.page.slice(2)] = (looked[x.page.slice(2)] || 0) + 1; });
+  const lookTxt = Object.entries(looked).sort((p, q) => q[1] - p[1]).map(([id, n]) => { const b = ATHLETES.find(z => z.id === id); return `${esc(b ? b.name : id)}${n > 1 ? " ×" + n : ""}`; }).join(" · ");
+  const list = Object.entries(days).sort((p, q) => q[1].t - p[1].t).map(([d, o]) => `<li><b>${esc(d)}</b> <span class="muted">· ${o.v.length} page${o.v.length===1?"":"s"}${o.s ? " · " + Math.max(1, Math.round(o.s/60)) + " active min" : ""}</span>
+      <div style="font-size:13px;margin-top:2px">${o.v.slice().reverse().map(x => `${esc(tm(x.at))} ${esc(visPageName(x.page))}`).join(" → ")}</div></li>`).join("");
+  return `<div class="panel" id="vh" style="margin-top:10px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap"><h3 style="margin:0">${esc(a.name)} · history</h3>${close}</div>
+    <p class="note" style="margin:4px 0 8px">First visit ${first ? esc(day(first) + " " + tm(first)) : "—"} · ${VH.v.length} page views · ${Math.round(totS/60)} active min total · <a href="#a-${esc(VH.id)}">Open their page</a></p>
+    ${lookTxt ? `<p style="margin:0 0 8px"><b>Athletes they looked at:</b> ${lookTxt}</p>` : ""}
+    <ul class="steps" style="margin:0">${list || "<li>No visits yet.</li>"}</ul>
+    <p class="note" style="margin:8px 0 0">Same page within 20 minutes counts once. Looking at other athletes is tracked from Dec 7 on; earlier visits just say "Another athlete."</p></div>`;
 }
 function loginsView(){
   if (VIS.state === "idle" || (VIS.state === "ok" && Date.now() - VIS.at > 300000)) { setTimeout(loadVisits, 0); if (VIS.state === "idle") VIS.state = "loading"; }
@@ -7478,7 +7515,7 @@ function loginsView(){
   const lvLabel = VIS.lv === "JH" ? "JH athletes" : VIS.lv === "HS" ? "HS athletes" : "athletes";
   const seg = (k, opts) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button type="button" aria-pressed="${VIS[k] === v}" onclick="visSet('${k}','${v}')">${l}</button>`).join("")}</div>`;
   const rows = list.map(({a, v}) => `<tr${v ? "" : ` style="opacity:.6"`}>
-      <td><a href="#a-${esc(a.id)}"><b>${esc(a.name)}</b></a></td>
+      <td>${isWitt() && v ? `<button type="button" class="linkish" onclick="visHist('${esc(a.id)}')"><b>${esc(a.name)}</b> ›</button>` : `<a href="#a-${esc(a.id)}"><b>${esc(a.name)}</b></a>`}</td>
       <td>${esc(a.level)} ${a.grade}</td>
       <td title="${v ? esc(new Date(v.last_at).toLocaleString("en-US")) : ""}">${v ? esc(visAgo(v.last_at)) : `<span class="muted">Never</span>`}</td>
       <td>${v ? `${v.days_7d} of 7` : ""}</td>
@@ -7489,6 +7526,8 @@ function loginsView(){
   return wrap(`<p class="lede" style="margin:0 0 10px"><b>${ever}</b> of ${list.length} ${lvLabel} have opened the hub · <b>${wk}</b> in the last 7 days · <b>${never}</b> never.</p>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">${seg("lv", [["JH","Junior High"],["HS","High School"],["All","Everyone"]])}${seg("sort", [["last","Last seen"],["never","Never opened"],["grade","Grade"],["name","Name"]])}
         <button type="button" class="btn sm" onclick="loadVisits()">${VIS.state === "loading" ? "Refreshing…" : "Refresh"}</button></div>
+      ${isWitt() ? histHTML() : ""}
+      ${isWitt() ? `<p class="note" style="margin:8px 0 0">Tap a name to see that kid's full history.</p>` : !/^coach:/.test(me||"") ? `<p class="note" style="margin:8px 0 0">Coach Witt: pick your name (Ryan Witt) on the Hub home to see each kid's full history here.</p>` : ""}
       <div class="tbl" style="margin-top:10px"><table><thead><tr><th>Athlete</th><th>Grade</th><th>Last seen</th><th>Days, last 7</th><th>Visits</th><th>Last page</th></tr></thead><tbody>${rows}</tbody></table></div>
       ${recent.length ? `<h3 style="margin:16px 0 6px">Recent activity</h3><ul class="steps" style="margin:0">${recent.map(r => `<li><span><b>${esc(nm(r.ath))}</b> · ${esc(visPageName(r.page))} <span class="muted">· ${esc(visAgo(r.at))}</span></span></li>`).join("")}</ul>` : ""}
       <p class="note" style="margin:12px 0 0">Counts once a runner picks their name on a device (the hub remembers it after that). It's the honor system: it shows whose name was picked, not proof it was them. Coaches aren't counted.</p>`);
