@@ -221,7 +221,7 @@ const CATS_ORDER = ["Warm-up & mechanics","Acceleration","Max velocity","Power",
 const WARMUP_HS = [   // same list as the Warm-ups page → Sprinters (Dec 7)
   ["Leg swings","",""],["A-march","",""],["A-skips","",""],["A-switch / double taps","",""],["B-skips","",""],["Single-leg C-skips","",""],
   ["Straight-leg bound","",""],["Mario bound","",""],["Single-leg jumps","",""],["Dru Hills","",""],["Broad jumps","",""],["Invisible box jumps","",""],
-  ["Fish / pogo, forward and reverse","",""],["Toes","",""],
+  ["Fish / pogo, forward and reverse","",""],["Toes","",""],["Heels","",""],["Heel-toe glide","",""],["Strides","x 4",""],
   ["Jumpers","","Add your event warm-up from the Warm-ups page."],
 ];
 
