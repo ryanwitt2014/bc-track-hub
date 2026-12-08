@@ -52,7 +52,7 @@ R.weekly = async function(){
   const list = Object.values(rows).filter(r => A(r.id).name).sort((a, b) => a.wk.localeCompare(b.wk) || (A(a.id).name || "").localeCompare(A(b.id).name || ""));
   const head = ["week_start_mon", ...WHO, "hub_visits", "days_opened", "own_time_visits", "own_page_visits", "active_minutes", "est_minutes", "practices_attended", "fly10_best_s", "fly10_avg_mph", "fly10_setup"];
   save(`hub-research-weekly-${stamp()}.csv`, csv(head, list.map(r => { const b = r.fly.length ? r.fly.reduce((m, f) => f.best < m.best ? f : m) : null;
-    return [r.wk, ...who(r.id), r.visits, r.days.size, r.own, r.mine, (r.secs / 60).toFixed(1), (Math.max(r.secs, Object.values(r.vv).reduce((t, d) => t + (typeof estSecs==="function" ? estSecs(d) : 0), 0)) / 60).toFixed(1), r.prac, b ? b.best.toFixed(2) : "", b ? b.mph.toFixed(2) : "", b ? b.setup : ""]; })));
+    return [r.wk, ...who(r.id), r.visits, r.days.size, r.own, r.mine, (r.secs / 60).toFixed(1), (Object.values(typeof kidDaySecs==="function" ? kidDaySecs(Object.values(r.vv).flat(), act.filter(x => x.ath===r.id && monday(localDate(x.at))===r.wk)) : {}).reduce((s, x) => s + x, 0) / 60).toFixed(1), r.prac, b ? b.best.toFixed(2) : "", b ? b.mph.toFixed(2) : "", b ? b.setup : ""]; })));
   return list.length;
 };
 R.raw = async function(){

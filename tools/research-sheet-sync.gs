@@ -119,15 +119,15 @@ function writeWeekly_(ath) {
   const ss = SpreadsheetApp.getActive(), W = {};
   const key = (id, d) => { const m = monday_(d), k = id + "|" + m; return W[k] = W[k] || {id: id, wk: m, v: 0, days: {}, own: 0, secs: 0, prac: 0, fly: null, mph: null, byDay: {}}; };
   rowsOf_(ss.getSheetByName("Visits")).forEach(r => { const d = String(r[0]).slice(0, 10), w = key(r[1], d); w.v++; w.days[d] = 1; if (+r[6]) w.own++; (w.byDay[d] = w.byDay[d] || []).push(new Date(String(r[0]))); });
-  rowsOf_(ss.getSheetByName("Active time")).forEach(r => { key(r[1], String(r[0]).slice(0, 10)).secs += +r[4] || 0; });
+  rowsOf_(ss.getSheetByName("Active time")).forEach(r => { const d = String(r[0]).slice(0, 10), w = key(r[1], d); w.secs += +r[4] || 0; w.mday = w.mday || {}; w.mday[d] = (w.mday[d] || 0) + (+r[4] || 0); });
   rowsOf_(ss.getSheetByName("Attendance")).forEach(r => { key(r[1], String(r[0]).slice(0, 10)).prac++; });
   rowsOf_(ss.getSheetByName("Timed Thursday")).forEach(r => { if (r[1] !== "fly10") return; const w = key(r[2], String(r[0]).slice(0, 10)); if (w.fly === null || r[8] < w.fly) { w.fly = r[8]; w.mph = r[9]; } });
   const head = ["week_start_mon", "athlete_id", "name", "level", "grade", "sex", "event_groups", "hub_visits", "days_opened", "own_time_visits", "measured_minutes", "est_minutes", "practices_attended", "fly10_best_s", "fly10_avg_mph"];
   const sh = sheet_("Weekly", head);
   const rows = Object.keys(W).map(k => W[k]).filter(w => ath[w.id]).sort((a, b) => a.wk.localeCompare(b.wk) || nm_(ath, a.id).localeCompare(nm_(ath, b.id))).map(w => {
-    const est = Object.keys(w.byDay).reduce((t, d) => t + estSecs_(w.byDay[d]), 0), a = ath[w.id];
+    const md = w.mday || {}, ds = Object.keys(Object.assign({}, w.byDay, md)), est = ds.reduce((t, d) => t + Math.max(md[d] || 0, w.byDay[d] ? estSecs_(w.byDay[d]) : 0), 0), a = ath[w.id];
     return [w.wk, w.id, a.name, a.level || "", a.grade == null ? "" : a.grade, a.g || "", (a.cats || []).join("/"), w.v, Object.keys(w.days).length, w.own,
-      Math.round(w.secs / 6) / 10, Math.round(Math.max(w.secs, est) / 6) / 10, w.prac, w.fly === null ? "" : w.fly, w.mph === null ? "" : w.mph];
+      Math.round(w.secs / 6) / 10, Math.round(est / 6) / 10, w.prac, w.fly === null ? "" : w.fly, w.mph === null ? "" : w.mph];
   });
   sh.getRange(2, 1, Math.max(1, sh.getMaxRows() - 1), head.length).clearContent();
   if (rows.length) sh.getRange(2, 1, rows.length, head.length).setValues(rows);
@@ -157,9 +157,9 @@ function local_(t) { return Utilities.formatDate(new Date(t), HUB.tz, "yyyy-MM-d
 function ownTime_(t) { const d = new Date(t), dow = +Utilities.formatDate(d, HUB.tz, "u"), h = +Utilities.formatDate(d, HUB.tz, "H"); return dow >= 6 || h < 15 || h >= 18; }
 function monday_(ds) { const d = new Date(ds + "T12:00:00"); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return Utilities.formatDate(d, HUB.tz, "yyyy-MM-dd"); }
 function rowsOf_(sh) { if (!sh || sh.getLastRow() < 2) return []; return sh.getRange(2, 1, sh.getLastRow() - 1, sh.getLastColumn()).getValues().filter(r => r[0] !== ""); }
-// Same estimate as the Hub: time until their next page (max 20 min a page); a 30+ min gap = new visit, last page gets 1 min
+// Same estimate as the Hub: time until their next page (max 20 min a page); a 10+ min gap = they left, last page gets 1 min
 function estSecs_(times) {
   const t = times.map(x => +x).sort((a, b) => a - b); let s = 0;
-  t.forEach((x, i) => { const g = i + 1 < t.length ? (t[i + 1] - x) / 1000 : Infinity; s += g <= 1800 ? Math.min(g, 1200) : 60; });
+  t.forEach((x, i) => { const g = i + 1 < t.length ? (t[i + 1] - x) / 1000 : Infinity; s += g <= 600 ? Math.min(g, 1200) : 60; });
   return s;
 }

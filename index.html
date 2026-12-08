@@ -7444,17 +7444,18 @@ async function loadEng(){
   try {
     const w0 = engWeekStart(), since = w0.toISOString();
     const w1 = new Date(w0); w1.setDate(w1.getDate() - 7);   // Dec 7: last week too, for estimated minutes (backlog)
-    const [r, vis, act] = await Promise.all([withTimeout(SB.rpc("hub_engagement"), 15000), engPull("hub_visits", "ath,at", w1.toISOString()), engPull("hub_active", "at,secs", w1.toISOString())]);
+    const [r, vis, act] = await Promise.all([withTimeout(SB.rpc("hub_engagement"), 15000), engPull("hub_visits", "ath,at", w1.toISOString()), engPull("hub_active", "ath,at,secs", w1.toISOString())]);
     if (r.error) throw r.error; ENG.d = r.data;
     const wk = Array.from({length:7}, (_, i) => { const d = new Date(w0); d.setDate(d.getDate() + i); return {d, views:0, secs:0}; });
     const idx = t => Math.floor((new Date(t) - w0) / 864e5);
     vis.forEach(x => { const i = idx(x.at); if (wk[i]) wk[i].views++; });
     act.forEach(x => { const i = idx(x.at); if (wk[i]) wk[i].secs += x.secs || 0; });
     // Estimated minutes from clicks (per kid per day: the better of measured and estimated), this week vs last week
-    const grp = {}; vis.filter(x => x.ath && !/^coach/.test(x.ath)).forEach(x => { const d = new Date(x.at), k = x.ath + "|" + d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate(); (grp[k] = grp[k] || []).push(x); });
-    ENG.est = {this:0, last:0}; Object.values(grp).forEach(L => { const sec = estSecs(L); (new Date(L[0].at) >= w0 ? ENG.est.this += sec : ENG.est.last += sec); });
-    const mThis = act.filter(x => new Date(x.at) >= w0).reduce((t, x) => t + (x.secs||0), 0), mLast = act.filter(x => new Date(x.at) < w0).reduce((t, x) => t + (x.secs||0), 0);
-    ENG.est.this = Math.max(ENG.est.this, mThis); ENG.est.last = Math.max(ENG.est.last, mLast); ENG.est.mThis = mThis; ENG.est.mLast = mLast;
+    const KD = kidDaySecs(vis, act), w0k = w0.getFullYear() * 10000 + (w0.getMonth()+1) * 100 + w0.getDate();
+    ENG.est = {this:0, last:0, kids:{}};
+    Object.entries(KD).forEach(([k, sec]) => { const [ath, ds] = k.split("|"), [y, m, d] = ds.split("-").map(Number), n = y * 10000 + m * 100 + d;
+      if (n >= w0k) { ENG.est.this += sec; ENG.est.kids[ath] = (ENG.est.kids[ath] || 0) + sec; } else ENG.est.last += sec; });
+    ENG.est.mThis = act.filter(x => new Date(x.at) >= w0).reduce((t, x) => t + (x.secs||0), 0); ENG.est.mLast = act.filter(x => new Date(x.at) < w0).reduce((t, x) => t + (x.secs||0), 0);
     ENG.week = wk; ENG.state = "ok"; ENG.at = Date.now();
   } catch(e) { ENG.state = "err"; ENG.err = (e && e.message) || String(e); }
   render();
@@ -7497,7 +7498,7 @@ function engView(){
   return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">
       ${tile((D.visits_total||0).toLocaleString(), "Visits, all time", `${D.visits_7d||0} in the last 7 days`)}
       ${tile(hrs(D.secs_7d||0), "Active time this week", `${perKid ? `~${perKid} min per kid · ` : ""}${hrs(D.secs_total||0)} all time`)}
-      ${ENG.est ? tile(hrs(ENG.est.this), "Estimated time this week", `From their clicks · last week ~${hrs(ENG.est.last)} (${hrs(ENG.est.mLast)} measured)`) : ""}
+      ${ENG.est ? tile(hrs(ENG.est.this), "Time on the Hub this week", `Sun–today, all kids · last week ${hrs(ENG.est.last)} · measured only: ${hrs(ENG.est.mThis)}`) : ""}
       ${tile(`${ownPct}%`, "Visits on their own time", `${D.own_time_7d||0} of ${D.visits_7d||0} this week: weekends or outside 3–6 PM`)}
       ${tile(D.kids_3days_7d||0, "Habit kids", "On the hub 3+ different days this week")}
       ${tile(`${avgV.toFixed(avgV < 10 ? 1 : 0)}<span style="font-size:15px;color:var(--muted)"> views</span>`, "Daily average this week", `${Math.round(avgM)} active min per day · Sun–today`)}
@@ -7548,11 +7549,21 @@ function visPageName(p){
 }
 // ---- Dec 7 (Coach Witt): per-kid visit history, Coach Witt only (signed in as a coach AND picked "Ryan Witt" as your name) ----
 // Estimated time from page-to-page clicks (works for every visit ever logged, even before minute tracking):
-// time on a page = gap until their next page, capped at 20 min; a gap over 30 min = new session, last page gets 1 min.
+// time on a page = gap until their next page; a gap over 10 min means they left (new session), so that page gets 1 min.
+// (Dec 7: was 30 min, which gave full credit for gaps when the app was closed.) Never more than 20 min on one page.
+const EST_GAP = 600, EST_LAST = 60, EST_CAP = 1200;
 function estSecs(views){
   const t = views.map(x => +new Date(x.at)).sort((a, b) => a - b); let s = 0;
-  t.forEach((x, i) => { const g = i + 1 < t.length ? (t[i+1] - x) / 1000 : Infinity; s += g <= 1800 ? Math.min(g, 1200) : 60; });
+  t.forEach((x, i) => { const g = i + 1 < t.length ? (t[i+1] - x) / 1000 : Infinity; s += g <= EST_GAP ? Math.min(g, EST_CAP) : EST_LAST; });
   return s;
+}
+// One number used everywhere: per kid per day, the better of measured seconds and the click estimate
+function kidDaySecs(views, active){
+  const key = (ath, t) => { const d = new Date(t); return ath + "|" + d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate(); };
+  const V = {}, M = {}; (views||[]).forEach(x => { if (x.ath && !/^coach/.test(x.ath)) (V[key(x.ath, x.at)] = V[key(x.ath, x.at)] || []).push(x); });
+  (active||[]).forEach(x => { if (x.ath && !/^coach/.test(x.ath)) M[key(x.ath, x.at)] = (M[key(x.ath, x.at)] || 0) + (x.secs || 0); });
+  const out = {}; new Set([...Object.keys(V), ...Object.keys(M)]).forEach(k => { out[k] = Math.max(M[k] || 0, V[k] ? estSecs(V[k]) : 0); });
+  return out;   // {"ath|yyyy-m-d": seconds}
 }
 const isWitt = () => !!canPost && (me||"") === "coach:Ryan Witt";
 const VH = {id:null, state:"idle", v:[], a:[], err:""};
@@ -7579,7 +7590,7 @@ function histHTML(){
   const looked = {}; VH.v.forEach(x => { if (/^a:/.test(x.page)) looked[x.page.slice(2)] = (looked[x.page.slice(2)] || 0) + 1; });
   const lookTxt = Object.entries(looked).sort((p, q) => q[1] - p[1]).map(([id, n]) => { const b = ATHLETES.find(z => z.id === id); return `${esc(b ? b.name : id)}${n > 1 ? " ×" + n : ""}`; }).join(" · ");
   const mins = x => { const m = Math.round(x / 60); return m < 1 ? "&lt;1 min" : m >= 60 ? (m / 60).toFixed(1) + " hr" : m + " min"; };
-  const dayRows = Object.entries(days).sort((p, q) => q[1].t - p[1].t).map(([d, o]) => { const e = Math.max(o.s, o.v.length ? estSecs(o.v) : 0);
+  const dayRows = Object.entries(days).sort((p, q) => q[1].t - p[1].t).map(([d, o]) => { const e = Math.max(o.s, o.v.length ? estSecs(o.v) : 0);   // same rule as kidDaySecs
       return `<div class="vh-day"><div class="vh-dh"><b>${esc(d)}</b><span>${o.v.length} page${o.v.length===1?"":"s"} · ~${mins(e)}${o.s ? ` <span class="muted">(${mins(o.s)} measured)</span>` : ""}</span></div>
         <table class="vh-t">${o.v.slice().reverse().map(x => `<tr><td>${esc(tm(x.at))}</td><td>${esc(visPageName(x.page))}</td></tr>`).join("")}</table></div>`; }).join("");
   const estTot = Object.values(days).reduce((t, o) => t + Math.max(o.s, o.v.length ? estSecs(o.v) : 0), 0);
@@ -7591,7 +7602,7 @@ function histHTML(){
     ${lookChips ? `<div class="vh-sec">Athletes they looked at</div><div class="vh-chips">${lookChips}</div>` : ""}
     <div class="vh-sec">Day by day</div>
     ${dayRows || `<p class="note">No visits yet.</p>`}
-    <p class="note" style="margin:10px 0 0">Time on the Hub = the better of measured minutes and an estimate from their clicks (time until their next page, up to 20 min a page). Measured minutes only count while the Hub is on screen and stop when they minimize it or lock the phone. Looking at other athletes is tracked from Dec 7 on.</p></div>`;
+    <p class="note" style="margin:10px 0 0">Time on the Hub = for each day, the better of measured minutes and an estimate from their clicks (time until their next page; a gap over 10 min counts as leaving, so that page gets 1 min; never more than 20 min on a page). Measured minutes only count while the Hub is on screen and stop when they minimize it or lock the phone. Looking at other athletes is tracked from Dec 7 on.</p></div>`;
 }
 const UNL = {open:false, msg:""};
 // ---- Locked-out kids (Dec 7 · Coach Witt): who hit the sign-up lock, so a coach can reach out and recruit them ----
@@ -7831,6 +7842,6 @@ if (SB) {
 <script src="results2026.js?v=12-06j"></script>
 <script src="xc2026.js?v=12-06v"></script>
 <script src="coach.js?v=12-06v"></script>
-<script src="research.js?v=12-07c"></script>
+<script src="research.js?v=12-07d"></script>
 </body>
 </html>
