@@ -3360,14 +3360,24 @@ function normDistWarm(){
   (WORKOUTS||[]).forEach(w => (w.days||[]).forEach(d => { let ds = ""; try { ds = iso(dayDate(w, d.day)); } catch(e) {}
     ["Distance","Mid Distance"].forEach(g => { const arr = d.groups && d.groups[g]; if (!arr) return;
       d.groups[g] = arr.map(i => /^\s*cool-?down\b/i.test(i.t||"") ? Object.assign({}, i, {t:"Cool-down: general stretching / mobility, 5–10 min"}) : i);
-      if (ds==="2026-12-03" || (ds >= "2026-12-07" && ds <= "2026-12-13")) d.groups[g] = d.groups[g].map(i => dec3Fix(i));
-      // Dec 7 (Coach Witt): Tue Dec 8 every lift is the same 3-set Team Lift (sprints, distance, throws; HS and JH)
-      if (ds==="2026-12-08") d.groups[g] = d.groups[g].map(i => { const t = i.t||"", m = t.match(/^((?:\[[^\]]+\]\s*)*)(.*)$/), body = m[2];
-        return (/^(weight room|strength|team lift|distance strength|home strength|jh strength|first day in the weight room)/i.test(body) || (liftCode(body) && !isRunLine(t))) && !/^athletic development/i.test(body)
-          ? Object.assign({}, i, {t: m[1] + "Team Lift (December, 3 sets)"}) : i; });   // Dec 3 + week of Dec 7: no jump-and-stick, no pogos, all 3 sets, weighted glute bridge
     }); }));
   winterAlign();
+  threeSets();   // after winterAlign: it moves Distance combos into the groups, so the 3-set pass has to see those lines too
   scrubRules();
+}
+// Dec 3 + week of Dec 7: no jump-and-stick, no pogos, all 3 sets, weighted glute bridge (every non-sprint group, groups AND combos).
+// Dec 7 (Coach Witt): Tue Dec 8 every lift is the same 3-set Team Lift (sprints, distance, throws; HS and JH).
+function threeSets(){
+  const teamLift = i => { const t = i.t||"", m = t.match(/^((?:\[[^\]]+\]\s*)*)(.*)$/), body = m[2];
+    return (/^(weight room|strength|team lift|distance strength|home strength|jh strength|first day in the weight room|lift\b)/i.test(body) || (liftCode(body) && !isRunLine(t))) && !/^athletic development/i.test(body)
+      ? Object.assign({}, i, {t: m[1] + "Team Lift (December, 3 sets)"}) : i; };
+  const fixArr = (arr, ds) => { let out = (arr||[]).map(i => i && i.t ? dec3Fix(i) : i); if (ds==="2026-12-08") out = out.map(i => i && i.t ? teamLift(i) : i); return out; };
+  (WORKOUTS||[]).forEach(w => (w.days||[]).forEach(d => { let ds = ""; try { ds = iso(dayDate(w, d.day)); } catch(e) { return; }
+    if (!(ds==="2026-12-03" || (ds >= "2026-12-07" && ds <= "2026-12-13"))) return;
+    Object.keys(d.groups||{}).forEach(g => { if (!/Sprint|Hurdle|Jump|Vault/.test(g)) d.groups[g] = fixArr(d.groups[g], ds); });
+    (d.combos||[]).forEach(cb => { if (!cb.sp && !(cb.groups||[]).some(g => /Sprint|Hurdle|Jump|Vault/.test(g))) cb.items = fixArr(cb.items, ds); });
+    if (d.all) d.all = fixArr(d.all, ds);
+  }));
 }
 /* Dec 4 (Coach Witt): no rules/approval warnings anywhere ("confirm with the AD", "if limited contact is approved", "tentative", IHSAA notes).
    Strips them from whatever is posted in the plan: whole warning sentences and (parenthetical) asides. */
