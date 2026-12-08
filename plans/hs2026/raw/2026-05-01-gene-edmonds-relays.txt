@@ -1,0 +1,261 @@
+Boys 4x100 Shuttle Hurdle Relay
+
+PLACE TEAM MARK PTS HEAT
+1 Rensselaer Central 50.72 10 1
+2 Kankakee Valley 50.90 8 1
+3 Hanover Central 51.06 6 1
+4 Twin Lakes 51.32 5 2
+5 Benton Central 57.86 4 1
+6 North Newton 1:01.19 3 2
+7 South Newton 1:13.97 2 2
+Girls 4x100 Shuttle Hurdle Relay
+
+PLACE TEAM MARK PTS HEAT
+1 Kankakee Valley 59.39 10 1
+2 Hanover Central 1:01.34 8 2
+3 Benton Central 1:02.85 6 1
+4 Twin Lakes 1:04.67 5 2
+5 South Newton 1:06.37 4 1
+6 Rensselaer Central 1:06.55 3 2
+Boys 4x100 Meter Relay
+
+PLACE TEAM MARK PTS
+1 Hanover Central 44.30 10
+2 Kankakee Valley 44.35 8
+3 Rensselaer Central 45.59 6
+4 Twin Lakes 45.80 5
+5 Benton Central 49.91 4
+6 North Newton 50.86 3
+7 South Newton 52.70 2
+Girls 4x100 Meter Relay
+
+PLACE TEAM MARK PTS
+1 Hanover Central 52.15 10
+2 Kankakee Valley 53.01 8
+3 Rensselaer Central 55.22 6
+4 Benton Central 56.59 5
+5 Twin Lakes 56.87 4
+6 South Newton 58.47 3
+7 North Newton 58.73 2
+Boys 800 Meter Sprint Medley Relay
+
+PLACE TEAM MARK PTS
+1 Rensselaer Central 1:39.21 10
+2 Kankakee Valley 1:39.80 8
+3 Hanover Central 1:40.29 6
+4 Benton Central 1:41.28 5
+5 Twin Lakes 1:42.76 4
+6 South Newton 1:52.87 3
+7 North Newton 1:56.71 2
+Girls 800 Meter Sprint Medley Relay
+
+PLACE TEAM MARK PTS
+1 Kankakee Valley 1:56.81 10
+2 Hanover Central 1:59.03 8
+3 Twin Lakes 2:03.94 6
+4 Benton Central 2:04.64 5
+5 North Newton 2:09.94 4
+6 South Newton 2:21.62 3
+7 Rensselaer Central 2:25.59 2
+Boys 4x400 Meter Relay
+
+PLACE TEAM MARK PTS
+1 Hanover Central 3:30.68 10
+2 Kankakee Valley 3:34.37 8
+3 Rensselaer Central 3:35.01 6
+4 Benton Central 3:53.30 5
+5 Twin Lakes 4:11.05 4
+6 South Newton 4:12.20 3
+Girls 4x400 Meter Relay
+
+PLACE TEAM MARK PTS
+1 Hanover Central 4:21.96 10
+2 Kankakee Valley 4:25.39 8
+3 Benton Central 4:29.88 6
+4 Rensselaer Central 4:34.90 5
+5 Twin Lakes 4:40.34 4
+6 North Newton 5:00.36 3
+7 South Newton 5:09.42 2
+Boys 4x800 Meter Relay
+
+PLACE TEAM MARK PTS
+1 Hanover Central 8:47.63 10
+2 Kankakee Valley 8:58.21 8
+3 Rensselaer Central 8:59.53 6
+4 Benton Central 9:09.33 5
+5 Twin Lakes 9:34.34 4
+6 South Newton 9:48.83 3
+7 North Newton 11:29.54 2
+Girls 4x800 Meter Relay
+
+PLACE TEAM MARK PTS
+1 Hanover Central 10:29.13 10
+2 Benton Central 10:30.85 8
+3 Kankakee Valley 10:37.21 6
+4 Rensselaer Central 11:44.40 5
+5 Twin Lakes 11:49.13 4
+6 South Newton 12:41.63 3
+Boys High Jump
+
+PLACE ATHLETE TEAM MARK PTS
+1 Ethan Need SR Twin Lakes 6-2 10
+2 Ian Swart SO Kankakee Valley 5-10 7
+2 Garrett Nance FR Twin Lakes 5-10 7
+4 Parker Harrington SO Kankakee Valley 5-4 4.5
+4 Darrae Carter FR Hanover Central 5-4 4.5
+6 Matthew Armstrong SR South Newton 5-2 1.5
+6 Owen Chappell SO Rensselaer Central 5-2 1.5
+6 AJ Noel JR Hanover Central 5-2 1.5
+6 Evan Ulyat FR Rensselaer Central 5-2 1.5
+10 Dominic Scott SR South Newton 5-0
+11 Hunter Prusikiewicz JR North Newton 1-0
+11 Dallas Scheidt FR North Newton 1-0
+Girls High Jump
+
+PLACE ATHLETE TEAM MARK PTS
+1 Keagan Strickland SR Benton Central 4-10 10
+2 Leah Hanselman JR Kankakee Valley 4-8 8
+3 Lyla Schmid FR Rensselaer Central 4-6 5
+3 Brooklyn Whitt FR Kankakee Valley 4-6 5
+3 Reyna Leininger SO North Newton 4-6 5
+6 Peyton Barrett FR Twin Lakes 4-4 1
+6 Braelynn Jones JR Rensselaer Central 4-4 1
+6 Nadia Paun SR Hanover Central 4-4 1
+6 Hannah Schoenbeck SO South Newton 4-4 1
+6 Jorja Timm JR Twin Lakes 4-4 1
+6 Eve Cahill FR North Newton 4-4 1
+12 Madison Parker-Bey FR Hanover Central 4-0
+12 Claire Rudisill FR South Newton 4-0
+12 Riley Sowders FR Benton Central 4-0
+Boys Long Jump
+
+PLACE ATHLETE TEAM MARK PTS
+1 Ledger Shaffer JR Twin Lakes 20-2 10
+2 Ethan Need SR Twin Lakes 19-4.25 8
+3 Owen Chappell SO Rensselaer Central 18-8 6
+4 Tyson Whittington JR Kankakee Valley 18-7 5
+5 Jaden Johnson FR Rensselaer Central 17-11.25 4
+6 Evan Marsiglio SR Hanover Central 17-10.75 3
+7 Kaleb Micula SO North Newton 17-8.75 2
+8 Benjamin Baswell SO Hanover Central 17-8.25 1
+9 Parker Harrington SO Kankakee Valley 17-4
+10 Matthew Drake JR Benton Central 16-10
+11 Kayden Wade SO Benton Central 16-3
+12 Nathaniel Hershberger SR South Newton 15-11.25
+13 Dylan Shreve FR North Newton 15-5.5
+14 Dominic Scott SR South Newton 14-4.5
+Girls Long Jump
+
+PLACE ATHLETE TEAM MARK PTS
+1 Ryah Doty JR Hanover Central 16-2.5 10
+2 Simone Parker JR Hanover Central 16-0.75 8
+3 Sophie Singleton FR Kankakee Valley 15-0.75 6
+4 Reyna Leininger SO North Newton 14-0 5
+5 Laurel Van Meter SO Kankakee Valley 13-11.5 4
+6 Patience Bice SR Benton Central 13-8.75 3
+7 Kinsley Metzger SO Rensselaer Central 13-7 2
+8 Addyson Farmer FR South Newton 13-5.5 1
+9 Jadelynn Lockridge SO Rensselaer Central 12-8.75
+10 Paige Gutwein JR Twin Lakes 12-8.5
+11 Amelia Elson SR South Newton 12-4.5
+12 Peyton Duff SO Twin Lakes 12-2.75
+13 Morgan Mestrovich SO North Newton 10-7.5
+14 Laurana Dillon JR Benton Central 10-2.25
+Boys Pole Vault
+
+PLACE ATHLETE TEAM MARK PTS
+1 Braiden Huff SO Kankakee Valley 12-0 10
+2 AJ Noel JR Hanover Central 11-6 6.33
+2 Mason Streit JR Hanover Central 11-6 6.33
+2 John Yallaly JR Rensselaer Central 11-6 6.33
+5 Joseph Patton SO Kankakee Valley 11-0 4
+6 Matthew Armstrong SR South Newton 10-0 2.5
+6 Daniel Davis JR Rensselaer Central 10-0 2.5
+8 Josef Petrzik SR South Newton 9-0 0.5
+8 Jamie Potts JR Twin Lakes 9-0 0.5
+10 Cameron Waddups SR Twin Lakes 8-6
+Girls Pole Vault
+
+PLACE ATHLETE TEAM MARK PTS
+1 Haylee Hass SR Kankakee Valley 11-0 10
+2 Kinsley Metzger SO Rensselaer Central 8-6 7
+2 Ali Smith SR Hanover Central 8-6 7
+4 Jaslyne Robledo SR Kankakee Valley 8-0 5
+5 Lauren Graham JR Twin Lakes 7-6 3.5
+5 Zoey Morache FR Hanover Central 7-6 3.5
+7 Abigail Arrenholz FR South Newton 7-0 2
+8 Briseis Dean FR Benton Central 6-6 1
+9 Morgan Mestrovich SO North Newton 6-0
+10 Luvia Fryer FR North Newton 1-0
+10 Brooklyn Changose FR Twin Lakes 1-0
+10 Laurana Dillon JR Benton Central 1-0
+10 Lara Prica SR Rensselaer Central 1-0
+10 Christina Vasquez JR South Newton 1-0
+Boys Discus
+
+PLACE ATHLETE TEAM MARK PTS
+1 Logan Metezger SR Rensselaer Central 133-0.5 10
+2 Dominic Dean JR Benton Central 124-4.5 8
+3 Roth Shaffer SO Twin Lakes 121-3.5 6
+4 Matthew Walters JR Twin Lakes 117-5 5
+5 Tyler Wornhoff SO Hanover Central 115-4 4
+6 Logan Zellon JR Hanover Central 113-1.5 3
+7 Logan Hoaks SR Benton Central 112-3 2
+8 Max Lyskava JR Kankakee Valley 111-9 1
+9 John Yallaly JR Rensselaer Central 108-8
+10 Aaron Turner SR North Newton 102-3
+11 Anthony Versetto JR Kankakee Valley 96-8
+12 David Whiting SR South Newton 84-5
+13 Jack Gregory SR North Newton 83-5
+14 Clint Chopps SR South Newton 80-0.5
+Girls Discus
+
+PLACE ATHLETE TEAM MARK PTS
+1 Sophia Zarate SR Benton Central 123-8.5 10
+2 Malissa Butler SR Hanover Central 99-8.5 8
+3 Ashira Dean SO Benton Central 91-1.5 6
+4 Anna Parrish SR Rensselaer Central 88-5.5 5
+5 Brodie Radtke SR Rensselaer Central 85-4.5 3.5
+5 Sherayah Kitchen JR Hanover Central 85-4.5 3.5
+7 Olivia Adams JR Kankakee Valley 85-3.5 2
+8 Mary Kate Waikel JR Twin Lakes 82-7 1
+9 Adalyn Venters JR Twin Lakes 75-4
+10 Tinley Van Meter FR Kankakee Valley 73-1.5
+11 Sofia Cano Gonzalez SO North Newton 69-3
+12 Letty Spurr FR South Newton 55-1
+13 Audrey Gary SO North Newton 52-7
+14 Brynley Webb SO Rensselaer Central 1-0
+Boys Shot Put
+
+PLACE ATHLETE TEAM MARK PTS
+1 Giovanni LaRock SR Hanover Central 45-3.5 10
+2 Nate Smolek JR Twin Lakes 42-0.5 8
+3 Logan Zellon JR Hanover Central 40-0.5 6
+4 Logan Metezger SR Rensselaer Central 39-8.5 5
+5 Jackson Tomich FR Kankakee Valley 36-10 4
+6 John Yallaly JR Rensselaer Central 36-6 3
+7 Dominic Slaughter JR Kankakee Valley 36-0.5 2
+8 Bransen Jones SO Benton Central 35-9.5 1
+9 Jacob Spinks JR North Newton 34-11
+10 Matthew Taylor SR South Newton 34-9
+11 Logan Hoaks SR Benton Central 32-8
+12 David Whiting SR South Newton 30-9
+13 Aaron Turner SR North Newton 30-1
+14 Matthew Walters JR Twin Lakes 1-0
+Girls Shot Put
+
+PLACE ATHLETE TEAM MARK PTS
+1 Malissa Butler SR Hanover Central 33-4 10
+2 Olivia Adams JR Kankakee Valley 33-2.5 8
+3 Sophia Zarate SR Benton Central 32-3.5 6
+4 Brynley Webb SO Rensselaer Central 30-7 5
+5 Jacqueline Vander Woude SO Kankakee Valley 29-5 4
+6 Adalayde Wert FR Twin Lakes 29-4 3
+7 Allison Whitson JR South Newton 28-7.5 2
+8 Brodie Radtke SR Rensselaer Central 28-4.5 1
+9 Azlee Reynolds JR Benton Central 28-1
+10 Aleigha Buschman FR Twin Lakes 27-11
+11 Madilyn Keith JR North Newton 27-4.5
+12 Gia Layman FR Hanover Central 27-4
+13 Audrey Gary SO North Newton 23-9
+14 Letty Spurr FR South Newton 18-8.5

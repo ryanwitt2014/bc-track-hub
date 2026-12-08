@@ -7229,6 +7229,7 @@ const views = {
           <p class="note" style="margin:8px 0 0">${a.level==="HS"?(()=>{ const t = DTAGS[a.id]||{}; return (t.lv?`<span class="tchip">${esc(TAG_CHIP[t.lv])}</span>`:"")+(t.path?`<span class="tchip">${esc(TAG_CHIP[t.path])}</span>`:"")+``; })():""}<a href="#paces">What each pace means →</a></p></div>`; })()}
       ${youthHTML(a)}
       ${mAthleteHTML(a)}
+      ${window.HS26 && HS26.panel ? HS26.panel(a) : ""}
       ${window.R26 ? R26.panel(a) : ""}
       ${window.XC26 ? XC26.panel(a) : ""}
       ${ltAthleteHTML(a)}
@@ -7869,7 +7870,8 @@ if (SB) {
 <script src="goals.js?v=12-06c"></script>
 <script src="results2026.js?v=12-07b"></script>
 <script src="xc2026.js?v=12-06v"></script>
-<script src="hs2026.js?v=12-08g"></script>
+<script src="hs2026.js?v=12-08i"></script>
+<script src="hs26view.js?v=12-08b"></script>
 <script src="coach.js?v=12-06v"></script>
 <script src="research.js?v=12-07d"></script>
 <script src="search.js?v=12-07a"></script>

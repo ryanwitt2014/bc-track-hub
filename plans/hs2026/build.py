@@ -16,7 +16,7 @@ MEETS = [
              "B": [["Lafayette Jefferson", 90.5], ["Twin Lakes", 56.5], ["Benton Central", 20]]},
    "scoreNote": "Team scores from the BC athletic site recap (Apr 15, 2026); boys BC 20 looks low against the results, verify if a better source turns up",
    "url": "https://websites.eventlink.com/s/benton-central-jr-sr-high-school/Article/127467", "raw": "2026-04-14-jeff-twinlakes.txt", "fmt": "full"},
-  {"d": "2026-04-17", "dateNote": "date not confirmed (between the Apr 14 and Apr 21 meets; usually a Friday)", "k": "charger", "s": "Charger Relays",
+  {"d": "2026-04-17", "k": "charger", "s": "Charger Relays",
    "n": "Charger Relays (at North Montgomery)", "host": "North Montgomery", "type": "relays",
    "scoreNote": "Relay-format invitational; no team scores yet", "raw": "2026-04-charger-relays.txt", "fmt": "full"},
   {"d": "2026-04-21", "k": "quad2", "s": "Home Quad 2", "n": "Benton Central Quad (Lafayette Central Catholic, Faith Christian, Attica)", "host": "Benton Central",
@@ -33,10 +33,20 @@ MEETS = [
    "s": "Sheridan / CP / Delphi", "n": "Sheridan, Clinton Prairie, Delphi, Benton Central", "host": "",
    "scoreNote": "No team scores yet. Results list places 1-4 only (others '-'); most times are to the second",
    "raw": "2026-04-sheridan-cp-delphi.txt", "fmt": "list"},
+  {"d": "2026-05-01", "k": "gene", "s": "Gene Edmonds Relays", "n": "Gene Edmonds Relays", "host": "", "type": "relays",
+   "teams": {"B": [["Hanover Central", 87.66, 1], ["Rensselaer Central", 77.83, 2], ["Kankakee Valley", 77.5, 3], ["Twin Lakes", 76.5, 4], ["Benton Central", 34, 5], ["South Newton", 17.5, 6], ["North Newton", 12, 7]],
+             "G": [["Hanover Central", 97, 1], ["Kankakee Valley", 94, 2], ["Benton Central", 66, 3], ["Rensselaer Central", 50.5, 4], ["Twin Lakes", 32.5, 5], ["South Newton", 21, 6], ["North Newton", 20, 7]]},
+   "scoreNote": "Unofficial team scores computed from results (as sent by Coach Witt). Field marks of 1-0 = no height / no mark",
+   "raw": "2026-05-01-gene-edmonds-relays.txt", "fmt": "full"},
+  {"d": "2026-05-08", "k": "hcc", "s": "Hoosier Conference", "n": "2026 Hoosier Conference Championships (77th)", "host": "", "type": "conf",
+   "teams": {"G": [["Hamilton Heights", 159, 1], ["West Lafayette", 134, 2], ["Western", 94.5, 3], ["Benton Central", 76, 4], ["Logansport", 70.5, 5], ["Rensselaer Central", 50, 6], ["Twin Lakes", 18, 7], ["Lafayette Central Catholic", 15, 8], ["Tipton", 5, 9]],
+             "B": [["West Lafayette", 146, 1], ["Hamilton Heights", 102, 2], ["Western", 84, 3], ["Twin Lakes", 82, 4], ["Rensselaer Central", 66, 5], ["Logansport", 65, 6], ["Benton Central", 31, 7], ["Lafayette Central Catholic", 24, 8], ["Tipton", 21, 9]]},
+   "scoreNote": "Team scores from the Hub's conference history. The paste's 'Results ...' sections repeat or fill in rows of the 'Complete ...' ones; duplicates dropped",
+   "raw": "2026-05-08-hoosier-conference.txt", "fmt": "full"},
 ]
-TEAMS = ["Sheridan", "Clinton Prairie", "Delphi", "Rensselaer Central", "Kankakee Valley", "North Judson-San Pierre", "Hebron", "Delphi Community", "Lafayette Central Catholic", "Faith Christian School", "Attica", "Lafayette Jefferson", "Twin Lakes", "Benton Central", "Fountain Central", "North Newton", "South Newton", "Seeger", "Covington"]
+TEAMS = ["West Lafayette", "Western", "Hamilton Heights", "Logansport", "Tipton", "Hanover Central", "Sheridan", "Clinton Prairie", "Delphi", "Rensselaer Central", "Kankakee Valley", "North Judson-San Pierre", "Hebron", "Delphi Community", "Lafayette Central Catholic", "Faith Christian School", "Attica", "Lafayette Jefferson", "Twin Lakes", "Benton Central", "Fountain Central", "North Newton", "South Newton", "Seeger", "Covington"]
 # name fixes for typos in the pasted results
-FIX = {"Madeline Maddie) Peter": "Maddie Peterson", "Keegan Strickland": "Keagan Strickland"}
+FIX = {"Madeline Maddie) Peter": "Maddie Peterson", "Keegan Strickland": "Keagan Strickland", "Cece Fisher": "Cecelia Fisher"}
 EV = {"100 Meter Dash":"100","200 Meter Dash":"200","400 Meter Dash":"400","800 Meter Run":"800","1600 Meter Run":"1600","3200 Meter Run":"3200",
       "100 Meter Hurdles":"100H","110 Meter Hurdles":"110H","300 Meter Hurdles":"300H","High Jump":"HJ","Long Jump":"LJ","Pole Vault":"PV",
       "Shot Put":"SP","Discus":"DT","4x100 Meter Relay":"4x100","4x200 Meter Relay":"4x200","4x400 Meter Relay":"4x400","4x800 Meter Relay":"4x800",
@@ -91,21 +101,28 @@ for M in MEETS:
         for l in L:
             if not l: continue
             if not re.match(r"\d", l) and not l.startswith("PLACE"):   # a section header; anything we can't read is skipped whole
-                h = re.match(r"(?:(V|JV|Varsity|Freshman) )?(Boys|Girls) (.+)$", l)
+                h = re.match(r"(?:Complete |Results )?(?:(V|JV|Varsity|Freshman) )?(Boys|Girls) (.+?)(?: (Finals|Prelims))?$", l)
                 if h and h.group(3) in EV:
                     g, e = h.group(2)[0], EV[h.group(3)]
                     div = {"JV": "JV", "V": "V-sec", "Varsity": "V", "Freshman": "FR"}.get(h.group(1), "V")   # "V" with heats = a sections race, not the final
+                    if h.group(4) == "Prelims": div = "prelim"
                 else: e = None; print("skip section:", l)
                 continue
             if e is None: continue
             if l.startswith("PLACE"): cols = l.split()[l.split().index("MARK") + 1:]; continue   # e.g. [], ["HEAT"], ["PTS"], ["PTS","HEAT"]
             t = l.split(); fieldev = e in ("HJ","LJ","PV","SP","DT")
             ht = pts = None; extra = []
-            while len(extra) < len(cols) and re.fullmatch(r"\d+(\.5)?", t[-1]): extra.insert(0, t.pop())
+            MK = re.compile(r"\d+:\d+(\.\d+)?|\d+\.\d+|\d+-[\d.]+")
+            for k in range(min(len(cols), len(t) - 2), 0, -1):   # the mark is the last mark-shaped token with only numbers after it
+                if MK.fullmatch(t[-k - 1]) and all(re.fullmatch(r"\d+(\.\d+)?", x) for x in t[-k:]): extra = t[-k:]; t = t[:-k]; break
             if extra:   # fewer numbers than columns = no points scored; the heat is always last
                 if "HEAT" in cols: ht = int(extra.pop())
                 if extra and "PTS" in cols: pts = float(extra.pop())
-            mark = t[-1]; v = feet(mark) if fieldev else secs(mark); pl = int(t[0]); body = " ".join(t[1:-1])
+            mark = t[-1]
+            try: v = feet(mark) if fieldev else secs(mark)
+            except Exception: print("BAD", M["s"], l, cols); raise
+            pl = int(t[0]); body = " ".join(t[1:-1])
+            if fieldev and mark == "1-0": mark, v, pl = "NH", None, None   # results list no-height / no-mark as 1-0
             if RELAY(e): who, cls, team = None, None, body
             else:
                 b = body.split(); ci = next((k for k in range(1, len(b)) if b[k] in CLS), None)
@@ -122,6 +139,8 @@ for M in MEETS:
                 else: r.update({"name": who, "cls": cls, "gr": CLS.get(cls), "id": ath.get(who.lower())})
                 rows.append(r)
             else: field.append(r | ({"team": team} if who is None else {"name": who, "cls": cls, "team": team}))
+        seen = set(); dd = lambda R: [r for r in R if not ((k := (r["g"], r["e"], r.get("div"), r.get("name") or r.get("team"), r["m"])) in seen or seen.add(k))]
+        rows, field = dd(rows), dd(field)
         L = []
     while i < len(L):
         if L[i] in ("Girls", "Boys"):
@@ -153,20 +172,21 @@ js = f"""/* BC Track Hub · 2026 High School season results (spring 2026), Bento
    rows = BC results; field = the other teams' results (when sent), for meet context and opponent comparisons. teams = team scores.
    Relay legs aren't known for 2026 (legs: null). When we ran two relays in one event, the faster is team A.
    Relay events: 4x100/4x200/4x400/4x800, SHR = 4x100 shuttle hurdles, SMR800 = 800m sprint medley, DMR. div "FR" = freshman race.
-   div: "JV" = JV race, "V-sec" = varsity sections race (not the final); no div = varsity final. heat = heat number when listed.
+   div: "prelim" = prelim round (the final is the no-div row). "JV" = JV race, "V-sec" = varsity sections race (not the final); no div = varsity final. heat = heat number when listed.
    id = athlete page (null = graduated / not on the current roster). v = seconds (running) or inches (field).
    Generated by plans/hs2026/build.py from the pastes in plans/hs2026/raw/. Rebuild instead of hand-editing.
    2026 HS team record: Coach Witt was NOT the HS head coach in 2026, so this never counts toward his coaching record (coach.js).
-   type "relays" = relay-format invitational; its team places count head-to-head in HS26.record() unless called with {{invites:false}}.
+   type "relays" = relay-format invitational; HS26.record() keeps those in their own category (record().relays), apart from duals/tris/quads (record().dual); type "conf" (Hoosier Conference) goes in record().conf.
    teams[g] = [[team, points or null, place or null], ...]. HS26.record() = head-to-head W-L by gender: by place when known
    (BC 1st beats everyone), else by points; opponents we can't settle yet are listed in pending, not counted. */
 window.HS26 = {{coach: "not Coach Witt (2026 HS)", countsForCoachRecord: false, meets: {json.dumps(out, separators=(',', ':'))}}};
-window.HS26.record = function(opt){{
-  opt = opt || {{}};
-  const R = {{}}; ["G", "B"].forEach(g => R[g] = {{w: 0, l: 0, t: 0, beat: {{}}, lostTo: {{}}, pending: []}});
+window.HS26.record = function(){{
+  // duals / tris / quads and relay invitationals (type "relays") are kept as separate records
+  const blank = () => ({{w: 0, l: 0, t: 0, beat: {{}}, lostTo: {{}}, pending: []}});
+  const R = {{dual: {{G: blank(), B: blank()}}, relays: {{G: blank(), B: blank()}}, conf: {{G: blank(), B: blank()}}}};
   window.HS26.meets.forEach(m => ["G", "B"].forEach(g => {{
-    if (opt.invites === false && m.type) return;
-    const T = (m.teams || {{}})[g]; if (!T) return; const bc = T.find(x => x[0] === "Benton Central"); if (!bc) return; const r = R[g];
+    const T = (m.teams || {{}})[g]; if (!T) return; const bc = T.find(x => x[0] === "Benton Central"); if (!bc) return;
+    const r = R[m.type === "relays" ? "relays" : m.type === "conf" ? "conf" : "dual"][g];
     T.forEach(([team, pts, pl]) => {{ if (team === "Benton Central") return;
       let res = null;   // 1 win, -1 loss, 0 tie
       if (bc[2] === 1 && pl !== 1) res = 1;
