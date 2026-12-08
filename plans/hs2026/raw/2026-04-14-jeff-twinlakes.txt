@@ -1,0 +1,469 @@
+V Boys 100 Meter Dash
+
+PLACE ATHLETE TEAM MARK HEAT
+1 Warren Virgile FR Lafayette Jefferson 12.61 2
+2 Randy Griffin SO Lafayette Jefferson 12.73 1
+3 Bryan Perteet JR Lafayette Jefferson 12.78 2
+4 Kayden Wade SO Benton Central 12.81 1
+5 Keyontay Profit SO Lafayette Jefferson 12.97 1
+6 Javarie Steele SO Lafayette Jefferson 13.02 2
+7 Wienscort Noel SO Lafayette Jefferson 13.14 2
+8 Jonah Daugherty JR Lafayette Jefferson 13.18 2
+9 Braxton Powell SO Lafayette Jefferson 13.30 1
+10 Alvin Ajayi SO Lafayette Jefferson 13.32 2
+11 La'Vontae Holmes FR Lafayette Jefferson 13.57 2
+12 Barrett Dausch SR Lafayette Jefferson 13.83 1
+13 Christopher Nelson FR Lafayette Jefferson 13.89 2
+14 Jaxon Laffoon FR Lafayette Jefferson 14.20 2
+15 Gabriel Harris SO Lafayette Jefferson 14.24 2
+16 Christian "chris" Sanchez SR Lafayette Jefferson 14.28 1
+17 Otoniel Padilla-Aquino SO Benton Central 16.53 1
+18 Kian Yeary SO Benton Central 16.56 1
+JV Girls 100 Meter Dash
+
+PLACE ATHLETE TEAM MARK HEAT
+1 Jordin Holmes JR Lafayette Jefferson 13.97 1
+2 Ariyonna Jones SO Lafayette Jefferson 14.29 1
+3 Nasheerah Lewis FR Lafayette Jefferson 14.51 1
+4 D'Aysia Roper JR Lafayette Jefferson 14.52 1
+5 Erica Payne FR Lafayette Jefferson 14.60 2
+6 Kendall Gephart JR Benton Central 14.80 1
+7 Devynn Wilburn JR Lafayette Jefferson 14.88 2
+8 Lucy Urbanski SO Lafayette Jefferson 15.02 2
+9 Leniya Harmon SR Lafayette Jefferson 15.09 2
+10 Payge Priest SO Twin Lakes 15.14 2
+11 Maya Highbaugh SO Lafayette Jefferson 15.18 2
+12 Shareyna Husbands SO Lafayette Jefferson 15.31 3
+13 Dezire Milian SO Lafayette Jefferson 15.36 3
+14 Ayana Calkins SO Lafayette Jefferson 15.45 3
+15 Jenayia Powell JR Lafayette Jefferson 15.53 2
+16 Cambria Marcus JR Lafayette Jefferson 15.60 2
+17 Amiyah McIntosh FR Lafayette Jefferson 15.69 3
+18 Brooklyn Changose FR Twin Lakes 15.77 1
+19 DaKayla Haynes FR Lafayette Jefferson 15.95 3
+20 Silvia Salazar FR Lafayette Jefferson 16.00 3
+21 Rylynn Pauley SO Twin Lakes 16.15 1
+22 Brianna Mendoza FR Benton Central 16.20 1
+23 Veda Duttlinger SO Benton Central 16.21 1
+24 Khmhijah Williams FR Lafayette Jefferson 16.58 3
+25 Alasia Rushdan FR Lafayette Jefferson 16.65 3
+26 Jade McBride SR Lafayette Jefferson 16.95 3
+Varsity Boys 100 Meter Dash
+
+PLACE ATHLETE TEAM MARK
+1 Kalvin Portis FR Lafayette Jefferson 11.80
+2 Royce Clevenger JR Lafayette Jefferson 11.89
+3 Ledger Shaffer JR Twin Lakes 11.99
+4 Jamarion Moore FR Lafayette Jefferson 12.07
+5 Ethan Need SR Twin Lakes 12.08
+6 Eliyjah Roberson SO Benton Central 12.57
+7 Matthew Drake JR Benton Central 12.62
+8 Linkyn Duff FR Twin Lakes 12.64
+Varsity Girls 100 Meter Dash
+
+PLACE ATHLETE TEAM MARK
+1 Da'Niyah Johnson SR Lafayette Jefferson 13.29
+2 Maddie Peterson SR Benton Central 13.64
+3 Marriona Wise JR Lafayette Jefferson 13.69
+4 Keymani Jordan JR Lafayette Jefferson 14.05
+5 Riley Sowders FR Benton Central 14.19
+6 Olivia Kidd SO Twin Lakes 14.45
+7 Paige Renfrow SO Benton Central 14.70
+8 Avery Scott FR Twin Lakes 14.80
+9 Peyton Duff SO Twin Lakes 14.87
+JV Boys 200 Meter Dash
+
+PLACE ATHLETE TEAM MARK HEAT
+1 Dagonte Richmond FR Lafayette Jefferson 24.65 1
+2 Derek Rhoda SO Lafayette Jefferson 24.72 1
+3 Decamion Baker FR Lafayette Jefferson 24.92 1
+4 Warren Virgile FR Lafayette Jefferson 25.89 2
+5 Bryan Perteet JR Lafayette Jefferson 26.84 2
+6 Omari Williams SO Lafayette Jefferson 27.22 2
+7 La'Vontae Holmes FR Lafayette Jefferson 28.58 2
+8 Christopher Nelson FR Lafayette Jefferson 29.82 2
+9 Gabriel Harris SO Lafayette Jefferson 30.98 1
+10 Kian Yeary SO Benton Central 33.48 1
+JV Girls 200 Meter Dash
+
+PLACE ATHLETE TEAM MARK HEAT
+1 Lucy Urbanski SO Lafayette Jefferson 30.02 2
+2 Dezire Milian SO Lafayette Jefferson 31.02 2
+3 Ana Page SO Lafayette Jefferson 31.13 1
+4 Kendall Gephart JR Benton Central 31.53 1
+5 Rylynn Pauley SO Twin Lakes 31.60 1
+6 Shareyna Husbands SO Lafayette Jefferson 31.75 3
+7 Skyler O'Toole JR Lafayette Jefferson 31.93 2
+8 Zoe Butzke SO Benton Central 32.47 2
+8 Ta'Mya Davis FR Lafayette Jefferson 32.47 3
+10 Amiyah McIntosh FR Lafayette Jefferson 32.55 3
+11 Cambria Marcus JR Lafayette Jefferson 32.75 2
+12 Heaven Smith SO Lafayette Jefferson 33.42 2
+13 Brianna Mendoza FR Benton Central 33.57 2
+14 Nancy DelReal SO Lafayette Jefferson 33.65 3
+15 Jenayia Powell JR Lafayette Jefferson 34.08 2
+16 Silvia Salazar FR Lafayette Jefferson 34.12 2
+17 Khmhijah Williams FR Lafayette Jefferson 34.71 3
+19 Brooklyn Changose FR Twin Lakes 35.21 1
+20 Ariani Labra SR Twin Lakes 39.03 3
+21 Payge Priest SO Twin Lakes 41.68 1
+Varsity Boys 200 Meter Dash
+
+PLACE ATHLETE TEAM MARK
+1 Bryce Vanostran JR Lafayette Jefferson 23.13
+2 Paul Walgamuth SR Lafayette Jefferson 23.40
+3 Ledger Shaffer JR Twin Lakes 23.72
+4 Tarvaris Fernandez SR Lafayette Jefferson 24.07
+5 Eliyjah Roberson SO Benton Central 25.11
+6 Kyde Wescott SO Twin Lakes 25.40
+7 Kayden Wade SO Benton Central 25.60
+8 Garrett Nance FR Twin Lakes 25.78
+Varsity Girls 200 Meter Dash
+
+PLACE ATHLETE TEAM MARK
+1 Marriona Wise JR Lafayette Jefferson 29.08
+2 Crickette Draghici SO Twin Lakes 29.74
+3 Erica Payne FR Lafayette Jefferson 30.33
+4 Paige Renfrow SO Benton Central 30.58
+5 Sarah Lambeck FR Benton Central 30.83
+6 Olivia Kidd SO Twin Lakes 31.80
+JV Boys 400 Meter Dash
+
+PLACE ATHLETE TEAM MARK
+1 Raine Hamm FR Lafayette Jefferson 56.83
+2 Cam Bennett SR Lafayette Jefferson 59.76
+3 Kahlil Byrd SO Lafayette Jefferson 1:00.34
+3 Jonah Daugherty JR Lafayette Jefferson 1:00.34
+JV Girls 400 Meter Dash
+
+PLACE ATHLETE TEAM MARK
+1 Eva Myers FR Lafayette Jefferson 1:17.93
+2 Isabella St. Clair SO Lafayette Jefferson 1:27.89
+3 Natalee Hinojosa SO Lafayette Jefferson 1:30.40
+4 Jovanika Edouard FR Lafayette Jefferson 1:32.08
+5 Julianna Cabrera JR Lafayette Jefferson 1:44.31
+Varsity Boys 400 Meter Dash
+
+PLACE ATHLETE TEAM MARK
+1 Alex Glotzbach JR Benton Central 54.24
+2 Kalvin Portis FR Lafayette Jefferson 54.33
+3 Jamarion Phillips FR Lafayette Jefferson 54.67
+4 Vayden Riese SO Twin Lakes 54.82
+5 Derek Rhoda SO Lafayette Jefferson 55.67
+6 Kyde Wescott SO Twin Lakes 56.18
+7 Linkyn Duff FR Twin Lakes 56.67
+Varsity Girls 400 Meter Dash
+
+PLACE ATHLETE TEAM MARK
+1 Myah McCollum JR Twin Lakes 1:03.83
+2 Maddie Peterson SR Benton Central 1:06.87
+3 Deja Byrd SR Lafayette Jefferson 1:08.77
+4 Jorja Timm JR Twin Lakes 1:09.35
+5 Ava Hands SO Benton Central 1:09.51
+Varsity Boys 800 Meter Run
+
+PLACE ATHLETE TEAM MARK
+1 Remy Farrell JR Lafayette Jefferson 2:15.09
+2 Matthew McKinnis JR Benton Central 2:16.99
+3 Christian "chris" Sanchez SR Lafayette Jefferson 2:19.04
+4 Jacob Geier FR Twin Lakes 2:19.59
+5 Jonah Fleming SR Benton Central 2:25.12
+6 Brody Andrews FR Twin Lakes 2:29.02
+7 Onil Cepeda SO Lafayette Jefferson 2:30.80
+8 Nico Gamboa SO Twin Lakes 2:35.05
+9 Adler Payne FR Benton Central 2:47.50
+Varsity Girls 800 Meter Run
+
+PLACE ATHLETE TEAM MARK
+1 Noemi Munoz JR Lafayette Jefferson 2:28.04
+2 Loralei Rayman SO Benton Central 2:30.19
+3 Haley Blackburn SR Lafayette Jefferson 2:35.29
+4 Maggie Rayman FR Benton Central 2:38.85
+5 Evelyn Reyes SR Twin Lakes 3:00.13
+6 Nadia Hackley SO Lafayette Jefferson 3:00.56
+7 Lisa Kirsch SR Twin Lakes 3:02.44
+Varsity Boys 1600 Meter Run
+
+PLACE ATHLETE TEAM MARK
+1 Nick Butt JR Twin Lakes 4:56.87
+2 Gage Dailey SR Lafayette Jefferson 5:02.56
+3 Matthew Scott SO Twin Lakes 5:11.72
+4 Jacob Geier FR Twin Lakes 5:12.41
+5 Carlos Hernandez JR Lafayette Jefferson 5:14.83
+6 Sam Fleming JR Benton Central 5:23.00
+7 Onil Cepeda SO Lafayette Jefferson 5:28.62
+8 Charles Leitch FR Lafayette Jefferson 5:34.24
+9 Josue Hernandez SO Lafayette Jefferson 5:39.06
+10 Brody Andrews FR Twin Lakes 5:42.45
+11 Jayden Harrell SR Lafayette Jefferson 5:50.24
+12 Nico Gamboa SO Twin Lakes 5:50.91
+13 Trenton Coleman SO Lafayette Jefferson 5:56.40
+14 Jadyn Miller JR Twin Lakes 5:57.44
+15 Yahir Rangel JR Lafayette Jefferson 6:04.12
+16 Adler Payne FR Benton Central 6:05.34
+Varsity Girls 1600 Meter Run
+
+PLACE ATHLETE TEAM MARK
+1 Harlo Holder FR Benton Central 6:02.63
+2 Emily Gutierrez SR Lafayette Jefferson 6:14.87
+3 Hana Perez JR Lafayette Jefferson 6:17.32
+4 Abigail Wang SO Lafayette Jefferson 6:33.42
+5 Lisa Kirsch SR Twin Lakes 7:02.02
+6 Gaby Aragon FR Twin Lakes 7:40.89
+7 Sarah Martinez-Men JR Lafayette Jefferson 8:22.47
+Varsity Boys 3200 Meter Run
+
+PLACE ATHLETE TEAM MARK
+1 Carlos Hernandez JR Lafayette Jefferson 10:53.94
+2 Nick Butt JR Twin Lakes 11:08.69
+3 Matthew Scott SO Twin Lakes 12:00.81
+4 Sam Fleming JR Benton Central 12:12.62
+5 Charles Leitch FR Lafayette Jefferson 12:25.49
+6 Erik Gutierrez SO Lafayette Jefferson 12:30.03
+7 Jadyn Miller JR Twin Lakes 12:40.68
+Varsity Girls 3200 Meter Run
+
+PLACE ATHLETE TEAM MARK
+1 Loralei Rayman SO Benton Central 12:26.29
+2 Yuritzi Garcia-Padilla JR Lafayette Jefferson 14:19.80
+3 Addison Hines SO Twin Lakes 14:34.79
+4 Paulina Montes SO Lafayette Jefferson 14:40.41
+5 Gaby Aragon FR Twin Lakes 15:08.43
+6 Emily Gutierrez SR Lafayette Jefferson 15:11.55
+Varsity Girls 100 Meter Hurdles
+
+PLACE ATHLETE TEAM MARK
+1 Keagan Strickland SR Benton Central 18.21
+2 Ana Page SO Lafayette Jefferson 18.90
+3 Paige Gutwein JR Twin Lakes 21.23
+4 Peyton Barrett FR Twin Lakes 21.73
+5 Zoe Butzke SO Benton Central 22.25
+6 Eva Myers FR Lafayette Jefferson 23.59
+Varsity Boys 110 Meter Hurdles
+
+PLACE ATHLETE TEAM MARK
+1 Keshaun Burns JR Lafayette Jefferson 17.07
+2 Kian Spence FR Twin Lakes 18.03
+3 Dwight Guthrie SO Twin Lakes 18.97
+4 Cameron Waddups SR Twin Lakes 20.16
+5 La'Cari Holmes SO Lafayette Jefferson 20.34
+Varsity Boys 300 Meter Hurdles
+
+PLACE ATHLETE TEAM MARK
+1 Keshaun Burns JR Lafayette Jefferson 45.49
+2 Kian Spence FR Twin Lakes 48.40
+3 Dwight Guthrie SO Twin Lakes 48.53
+4 Parker VanAllen JR Benton Central 50.20
+5 La'Cari Holmes SO Lafayette Jefferson 51.04
+Varsity Girls 300 Meter Hurdles
+
+PLACE ATHLETE TEAM MARK
+1 Riley Sowders FR Benton Central 52.58
+2 Maya Highbaugh SO Lafayette Jefferson 54.70
+3 Sophia Chavez SO Lafayette Jefferson 57.18
+4 Olive Budreau JR Benton Central 58.45
+5 Paige Gutwein JR Twin Lakes 59.16
+6 Peyton Barrett FR Twin Lakes 59.63
+7 Laurana Dillon JR Benton Central 1:02.97
+8 Irene Serrano JR Twin Lakes 1:03.97
+Varsity Boys 4x100 Meter Relay
+
+PLACE TEAM MARK
+1 Lafayette Jefferson 43.45
+3 Twin Lakes 45.01
+4 Benton Central 46.98
+Varsity Girls 4x100 Meter Relay
+
+PLACE TEAM MARK
+1 Lafayette Jefferson 52.01
+2 Benton Central 55.69
+3 Twin Lakes 56.51
+Varsity Boys 4x400 Meter Relay
+
+PLACE TEAM MARK
+1 Twin Lakes 3:46.37
+2 Lafayette Jefferson 3:56.02
+3 Benton Central 3:57.75
+Varsity Girls 4x400 Meter Relay
+
+PLACE TEAM MARK
+1 Lafayette Jefferson 4:29.04
+2 Twin Lakes 4:30.54
+3 Benton Central 4:36.20
+Varsity Boys 4x800 Meter Relay
+
+PLACE TEAM MARK
+1 Benton Central 8:51.63
+2 Twin Lakes 9:43.23
+Varsity Girls 4x800 Meter Relay
+
+PLACE TEAM MARK
+1 Benton Central 11:01.56
+2 Lafayette Jefferson 11:55.42
+3 Twin Lakes 12:46.86
+Varsity Boys High Jump
+
+PLACE ATHLETE TEAM MARK
+1 Garrett Nance FR Twin Lakes 6-0
+2 Bryce Vanostran JR Lafayette Jefferson 5-11
+3 Dagonte Richmond FR Lafayette Jefferson 5-8
+4 Ethan Need SR Twin Lakes 5-8
+4 Omar Williams SR Lafayette Jefferson 5-8
+6 Cam Bennett SR Lafayette Jefferson 5-2
+Varsity Girls High Jump
+
+PLACE ATHLETE TEAM MARK
+1 Keagan Strickland SR Benton Central 4-8
+2 Peyton Barrett FR Twin Lakes 4-6
+3 Ariyonna Jones SO Lafayette Jefferson 4-6
+4 Ta'Mya Davis FR Lafayette Jefferson 4-4
+5 Riley Sowders FR Benton Central 4-4
+6 Emily Gutierrez SR Lafayette Jefferson 4-0
+7 Zoe Butzke SO Benton Central 3-8
+JV Boys Long Jump
+
+PLACE ATHLETE TEAM MARK
+1 Decamion Baker FR Lafayette Jefferson 18-8
+2 Derek Rhoda SO Lafayette Jefferson 17-0
+3 Avante Fancher FR Lafayette Jefferson 16-11.25
+4 Desman DeShazer SR Lafayette Jefferson 16-0.75
+Varsity Boys Long Jump
+
+PLACE ATHLETE TEAM MARK
+1 Tarvaris Fernandez SR Lafayette Jefferson 20-3
+2 Ledger Shaffer JR Twin Lakes 19-11.5
+3 Ethan Need SR Twin Lakes 19-3
+4 Kayden Wade SO Benton Central 18-10
+5 Cam Bennett SR Lafayette Jefferson 18-6
+6 Dagonte Richmond FR Lafayette Jefferson 18-1.75
+7 Matthew Drake JR Benton Central 17-10
+8 Linkyn Duff FR Twin Lakes 16-9.5
+Varsity Girls Long Jump
+
+PLACE ATHLETE TEAM MARK
+2 Lucy Urbanski SO Lafayette Jefferson 14-1.5
+3 Patience Bice SR Benton Central 14-1
+4 Sarah Lambeck FR Benton Central 13-9.75
+5 Peyton Duff SO Twin Lakes 13-7
+6 Erica Payne FR Lafayette Jefferson 13-6.75
+7 Paige Gutwein JR Twin Lakes 13-0
+8 Cambria Marcus JR Lafayette Jefferson 12-6.5
+Varsity Boys Pole Vault
+
+PLACE ATHLETE TEAM MARK
+1 Jonathan Walgamuth SR Lafayette Jefferson 9-6
+2 Paul Walgamuth SR Lafayette Jefferson 9-6
+3 Jamie Potts JR Twin Lakes 8-6
+4 Cameron Waddups SR Twin Lakes 7-6
+5 Alvin Ajayi SO Lafayette Jefferson 7-6
+Varsity Girls Pole Vault
+
+PLACE ATHLETE TEAM MARK
+1 Lauren Graham JR Twin Lakes 7-6
+2 Briseis Dean FR Benton Central 6-6
+2 Heaven Smith SO Lafayette Jefferson 6-6
+2 Rylee Switzer FR Lafayette Jefferson 6-6
+5 Laurana Dillon JR Benton Central 6-0
+6 Aaliyah Carter SR Lafayette Jefferson 5-6
+7 Brooklyn Changose FR Twin Lakes 5-5
+JV Boys Discus
+
+PLACE ATHLETE TEAM MARK
+1 Aramis Martinez SR Benton Central 115-2
+2 Taron McClatchey SR Lafayette Jefferson 108-7
+3 Baron Dunkle SR Lafayette Jefferson 106-0
+4 Alex Garcia JR Lafayette Jefferson 95-10
+5 David Weaver SR Twin Lakes 83-0
+6 Elijah Buchanan FR Lafayette Jefferson 81-0
+7 Marshawn Garrett Lafayette Jefferson 75-11
+8 Yubal Casas Hernandez FR Twin Lakes 74-4
+9 Carson Brost FR Benton Central 72-6
+9 Raul Casas Hernandez JR Twin Lakes 72-6
+11 Jace Haselby FR Twin Lakes 61-1
+12 Mason Disinger FR Twin Lakes 54-9.5
+13 Ethan Hood FR Benton Central 49-8.5
+14 Fernando Mazariego SO Twin Lakes 47-2
+JV Girls Discus
+
+PLACE ATHLETE TEAM MARK
+1 Adalayde Wert FR Twin Lakes 83-6.5
+2 Azlee Reynolds JR Benton Central 72-9
+3 Veda Duttlinger SO Benton Central 66-1
+4 Cailey Jones FR Benton Central 56-5
+5 Emily Mullendore FR Benton Central 50-7.5
+6 Iris Lopez FR Twin Lakes 42-0.5
+Varsity Boys Discus
+
+PLACE ATHLETE TEAM MARK
+1 Kyron Smith FR Lafayette Jefferson 139-1
+2 Matthew Walters JR Twin Lakes 130-6
+3 Dominic Dean JR Benton Central 119-0
+4 Nate Smolek JR Twin Lakes 114-9
+5 Bransen Jones SO Benton Central 113-9
+6 Logan Hoaks SR Benton Central 110-8
+Varsity Girls Discus
+
+PLACE ATHLETE TEAM MARK
+1 Sophia Zarate SR Benton Central 122-5
+2 Adalyn Venters JR Twin Lakes 93-1
+3 Mary Kate Waikel JR Twin Lakes 89-10
+4 Ashira Dean SO Benton Central 89-5.5
+5 Starasia Shaffer JR Lafayette Jefferson 77-3
+6 Aleigha Buschman FR Twin Lakes 75-7.5
+7 Arianna Watson SO Lafayette Jefferson 69-9
+8 Makenzie Meyer SR Lafayette Jefferson 66-5
+9 Kenzie Oswald FR Benton Central 55-0
+JV Boys Shot Put
+
+PLACE ATHLETE TEAM MARK
+1 Elijah Buchanan FR Lafayette Jefferson 39-4
+2 Darin Baker SO Twin Lakes 38-9
+3 Kyron Smith FR Lafayette Jefferson 38-7
+4 David Weaver SR Twin Lakes 35-5
+5 Dominic Dean JR Benton Central 35-3
+6 Marshawn Garrett Lafayette Jefferson 34-0
+7 Taron McClatchey SR Lafayette Jefferson 32-4
+8 Roth Shaffer SO Twin Lakes 32-3
+9 Jace Haselby FR Twin Lakes 31-4
+10 Carson Brost FR Benton Central 31-3
+11 Alex Garcia JR Lafayette Jefferson 31-2
+12 Raul Casas Hernandez JR Twin Lakes 29-0
+13 Yubal Casas Hernandez FR Twin Lakes 28-10
+14 Fernando Mazariego SO Twin Lakes 27-0
+15 Jackson Skeens FR Twin Lakes 25-5
+16 Ethan Hood FR Benton Central 25-4
+17 Mason Disinger FR Twin Lakes 23-11
+JV Girls Shot Put
+
+PLACE ATHLETE TEAM MARK
+1 Adalyn Venters JR Twin Lakes 27-0
+2 Ashira Dean SO Benton Central 25-7
+3 Briseis Dean FR Benton Central 24-3
+4 Cailey Jones FR Benton Central 20-1
+5 Payge Priest SO Twin Lakes 19-9
+6 Emily Mullendore FR Benton Central 16-9
+7 Iris Lopez FR Twin Lakes 16-6
+Varsity Boys Shot Put
+
+PLACE ATHLETE TEAM MARK
+1 Elijah Mcquiller JR Lafayette Jefferson 47-2
+2 Chris Hardy JR Lafayette Jefferson 44-3
+3 Baron Dunkle SR Lafayette Jefferson 42-9
+4 Bransen Jones SO Benton Central 38-2
+5 Logan Hoaks SR Benton Central 38-0
+6 Adam Haselby JR Twin Lakes 37-3
+6 Nate Smolek JR Twin Lakes 37-3
+8 Aramis Martinez SR Benton Central 35-6
+9 Matthew Walters JR Twin Lakes 33-6
+Varsity Girls Shot Put
+
+PLACE ATHLETE TEAM MARK
+1 Sophia Zarate SR Benton Central 34-0
+2 Starasia Shaffer JR Lafayette Jefferson 30-8
+3 Adalayde Wert FR Twin Lakes 30-2
+4 Arianna Watson SO Lafayette Jefferson 29-6
+5 Azlee Reynolds JR Benton Central 29-4
+6 Aleigha Buschman FR Twin Lakes 28-11
+7 Kenzie Oswald FR Benton Central 25-1
+8 Mary Kate Waikel JR Twin Lakes 25-0
+9 Makenzie Meyer SR Lafayette Jefferson 24-10
