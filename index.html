@@ -109,6 +109,18 @@ h3{font-size:19px;font-weight:600}
 #hub-lock{position:fixed;inset:0;z-index:9999;background:var(--bg,#fff);display:grid;place-items:center;padding:20px;overflow:auto}
 #hub-lock .lk-card{max-width:440px;width:100%;background:var(--surface,#fff);border:1px solid var(--line,#ccc);border-radius:14px;padding:22px}
 #hub-lock h2{margin:4px 0 8px}
+.vh .vh-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.vh-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:12px 0 4px}
+.vh-tile{background:var(--chip);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
+.vh-tile b{font:800 19px var(--display,inherit);line-height:1.15}.vh-tile span{font-size:12px;color:var(--muted)}
+.vh-sec{font:700 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.vh-chips{display:flex;flex-wrap:wrap;gap:6px}.vh-chip{background:var(--chip);border-radius:999px;padding:4px 10px;font-size:14px}
+.vh-day{border:1px solid var(--line);border-radius:10px;margin:0 0 8px;overflow:hidden}
+.vh-dh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline;padding:8px 12px;background:var(--chip);font-size:15px}
+.vh-dh span{font-size:14px}
+.vh-t{width:100%;border-collapse:collapse;font-size:15px}
+.vh-t td{padding:6px 12px;border-top:1px solid var(--line);vertical-align:top}
+.vh-t td:first-child{width:88px;white-space:nowrap;color:var(--muted);font-family:var(--mono);font-size:13px}
 button.linkish{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:2px}  /* let wide tables scroll inside their panel instead of widening the page */
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -7566,15 +7578,20 @@ function histHTML(){
   const totS = VH.a.reduce((t, x) => t + (x.secs || 0), 0), first = VH.v.length ? VH.v[VH.v.length - 1].at : null;
   const looked = {}; VH.v.forEach(x => { if (/^a:/.test(x.page)) looked[x.page.slice(2)] = (looked[x.page.slice(2)] || 0) + 1; });
   const lookTxt = Object.entries(looked).sort((p, q) => q[1] - p[1]).map(([id, n]) => { const b = ATHLETES.find(z => z.id === id); return `${esc(b ? b.name : id)}${n > 1 ? " ×" + n : ""}`; }).join(" · ");
-  const list = Object.entries(days).sort((p, q) => q[1].t - p[1].t).map(([d, o]) => { const e = Math.max(o.s, o.v.length ? estSecs(o.v) : 0);
-      return `<li><b>${esc(d)}</b> <span class="muted">· ${o.v.length} page${o.v.length===1?"":"s"} · ~${Math.max(1, Math.round(e/60))} min${o.s ? " (" + Math.max(1, Math.round(o.s/60)) + " measured)" : ""}</span>
-      <div style="font-size:13px;margin-top:2px">${o.v.slice().reverse().map(x => `${esc(tm(x.at))} ${esc(visPageName(x.page))}`).join(" → ")}</div></li>`; }).join("");
+  const mins = x => { const m = Math.round(x / 60); return m < 1 ? "&lt;1 min" : m >= 60 ? (m / 60).toFixed(1) + " hr" : m + " min"; };
+  const dayRows = Object.entries(days).sort((p, q) => q[1].t - p[1].t).map(([d, o]) => { const e = Math.max(o.s, o.v.length ? estSecs(o.v) : 0);
+      return `<div class="vh-day"><div class="vh-dh"><b>${esc(d)}</b><span>${o.v.length} page${o.v.length===1?"":"s"} · ~${mins(e)}${o.s ? ` <span class="muted">(${mins(o.s)} measured)</span>` : ""}</span></div>
+        <table class="vh-t">${o.v.slice().reverse().map(x => `<tr><td>${esc(tm(x.at))}</td><td>${esc(visPageName(x.page))}</td></tr>`).join("")}</table></div>`; }).join("");
   const estTot = Object.values(days).reduce((t, o) => t + Math.max(o.s, o.v.length ? estSecs(o.v) : 0), 0);
-  return `<div class="panel" id="vh" style="margin-top:10px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap"><h3 style="margin:0">${esc(a.name)} · history</h3>${close}</div>
-    <p class="note" style="margin:4px 0 8px">First visit ${first ? esc(day(first) + " " + tm(first)) : "—"} · ${VH.v.length} page views · ~${Math.round(estTot/60)} min on the Hub (${Math.round(totS/60)} measured) · <a href="#a-${esc(VH.id)}">Open their page</a></p>
-    ${lookTxt ? `<p style="margin:0 0 8px"><b>Athletes they looked at:</b> ${lookTxt}</p>` : ""}
-    <ul class="steps" style="margin:0">${list || "<li>No visits yet.</li>"}</ul>
-    <p class="note" style="margin:8px 0 0">~ min = the better of measured minutes and an estimate from their clicks (time until their next page, up to 20 min a page). Measured minutes only count while the Hub is on screen, stop when they minimize it or lock the phone, and cap at 20 min a page. Looking at other athletes is tracked from Dec 7 on.</p></div>`;
+  const tile = (n, l) => `<div class="vh-tile"><b>${n}</b><span>${l}</span></div>`;
+  const lookChips = Object.entries(looked).sort((p, q) => q[1] - p[1]).map(([id, n]) => { const b = ATHLETES.find(z => z.id === id); return `<span class="vh-chip">${esc(b ? b.name : id)}${n > 1 ? ` <b>×${n}</b>` : ""}</span>`; }).join("");
+  return `<div class="panel vh" id="vh" style="margin-top:10px">
+    <div class="vh-top"><div><div class="eyebrow">Hub history</div><h3 style="margin:2px 0 0">${esc(a.name)}</h3></div><div style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn sm" href="#a-${esc(VH.id)}">Their page</a>${close}</div></div>
+    <div class="vh-tiles">${tile(first ? esc(day(first)) : "—", "First visit")}${tile(VH.v.length, "Page views")}${tile(Object.keys(days).length, "Days on the Hub")}${tile("~" + mins(estTot), "Time on the Hub")}${tile(mins(totS), "Measured")}</div>
+    ${lookChips ? `<div class="vh-sec">Athletes they looked at</div><div class="vh-chips">${lookChips}</div>` : ""}
+    <div class="vh-sec">Day by day</div>
+    ${dayRows || `<p class="note">No visits yet.</p>`}
+    <p class="note" style="margin:10px 0 0">Time on the Hub = the better of measured minutes and an estimate from their clicks (time until their next page, up to 20 min a page). Measured minutes only count while the Hub is on screen and stop when they minimize it or lock the phone. Looking at other athletes is tracked from Dec 7 on.</p></div>`;
 }
 const UNL = {open:false, msg:""};
 // ---- Locked-out kids (Dec 7 · Coach Witt): who hit the sign-up lock, so a coach can reach out and recruit them ----
