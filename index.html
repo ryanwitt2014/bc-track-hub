@@ -4453,6 +4453,8 @@ const EV_CAT = {"100":"Sprints","200":"Sprints","400":"Sprints","4x100":"Sprints
   "100H":"Hurdles","110H":"Hurdles","300H":"Hurdles","LJ":"Long Jump","HJ":"High Jump","PV":"Pole Vault","SP":"Shot Put","DT":"Discus"};
 const FIELD_CATS = new Set(["Long Jump","High Jump","Pole Vault","Shot Put","Discus"]);
 const PACE_CATS = new Set(["Distance","Mid Distance"]);
+// Kids expected at practice before they've been marked present: listed on distance day/run sheets through the date (Coach Witt, Dec 7)
+const SHEET_EXPECT = {"jh-eva-morales":"2026-12-13"};
 let sh = {mday:"All", mlv:"Both", mgroups:null, alv:"HS", aweek:"", aall:"", blv:"HS", bmeet:"", mode:"day", coach:"", plv:"HS", week:"", day:"All", lv:"HS", groups:["Distance"], cols:8, paces:true, blankDate:"", winter:"auto", wedit:false, wall:false};
 // Winter conditioning roster: starred kids are the only ones printed on sheets before official practice starts.
 const OFFICIAL_START = "2027-02-15";
@@ -4637,6 +4639,7 @@ function sheetHTML({dateLabel, dayName, focus, cat, lv, items, d, date}){
     Object.entries(att).forEach(([dd, arr]) => { if (dd >= from && dd <= to) (arr||[]).forEach(id => seen.add(id)); });
     const pool = levels.flatMap(l=>groupRoster(l, cat));
     pool.forEach(a => { if ((a.log||[]).some(l => (l.iso||"") >= from && (l.iso||"") <= to)) seen.add(a.id); });
+    Object.entries(SHEET_EXPECT).forEach(([id, until]) => { if (to <= until) seen.add(id); });
     const came = pool.filter(a => seen.has(a.id));
     if (came.length) kids = came;
     const vd = a => { try { const b = athleteVdot(a); return b && b.V ? b.V : 0; } catch(e){ return 0; } };   // higher VDOT = faster
@@ -7629,7 +7632,7 @@ if (SB) {
 <script src="attendance.js?v=12-02a"></script>
 <script src="timedthu.js?v=12-04x"></script>
 <script src="reportcard.js?v=12-06a"></script>
-<script src="runsheet.js?v=12-04x"></script>
+<script src="runsheet.js?v=12-07a"></script>
 <script src="intelligence.js?v=12-01a"></script>
 <script src="sprints.js?v=12-07e"></script>
 <script src="sprint2.js?v=12-04i"></script>

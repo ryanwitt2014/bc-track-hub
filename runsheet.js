@@ -184,6 +184,7 @@ function seenKids(ds, lv){   // distance kids who've already been to practice th
   const att = ((window.HUB_BYKEY||{}).attendance) || {}, from = "2026-12-01", ids = new Set();
   Object.entries(att).forEach(([d, arr]) => { if (d >= from && d <= ds) (arr||[]).forEach(id => ids.add(id)); });
   pool.forEach(a => { if ((a.log||[]).some(l => (l.iso||"") >= from && (l.iso||"") <= ds)) ids.add(a.id); });
+  try { Object.entries(SHEET_EXPECT).forEach(([id, until]) => { if (ds <= until) ids.add(id); }); } catch(e) {}   // expected this week (Coach Witt)
   const kids = pool.filter(a => ids.has(a.id));
   const vd = a => { try { const b = athleteVdot(a); return b && b.V ? b.V : 0; } catch(e){ return 0; } };   // higher VDOT = faster E pace
   return {kids: (kids.length ? kids : roster("dist", ds, lv).kids).slice().sort((x,y) => vd(y) - vd(x) || x.name.localeCompare(y.name)), seen: kids.length > 0};
