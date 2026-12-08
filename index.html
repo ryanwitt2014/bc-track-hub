@@ -7340,10 +7340,10 @@ function jh26Media(){   // same look as the JH XC History page: a photo panel an
 }
 // ---- Daily pop-up for athletes (Dec 4 · Coach Witt): shows once a day the next time a kid opens the hub or changes pages ----
 // To change it: edit NUDGE (new id = shows again right away). It stops showing after "until". Coaches never see it.
-const NUDGE = {id:"recruit-dec8", until:"2026-12-08T17:15:00",
-  title:"Bring a friend Tuesday! 🦬",
-  body:"Make sure you recruit a friend to come out to conditioning this coming <b>Tuesday, Dec 8</b>, 3:30–5:15. Meet in the <b>Commons</b>.",
-  share:"Come to track conditioning with me Tuesday Dec 8, 3:30–5:15! Meet in the Commons at Benton Central."};
+const NUDGE = {id:"cond-dec8", until:"2026-12-08T17:15:00",
+  title:"Conditioning today! 🦬",
+  body:"Conditioning for <b>grades 7–12</b> today, <b>3:30–5:15</b> in the <b>Commons</b>. 6th grade will start after winter break.",
+  share:"Track conditioning today (grades 7–12), 3:30–5:15 in the Commons at Benton Central. Come with me!"};
 function nudgeKey(){ const d = new Date(); return NUDGE.id + "|" + d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate(); }
 function maybeNudge(){
   try {
