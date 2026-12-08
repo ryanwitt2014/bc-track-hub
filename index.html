@@ -995,7 +995,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-08a";
+const HUB_VERSION = "12-08b";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -5770,6 +5770,29 @@ async function ifSave(){
 // Form rows sent to Claude: saved into the coach-only "interest" key (and the Google Form box checked) the first time a coach is signed in.
 // Each batch runs once (tracked in interest._imports). Re-sending a kid just refreshes their answers.
 const FORM_BATCHES = [{key:"2026-12-08-form", tsv:"12/8/2026 10:44:15\t\tIan Atkinson\t9th\tNo- this will be my first year\tNot sure yet\tNo\tYes\tNo\tI am but I have Science Olyimiad, Super mileage, And math and social studies acidemic super bowl.\tYes\tJace Jones"}, {key:"2026-12-07-form", tsv:"12/7/2026 18:29:27\t\tAlexander Glotzbach\t12th\tYes\tMid Distance (800m, 400m)\tYes\tNo\tNo\tNo because I'm currently in basketball right now\tYes\tMatthew McKinnis, Rowan Heim, Miles Cooley"}, {key:"2026-12-01c-form", tsv:"12/1/2026 11:47:39\t\tHunter Mikesworth\t8th\tNo- this will be my first year\tThrows (Shot Put) (Discus)\tNo\tNo\tNo\tidk\tNot yet\tidk"}, {key:"2026-12-01b-form", tsv:"12/1/2026 9:31:45\t\tMaddux Ziembo\t6th\tYes\tSprints (200m, 100m), Long Jump\tYes\t\tYes\tDepending on schedule\tNot yet\t"}, {key:"2026-12-01-form", tsv:"12/1/2026 8:34:52\t\tCecelia Fisher\t10th\tYes\tDistance (3200m, 1600m), Mid Distance (800m, 400m), Pole Vault\tYes\tNo\t\tNo, I am currently busy with wrestling season.\tYes\tCarlie Johnson"}, {key:"2026-11-30-form", tsv:"11/29/2026 20:25:25\t\tPaige Renfrow\t11th\tYes\tSprints (200m, 100m)\tNo\tNo\tNo\tYes\tYes\tIdk\n11/30/2026 8:36:43\t\tlogan.hansen\t10th\tNo- this will be my first year\tNot sure yet\tNo\tNo\tNo\tsure\tYes\ttristan\n11/29/2026 17:17:05\t\tJordan Hands\t8th\tYes\tSprints (200m, 100m)\tNo\tNo\tNo\tyes\tYes\tDarby Reynolds\n11/29/2026 17:26:05\t\tEmily Mullendore\t10th\tYes\tThrows (Shot Put) (Discus)\tNo\tNo\tNo\tI might or might not be busy then not sure\tYes\tn/a\n11/29/2026 15:17:35\t\tOlivia Crowder\t8th\tYes\tThrows (Shot Put) (Discus), Not sure yet\tYes\tNo\tNo\tYes\tYes\tGraysson Freeman\n11/29/2026 15:18:21\t\tMargaret rayman\t10th\tYes\tDistance (3200m, 1600m), Mid Distance (800m, 400m)\tYes\tNo\tNo\tI have swimming during the times\tYes\tN/A"}, {key:"2026-11-30b-form", tsv:"11/30/2026 11:43:49\t\tKendall Gephart\t12th\tYes\tSprints (200m, 100m), Hurdles (100/110m, 300m)\tNo\tNo\tNo\tNot sure, I work so its hard to be able too, my employer is strict on my work schedule.\tYes\tn/a"}, {key:"2026-11-30c-form", tsv:"11/30/2026 13:01:50\t\tAldrin Castro-Montero\t9th\tNo- this will be my first year\tMid Distance (800m, 400m)\tNo\tNo\tNo\tYes\tNot yet\tNo one that I know of.\n11/30/2026 13:08:29\t\tLouie Pyke\t11th\tYes\tDistance (3200m, 1600m), Mid Distance (800m, 400m)\tNo\tNo\tNo\tYes\tYes\tCameron Glotzbach"}, {key:"2026-11-30d-form", tsv:"11/30/2026 19:20:56\t\tCameron Glotzbach\t11th\tYes\tMid Distance (800m, 400m)\tNo\tYes\tNo\tNo, I already have quite a few things that I do during the winter and would not like to try to fit in more to do.\tYes\tMason Pyke, Alex Glotzbach"}];
+// Meet results sent to Claude (road races, etc.): added to each kid's Meet results the first time a coach is signed in.
+// Each batch runs once (tracked in the "meet_imports" key). "Road 5K" doesn't count toward XC PRs or VDOT paces.
+const MEET_BATCHES = [{key:"2026-12-rudolph-run", m:"Rudolph Run 5K · Fowler (Dec 2026)", ev:"Road 5K", rows:[
+  ["hs-matthew-mckinnis","19:41"], ["hs-landon-dennis","20:52"], ["hs-bryce-floyd","20:55"], ["hs-gideon-fisher","22:01"], ["hs-jacob-pitstick","22:06"], ["jh-maddux-ziembo","26:44"]]}];
+let mbBusy = false;
+async function persistMeetBatches(){
+  const bk = window.HUB_BYKEY;
+  if (mbBusy || !canPost || !SB || !bk || !bk.logs || typeof bk.logs !== "object") return; // only once the saved logs are loaded, so nothing gets overwritten
+  const done = Array.isArray(bk.meet_imports) ? bk.meet_imports : [];
+  const todo = MEET_BATCHES.filter(b => !done.includes(b.key));
+  if (!todo.length) return;
+  mbBusy = true;
+  try {
+    const next = logsCopy(); let n = 0;
+    todo.forEach(b => b.rows.forEach(([id, mk, pl]) => { if (!ATHLETES.some(a => a.id === id)) return;
+      const L = ensure(next, id), m = {m: b.m, ev: b.ev, mk, pl: pl || ""};
+      if (!L.meets.some(x => x.m === m.m && x.ev === m.ev && x.mk === m.mk)) { L.meets.push(m); n++; } }));
+    if (n && !(await saveLogs(next, `Added ${n} meet result${n===1?"":"s"}.`))) return;
+    const mark = [...done, ...todo.map(b => b.key)];
+    await saveKey("meet_imports", mark); bk.meet_imports = mark; render();
+  } catch(e) { console.warn("meet batches", e); }
+  finally { mbBusy = false; }
+}
 let frBusy = false;
 async function persistFormRows(){
   const bk = window.HUB_BYKEY;
@@ -7761,7 +7784,7 @@ async function loadAll(){
   if (byKey.drills && typeof byKey.drills === "object" && Array.isArray(byKey.drills.lib)) { DRILLS = Object.assign({lib:[], sets:[], assign:[]}, byKey.drills); drDraft = null; }
   if (byKey.sptests && typeof byKey.sptests === "object") { SPT = byKey.sptests; spt.draft = null; }
   window.HUB_BYKEY = byKey; if (window.SP && SP.onData) SP.onData(byKey);
-  persistJhAlign(); persistFormRows(); persistRecJoined();
+  persistJhAlign(); persistFormRows(); persistRecJoined(); persistMeetBatches();
   render();
 }
 applySelfSignups(); render();
@@ -7784,7 +7807,7 @@ async function checkCoach(session){
   }
   canPost = !!data && !error;
   coachCheckErr = !!error;
-  persistWinterDecisions(); persistJhAlign(); persistFormRows(); persistRecJoined();
+  persistWinterDecisions(); persistJhAlign(); persistFormRows(); persistRecJoined(); persistMeetBatches();
   // Just came back from a sign-in link: go straight to the Coaches tab
   if (AUTH_RETURN && !checking) { checking = true; if (!/^#(coaches|post)$/.test(location.hash)) location.hash = "#coaches"; }
   render();
