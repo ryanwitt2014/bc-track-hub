@@ -16,13 +16,18 @@ MEETS = [
              "B": [["Lafayette Jefferson", 90.5], ["Twin Lakes", 56.5], ["Benton Central", 20]]},
    "scoreNote": "Team scores from the BC athletic site recap (Apr 15, 2026); boys BC 20 looks low against the results, verify if a better source turns up",
    "url": "https://websites.eventlink.com/s/benton-central-jr-sr-high-school/Article/127467", "raw": "2026-04-14-jeff-twinlakes.txt", "fmt": "full"},
+  {"d": "2026-04-17", "dateNote": "date not confirmed (between the Apr 14 and Apr 21 meets; usually a Friday)", "k": "charger", "s": "Charger Relays",
+   "n": "Charger Relays (at North Montgomery)", "host": "North Montgomery", "type": "relays",
+   "scoreNote": "Relay-format invitational; no team scores yet", "raw": "2026-04-charger-relays.txt", "fmt": "full"},
 ]
 TEAMS = ["Lafayette Jefferson", "Twin Lakes", "Benton Central", "Fountain Central", "North Newton", "South Newton", "Seeger", "Covington"]
 # name fixes for typos in the pasted results
 FIX = {"Madeline Maddie) Peter": "Maddie Peterson", "Keegan Strickland": "Keagan Strickland"}
 EV = {"100 Meter Dash":"100","200 Meter Dash":"200","400 Meter Dash":"400","800 Meter Run":"800","1600 Meter Run":"1600","3200 Meter Run":"3200",
       "100 Meter Hurdles":"100H","110 Meter Hurdles":"110H","300 Meter Hurdles":"300H","High Jump":"HJ","Long Jump":"LJ","Pole Vault":"PV",
-      "Shot Put":"SP","Discus":"DT","4x100 Meter Relay":"4x100","4x200 Meter Relay":"4x200","4x400 Meter Relay":"4x400","4x800 Meter Relay":"4x800"}
+      "Shot Put":"SP","Discus":"DT","4x100 Meter Relay":"4x100","4x200 Meter Relay":"4x200","4x400 Meter Relay":"4x400","4x800 Meter Relay":"4x800",
+      "4x100 Shuttle Hurdle Relay":"SHR","800 Meter Sprint Medley Relay":"SMR800","1600 Meter Sprint Medley Relay":"SMR1600","Distance Medley Relay":"DMR"}
+RELAY = lambda e: e.startswith("4x") or e in ("SHR","SMR800","SMR1600","DMR")
 CLS = {"FR":9,"SO":10,"JR":11,"SR":12}
 
 html = open(os.path.join(REPO, "index.html")).read()
@@ -44,22 +49,27 @@ for M in MEETS:
         g = e = None
         div = "V"; heat = False
         for l in L:
-            h = re.match(r"(?:(V|JV|Varsity) )?(Boys|Girls) (.+)$", l)
-            if h and h.group(3) in EV:
-                g, e = h.group(2)[0], EV[h.group(3)]
-                div = {"JV": "JV", "V": "V-sec", "Varsity": "V"}.get(h.group(1), "V"); continue   # "V" with heats = a sections race, not the final
             if not l: continue
+            if not re.match(r"\d", l) and not l.startswith("PLACE"):   # a section header; anything we can't read is skipped whole
+                h = re.match(r"(?:(V|JV|Varsity|Freshman) )?(Boys|Girls) (.+)$", l)
+                if h and h.group(3) in EV:
+                    g, e = h.group(2)[0], EV[h.group(3)]
+                    div = {"JV": "JV", "V": "V-sec", "Varsity": "V", "Freshman": "FR"}.get(h.group(1), "V")   # "V" with heats = a sections race, not the final
+                else: e = None; print("skip section:", l)
+                continue
+            if e is None: continue
             if l.startswith("PLACE"): heat = l.endswith("HEAT"); continue
             t = l.split(); fieldev = e in ("HJ","LJ","PV","SP","DT")
             ht = None
             if heat and re.fullmatch(r"\d+", t[-1]): ht = int(t.pop())
             mark = t[-1]; v = feet(mark) if fieldev else secs(mark); pl = int(t[0]); body = " ".join(t[1:-1])
-            team = next(T for T in TEAMS if body == T or body.endswith(" " + T))
-            body = body[:len(body) - len(team)].strip()
-            if e.startswith("4x"): who, cls = None, None
+            if RELAY(e): who, cls, team = None, None, body
             else:
-                b = body.split(); cls = b.pop() if b and b[-1] in CLS else None
-                who = FIX.get(" ".join(b), " ".join(b))
+                b = body.split(); ci = next((k for k in range(1, len(b)) if b[k] in CLS), None)
+                if ci is not None: who, cls, team = " ".join(b[:ci]), b[ci], " ".join(b[ci+1:])
+                else:   # no class listed: find the team from the known list
+                    team = next(T for T in TEAMS if body.endswith(" " + T)); who, cls = body[:len(body) - len(team)].strip(), None
+                who = FIX.get(who, who)
             r = {"g": g, "e": e, "pl": pl, "m": mark, "v": v}
             if div != "V": r["div"] = div
             if ht: r["heat"] = ht
@@ -98,6 +108,7 @@ js = f"""/* BC Track Hub · 2026 High School season results (spring 2026), Bento
    Stored now, shown later: Coach Witt is sending each 2026 HS meet; the HS season page and athlete-page panels get built from this.
    rows = BC results; field = the other teams' results (when sent), for meet context and opponent comparisons. teams = team scores.
    Relay legs aren't known for 2026 (legs: null). When we ran two relays in one event, the faster is team A.
+   Relay events: 4x100/4x200/4x400/4x800, SHR = 4x100 shuttle hurdles, SMR800 = 800m sprint medley, DMR. div "FR" = freshman race.
    div: "JV" = JV race, "V-sec" = varsity sections race (not the final); no div = varsity final. heat = heat number when listed.
    id = athlete page (null = graduated / not on the current roster). v = seconds (running) or inches (field).
    Generated by plans/hs2026/build.py from the pastes in plans/hs2026/raw/. Rebuild instead of hand-editing.

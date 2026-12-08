@@ -1,0 +1,231 @@
+Varsity Boys 4x100 Shuttle Hurdle Relay
+
+PLACE TEAM MARK HEAT
+1 Northview 53.77 2
+2 Crawfordsville 56.21 2
+3 Carroll (Flora) 57.77 3
+4 South Vermillion 58.17 2
+5 Frankfort 59.19 3
+6 Seeger 59.35 1
+7 McCutcheon 1:00.63 3
+8 North Montgomery 1:03.04 1
+9 Horizon Christian School 1:05.95 1
+Varsity Girls 4x100 Shuttle Hurdle Relay
+
+PLACE TEAM MARK HEAT
+1 North Montgomery 1:05.58 3
+2 Carroll (Flora) 1:07.08 3
+3 Northview 1:07.74 1
+4 Crawfordsville 1:08.25 1
+5 Seven Oaks Classical School 1:08.92 2
+6 Benton Central 1:11.34 1
+7 South Vermillion 1:12.69 2
+8 Frankfort 1:18.06 3
+9 Horizon Christian School 1:21.23 2
+Varsity Boys 4x100 Meter Relay
+
+PLACE TEAM MARK HEAT
+1 Northview 44.20 1
+2 North Montgomery 44.59 1
+3 Carroll (Flora) 44.75 1
+4 Crawfordsville 44.94 1
+5 Lafayette Central Catholic 45.75 1
+6 Frankfort 46.22 1
+7 McCutcheon 46.32 1
+8 Benton Central 47.76 2
+9 Indiana Math & Science Academy 47.84 2
+10 Southmont 47.93 1
+11 South Vermillion 49.08 2
+12 Seven Oaks Classical School 49.20 2
+13 Seeger 50.14 2
+14 Fountain Central 50.57 2
+15 Eminence 53.10 2
+Varsity Girls 4x100 Meter Relay
+
+PLACE TEAM MARK HEAT
+1 Crawfordsville 51.62 1
+2 Northview 53.04 1
+3 North Montgomery 53.19 1
+4 McCutcheon 53.37 1
+5 Benton Central 54.28 1
+6 Southmont 54.38 1
+7 Carroll (Flora) 54.66 1
+8 Seven Oaks Classical School 55.84 2
+9 Frankfort 55.93 1
+10 South Vermillion 56.26 2
+11 Horizon Christian School 59.84 2
+12 Fountain Central 1:01.77 2
+13 Eminence 1:02.18 2
+14 Indiana Math & Science Academy 1:02.82 2
+Varsity x 4x100 Meter Relay
+
+PLACE TEAM MARK
+1 Frankfort 1:03.16
+Freshman Boys 4x200 Meter Relay
+
+PLACE TEAM MARK
+1 Northview 1:39.64
+2 Crawfordsville 1:42.64
+3 South Vermillion 1:46.81
+4 Horizon Christian School 1:49.76
+Freshman Girls 4x200 Meter Relay
+
+PLACE TEAM MARK
+1 North Montgomery 1:58.12
+2 Crawfordsville 1:58.16
+3 Benton Central 1:59.32
+4 South Vermillion 2:12.61
+Varsity Boys 4x200 Meter Relay
+
+PLACE TEAM MARK HEAT
+1 North Montgomery 1:32.60 1
+2 Northview 1:34.66 2
+3 Crawfordsville 1:36.55 1
+4 McCutcheon 1:37.92 1
+5 Indiana Math & Science Academy 1:39.37 1
+6 Carroll (Flora) 1:39.64 2
+7 Southmont 1:40.08 2
+8 Frankfort 1:41.77 1
+9 Seven Oaks Classical School 1:42.45 2
+10 Benton Central 1:42.48 1
+11 South Vermillion 1:43.00 1
+12 Horizon Christian School 1:43.40 2
+13 Fountain Central 1:45.59 2
+14 Eminence 1:48.31 2
+Varsity Girls 4x200 Meter Relay
+
+PLACE TEAM MARK HEAT
+1 Crawfordsville 1:51.26 1
+2 McCutcheon 1:54.50 2
+3 North Montgomery 1:56.68 2
+4 South Vermillion 1:57.81 1
+5 Benton Central 1:59.72 1
+6 Lafayette Central Catholic 2:01.53 1
+7 Frankfort 2:01.88 2
+8 Carroll (Flora) 2:03.52 1
+9 Seven Oaks Classical School 2:03.79 1
+10 Horizon Christian School 2:11.72 1
+11 Fountain Central 2:12.38 1
+12 Southmont 2:12.65 2
+13 Eminence 2:17.53 2
+14 Indiana Math & Science Academy 2:18.45 2
+Varsity Boys 800 Meter Sprint Medley Relay
+
+PLACE TEAM MARK HEAT
+1 North Montgomery 1:39.19 1
+2 Frankfort 1:42.12 2
+3 Benton Central 1:42.98 1
+4 Northview 1:43.09 2
+5 Crawfordsville 1:43.64 1
+6 McCutcheon 1:43.85 1
+7 Seeger 1:44.02 2
+8 South Vermillion 1:44.17 1
+9 Indiana Math & Science Academy 1:45.14 2
+10 Lafayette Central Catholic 1:46.92 1
+11 Carroll (Flora) 1:47.77 1
+12 Seven Oaks Classical School 1:48.85 2
+13 Eminence 1:53.18 1
+14 Horizon Christian School 2:02.06 2
+Varsity Girls 800 Meter Sprint Medley Relay
+
+PLACE TEAM MARK HEAT
+1 North Montgomery 1:58.30 2
+2 Benton Central 2:01.95 2
+3 Seeger 2:06.42 1
+4 Lafayette Central Catholic 2:06.64 2
+5 McCutcheon 2:08.14 1
+6 Seven Oaks Classical School 2:08.67 2
+7 Southmont 2:10.61 1
+8 Carroll (Flora) 2:10.86 1
+9 Crawfordsville 2:11.10 2
+10 Northview 2:11.64 1
+11 Frankfort 2:14.25 1
+12 Eminence 2:24.39 2
+13 Fountain Central 2:24.80 2
+14 Horizon Christian School 2:25.16 1
+Varsity Boys 4x400 Meter Relay
+
+PLACE TEAM MARK HEAT
+1 Carroll (Flora) 3:34.76 1
+2 North Montgomery 3:36.98 1
+3 Frankfort 3:37.74 1
+4 Northview 3:40.00 1
+5 Crawfordsville 3:41.41 1
+6 Seeger 3:41.78 1
+7 Benton Central 3:48.61 1
+8 McCutcheon 3:49.38 2
+9 Southmont 3:52.76 1
+10 Lafayette Central Catholic 3:56.64 2
+11 Indiana Math & Science Academy 4:00.25 2
+12 Horizon Christian School 4:02.69 2
+13 South Vermillion 4:06.58 2
+14 Fountain Central 4:14.14 2
+15 Eminence 4:14.67 2
+16 Seven Oaks Classical School 4:16.59 2
+Varsity Girls 4x400 Meter Relay
+
+PLACE TEAM MARK HEAT
+1 Crawfordsville 4:18.14 1
+2 North Montgomery 4:29.20 1
+3 McCutcheon 4:39.50 1
+4 Benton Central 4:40.65 1
+5 Lafayette Central Catholic 4:42.25 2
+6 Seven Oaks Classical School 4:43.23 1
+7 South Vermillion 4:45.92 2
+8 Seeger 4:49.42 2
+9 Carroll (Flora) 4:49.78 1
+10 Southmont 4:51.24 2
+11 Horizon Christian School 4:54.40 2
+12 Fountain Central 4:58.39 2
+13 Frankfort 5:05.63 1
+Varsity Boys 4x800 Meter Relay
+
+PLACE TEAM MARK
+1 McCutcheon 8:48.77
+2 Crawfordsville 8:52.67
+3 Northview 8:55.52
+4 Southmont 9:05.33
+5 North Montgomery 9:05.72
+6 Benton Central 9:06.88
+7 South Vermillion 9:20.13
+8 Lafayette Central Catholic 9:23.53
+9 Seven Oaks Classical School 9:30.47
+10 Frankfort 9:41.76
+11 Seeger 9:46.01
+12 Fountain Central 9:46.02
+Varsity Girls 4x800 Meter Relay
+
+PLACE TEAM MARK
+1 Benton Central 10:43.22
+2 Crawfordsville 10:46.55
+3 Carroll (Flora) 11:05.20
+4 McCutcheon 11:14.15
+5 North Montgomery 11:25.64
+6 Southmont 11:39.61
+7 Seeger 11:50.19
+8 Horizon Christian School 11:57.51
+9 Fountain Central 12:17.98
+10 Northview 12:23.25
+11 Frankfort 13:44.25
+Varsity Girls Long Jump
+
+PLACE ATHLETE TEAM MARK HEAT
+1 Sydney Elizondo JR Crawfordsville 15-9 2
+2 Brenna Stallcop SR Northview 15-8.25 2
+3 Ella McManomy SR North Montgomery 14-10.5 2
+4 Hallee Shuman SR Carroll (Flora) 14-9 2
+5 Caleigh Purcell SR Seeger 14-5.5 2
+6 Patience Bice SR Benton Central 14-5.25 2
+7 Sarah Lambeck FR Benton Central 14-0.75 1
+8 Kylie Fife JR Carroll (Flora) 13-11.75 2
+9 Sophia Powell SR North Montgomery 13-11.25 2
+10 Ally Strickland SR Crawfordsville 13-9.5 2
+11 Layla Testerman JR Southmont 13-6.75 1
+12 Rachael Plank FR South Vermillion 13-3.25 2
+13 Isabella Colombo SO Southmont 12-8 2
+14 Lucy Adams JR Seven Oaks Classical School 12-6 2
+15 Giselle Ramirez-Serrato SO Frankfort 12-1.25 1
+16 Maria Lopez-Lopez SO Frankfort 12-0 1
+17 Kaya Kelley FR South Vermillion 11-8.5 1
+18 Audrianna Haire SO Seeger 11-7.25 1
+19 Olivia Hawkins JR Seven Oaks Classical School 11-6.25 1
