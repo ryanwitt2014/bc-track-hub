@@ -2351,6 +2351,9 @@ const S_INL = /^((?:E\d+\s+)?(?:Basic |JH |Home )?strength)\b[^:]*:\s*(.+\d.*)$/
 const INL_REG = [];
 function sText(x, many){
   const sg = S_SIG.exec(x); if (sg) return sg[1];
+  // Numbered circuit lines ("1. Box jump · 5"): keep the number off to the side, or "1." reads as a sentence end and the drill gets dropped
+  const lead = (x.match(/^\d+\.\s+/) || [""])[0];
+  if (lead) { const r = sText(x.slice(lead.length), false); return r ? lead + r : ""; }
   x = x.replace(/\s*·\s*Technical\b/g, "").replace(/^(Technique: .*?)\s*·\s*\d+(?:–\d+)?\s*min$/, "$1");
   x = x.split(/\s+·\s+/).filter((seg, i) => i===0 || /\d/.test(seg) || seg.length <= 25).join(" · ");   // drop prose after "·"
   x = x.replace(/\s*\((?![^)]*\d)[^)]{18,}\)/g, "");                                                  // drop long wordy (…) asides
