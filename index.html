@@ -995,7 +995,7 @@ if(n)document.getElementById("sp-hi").innerHTML="Welcome back,<b>"+n.replace(/[<
 <script>if (!window.supabase) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="config.js"></script>
 <script>
-const HUB_VERSION = "12-06ze";
+const HUB_VERSION = "12-08a";
 function showErr(msg){
   try {
     let el = document.getElementById("hub-err");
@@ -6156,7 +6156,7 @@ const views = {
       </div></div>`;
     // Dec 3 (Coach Witt): fewer coach tabs. Workouts, groups, data, recruiting and mentors are changed by messaging Claude;
     // a kid's group is set on the kid's own page (coaches only). Today = attendance + practice sheets + recruiting list + data log.
-    if (!["today","tthu","intel","settings"].includes(ctab)) ctab = ({attend:"today", sheets:"today", sptest:"tthu", warmups:"settings", logins:"settings", liftvid:"settings"})[ctab] || "today";
+    if (!["today","tthu","intel","settings"].includes(ctab)) ctab = ({attend:"today", sheets:"today", sptest:"tthu", assign:"today", warmups:"settings", logins:"settings", liftvid:"settings"})[ctab] || "today";
     const tabs = [["today","Today"],["tthu","Testing"],["intel","Scouting"],["settings","Settings"]];
     const head = `${back}<div class="stack"><div><div class="eyebrow">Coaches only · <a href="#coaches" onclick="signOut();return false">Sign out</a></div><h1>Coaches</h1></div>
       <div class="seg" role="group" aria-label="Coach tools">${tabs.map(([k,l])=>`<button type="button" aria-pressed="${ctab===k}" onclick="ctab='${k}';render()">${l}</button>`).join("")}</div>`;
@@ -6164,7 +6164,7 @@ const views = {
     // Dec 4 (Coach Witt): every section in a coach tab is a dropdown, so the tabs don't scroll forever.
     // Open/closed is remembered on this device; closed sections aren't built at all (faster).
     const fold = (key, title, sub, build) => { const open = cfOpen(key);
-      return `<details class="cfold" ${open?"open":""} ontoggle="cfToggle('${key}',this.open)"><summary><span class="cf-t">${title}</span>${sub?`<span class="cf-s">${sub}</span>`:""}</summary>${open ? `<div class="cf-b stack">${build()}</div>` : ""}</details>`; };
+      return `<details class="cfold" id="cf-${key}" ${open?"open":""} ontoggle="cfToggle('${key}',this.open)"><summary><span class="cf-t">${title}</span>${sub?`<span class="cf-s">${sub}</span>`:""}</summary>${open ? `<div class="cf-b stack">${build()}</div>` : ""}</details>`; };
     const loading = `<p class="note">Loading…</p>`;
     // Dec 4: Timed Thursday is the only speed test (its Test dropdown holds the other types); the separate Speed tests editor is gone.
     const body = ctab==="tthu" ? (window.TT ? TT.coachTab() : loading)
@@ -6175,6 +6175,7 @@ const views = {
       : lockedFold(fold) + fold("attend", "Attendance", "Who's here today", () => window.AT ? AT.coachTab() : loading)
         + fold("goalplan", "0.1% Goals", "Formula goals for every kid · select and send", () => window.GP ? GP.coachTab() : loading)
         + fold("goals", "Season goals", "Girls win HCC · school record chances", () => goalsView())
+        + fold("assign", "Event assignments", "Drag kids onto events · ${MAX_EVENTS} max, relays count", () => views._asgEdit())
         + fold("relaylab", "Relay Lab", "Fastest 4 and leg order for each relay", () => relayLabCoach())
         + fold("grades", "Buy-in grades", "Coaches only: who's following the plan", () => window.RC && RC.coachTab ? RC.coachTab() : loading)
         + fold("sheets", "Practice sheets", "Print run sheets for each group", () => views._sheets())
@@ -6788,7 +6789,7 @@ const views = {
         <p class="note" style="margin:0 0 10px">${useA?"Coach event assignments.":"No assignments yet, so this counts athletes with a 2026 mark."}</p>
         <div class="tbl"><table><thead><tr><th>Event</th><th>#</th><th>${useA?"Assigned":"Athletes with a mark"}</th></tr></thead><tbody>
         ${[...COVER_EVENTS[lv][g], ...(useA?RELAYS[lv]:[])].map(ev=>cell(g,ev)).join("")}</tbody></table></div></div>`; }).join("")}</div>
-      ${canPost?`<p><a class="anet" href="#coaches" onclick="ctab='assign';asg.team='${lv}-B'"><b>Edit event assignments</b> →</a></p>`:""}
+      ${canPost?`<p><a class="anet" href="#coaches" onclick="asgGo('${lv}-B')"><b>Edit event assignments</b> →</a></p>`:""}
       <p class="note">${xc?`${xc} ${lv} athletes only have cross country times so far.`:""}</p></div>`;
   },
   recruiting(){
@@ -7381,6 +7382,9 @@ window.addEventListener("hashchange", () => setTimeout(maybeNudge, 400));
 const CF_DEFAULT = {engage:true, attend:true, tthu:true};
 let CF = {}; try { CF = JSON.parse(localStorage.getItem("hub-cfold") || "{}") || {}; } catch(e) { CF = {}; }
 function cfOpen(k){ return k in CF ? !!CF[k] : !!CF_DEFAULT[k]; }
+// Dec 8: "Edit event assignments" (Event Coverage) opens the Event assignments dropdown on Coaches → Today and scrolls to it.
+function asgGo(team){ ctab = "today"; asg.team = team; asg.sel = null; CF.assign = true; try { localStorage.setItem("hub-cfold", JSON.stringify(CF)); } catch(e) {}
+  setTimeout(() => { if (location.hash !== "#coaches") return; render(); const el = document.getElementById("cf-assign"); if (el) el.scrollIntoView({behavior:"smooth", block:"start"}); }, 80); }
 function cfToggle(k, open){ if (cfOpen(k) === !!open) return; CF[k] = !!open; try { localStorage.setItem("hub-cfold", JSON.stringify(CF)); } catch(e) {} render(); }
 // ---- Hub Logins: log when a runner who picked their name opens the hub (coaches excluded) ----
 // Honor system: there's no athlete login, so this shows whose name was picked on a device.
