@@ -1,0 +1,381 @@
+Boys 100 Meter Dash
+
+PLACE ATHLETE TEAM MARK
+1 Hayden Wigley JR Fountain Central 12.03
+2 Gage Wirtz JR South Newton 12.11
+3 Ezreall Roberson FR Benton Central 12.16
+4 Matthew Drake JR Benton Central 12.27
+5 Dylan Shreve FR North Newton 12.29
+6 Kaleb Micula SO North Newton 12.35
+7 Skip Saylor JR North Newton 12.54
+8 Gavin McCollum SO Fountain Central 12.66
+9 Kayden Wade SO Benton Central 12.74
+10 Colby Golia SO Fountain Central 13.57
+11 Logan Hoaks SR Benton Central 14.33
+12 Otoniel Padilla-Aquino SO Benton Central 15.48
+13 Kian Yeary SO Benton Central 15.64
+Girls 100 Meter Dash
+
+PLACE ATHLETE TEAM MARK
+1 Madeline Maddie) Peter SR Benton Central 13.61
+2 Riley Sowders FR Benton Central 13.97
+3 Paige Renfrow SO Benton Central 14.07
+4 Allison Whitson JR South Newton 14.27
+5 Christina Vasquez JR South Newton 14.41
+6 Kendall Gephart JR Benton Central 14.46
+7 Olive Budreau JR Benton Central 14.48
+8 Claire Rudisill FR South Newton 14.72
+9 Brooklynn Bajda SO North Newton 14.76
+10 Patience Bice SR Benton Central 14.85
+11 Lisa Sophie JR North Newton 14.88
+12 Payton Brown FR South Newton 15.09
+13 Perla Sanchez-Chavez JR South Newton 15.67
+14 Veda Duttlinger SO Benton Central 15.94
+15 Brianna Mendoza FR Benton Central 16.00
+16 Kylie Blann FR Fountain Central 16.57
+17 Delaney Telford SR North Newton 16.58
+18 Lillian Montemayer SO North Newton 16.67
+19 Zuly Benavides JR Fountain Central 17.10
+20 Pilar Ruiz SO North Newton 17.24
+Boys 200 Meter Dash
+
+PLACE ATHLETE TEAM MARK
+1 Hayden Wigley JR Fountain Central 24.10
+2 Gage Wirtz JR South Newton 24.61
+3 Skip Saylor JR North Newton 25.76
+4 Kayden Wade SO Benton Central 25.76
+5 Peyton Hand FR North Newton 27.32
+6 Logan Hoaks SR Benton Central 29.76
+7 Otoniel Padilla-Aquino SO Benton Central 33.20
+8 Kian Yeary SO Benton Central 33.23
+Girls 200 Meter Dash
+
+PLACE ATHLETE TEAM MARK
+1 Paige Renfrow SO Benton Central 29.01
+2 Ava Hands SO Benton Central 29.32
+3 Sarah Lambeck FR Benton Central 29.59
+4 Christina Vasquez JR South Newton 30.37
+5 Kendall Gephart JR Benton Central 30.57
+6 Patience Bice SR Benton Central 31.28
+7 Lilly Gregory FR Fountain Central 31.78
+8 Perla Sanchez-Chavez JR South Newton 32.09
+9 Claire Rudisill FR South Newton 32.11
+10 Zoe Butzke SO Benton Central 32.14
+11 Leah Simko SO Fountain Central 32.22
+12 Payton Brown FR South Newton 32.29
+13 Rylee Jordan SO Fountain Central 32.34
+14 Brianna Mendoza FR Benton Central 33.04
+15 Amelia Elson SR South Newton 33.35
+16 Savannah Leininger SR North Newton 33.52
+17 Delaney Telford SR North Newton 35.90
+18 Lillian Montemayer SO North Newton 36.27
+19 Clara Sarver JR Fountain Central 36.94
+20 Pilar Ruiz SO North Newton 37.12
+Boys 400 Meter Dash
+
+PLACE ATHLETE TEAM MARK
+1 Peyton Thayer SR Benton Central 57.45
+2 Michael Carabantes SO North Newton 1:03.36
+3 Christian Velasco JR North Newton 1:10.94
+4 Logan Rodgers SO Fountain Central 1:40.90
+Girls 400 Meter Dash
+
+PLACE ATHLETE TEAM MARK
+1 Madeline Maddie) Peter SR Benton Central 1:06.36
+2 Ava Hands SO Benton Central 1:07.95
+3 Sarah Lambeck FR Benton Central 1:07.99
+4 Aubrey Rodgers SO Fountain Central 1:11.53
+5 Lilly Gregory FR Fountain Central 1:14.00
+6 Annabelle Cuthbertson SO North Newton 1:15.09
+7 Amelia Elson SR South Newton 1:18.22
+8 Jimena Diaz SO North Newton 1:21.53
+Boys 800 Meter Run
+
+PLACE ATHLETE TEAM MARK
+1 Matthew McKinnis JR Benton Central 2:14.59
+2 Fredy Acosta JR North Newton 2:22.77
+3 Jonah Fleming SR Benton Central 2:25.47
+4 Josef Petrzik SR South Newton 2:28.97
+5 Forest Nyberg SR South Newton 2:32.30
+6 Adler Payne FR Benton Central 2:46.47
+7 Carson Kirkpatrick SO Fountain Central 2:48.10
+8 Lukas Dunn FR North Newton 3:03.17
+Girls 800 Meter Run
+
+PLACE ATHLETE TEAM MARK
+1 Loralei Rayman SO Benton Central 2:36.74
+2 Harlo Holder FR Benton Central 2:39.42
+3 London DePugh SO Fountain Central 2:45.72
+4 Maggie Rayman FR Benton Central 2:46.86
+5 Macyn Dyer SR South Newton 3:04.77
+6 Katelynn Holt SO Fountain Central 3:13.85
+7 Kylie Blann FR Fountain Central 3:44.66
+8 Delaney Telford SR North Newton 3:48.07
+9 Annabelle Cuthbertson SO North Newton 3:48.46
+Boys 1600 Meter Run
+
+PLACE ATHLETE TEAM MARK
+1 Sam Fleming JR Benton Central 5:22.30
+2 Forest Nyberg SR South Newton 5:33.01
+3 Lucas Kirkpatrick SO Fountain Central 5:39.14
+4 Melvin Facundo FR South Newton 5:45.54
+5 Adler Payne FR Benton Central 6:07.26
+6 Logan Newlin SO Fountain Central 6:30.39
+7 Omar Espino JR North Newton 6:48.62
+8 Lukas Dunn FR North Newton 6:48.86
+Girls 1600 Meter Run
+
+PLACE ATHLETE TEAM MARK
+1 Loralei Rayman SO Benton Central 5:41.30
+2 Maggie Rayman FR Benton Central 5:58.70
+3 Macyn Dyer SR South Newton 6:42.18
+4 Hayley Kler SO Fountain Central 6:58.61
+5 Lilly Newlin SR Fountain Central 7:00.53
+6 Jimena Diaz SO North Newton 7:04.05
+7 Sophie Smith SR Fountain Central 7:40.45
+8 Katelynn Holt SO Fountain Central 8:15.38
+9 Zoe Wildman FR Fountain Central 9:22.02
+Boys 3200 Meter Run
+
+PLACE ATHLETE TEAM MARK
+1 Sam Fleming JR Benton Central 11:48.03
+2 Lucas Kirkpatrick SO Fountain Central 11:53.91
+3 Logan Newlin SO Fountain Central 13:43.43
+4 Omar Espino JR North Newton 15:26.91
+Girls 3200 Meter Run
+
+PLACE ATHLETE TEAM MARK
+1 Harlo Holder FR Benton Central 12:10.92
+2 Hannah Schoenbeck SO South Newton 12:21.67
+3 Hayley Kler SO Fountain Central 15:27.21
+4 Lilly Newlin SR Fountain Central 15:52.59
+5 Sophie Smith SR Fountain Central 16:39.31
+6 Annabelle Cuthbertson SO North Newton 18:58.64
+Girls 100 Meter Hurdles
+
+PLACE ATHLETE TEAM MARK
+1 Reyna Leininger SO North Newton 17.45
+2 Addyson Farmer FR South Newton 20.05
+3 Abigail Arrenholz FR South Newton 20.07
+4 Zoe Butzke SO Benton Central 22.12
+5 Keegan Strickland SR Benton Central 22.83
+6 Rylee Jordan SO Fountain Central 22.90
+Boys 110 Meter Hurdles
+
+PLACE ATHLETE TEAM MARK
+1 Christian Velasco JR North Newton 19.43
+2 Noah Simmons SO Fountain Central 20.70
+3 Uriel Holloway SR South Newton 29.28
+Boys 300 Meter Hurdles
+
+PLACE ATHLETE TEAM MARK
+1 Melvin Facundo FR South Newton 50.31
+2 Noah Simmons SO Fountain Central 51.33
+3 Christian Velasco JR North Newton 58.85
+4 Preston Good SO Fountain Central 1:02.97
+5 Uriel Holloway SR South Newton 1:16.02
+Girls 300 Meter Hurdles
+
+PLACE ATHLETE TEAM MARK
+1 Riley Sowders FR Benton Central 52.70
+2 Reyna Leininger SO North Newton 56.17
+3 Addyson Farmer FR South Newton 57.05
+4 Olive Budreau JR Benton Central 58.56
+5 Laurana Dillon JR Benton Central 1:00.19
+6 Hannah Schoenbeck SO South Newton 1:05.69
+7 Zuly Benavides JR Fountain Central 1:11.61
+Boys 4x100 Meter Relay
+
+PLACE TEAM MARK
+1 Benton Central 47.59
+2 Fountain Central 49.74
+3 South Newton 50.77
+4 North Newton 52.67
+Girls 4x100 Meter Relay
+
+PLACE TEAM MARK
+1 Benton Central 56.39
+2 South Newton 58.34
+3 North Newton 1:00.45
+Boys 4x400 Meter Relay
+
+PLACE TEAM MARK
+1 Benton Central 3:49.13
+2 North Newton 4:05.36
+3 Fountain Central 4:17.43
+4 South Newton 5:10.85
+Girls 4x400 Meter Relay
+
+PLACE TEAM MARK
+1 Benton Central 4:45.18
+2 Fountain Central 5:04.78
+3 North Newton 5:13.42
+4 South Newton 5:13.46
+Boys 4x800 Meter Relay
+
+PLACE TEAM MARK
+1 Benton Central 9:29.25
+2 North Newton 11:02.56
+3 Fountain Central 11:08.74
+Girls 4x800 Meter Relay
+
+PLACE TEAM MARK
+1 Benton Central 10:57.79
+2 Fountain Central 12:24.14
+Boys High Jump
+
+PLACE ATHLETE TEAM MARK
+1 Matthew Armstrong SR South Newton 5-5
+2 Fredy Acosta JR North Newton 4-10
+3 Josef Petrzik SR South Newton 4-10
+4 Hunter Prusikiewicz JR North Newton 4-10
+5 Preston Good SO Fountain Central 4-6
+Girls High Jump
+
+PLACE ATHLETE TEAM MARK
+1 Claire Rudisill FR South Newton 4-10
+2 Keegan Strickland SR Benton Central 4-10
+3 Lilly Gregory FR Fountain Central 4-8
+4 Hannah Schoenbeck SO South Newton 4-8
+5 Amelia Elson SR South Newton 4-4
+6 Abigail Arrenholz FR South Newton 4-4
+7 Riley Sowders FR Benton Central 4-4
+8 Zoe Butzke SO Benton Central 4-2
+Boys Long Jump
+
+PLACE ATHLETE TEAM MARK
+1 Gavin McCollum SO Fountain Central 16-6.5
+2 Ezreall Roberson FR Benton Central 16-5.5
+3 Kaleb Micula SO North Newton 16-3.5
+4 Matthew Drake JR Benton Central 16-2
+5 Kayden Wade SO Benton Central 15-7
+6 Parker VanAllen JR Benton Central 15-6
+7 Dylan Shreve FR North Newton 15-5.5
+8 Logan Newlin SO Fountain Central 13-3.5
+Girls Long Jump
+
+PLACE ATHLETE TEAM MARK
+1 Reyna Leininger SO North Newton 14-2
+2 Allison Whitson JR South Newton 13-11
+3 Sarah Lambeck FR Benton Central 13-6.5
+4 Addyson Farmer FR South Newton 13-3.5
+5 Patience Bice SR Benton Central 13-3
+6 Christina Vasquez JR South Newton 12-0.5
+7 Leah Simko SO Fountain Central 11-7.5
+8 Laurana Dillon JR Benton Central 11-5
+9 Perla Sanchez-Chavez JR South Newton 11-3.5
+10 Morgan Mestrovich SO North Newton 10-5
+Boys Pole Vault
+
+PLACE ATHLETE TEAM MARK
+1 Tanner Sadowski SR North Newton 11-6
+2 Matthew Armstrong SR South Newton 11-0
+3 Josef Petrzik SR South Newton 9-6
+4 Dylan Shreve FR North Newton 7-6
+Girls Pole Vault
+
+PLACE ATHLETE TEAM MARK
+1 Abigail Arrenholz FR South Newton 6-6
+2 Briseis Dean FR Benton Central 6-0
+Boys Discus
+
+PLACE ATHLETE TEAM MARK
+1 Dominic Dean JR Benton Central 123-2
+2 Logan Hoaks SR Benton Central 120-8
+3 Aramis Martinez SR Benton Central 113-10
+4 Carson Brost FR Benton Central 100-0
+5 Aaron Turner SR North Newton 97-0
+6 Bransen Jones SO Benton Central 90-1
+7 Jacob Spinks JR North Newton 81-4
+8 Clint Chopps SR South Newton 80-9
+9 Jack Gregory SR North Newton 79-3
+10 Gage Wirtz JR South Newton 76-3
+11 Tyler Wemer SR Fountain Central 74-3
+12 Carson Kirkpatrick SO Fountain Central 73-11
+12 Matthew Vanderwall FR Benton Central 73-11
+14 Jonathon William SO North Newton 72-4
+15 Collin Prisk SR North Newton 67-6
+16 Colby Golia SO Fountain Central 66-4
+17 Landon Russell JR North Newton 65-1
+18 Hunter Mayotte FR South Newton 63-7
+19 Liam Kollman JR South Newton 62-7
+20 Alan Vargas-Huerta SO North Newton 60-8
+21 Matthew Taylor SR South Newton 59-3
+22 Dominic Scott SR South Newton 59-1
+23 Peyton Hand FR North Newton 58-6
+23 Ethan Hood FR Benton Central 58-6
+25 Carter Williams SO North Newton 57-10
+26 Jonathan Rose JR North Newton 52-0
+27 Logan Rodgers SO Fountain Central 38-5
+Girls Discus
+
+PLACE ATHLETE TEAM MARK
+1 Sophia Zarate SR Benton Central 121-9
+2 Ashira Dean SO Benton Central 89-10
+3 Kenzie Oswald FR Benton Central 77-0
+4 Veda Duttlinger SO Benton Central 71-0
+5 Azlee Reynolds JR Benton Central 70-9
+6 Sofia Cano Gonzalez SO North Newton 68-1
+7 Cailey Jones FR Benton Central 65-4
+8 Allison Whitson JR South Newton 61-10
+9 Briseis Dean FR Benton Central 60-6
+10 Angelina Ordones SO North Newton 59-7
+11 Audrey Gary SO North Newton 54-2
+11 Clara Sarver JR Fountain Central 54-2
+13 Madilyn Keith JR North Newton 54-0
+14 Aubrey Rodgers SO Fountain Central 47-2
+15 Savannah Leininger SR North Newton 44-10
+16 Luvia Fryer FR North Newton 44-8
+17 Emily Mullendore FR Benton Central 43-6
+18 Zoe Wildman FR Fountain Central 43-4
+19 Hayley Kler SO Fountain Central 40-6
+Boys Shot Put
+
+PLACE ATHLETE TEAM MARK
+1 Matthew Taylor SR South Newton 38-0
+2 Aramis Martinez SR Benton Central 36-8
+3 Bransen Jones SO Benton Central 36-0
+4 Jacob Spinks JR North Newton 35-5
+5 Aaron Turner SR North Newton 35-3
+5 Logan Hoaks SR Benton Central 35-3
+7 Landon Russell JR North Newton 34-11
+8 Dominic Dean JR Benton Central 33-11
+9 Alan Vargas-Huerta SO North Newton 32-11
+10 Colby Golia SO Fountain Central 32-7
+11 Hunter Prusikiewicz JR North Newton 32-2.5
+12 Carson Brost FR Benton Central 31-6
+13 Peyton Hand FR North Newton 31-2.5
+14 Tyler Wemer SR Fountain Central 30-5
+15 Jonathon William SO North Newton 30-0
+16 Clint Chopps SR South Newton 29-6
+17 Collin Prisk SR North Newton 29-5
+18 Dominic Scott SR South Newton 28-10.5
+19 Carson Kirkpatrick SO Fountain Central 28-8
+20 Jack Gregory SR North Newton 28-6
+21 Hunter Mayotte FR South Newton 27-9
+22 Matthew Vanderwall FR Benton Central 26-10.5
+23 Ethan Hood FR Benton Central 25-6.5
+24 Jonathan Rose JR North Newton 25-2
+25 Liam Kollman JR South Newton 24-7
+26 Carter Williams SO North Newton 21-8
+27 Logan Rodgers SO Fountain Central 19-9
+Girls Shot Put
+
+PLACE ATHLETE TEAM MARK
+1 Sophia Zarate SR Benton Central 33-0.5
+2 Allison Whitson JR South Newton 31-11
+3 Azlee Reynolds JR Benton Central 28-4
+4 Kenzie Oswald FR Benton Central 25-9
+5 Ashira Dean SO Benton Central 25-7.5
+6 Madilyn Keith JR North Newton 24-9.5
+7 Audrey Gary SO North Newton 24-8.25
+8 Briseis Dean FR Benton Central 24-6.25
+9 Luvia Fryer FR North Newton 24-4
+10 Sofia Cano Gonzalez SO North Newton 23-11
+11 Morgan Mestrovich SO North Newton 23-5.5
+12 Katelynn Holt SO Fountain Central 22-10
+13 Angelina Ordones SO North Newton 22-6
+14 Cailey Jones FR Benton Central 22-3
+15 Zoe Wildman FR Fountain Central 18-1.75
+16 Clara Sarver JR Fountain Central 17-6.5
+17 Emily Mullendore FR Benton Central 17-1
