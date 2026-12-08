@@ -2936,7 +2936,7 @@ const coachOK = () => { if (canPost) return true; try { return localStorage.getI
 // out on that device until a coach checks the box (Hub Logins → Unlock, or Sign-ups). The device stays locked to that kid,
 // so picking someone else's name doesn't get around it. Locks by device (browser), never by IP: school wifi shares one IP.
 const SIGNUP_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSd_9dQtdCg38LdS8KskGujGCeL2zVb_End81xCs48pV5_nUIw/viewform";   // the track sign-up Google Form link
-const LOCK_ON = false;   // turns on once Coach Witt sends the form link and says go
+const LOCK_ON = true;    // turns on once Coach Witt sends the form link and says go
 function lockId(){
   try {
     if (!LOCK_ON || canPost || coachOK() || !window.HUB_BYKEY) return null;   // coaches never; wait for the live sign-up list
@@ -2952,6 +2952,8 @@ function applyLock(){
   const id = lockId(); let el = document.getElementById("hub-lock");
   if (!id) { if (el) el.remove(); document.documentElement.style.overflow = ""; return; }
   const a = ATHLETES.find(x => x.id === id) || {name:""}, first = (a.name || "").split(" ")[0];
+  if (me !== id) { me = id; try { localStorage.setItem("hub-me", id); } catch(e) {} }
+  if (!applyLock.logged) { applyLock.logged = true; setTimeout(() => { try { logVisit(); } catch(e) {} }, 300); }   // shows in Coaches → Today → Locked out
   if (!el) { el = document.createElement("div"); el.id = "hub-lock"; document.body.appendChild(el); }
   document.documentElement.style.overflow = "hidden";
   el.innerHTML = `<div class="lk-card" role="dialog" aria-modal="true" aria-labelledby="lk-t"><div class="eyebrow">Benton Central Track &amp; Field</div>
@@ -4261,6 +4263,7 @@ function coachAuto(s){
   if (window.SP && SP.groups && cats.some(c=>["Sprints","Hurdles","Long Jump","High Jump","Pole Vault"].includes(c))) {
     const n = ATHLETES.filter(a => lvOK(a) && (a.cats||[]).some(c=>["Sprints","Hurdles","Long Jump","High Jump","Pole Vault"].includes(c)) && !SP.groups[a.id]).length;
     if (n) out.push({id:"auto-sg", t:`Assign sprint/hurdle/jump groups for ${n} athlete${n===1?"":"s"} (Coaches → Sprints)`, go:"sgroups"}); }
+  if (head && typeof lockedKids==="function") { const L = lockedKids(); if (L.length) out.push({id:"auto-lock-" + L.map(x=>x.id).join("."), t:`${L.length} kid${L.length===1?"":"s"} hit the sign-up lock: ${L.slice(0,4).map(x=>x.a.name).join(", ")}${L.length>4?", …":""}. Reach out (Coaches → Today → Locked out)`, href:"#coaches"}); }
   if (head) { const n = ATHLETES.filter(a => a.isNew && !(SIGN[a.id]||{}).ff).length;
     if (n) out.push({id:"auto-ff", t:`${n} new athlete${n===1?"":"s"} not on Final Forms yet`, href:"#signups"}); }
   const scope = RECRUIT_SCOPE[s.name];
@@ -6140,7 +6143,7 @@ const views = {
       : ctab==="settings" ? fold("warmups", "Warm-ups", "Sprinter, distance and event warm-ups", () => views._warmEdit())
           + fold("logins", "Hub Logins", "Who's opening the hub", () => loginsView())
           + fold("liftvid", "Lift videos", "Video links for each exercise", () => views._liftVid())
-      : fold("attend", "Attendance", "Who's here today", () => window.AT ? AT.coachTab() : loading)
+      : lockedFold(fold) + fold("attend", "Attendance", "Who's here today", () => window.AT ? AT.coachTab() : loading)
         + fold("goalplan", "0.1% Goals", "Formula goals for every kid · select and send", () => window.GP ? GP.coachTab() : loading)
         + fold("goals", "Season goals", "Girls win HCC · school record chances", () => goalsView())
         + fold("relaylab", "Relay Lab", "Fastest 4 and leg order for each relay", () => relayLabCoach())
@@ -7428,12 +7431,18 @@ async function loadEng(){
   if (!SB || !canPost) return; ENG.state = "loading"; ENG.err = "";
   try {
     const w0 = engWeekStart(), since = w0.toISOString();
-    const [r, vis, act] = await Promise.all([withTimeout(SB.rpc("hub_engagement"), 15000), engPull("hub_visits", "at", since), engPull("hub_active", "at,secs", since)]);
+    const w1 = new Date(w0); w1.setDate(w1.getDate() - 7);   // Dec 7: last week too, for estimated minutes (backlog)
+    const [r, vis, act] = await Promise.all([withTimeout(SB.rpc("hub_engagement"), 15000), engPull("hub_visits", "ath,at", w1.toISOString()), engPull("hub_active", "at,secs", w1.toISOString())]);
     if (r.error) throw r.error; ENG.d = r.data;
     const wk = Array.from({length:7}, (_, i) => { const d = new Date(w0); d.setDate(d.getDate() + i); return {d, views:0, secs:0}; });
     const idx = t => Math.floor((new Date(t) - w0) / 864e5);
     vis.forEach(x => { const i = idx(x.at); if (wk[i]) wk[i].views++; });
     act.forEach(x => { const i = idx(x.at); if (wk[i]) wk[i].secs += x.secs || 0; });
+    // Estimated minutes from clicks (per kid per day: the better of measured and estimated), this week vs last week
+    const grp = {}; vis.filter(x => x.ath && !/^coach/.test(x.ath)).forEach(x => { const d = new Date(x.at), k = x.ath + "|" + d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate(); (grp[k] = grp[k] || []).push(x); });
+    ENG.est = {this:0, last:0}; Object.values(grp).forEach(L => { const sec = estSecs(L); (new Date(L[0].at) >= w0 ? ENG.est.this += sec : ENG.est.last += sec); });
+    const mThis = act.filter(x => new Date(x.at) >= w0).reduce((t, x) => t + (x.secs||0), 0), mLast = act.filter(x => new Date(x.at) < w0).reduce((t, x) => t + (x.secs||0), 0);
+    ENG.est.this = Math.max(ENG.est.this, mThis); ENG.est.last = Math.max(ENG.est.last, mLast); ENG.est.mThis = mThis; ENG.est.mLast = mLast;
     ENG.week = wk; ENG.state = "ok"; ENG.at = Date.now();
   } catch(e) { ENG.state = "err"; ENG.err = (e && e.message) || String(e); }
   render();
@@ -7476,6 +7485,7 @@ function engView(){
   return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">
       ${tile((D.visits_total||0).toLocaleString(), "Visits, all time", `${D.visits_7d||0} in the last 7 days`)}
       ${tile(hrs(D.secs_7d||0), "Active time this week", `${perKid ? `~${perKid} min per kid · ` : ""}${hrs(D.secs_total||0)} all time`)}
+      ${ENG.est ? tile(hrs(ENG.est.this), "Estimated time this week", `From their clicks · last week ~${hrs(ENG.est.last)} (${hrs(ENG.est.mLast)} measured)`) : ""}
       ${tile(`${ownPct}%`, "Visits on their own time", `${D.own_time_7d||0} of ${D.visits_7d||0} this week: weekends or outside 3–6 PM`)}
       ${tile(D.kids_3days_7d||0, "Habit kids", "On the hub 3+ different days this week")}
       ${tile(`${avgV.toFixed(avgV < 10 ? 1 : 0)}<span style="font-size:15px;color:var(--muted)"> views</span>`, "Daily average this week", `${Math.round(avgM)} active min per day · Sun–today`)}
@@ -7567,6 +7577,31 @@ function histHTML(){
     <p class="note" style="margin:8px 0 0">~ min = the better of measured minutes and an estimate from their clicks (time until their next page, up to 20 min a page). Measured minutes only count while the Hub is on screen, stop when they minimize it or lock the phone, and cap at 20 min a page. Looking at other athletes is tracked from Dec 7 on.</p></div>`;
 }
 const UNL = {open:false, msg:""};
+// ---- Locked-out kids (Dec 7 · Coach Witt): who hit the sign-up lock, so a coach can reach out and recruit them ----
+const LKQ = {state:"idle", rows:[], at:0, err:""};
+async function loadLocked(){
+  if (!SB || !canPost || LKQ.state === "loading") return; LKQ.state = "loading";
+  try { const r = await withTimeout(SB.from("hub_visits").select("ath,at").eq("page", "locked").order("at", {ascending:false}).limit(1000), 15000);
+    if (r.error) throw r.error; LKQ.rows = r.data || []; LKQ.state = "ok"; LKQ.at = Date.now(); }
+  catch(e) { LKQ.state = "err"; LKQ.err = (e && e.message) || String(e); }
+  render();
+}
+function lockedKids(){
+  if (canPost && (LKQ.state === "idle" || (LKQ.state === "ok" && Date.now() - LKQ.at > 300000))) setTimeout(loadLocked, 0);
+  const by = {}; LKQ.rows.forEach(r => { const b = by[r.ath] = by[r.ath] || {id:r.ath, n:0, first:r.at, last:r.at}; b.n++; if (r.at < b.first) b.first = r.at; if (r.at > b.last) b.last = r.at; });
+  return Object.values(by).map(b => Object.assign(b, {a: ATHLETES.find(x => x.id === b.id)})).filter(b => b.a && !(SIGN[b.id]||{}).gf).sort((p, q) => q.last.localeCompare(p.last));
+}
+function lockedFold(fold){
+  const L = lockedKids();
+  return fold("locked", `Locked out${L.length ? ` (${L.length})` : ""}`, "Kids who hit the sign-up form lock · reach out and recruit", () => {
+    if (LKQ.state === "err") return `<p class="ed-msg err">Couldn't load: ${esc(LKQ.err)}</p>`;
+    if (!L.length) return `<p class="note" style="margin:0">${LKQ.state === "loading" ? "Loading…" : "Nobody is locked out right now."}</p>`;
+    return `<p class="note" style="margin:0 0 8px">These kids opened the Hub without the sign-up Google Form and saw the lock screen with the form link. Talk to them, then tap Unlock once they've filled it out.</p>
+      <div class="tbl"><table><thead><tr><th>Athlete</th><th>Grade</th><th>Hit the lock</th><th>Final Forms</th><th></th></tr></thead><tbody>${L.map(b => `<tr><td><b>${esc(b.a.name)}</b></td><td>${esc(b.a.level)} ${b.a.grade}</td>
+        <td>${esc(visAgo(b.last))}${b.n > 1 ? ` <span class="muted">· ${b.n}×</span>` : ""}</td><td>${(SIGN[b.id]||{}).ff ? "Yes" : "No"}</td>
+        <td><button type="button" class="btn sm" onclick="hubUnlock('${esc(b.id)}')">Unlock</button></td></tr>`).join("")}</tbody></table></div>
+      ${UNL.msg ? `<p class="note" style="margin:6px 0 0">${esc(UNL.msg)}</p>` : ""}`; });
+}
 async function hubUnlock(id){
   if (!canPost) return; const a = ATHLETES.find(x => x.id === id) || {name:id};
   const next = JSON.parse(JSON.stringify(SIGN)); next[id] = Object.assign({}, next[id] || {}, {gf:true});
