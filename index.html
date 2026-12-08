@@ -106,6 +106,9 @@ h3{font-size:19px;font-weight:600}
 /* tables */
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
 .stack > .panel,.stack > .cfold{min-width:0}
+#hub-lock{position:fixed;inset:0;z-index:9999;background:var(--bg,#fff);display:grid;place-items:center;padding:20px;overflow:auto}
+#hub-lock .lk-card{max-width:440px;width:100%;background:var(--surface,#fff);border:1px solid var(--line,#ccc);border-radius:14px;padding:22px}
+#hub-lock h2{margin:4px 0 8px}
 button.linkish{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:2px}  /* let wide tables scroll inside their panel instead of widening the page */
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -2929,8 +2932,39 @@ function drillSetHTML(S){
 }
 const COACH_PW_HASH = "f6a72b1b147533649aba05df061639e45e3f33b6a291840d10731dedaa59a20d";
 const coachOK = () => { if (canPost) return true; try { return localStorage.getItem("hub-coach-ok") === COACH_PW_HASH; } catch(e) { return false; } };
+// ---- Sign-up lock (Dec 7 · Coach Witt): a kid who picks their name without the Google Form box checked (Sign-ups) is locked
+// out on that device until a coach checks the box (Hub Logins → Unlock, or Sign-ups). The device stays locked to that kid,
+// so picking someone else's name doesn't get around it. Locks by device (browser), never by IP: school wifi shares one IP.
+const SIGNUP_FORM_URL = "";   // the track sign-up Google Form link
+const LOCK_ON = false;   // turns on once Coach Witt sends the form link and says go
+function lockId(){
+  try {
+    if (!LOCK_ON || canPost || coachOK() || !window.HUB_BYKEY) return null;   // coaches never; wait for the live sign-up list
+    let L = localStorage.getItem("hub-lock") || "";
+    if (L && !ATHLETES.some(a => a.id === L)) L = "";
+    const cand = L || (ATHLETES.some(a => a.id === me) ? me : "");
+    if (!cand) return null;
+    if ((SIGN[cand] || {}).gf) { localStorage.removeItem("hub-lock"); return null; }
+    localStorage.setItem("hub-lock", cand); return cand;
+  } catch(e) { return null; }
+}
+function applyLock(){
+  const id = lockId(); let el = document.getElementById("hub-lock");
+  if (!id) { if (el) el.remove(); document.documentElement.style.overflow = ""; return; }
+  const a = ATHLETES.find(x => x.id === id) || {name:""}, first = (a.name || "").split(" ")[0];
+  if (!el) { el = document.createElement("div"); el.id = "hub-lock"; document.body.appendChild(el); }
+  document.documentElement.style.overflow = "hidden";
+  el.innerHTML = `<div class="lk-card" role="dialog" aria-modal="true" aria-labelledby="lk-t"><div class="eyebrow">Benton Central Track &amp; Field</div>
+    <h2 id="lk-t">Hey ${esc(first)}! One step first.</h2>
+    <p>Fill out the track sign-up form to get into the Hub.</p>
+    ${SIGNUP_FORM_URL ? `<p><a class="btn primary" href="${esc(SIGNUP_FORM_URL)}" target="_blank" rel="noopener">Open the sign-up form</a></p>` : `<p><b>Ask Coach Witt for the sign-up form link.</b></p>`}
+    <p class="note">After you fill it out, Coach Witt will unlock the Hub for you. Check back later.</p>
+    <p class="note">Not ${esc(first)}? Tell Coach Witt.</p>
+    <p><button type="button" class="btn sm" onclick="location.reload()">Check again</button></p></div>`;
+}
 const setMe = v => {
   if (/^(coach:|c:)/.test(v || "") && !coachOK()) { coachPwAsk(v); return; }
+  try { const L = localStorage.getItem("hub-lock"); if (L && v !== L && !/^(coach:|c:)/.test(v || "") && !(SIGN[L] || {}).gf) { render(); return; } } catch(e) {}
   me = v; try { localStorage.setItem("hub-me", v); } catch(e) {} render(); setTimeout(logVisit, 300); };
 function coachPwAsk(v){
   let d = document.getElementById("abbrDlg");
@@ -7207,6 +7241,9 @@ function applyNameMode(){
   REC.list.forEach(r=>{ r.fullName = r.fullName || r.name; r.name = short ? shortName(r.fullName) : r.fullName; });
 }
 function render(){
+  try { renderMain(); } finally { try { applyLock(); } catch(e) {} }
+}
+function renderMain(){
   applyNameMode();
   const h = (location.hash || "#hub").slice(1);
   const isAth = h.startsWith("a-"), isMeet = h.startsWith("m-");
@@ -7307,6 +7344,7 @@ function cfToggle(k, open){ if (cfOpen(k) === !!open) return; CF[k] = !!open; tr
 // Honor system: there's no athlete login, so this shows whose name was picked on a device.
 const VLOG_GAP = 20 * 60 * 1000; // same runner + same page logs at most once every 20 min
 function visitPage(){
+  try { if (lockId()) return "locked"; } catch(e) {}
   const h = (location.hash || "#hub").slice(1);
   if (!h || h === "hub") return "hub";
   if (h.startsWith("a-")) return h.slice(2) === me ? "my-page" : ("a:" + h.slice(2)).slice(0, 40);   // Dec 7: which athlete they looked at
@@ -7460,6 +7498,7 @@ function visPageName(p){
   if (/^a:/.test(p)) { const a = ATHLETES.find(x => x.id === p.slice(2)); return "Looked at " + (a ? a.name : "another athlete"); }
   if (/^m:/.test(p)) return "A meet";
   if (/^goal:/.test(p)) return "Their 0.1% goals";
+  if (p === "locked") return "Locked out (no sign-up form)";
   const s = SECTIONS.find(x => x.id === p); return s ? s.name : p;
 }
 // ---- Dec 7 (Coach Witt): per-kid visit history, Coach Witt only (signed in as a coach AND picked "Ryan Witt" as your name) ----
@@ -7495,6 +7534,13 @@ function histHTML(){
     <ul class="steps" style="margin:0">${list || "<li>No visits yet.</li>"}</ul>
     <p class="note" style="margin:8px 0 0">Same page within 20 minutes counts once. Looking at other athletes is tracked from Dec 7 on; earlier visits just say "Another athlete."</p></div>`;
 }
+const UNL = {open:false, msg:""};
+async function hubUnlock(id){
+  if (!canPost) return; const a = ATHLETES.find(x => x.id === id) || {name:id};
+  const next = JSON.parse(JSON.stringify(SIGN)); next[id] = Object.assign({}, next[id] || {}, {gf:true});
+  try { await saveKey("signups", next); SIGN = next; UNL.msg = "✓ " + a.name + " is unlocked."; } catch(e) { UNL.msg = "✗ " + saveErr(e); }
+  UNL.open = true; render();
+}
 function loginsView(){
   if (VIS.state === "idle" || (VIS.state === "ok" && Date.now() - VIS.at > 300000)) { setTimeout(loadVisits, 0); if (VIS.state === "idle") VIS.state = "loading"; }
   const wrap = inner => `<div class="panel"><div class="eyebrow">Who's opening the hub</div><h2>Hub Logins</h2>${inner}</div>`;
@@ -7527,9 +7573,9 @@ function loginsView(){
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">${seg("lv", [["JH","Junior High"],["HS","High School"],["All","Everyone"]])}${seg("sort", [["last","Last seen"],["never","Never opened"],["grade","Grade"],["name","Name"]])}
         <button type="button" class="btn sm" onclick="loadVisits()">${VIS.state === "loading" ? "Refreshing…" : "Refresh"}</button></div>
       ${(() => { const nogf = list.filter(x => x.v && !(SIGN[x.a.id]||{}).gf).sort((p, q) => p.a.name.localeCompare(q.a.name));   // Dec 7: opened the Hub, no Google Form
-        return nogf.length ? `<details class="panel" style="margin-top:10px"><summary><b>Opened the Hub, no Google Form yet (${nogf.length})</b></summary>
-          <ol style="margin:8px 0 0">${nogf.map(x => `<li>${esc(x.a.name)} <span class="muted">· ${esc(x.a.level)} ${x.a.grade} · ${(SIGN[x.a.id]||{}).ff ? "in Final Forms" : "not in Final Forms"}</span></li>`).join("")}</ol>
-          <p class="note" style="margin:6px 0 0">From Sign-ups (Google Form box). Paste the latest form export there to update it.</p></details>` : ""; })()}
+        return nogf.length ? `<details class="panel" style="margin-top:10px" ${UNL.open ? "open" : ""} ontoggle="UNL.open=this.open"><summary><b>Locked out: opened the Hub, no Google Form yet (${nogf.length})</b></summary>
+          <ol style="margin:8px 0 0">${nogf.map(x => `<li>${esc(x.a.name)} <span class="muted">· ${esc(x.a.level)} ${x.a.grade} · ${(SIGN[x.a.id]||{}).ff ? "in Final Forms" : "not in Final Forms"}</span> <button type="button" class="btn sm" onclick="hubUnlock('${esc(x.a.id)}')">Unlock</button></li>`).join("")}</ol>
+          <p class="note" style="margin:6px 0 0">These kids see a lock screen with the sign-up form until you unlock them. Unlock = you've confirmed they filled out the Google Form (it checks their Google Form box in Sign-ups). ${UNL.msg ? esc(UNL.msg) : ""}</p></details>` : ""; })()}
       ${isWitt() ? histHTML() : ""}
       ${isWitt() ? `<p class="note" style="margin:8px 0 0">Tap a name to see that kid's full history.</p>` : !/^coach:/.test(me||"") ? `<p class="note" style="margin:8px 0 0">Coach Witt: pick your name (Ryan Witt) on the Hub home to see each kid's full history here.</p>` : ""}
       <div class="tbl" style="margin-top:10px"><table><thead><tr><th>Athlete</th><th>Grade</th><th>Last seen</th><th>Days, last 7</th><th>Visits</th><th>Last page</th></tr></thead><tbody>${rows}</tbody></table></div>
