@@ -7,6 +7,8 @@ REPO = os.path.dirname(os.path.dirname(ROOT))
 MEETS = [
   {"d": "2026-03-06", "k": "wlind", "s": "WL Individuals (indoor)", "n": "2026 WL Individuals (indoor, Purdue)", "host": "West Lafayette", "type": "indoor", "indoor": True,
    "scoreNote": "Indoor individual meet, no team scores. Indoor marks are kept apart from outdoor PRs", "raw": "2026-03-06-wl-individuals-indoor.txt", "fmt": "full"},
+  {"d": "2026-03-12", "k": "wlhsr", "s": "WL HSR Qualifier (indoor)", "n": "2026 West Lafayette Hoosier State Relays Qualifier (indoor)", "host": "West Lafayette", "type": "indoor", "indoor": True,
+   "scoreNote": "Indoor HSR qualifier, no team result used", "raw": "2026-03-12-wl-hsr-qualifier.txt", "fmt": "full"},
   {"d": "2026-04-07", "k": "seeg3", "s": "Seeger 3-way", "n": "Benton Central, Covington, Seeger 3-way", "host": "Seeger",
    "teams": {"B": [["Seeger", 281.5, 1], ["Benton Central", 130.5, 2], ["Covington", 48, 3]], "G": [["Benton Central", 278, 1], ["Seeger", 119, 2], ["Covington", 57, 3]]},
    "scoreNote": "Unofficial team scores computed from results (as sent by Coach Witt). Full all-teams results replace the earlier BC-only paste (2026-04-07-seeger-3way.txt)",

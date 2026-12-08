@@ -1,0 +1,681 @@
+Complete Boys 55 Meter Dash
+
+PLACE ATHLETE TEAM MARK PTS HEAT
+1 Zion Clopton SO Harrison (West Lafayette) 6.51 10 14
+2 Karwin Pope SR Princeton Community 6.56 8 13
+3 Zarian McMillian SR Anderson 6.57 6 13
+4 Curtis Walker SO Merrillville 6.60 5 14
+5 Jaydon Davis JR Frankfort 6.66 4 3
+6 Ethan Landess SO West Lafayette 6.68 3 14
+7 Trenten Coles JR Anderson 6.68 2 14
+8 Bryce Vanostran JR Lafayette Jefferson 6.69 1 14
+9 Jeremiah Young SR Kokomo 6.72 14
+10 Jeremiah McCray SR Harrison (West Lafayette) 6.73 14
+11 Rahiem Greene JR Kokomo 6.75 11
+12 Jonathan Beever JR Harrison (West Lafayette) 6.77 12
+13 Camern Wright SR Gary West Side 6.80 13
+14 Jaymar Johnson SR McCutcheon 6.81 12
+15 Sullivan Garrett JR Harrison (West Lafayette) 6.81 13
+16 Kalvin Portis FR Lafayette Jefferson 6.81 11
+17 Rashad Claybon JR Rensselaer Central 6.82 9
+18 Royce Clevenger JR Lafayette Jefferson 6.82 11
+19 Quentavious Fly SO Thea Bowman Leadership Academy 6.83 12
+20 Elijah Curry SO McCutcheon 6.83 11
+21 Decamion Baker FR Lafayette Jefferson 6.84 10
+22 Tarvaris Fernandez SR Lafayette Jefferson 6.85 12
+23 Ledger Shaffer JR Twin Lakes 6.86 12
+23 Demarco Easter SR Merrillville 6.86 14
+25 Barry Story SO Kokomo 6.86 7
+26 Paul Walgamuth SR Lafayette Jefferson 6.87 12
+27 Darrontae Harris SO Lafayette Jefferson 6.87 10
+28 Gage Lyons JR Harrison (West Lafayette) 6.88 13
+29 Cameron Jordan JR Merrillville 6.90 13
+30 Dakota Glasson JR North Montgomery 6.90 2
+31 Jamarion Moore FR Lafayette Jefferson 6.92 10
+32 Rae'sean Shelley JR Merrillville 6.92 8
+33 Makean Leonard JR McCutcheon 6.93 10
+34 Clayton Daubenmier SR Harrison (West Lafayette) 6.95 10
+35 Jaran Clutter SR Princeton Community 6.95 9
+36 Malachi Johnson FR Thea Bowman Leadership Academy 6.95 11
+37 Hunter Haworth JR North Montgomery 6.97 4
+38 Alex Kajer JR North Judson-San Pierre 6.99 8
+39 Taylen Baker SR Lafayette Jefferson 7.02 11
+40 Samuel Pienta FR St. Thomas More Academy 7.03 3
+41 Dustin Stagge SR Frontier 7.03 8
+42 Keegun Rice SR McCutcheon 7.04 10
+43 Jawayne Crisler FR Thea Bowman Leadership Academy 7.04 11
+44 Powell Kase FR Hamilton Heights 7.06 12
+45 Amir Griffin SR Thea Bowman Leadership Academy 7.07 9
+46 King Whinsenton SR Thea Bowman Leadership Academy 7.08 12
+47 Evan McGowen SO North Judson-San Pierre 7.09 7
+48 Brayden Lease SO Watseka 7.09 2
+49 La'Ron Johnson JR Northwestern 7.10 2
+49 Huntyr Miles SR Crawfordsville 7.10 5
+51 Wyatt Chapman SR Rensselaer Central 7.12 4
+52 David Braboy FR Thea Bowman Leadership Academy 7.18 10
+53 Keegan Kavanaugh JR Hamilton Heights 7.18 7
+54 Daniel Surface SR Crawfordsville 7.18 4
+55 Maguire Mathews SO Carroll (Flora) 7.20 2
+56 Dwight Guthrie SO Twin Lakes 7.21 3
+57 Christopher Crouch SR Rensselaer Central 7.22 5
+58 Kohle Groome FR Northwestern 7.23 9
+59 Aiden McGowen SO North Judson-San Pierre 7.23 8
+59 Cam Bennett SR Lafayette Jefferson 7.23 10
+61 Evin Gonzalez SO North White 7.24 2
+62 Edward Maldonado JR Gary West Side 7.25 9
+63 Jaxon Metzinger SO Tri-County 7.25 2
+64 DaKobe Martin FR Thea Bowman Leadership Academy 7.25 1
+65 Terrell Whitfield JR Anderson 7.26 3
+66 Liam Anderson SR Rossville 7.26 7
+67 Aiden Wiles SR Carroll (Flora) 7.27 4
+68 Destin Murphy JR Gary West Side 7.30 4
+69 Jaden Johnson FR Rensselaer Central 7.32 2
+70 Cason Allsteadt JR Clifton (Central) 7.34 7
+71 Wyatt Fogus SO North Judson-San Pierre 7.36 8
+72 Simon Kuhn SR Hamilton Heights 7.38 9
+73 Desman DeShazer SR Lafayette Jefferson 7.40 9
+74 Zach Wichtner SR Watseka 7.40 7
+75 Aaron Howard FR Kokomo 7.40 6
+76 Ashton Reiniche JR Clifton (Central) 7.41 6
+77 Augustine Cree SO Rossville 7.41 1
+78 Carter Mize JR Pioneer 7.44 6
+79 Jamaal Smith SR Kokomo 7.47 8
+80 Kaleb Schultz SR Gary West Side 7.48 13
+81 Mikko Kikta FR Hamilton Heights 7.49 8
+82 Jay-won Dunn SO Kokomo 7.50 8
+83 Joseph Bae JR West Lafayette 7.51 7
+84 Donnie Sellers SR Rensselaer Central 7.52 3
+85 Dante Heard JR Gary West Side 7.58 2
+86 Brady Wilson JR Seeger 7.58 5
+87 Corbin Turner JR Carroll (Flora) 7.62 4
+88 Gabriel Heiskell SO Kokomo 7.62 6
+89 Haydn Bray FR Rossville 7.64 3
+90 Bryce Wesley FR Watseka 7.66 6
+91 Mason Hartwig JR Northwestern 7.67 7
+92 Rylen Owens JR Rensselaer Central 7.67 3
+93 Conner Winder SR Seeger 7.82 4
+94 Cayden Gibson SO Watseka 7.93 6
+95 Beau Williams JR Clifton (Central) 8.08 6
+96 Logan Kuipers SO Clifton (Central) 8.33 5
+97 Josiah Salyer FR West Central 8.48 1
+98 Adam Zerouga JR West Lafayette 8.51 5
+99 Shaurya Bauskar JR West Lafayette 8.52 5
+100 Kevin Kim JR West Lafayette 8.56 3
+101 Wyatt Arseneau JR Clifton (Central) 8.82 5
+Complete Girls 55 Meter Dash
+
+PLACE ATHLETE TEAM MARK PTS HEAT
+1 Symphony Alexander FR Merrillville 7.45 10 12
+2 Norah Reiger JR Hamilton Heights 7.48 8 12
+3 Tenley Blankenship SO Harrison (West Lafayette) 7.55 6 12
+4 Abrashia Moore JR Kokomo 7.59 5 12
+5 N'Mawini Abanga FR Anderson 7.63 4 10
+6 Eliana Stewart SR Kokomo 7.68 3 4
+7 Sabrina Willis JR Harrison (West Lafayette) 7.68 2 11
+8 Janiya Kenady JR Gary West Side 7.70 1 12
+9 Maddie Peterson SR Benton Central 7.71 11
+10 Emma Baker SR Northwestern 7.71 11
+11 Kyria Zapala JR LaPorte 7.73 10
+12 Miriam Gilbert SO McCutcheon 7.74 10
+13 Lyric Dumas JR Merrillville 7.75 11
+14 Mariah Lowe SR North Judson-San Pierre 7.78 9
+15 Sanye Williams JR Merrillville 7.81 12
+16 Keymani Jordan JR Lafayette Jefferson 7.83 12
+17 Chloe Verhey SO Harrison (West Lafayette) 7.85 11
+18 Brooke Cox SR Hamilton Heights 7.86 10
+19 Kanileah Maxey JR Gary West Side 7.87 12
+20 Jamiya Davis JR Anderson 7.88 4
+21 Da'Niyah Johnson SR Lafayette Jefferson 7.89 3
+22 Autumn Reif SR North White 7.90 10
+23 Ziyae Tyler FR Kokomo 7.94 9
+24 Evelyn Cochran FR Rensselaer Central 7.95 1
+25 Lenyah Palmer JR Gary West Side 7.96 9
+26 Kiera Dobson FR Rensselaer Central 7.96 2
+27 Norah Finnerty JR Harrison (West Lafayette) 7.96 10
+28 Justice Bernard-Conner SO Merrillville 7.97 9
+29 Jhordyn Brown SO Kokomo 7.99 11
+30 Marriona Wise JR Lafayette Jefferson 8.00 10
+31 Savanah Reed FR Clifton (Central) 8.03 2
+32 Ariyonna Ari' Jones SO Lafayette Jefferson 8.03 4
+33 Serenity Peak FR Anderson 8.08 2
+34 Jahzaria Chandler JR Thea Bowman Leadership Academy 8.08 9
+35 Chloe Cotter FR Clifton (Central) 8.11 2
+36 Kamya Williams SR Kokomo 8.13 8
+37 Jordin Holmes JR Lafayette Jefferson 8.17 3
+38 Emily Gardner SR Tri-County 8.17 1
+39 Sam'mya Andrews SO Kokomo 8.19 7
+40 Na'Kai Lane SR Kokomo 8.21 8
+41 Leniya Harmon SR Lafayette Jefferson 8.23 3
+42 Kylie Fife JR Carroll (Flora) 8.23 8
+43 Olivia Michael JR Rossville 8.23 8
+44 Makayla Tillman SR Carroll (Flora) 8.24 9
+45 Natalya Rush FR Kokomo 8.25 6
+46 Kamara Murphy SO Anderson 8.26 7
+47 Skyler O'Toole JR Lafayette Jefferson 8.28 8
+48 Adelyn Pieszchala FR LaPorte 8.28 1
+49 Piper Cushway SO LaPorte 8.30 7
+50 Za'Dayah Exford SR Thea Bowman Leadership Academy 8.30 8
+51 Gia Stokes FR Harrison (West Lafayette) 8.33 11
+52 Olivia Overholser JR Carroll (Flora) 8.35 2
+53 Samantha Best FR LaPorte 8.37 2
+54 Olivia Yuhasz FR LaPorte 8.37 5
+55 Reese Groom SO Rensselaer Central 8.40 2
+56 Lucy Urbanski SO Lafayette Jefferson 8.43 8
+57 Hallee Shuman SR Carroll (Flora) 8.43 8
+58 Megan Suchaczewski SO Seeger 8.49 7
+59 Cassie Schoon FR Rossville 8.50 4
+60 Jaila Russell SR Kokomo 8.51 7
+60 Chayce Rush JR Gary West Side 8.51 7
+62 Nevaeh Wilson SR Kokomo 8.51 6
+63 Ja'riyah Milton FR Kokomo 8.53 7
+64 London Hawkins FR Thea Bowman Leadership Academy 8.54 6
+65 Kolby Rockhill FR McCutcheon 8.61 3
+66 Alexis Stewart SO Thea Bowman Leadership Academy 8.61 5
+67 Ariah Weatherspoon FR Kokomo 8.67 7
+68 Kelli's Allen SO Thea Bowman Leadership Academy 8.77 6
+69 Kamaria Roberts SO Kokomo 8.80 6
+70 Molly Grob SO Clifton (Central) 8.88 6
+71 Katelyn Schultz JR Clifton (Central) 8.89 3
+72 Harlow Cushway JR LaPorte 8.90 4
+73 Peyton Duff SO Twin Lakes 8.93 3
+73 Janie Adams FR Clifton (Central) 8.93 1
+75 Mia Smith FR Seeger 8.94 3
+76 Belle Hood SO West Lafayette 8.98 6
+77 Patience Rowles SR Kokomo 9.04 6
+78 Tinley Knorr FR Clifton (Central) 9.14 3
+79 Analica Maldonado FR Thea Bowman Leadership Academy 9.18 5
+80 Evie Pitoukkas SO West Lafayette 9.19 5
+81 Taniyah Jones SO Kokomo 9.49 5
+82 Emma Koch SR Clifton (Central) 9.56 4
+83 Leila Solomon SO Kokomo 9.58 5
+84 Payton Gowler SO Watseka 9.68 5
+Complete Boys 3200 Meter Run
+
+PLACE ATHLETE TEAM MARK PTS HEAT
+1 Simon Nickelson SR Lapel 9:38.77 10 2
+2 Jack Combs JR Lapel 9:56.27 8 2
+3 Zach Johnson SR West Lafayette 10:10.08 6 2
+4 Jango Lane JR Harrison (West Lafayette) 10:15.62 5 2
+5 Josh Inskeep JR Crawfordsville 10:21.49 4 2
+6 Preston Arreola SR Kokomo 10:23.31 3 2
+7 Aiden Chavez SR Merrillville 10:24.36 2 2
+8 Dane Bowditch JR Pioneer 10:28.25 1 2
+9 Porter Cadwallader FR Harrison (West Lafayette) 10:33.46 2
+10 Eric Dotson JR Merrillville 10:37.91 2
+11 Warren Davidson SR Princeton Community 10:42.90 2
+12 Nick Butt JR Twin Lakes 11:01.48 2
+13 Jacobie Mills SR West Central 11:01.93 2
+14 Ben Wallace SR Kokomo 11:02.65 1
+15 Max Bevins SO Rossville 11:03.83 1
+16 Roean Hanna JR Princeton Community 11:04.18 1
+17 Silas Preston JR McCutcheon 11:05.25 1
+18 Jacob Geier FR Twin Lakes 11:07.95 1
+19 Christian "chris" Sanchez SR Lafayette Jefferson 11:09.85 1
+20 Matthew Scott SO Twin Lakes 11:25.99 1
+21 Cole Gilbert FR Rensselaer Central 11:39.62 1
+22 Kevin Altman JR Frontier 11:43.95 1
+23 Gunner Van Hoose SO Rensselaer Central 11:57.45 1
+24 Caleb Kippenbrock FR West Lafayette 12:04.19 1
+25 Liam Innes JR Anderson 12:05.76 1
+26 Brody Andrews FR Twin Lakes 12:12.15 1
+27 Kai Shoaff SR Northwestern 12:16.19 1
+28 Charles Leitch FR Lafayette Jefferson 12:41.80 1
+Complete Girls 3200 Meter Run
+
+PLACE ATHLETE TEAM MARK PTS
+1 Amity Lauzon JR Merrillville 11:42.92 10
+2 Sharon Schultz FR Harrison (West Lafayette) 12:29.87 8
+3 Alaina Thompson SO Kokomo 12:31.53 6
+4 Kenzie Williams FR McCutcheon 13:12.96 5
+5 Zoe Cook SR Harrison (West Lafayette) 13:17.00 4
+6 Ella Hunt SO North White 13:28.84 3
+7 Selah Heuer SO Hamilton Heights 13:51.68 2
+8 Vanessa Morrow FR Northwestern 14:26.60 1
+9 Lucy Desjardins FR McCutcheon 15:26.41
+Complete Boys 55 Meter Hurdles
+
+PLACE ATHLETE TEAM MARK PTS HEAT
+1 Zion Clopton SO Harrison (West Lafayette) 7.63 10 4
+2 Xavier Smith SR Princeton Community 7.71 8 4
+3 Kamarion Ayres SR McCutcheon 7.82 6 4
+4 Andenet Wolfgang SR Hamilton Heights 7.95 5 4
+5 Keon Strong SR Merrillville 7.97 4 4
+6 Alex Kajer JR North Judson-San Pierre 8.10 3 4
+7 Keshaun Burns JR Lafayette Jefferson 8.15 2 4
+8 Nathaniel Artest SR Thea Bowman Leadership Academy 8.26 1 3
+9 Cole Robertson JR Harrison (West Lafayette) 8.44 1
+10 Isaac Kaufhold FR St. Thomas More Academy 8.49 3
+11 Raymond Fourte JR Thea Bowman Leadership Academy 8.50 3
+12 Max Gaylord JR Harrison (West Lafayette) 8.50 1
+13 Bryce DuPuy JR Harrison (West Lafayette) 8.58 3
+14 Juelz Richardson FR Merrillville 8.73 4
+15 Logan Lowe JR Crawfordsville 8.76 3
+16 Noah Jones FR Merrillville 8.80 3
+17 Samuel Martin SR Northwestern 8.90 3
+18 Braxton Schieffer SO Northwestern 9.14 2
+19 Ryder Woodke JR Rensselaer Central 9.23 2
+20 CJ Murray SR Watseka 9.34 3
+21 Zachory Sorenson SO Rossville 10.00 2
+22 Kit Gotshall SO Pioneer 10.16 1
+23 Mason Scagnoli SO Carroll (Flora) 10.26 1
+24 Gregory Sorenson JR Rossville 10.28 2
+25 Carlos Trevino SO North Montgomery 10.36 1
+26 Hunter Bartling SR Pioneer 10.69 2
+27 Javon Brocks FR Kokomo 10.72 2
+28 Beau Williams JR Clifton (Central) 11.51 1
+29 Marcus Davis SR West Central 12.68 2
+30 Case Williams SR Tri-County 13.65 1
+Complete Girls 55 Meter Hurdles
+
+PLACE ATHLETE TEAM MARK PTS HEAT
+1 Jordyn Fort SO Merrillville 8.19 10 6
+2 Giyanna Thornton SO Kokomo 8.30 8 6
+3 Jhazlyn McKay JR Kokomo 8.87 6 6
+4 Cameron Schweigert JR West Lafayette 9.09 5 6
+5 Zoie Schieffer SO Northwestern 9.11 4 5
+6 Jurnee Pearson JR Merrillville 9.22 3 6
+7 Lauryn Long SO Harrison (West Lafayette) 9.26 2 5
+8 Bryella Lefforge SO Northwestern 9.30 0.5 5
+8 Meredith Anderson SR Harrison (West Lafayette) 9.30 0.5 6
+10 Olivia Dahlenburg JR North White 9.32 5
+11 Kanileah Maxey JR Gary West Side 9.34 6
+12 Aspen Moolenaar SR Pioneer 9.51 6
+13 Lily Galvin JR Hebron 9.52 4
+14 Alivia McKee SO Princeton Community 9.56 4
+15 Peola Brock SR McCutcheon 9.67 5
+16 Aubrey Lowe SR Crawfordsville 9.70 2
+17 Sanyia Shinholster SR McCutcheon 9.92 4
+18 Cambre'Anna Austin JR Anderson 9.95 5
+19 Kendall Barnett FR North Montgomery 9.95 3
+20 Kylie Nordmeyer FR Clifton (Central) 9.99 3
+21 Sophia Ringler FR Harrison (West Lafayette) 10.05 4
+22 Kinsley Metzger SO Rensselaer Central 10.10 2
+23 Ana Page SO Lafayette Jefferson 10.23 3
+24 Taylor Hudson SR North Montgomery 10.30 2
+25 Lana Schable JR LaPorte 10.42 4
+26 Linden Wilson SO Harrison (West Lafayette) 10.46 1
+27 London Hawkins FR Thea Bowman Leadership Academy 10.48 3
+28 Peyton King SO Hamilton Heights 10.60 3
+29 Hannah Reed SO West Lafayette 10.61 3
+30 Maileyonna Johnson JR Anderson 10.61 5
+31 Luna Hallberg SO West Lafayette 10.93 4
+32 Ty'nhia Hope FR Kokomo 10.95 3
+33 Shania Nicholson-Frazier SR Merrillville 11.14 4
+34 Susie Murrillo FR Rensselaer Central 11.16 2
+35 Lucy Trivette FR Hebron 11.19 1
+36 Avery Haselby JR Pioneer 11.20 3
+37 Vanysah Hickman JR Watseka 11.22 2
+38 Charlotte Jordan JR Rensselaer Central 11.29 2
+39 Chamille Spear JR North White 11.34 1
+40 Molly Thibideau FR LaPorte 11.86 2
+41 Isabella Santos SO Harrison (West Lafayette) 11.95 1
+42 Maya Highbaugh SO Lafayette Jefferson 13.31 4
+Complete Boys 4x200 Meter Relay
+
+PLACE TEAM MARK PTS HEAT
+1 Merrillville 1:31.42 10 10
+2 Harrison (West Lafayette) 1:32.54 8 10
+4 Princeton Community 1:34.83 6 9
+5 West Lafayette 1:34.97 5 9
+6 Lafayette Jefferson 1:35.86 4 10
+7 McCutcheon 1:36.49 3 8
+8 Thea Bowman Leadership Academy 1:36.66 2 8
+9 North Montgomery 1:36.89 1 8
+10 Hamilton Heights 1:36.91 8
+11 Seeger 1:37.44 6
+12 North Judson-San Pierre 1:38.21 4
+13 Anderson 1:38.23 7
+15 Gary West Side 1:39.52 6
+17 Crawfordsville 1:40.31 5
+18 Rensselaer Central 1:40.67 4
+20 Northwestern 1:41.24 6
+23 Watseka 1:42.83 4
+24 Carroll (Flora) 1:43.05 4
+25 Faith Christian School 1:43.61 3
+26 Rossville 1:44.66 5
+28 Pioneer 1:46.53 2
+30 Clifton (Central) 1:49.50 2
+Complete Girls 4x200 Meter Relay
+
+PLACE TEAM MARK PTS HEAT
+1 Merrillville 1:46.27 10 11
+2 Kokomo 1:49.54 8 11
+3 Harrison (West Lafayette) 1:51.54 6 11
+4 Hamilton Heights 1:52.31 5 11
+5 Crawfordsville 1:52.46 4 9
+6 Gary West Side 1:53.59 3 10
+7 McCutcheon 1:54.21 2 6
+8 North Montgomery 1:54.30 1 9
+10 Northwestern 1:54.42 10
+11 Clifton (Central) 1:55.25 2
+12 Anderson 1:55.46 7
+13 LaPorte 1:55.58 6
+14 Lafayette Jefferson 1:55.63 9
+15 West Lafayette 1:56.88 7
+17 Princeton Community 1:58.05 8
+18 Rossville 1:59.23 5
+20 Rensselaer Central 1:59.50 1
+21 Benton Central 1:59.57 6
+22 Tri-County 1:59.65 1
+24 North Judson-San Pierre 2:02.79 2
+25 Carroll (Flora) 2:03.01 5
+28 Faith Christian School 2:04.80 4
+30 Hebron 2:04.95 1
+31 Thea Bowman Leadership Academy 2:05.05 5
+32 Watseka 2:05.75 5
+34 Frontier 2:08.02 4
+35 Pioneer 2:08.91 3
+Complete Boys 4x400 Meter Relay
+
+PLACE TEAM MARK PTS HEAT
+1 Princeton Community 3:30.59 10 5
+2 Harrison (West Lafayette) 3:32.41 8 5
+3 West Lafayette 3:32.44 6 5
+4 Merrillville 3:32.79 5 5
+5 Thea Bowman Leadership Academy 3:42.34 4 4
+6 Seeger 3:43.24 3 4
+8 Hamilton Heights 3:47.73 2 3
+9 McCutcheon 3:47.88 1 2
+10 Frankfort 3:53.25 3
+12 Anderson 3:54.40 3
+13 Gary West Side 3:56.14 4
+14 Kokomo 4:00.03 2
+15 Clifton (Central) 4:03.16 1
+16 Rensselaer Central 4:03.64 3
+17 Watseka 4:04.36 1
+18 Rossville 4:11.34 2
+Complete Girls 4x400 Meter Relay
+
+PLACE TEAM MARK PTS HEAT
+1 Merrillville 4:08.77 10 5
+2 Hamilton Heights 4:19.50 8 5
+3 West Lafayette 4:19.65 6 4
+4 Clifton (Central) 4:24.64 5 1
+5 Harrison (West Lafayette) 4:28.09 4 4
+7 Anderson 4:36.46 3 3
+8 North White 4:40.16 2 3
+10 Rensselaer Central 4:45.43 1 4
+11 Rossville 4:49.27 3
+12 Hebron 4:50.14 2
+13 Seeger 4:56.99 1
+14 Watseka 5:02.23 2
+15 Thea Bowman Leadership Academy 5:16.87 2
+Complete Boys 4x800 Meter Relay
+
+PLACE TEAM MARK PTS HEAT
+1 Harrison (West Lafayette) 8:23.49 10 2
+2 Princeton Community 8:23.57 8 2
+3 West Lafayette 8:31.78 6 2
+4 Northwestern 8:45.66 5 2
+5 Hamilton Heights 8:55.27 4 2
+6 Anderson 9:02.56 3 2
+8 McCutcheon 9:08.15 2 2
+9 Lafayette Jefferson 9:13.99 1 2
+11 Rensselaer Central 9:26.82 2
+13 Rossville 9:52.03 1
+14 Pioneer 9:55.31 2
+15 Kokomo 10:10.65 1
+17 Seeger 10:32.34 1
+18 Clifton (Central) 10:32.81 1
+19 Thea Bowman Leadership Academy 10:34.04 1
+22 Carroll (Flora) 11:57.41 1
+Complete Girls 4x800 Meter Relay
+
+PLACE TEAM MARK PTS HEAT
+1 Harrison (West Lafayette) 10:28.98 10 2
+2 West Lafayette 10:35.27 8 2
+3 Lafayette Jefferson 10:42.93 6 2
+4 Northwestern 11:09.94 5 2
+5 Carroll (Flora) 11:28.41 4 2
+6 McCutcheon 11:32.71 3 2
+7 Hebron 11:46.52 2 2
+8 Rensselaer Central 12:22.51 1 1
+9 Pioneer 12:30.43 1
+11 Kokomo 12:55.10 1
+13 Seeger 12:58.94 1
+14 Rossville 13:06.75 1
+15 Clifton (Central) 13:14.07 1
+16 Anderson 13:21.60 1
+Complete Boys Distance Medley Relay
+
+PLACE TEAM MARK PTS HEAT
+1 Harrison (West Lafayette) 10:37.95 10 2
+2 McCutcheon 11:10.49 8 2
+3 West Lafayette 11:17.04 6 2
+4 Hamilton Heights 11:34.56 5 2
+5 Kokomo 11:39.41 4 1
+8 Lafayette Jefferson 11:52.29 3 2
+9 Anderson 12:07.74 2 1
+10 Princeton Community 12:19.17 1 1
+11 Rossville 12:25.19 1
+12 Crawfordsville 12:29.70 2
+14 Tri-County 12:48.25 1
+15 Pioneer 12:51.03 1
+17 Rensselaer Central 13:05.08 1
+18 Seeger 13:10.07 1
+Complete Girls Distance Medley Relay
+
+PLACE TEAM MARK PTS HEAT
+1 Harrison (West Lafayette) 12:37.75 10 2
+2 Princeton Community 13:09.26 8 2
+3 Hamilton Heights 13:17.87 6 2
+4 West Lafayette 13:45.96 5 2
+5 Seeger 13:58.69 4 2
+6 Benton Central 13:59.84 3 1
+8 McCutcheon 15:00.45 2 2
+10 Lafayette Jefferson 15:24.25 1 2
+11 Tri-County 15:26.66 1
+12 North Montgomery 15:37.38 2
+13 Kokomo 16:04.87 1
+14 Pioneer 16:13.61 1
+15 Rensselaer Central 16:25.94 1
+16 Hebron 16:41.54 1
+17 Rossville 17:09.33 1
+18 Clifton (Central) 17:14.57 1
+19 Anderson 17:14.85 1
+Complete Boys High Jump
+
+PLACE ATHLETE TEAM MARK PTS
+1 Benjamin McBreairty SR Harrison (West Lafayette) 6-5 10
+2 Mark Kaufhold JR St. Thomas More Academy 6-2 8
+3 Bryce Vanostran JR Lafayette Jefferson 6-2 6
+4 Braxton Schieffer SO Northwestern 6-1 5
+5 Derrick Ross SR Kokomo 6-0 4
+6 Omar Williams SR Lafayette Jefferson 5-10 3
+7 Cade Burkhalter SR McCutcheon 5-10 2
+8 Logan Schnieb SO Rossville 5-10 1
+9 Quentavious Fly SO Thea Bowman Leadership Academy 5-8
+9 Johnathan Randles SR Clifton (Central) 5-8
+11 Deandre Cardine FR Thea Bowman Leadership Academy 5-6
+12 Jax Watson SO Seeger 5-6
+12 Hudson Burkle FR Rossville 5-6
+14 Keon Strong SR Merrillville 5-6
+14 Jacob Hill SR Faith Christian School 5-6
+Complete Girls High Jump
+
+PLACE ATHLETE TEAM MARK PTS
+1 Olivia Dahlenburg JR North White 5-4 10
+2 Waverly Woolever SR Hamilton Heights 5-4 8
+3 Destine Ware SR Merrillville 5-3 6
+4 Marinda Thompson FR Harrison (West Lafayette) 5-0 4.5
+4 Sydney Elizondo JR Crawfordsville 5-0 4.5
+6 Addison Shepherd JR Harrison (West Lafayette) 4-10 3
+7 Mariah Hayes SO Merrillville 4-10 2
+8 Lela Dreblow SO Tri-County 4-10 1
+9 Kalin Stewart SR Harrison (West Lafayette) 4-8
+10 Zoie Schieffer SO Northwestern 4-8
+11 Lily Scraper SR Wood Memorial 4-8
+11 Sophia Andrew JR West Lafayette 4-8
+11 Danielle Culbertson JR Frontier 4-8
+11 Arey'a Young SO Anderson 4-8
+15 Rose Leifsdottir JR West Lafayette 4-6
+15 Lyla Schmid FR Rensselaer Central 4-6
+17 Symphony Alexander FR Merrillville 4-6
+18 Kayla Schlatter SR West Central 4-6
+18 Kylie Fife JR Carroll (Flora) 4-6
+Complete Boys Long Jump
+
+PLACE ATHLETE TEAM MARK PTS
+1 Jeremiah Young SR Kokomo 22-2 10
+2 Benjamin McBreairty SR Harrison (West Lafayette) 21-1 8
+3 Jacob Schwartz SR Harrison (West Lafayette) 20-10 6
+4 Erick Cummings SR Merrillville 20-0.25 5
+5 Tarvaris Fernandez SR Lafayette Jefferson 19-11.75 4
+6 Clayton Brown SO North Montgomery 19-10 2.5
+6 Curtis Walker SO Merrillville 19-10 2.5
+8 Mason Wright SO West Lafayette 19-6.75 1
+9 James Edwards JR Merrillville 19-5
+10 Makean Leonard JR McCutcheon 19-3.5
+11 Dennis Goodman SR Watseka 18-10.25
+11 Jacob Hill SR Faith Christian School 18-10.25
+13 Easton Oakes FR McCutcheon 18-3.75
+14 Raleigh Mitchell FR Rossville 18-3.5
+15 David Barwegan JR Watseka 18-3.25
+16 Quency Allen JR Frankfort 17-10.75
+17 King Whinsenton SR Thea Bowman Leadership Academy 17-10
+18 Augustine Cree SO Rossville 17-6
+19 Evin Gonzalez SO North White 17-6
+20 Deandre Cardine FR Thea Bowman Leadership Academy 17-5.5
+21 Dylan Knop SO Rossville 16-1
+22 Aiden Stephenson SR Crawfordsville 15-5
+Complete Girls Long Jump
+
+PLACE ATHLETE TEAM MARK PTS
+1 Jordyn Fort SO Merrillville 17-4.25 10
+2 Jurnee Pearson JR Merrillville 16-8 8
+3 Mariah Lowe SR North Judson-San Pierre 16-5.75 6
+4 Sydney Elizondo JR Crawfordsville 16-1.75 5
+5 Sabrina Willis JR Harrison (West Lafayette) 16-0 4
+6 Miriam Gilbert SO McCutcheon 15-11.5 3
+7 Nya Dame SR Princeton Community 15-9.75 2
+8 Olivia Dahlenburg JR North White 15-8.75 1
+9 Bryella Lefforge SO Northwestern 15-7.75
+10 Evalynn Ross SR Tri-County 15-7.5
+11 Lily Galvin JR Hebron 15-4.5
+12 A'Shontia Williams SR Kokomo 15-1
+13 Addie Grove JR West Lafayette 15-0
+14 Haleigh Carter SO Merrillville 14-8
+15 Jahzaria Chandler JR Thea Bowman Leadership Academy 14-5.5
+16 Kaydence Fisher JR Harrison (West Lafayette) 14-0.25
+17 Brooke Cox SR Hamilton Heights 13-10.5
+18 Ella McManomy SR North Montgomery 13-9.75
+Complete Boys Pole Vault
+
+PLACE ATHLETE TEAM MARK PTS
+1 Owen Hudspith JR Frankfort 15-0 10
+2 Jovon Anderson SR Merrillville 13-9 8
+3 Levi Schambach SR Tri-County 13-6 6
+4 David Warner SR Harrison (West Lafayette) 12-6 5
+5 Martin Gazo SR West Lafayette 12-6 4
+6 Caleb Yu JR West Lafayette 12-3 3
+7 Jonathan Walgamuth SR Lafayette Jefferson 12-0 2
+8 Jaxon Pherigo JR Harrison (West Lafayette) 11-0 1
+Complete Girls Pole Vault
+
+PLACE ATHLETE TEAM MARK PTS
+1 Emma Baker SR Northwestern 10-0 9
+1 Haylee Hass SR Kankakee Valley 10-0 9
+3 Aspen Moolenaar SR Pioneer 9-9 6
+4 Amy Schminke SR West Lafayette 9-9 5
+5 Katya Hupy SR Harrison (West Lafayette) 9-9 4
+6 Ariel McNutt SO Merrillville 9-0 3
+7 Madie Spencer SR Tri-County 8-9 2
+8 Grace Reynolds SO Hamilton Heights 8-6 1
+9 Paige Yarger JR North Montgomery 8-6
+10 Cheyanne Nannenga JR Hebron 8-0
+11 Mackenzie Burns FR Tri-County 7-6
+Complete Boys Shot Put
+
+PLACE ATHLETE TEAM MARK PTS HEAT
+1 Nikolaos Papadogiannis JR Harrison (West Lafayette) 53-11.25 10 4
+2 Marcus Noy SR Kokomo 49-8.25 8 4
+3 Tremaine Hemingway JR Merrillville 49-5 6 4
+4 Kingston Ayres SR Carroll (Flora) 48-2.5 5 4
+5 Jake Thompson JR Clifton (Central) 47-8.25 4 4
+6 Jaran Kerney SR Princeton Community 47-6.25 3 4
+7 Drea Villarreal SR West Central 44-8.5 2 2
+8 Damion Jones SR Merrillville 44-5 1 4
+9 Mikaden Tolosa JR Pioneer 43-8.75 3
+10 Gage Taylor SR North Montgomery 42-3.25 4
+11 Gavin Pyatt SR Northwestern 42-2.5 3
+12 Alex Trejo Martinez JR Frankfort 41-9.5 3
+13 Malachi Green JR Harrison (West Lafayette) 41-9 3
+14 Jathaj Johnson SO Thea Bowman Leadership Academy 41-7.5 3
+15 Evan McGowen SO North Judson-San Pierre 40-11 3
+16 Micah Kiser SR McCutcheon 40-8 3
+17 Jamaal Cherry SR Merrillville 40-7.75 4
+18 Kanin Hickman SR Seeger 40-5.5 3
+19 Maverick Ward SR Frontier 40-5 1
+20 Justin Covarrubias JR Watseka 40-4.75 2
+21 Nathan Freeman SR Rossville 40-4.75 2
+22 Donovan Simpson SR Merrillville 40-2.5 2
+23 Terry Kenner SO McCutcheon 40-2.25 2
+24 Brady Shule SR Clifton (Central) 40-1.75 4
+25 Liam Rouch SR Pioneer 39-11 3
+26 Andrew Sherrick JR North White 39-9 2
+27 Fabian Rodriguez SO Anderson 39-7.5 2
+28 Avery Dyer JR Carroll (Flora) 39-4.5 1
+29 Cory Moore-Walker SR Seeger 38-5 1
+30 David Dickerson SR Rossville 38-3 4
+31 Parker Flook SR Kokomo 38-2.5 3
+32 Jake Sitz JR Seeger 36-9.5 1
+33 Steven Chase SR McCutcheon 36-2.25 2
+34 Sam Dunlap JR Thea Bowman Leadership Academy 34-0.25 2
+35 Blaine Woods FR Tri-County 33-5 2
+36 Cameron Kudelka FR West Lafayette 33-0 1
+37 Aiden Swope SR Northwestern 32-9.75 2
+38 Blair Burns JR Pioneer 32-2 1
+39 Ayden Knezevic FR Rensselaer Central 29-4.5 1
+39 Martin Maravilla SO North White 29-4.5 1
+41 Collin Cummings SO Rensselaer Central 29-0 1
+42 Jack Gustin FR Rossville 25-8 1
+Complete Girls Shot Put
+
+PLACE ATHLETE TEAM MARK PTS HEAT
+1 Erin Cauble SR Harrison (West Lafayette) 40-8.75 10 4
+2 Lia Prairie JR Clifton (Central) 40-4.25 8 4
+3 Audrey Alexander SR West Lafayette 38-9 6 4
+4 Erin Mukes SR Merrillville 38-6.75 5 4
+5 Ashtynn Rosenbrock SO Clifton (Central) 36-10 4 3
+6 Raniyah Kennedy JR Merrillville 36-5 3 4
+7 Alexis Lamson SO Frontier 35-7.5 2 4
+8 Eva Stokes JR Harrison (West Lafayette) 33-7.75 1 4
+9 Avery Nielson SR Northwestern 33-5 4
+10 Emelia Siebern JR Harrison (West Lafayette) 32-7.75 3
+11 Autumn Reif SR North White 32-6.75 3
+12 Lucie Edwards FR Watseka 32-4.5 1
+13 Gabby Kohl SO Watseka 32-3 3
+14 Gabriella Hopkins JR Northwestern 32-1.5 3
+15 Alana Kasten SR West Central 31-11.5 4
+16 Lillian Hawkins JR Harrison (West Lafayette) 31-7.25 3
+17 Dylan Bryan SR McCutcheon 31-3.75 4
+18 Amirah Marciniak SR Kokomo 31-2.5 4
+19 Nylah James SO Merrillville 31-0.75 3
+20 Malia Pineda JR McCutcheon 30-7.5 3
+21 Taylor Clawson JR Harrison (West Lafayette) 30-2.5 3
+22 Abigail Cain FR North Montgomery 29-11.25 1
+23 Brooklynn Dillman JR Pioneer 29-9.5 3
+24 Zion Campbell SR Merrillville 29-7.25 3
+25 Alyssa Mantesta JR North Montgomery 29-6.75 4
+26 Tyla Coles SO Anderson 29-3.75 2
+27 Braelyn Williams SR McCutcheon 28-8.75 2
+28 Gia Mitrione FR West Lafayette 28-6.25 2
+29 Laniyah Miller SR Anderson 28-4.25 2
+30 Emilee Juby SO Pioneer 28-4 2
+31 Mia Hancock JR Kokomo 28-3 2
+32 Brynley Webb SO Rensselaer Central 27-8.5 3
+33 Brodie Radtke SR Rensselaer Central 27-6.5 3
+34 Elizabeth Dyer FR Carroll (Flora) 26-1.75 1
+35 Lola Frazier JR Anderson 25-3.25 1
+36 Carole-Lynn Poweleit JR West Lafayette 25-0.5 2
+37 Malaya Rankin JR Thea Bowman Leadership Academy 24-7.75 1
+37 Anna Parrish SR Rensselaer Central 24-7.75 2
+39 Mishael Dixon JR Thea Bowman Leadership Academy 24-3 2
+40 Chelsea Clark SR Pioneer 24-1.75 2
+41 Lerayla Jackson JR Thea Bowman Leadership Academy 23-11.25 1
+42 Liberty Dowden SO Carroll (Flora) 23-8.75 2
+43 Melissa Camarena FR Rensselaer Central 23-7 1
+44 Gabby Harness JR Pioneer 23-3.25 1
+45 Abigail Hooten SR Pioneer 21-9.5 1
+46 Chana McCormick FR Thea Bowman Leadership Academy 21-8 1
+47 Leonoria Barrera JR Thea Bowman Leadership Academy 20-1.5 1
