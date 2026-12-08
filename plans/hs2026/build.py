@@ -6,7 +6,9 @@ REPO = os.path.dirname(os.path.dirname(ROOT))
 
 MEETS = [
   {"d": "2026-04-07", "k": "seeg3", "s": "Seeger 3-way", "n": "Benton Central, Covington, Seeger 3-way", "host": "Seeger",
-   "url": "https://in.milesplit.com/meets/730450-benton-central-covington-seeger-3-way-2026", "raw": "2026-04-07-seeger-3way.txt"},
+   "teams": {"B": [["Seeger", 281.5, 1], ["Benton Central", 130.5, 2], ["Covington", 48, 3]], "G": [["Benton Central", 278, 1], ["Seeger", 119, 2], ["Covington", 57, 3]]},
+   "scoreNote": "Unofficial team scores computed from results (as sent by Coach Witt). Full all-teams results replace the earlier BC-only paste (2026-04-07-seeger-3way.txt)",
+   "url": "https://in.milesplit.com/meets/730450-benton-central-covington-seeger-3-way-2026", "raw": "2026-04-07-seeger-3way-full.txt", "fmt": "full"},
   {"d": "2026-04-09", "k": "quad1", "s": "Home Quad", "n": "Benton Central Quad (Fountain Central, North Newton, South Newton)", "host": "Benton Central",
    "teams": {"G": [["Benton Central", 117], ["South Newton", 59], ["North Newton", 30], ["Fountain Central", 30]],
              "B": [["Benton Central", 76], ["North Newton", 61], ["South Newton", 52], ["Fountain Central", 49]]},
