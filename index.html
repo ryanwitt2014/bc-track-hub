@@ -4630,7 +4630,18 @@ const sheetLine = t => { const {tags, text} = splitTags(t); return (tags.length 
 function sheetHTML({dateLabel, dayName, focus, cat, lv, items, d, date}){
   const levels = lv==="Both" ? ["HS","JH"] : [lv];
   const wOn = winterOn(date) && WINTER.ids.length;
-  const kids = levels.flatMap(l=>groupRoster(l, cat)).filter(a => !wOn || isWinter(a));
+  let kids = levels.flatMap(l=>groupRoster(l, cat)).filter(a => !wOn || isWinter(a));
+  // Dec 7 (Coach Witt): pace sheets list only kids who've already been to practice (attendance or a logged workout), fastest → slowest
+  if (PACE_CATS.has(cat)) {
+    const att = ((window.HUB_BYKEY||{}).attendance) || {}, from = wOn ? "2026-12-01" : "2026-01-01", to = iso(date || today), seen = new Set();
+    Object.entries(att).forEach(([dd, arr]) => { if (dd >= from && dd <= to) (arr||[]).forEach(id => seen.add(id)); });
+    const pool = levels.flatMap(l=>groupRoster(l, cat));
+    pool.forEach(a => { if ((a.log||[]).some(l => (l.iso||"") >= from && (l.iso||"") <= to)) seen.add(a.id); });
+    const came = pool.filter(a => seen.has(a.id));
+    if (came.length) kids = came;
+    const vd = a => { try { const b = athleteVdot(a); return b && b.V ? b.V : 0; } catch(e){ return 0; } };   // higher VDOT = faster
+    kids = kids.slice().sort((x,y) => vd(y) - vd(x) || x.name.localeCompare(y.name));
+  }
   const field = FIELD_CATS.has(cat), withPace = sh.paces && PACE_CATS.has(cat);
   const timed = !field && sheetRaw(d, cat, lv).some(timedLine);
   const repDay = timed || (!field && sheetRaw(d, cat, lv).some(it => isRepLine(it.t)));
@@ -4671,7 +4682,7 @@ function sheetHTML({dateLabel, dayName, focus, cat, lv, items, d, date}){
       ${field || runCols || timed ? "" : `<tr class="sh-dist"><th colspan="${3 + (withPace?1:0) + (withLast?1:0)}" style="text-align:right">Rep distance →</th>${Array.from({length:n},()=>`<th></th>`).join("")}<th></th></tr>`}
       <tr><th>#</th><th class="sh-name">Name</th><th>Gr</th>${withPace?`<th class="sh-pace">Target pace</th>`:""}${withLast?`<th class="sh-last">Last time</th>`:""}
         ${workHead}<th class="sh-notes">Notes</th></tr></thead>
-      <tbody>${kids.map((a,i)=>`<tr><td>${i+1}</td><td class="sh-name">${esc(a.name)}${lv==="Both"?` <span class="sh-g">${a.level}</span>`:""}${tagNote(a)}${wOn && isWinterMaybe(a) ? ` <span class="sh-g">(maybe)</span>` : ""}</td><td>${a.grade??""}</td>${withPace?paceCells(a):""}${lastCell(a)}
+      <tbody>${kids.map((a,i)=>`<tr><td>${i+1}</td><td class="sh-name">${esc(a.name)}</td><td>${a.grade??""}</td>${withPace?paceCells(a):""}${lastCell(a)}
         ${timed ? autoCells(a) : workCells}<td></td></tr>`).join("")}
         ${Array.from({length:blanks},(_,i)=>`<tr><td>${kids.length+i+1}</td><td class="sh-name"></td><td></td>${withPace?"<td></td>":""}${withLast?"<td></td>":""}${timed ? Array.from({length:nAuto},()=>`<td></td>`).join("") : workCells}<td></td></tr>`).join("")}
       </tbody></table>
