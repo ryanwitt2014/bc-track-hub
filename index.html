@@ -2935,7 +2935,7 @@ const coachOK = () => { if (canPost) return true; try { return localStorage.getI
 // ---- Sign-up lock (Dec 7 · Coach Witt): a kid who picks their name without the Google Form box checked (Sign-ups) is locked
 // out on that device until a coach checks the box (Hub Logins → Unlock, or Sign-ups). The device stays locked to that kid,
 // so picking someone else's name doesn't get around it. Locks by device (browser), never by IP: school wifi shares one IP.
-const SIGNUP_FORM_URL = "";   // the track sign-up Google Form link
+const SIGNUP_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSd_9dQtdCg38LdS8KskGujGCeL2zVb_End81xCs48pV5_nUIw/viewform";   // the track sign-up Google Form link
 const LOCK_ON = false;   // turns on once Coach Witt sends the form link and says go
 function lockId(){
   try {
