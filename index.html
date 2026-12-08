@@ -7512,7 +7512,7 @@ function engView(){
   const top = (D.top_pages_7d || []).map(p => esc(visPageName(p))).join(" · ");
   const top5 = Object.entries(D.secs_by_ath_7d || {}).sort((a,b) => b[1]-a[1]).slice(0,5).map(([id,s]) => { const a = ATHLETES.find(x=>x.id===id); return a ? `${esc(a.name)} <span class="muted">${hrs(s)}</span>` : ""; }).filter(Boolean).join(" · ");
   return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">
-      ${tile(`${(D.visits_total||0).toLocaleString()}<span style="font-size:15px;color:var(--muted)"> visits</span><br>${ENG.allSecs != null ? hrs(ENG.allSecs) : "…"}<span style="font-size:15px;color:var(--muted)"> on the Hub</span>`, "All time", `Running totals since launch · ${D.visits_7d||0} visits in the last 7 days · v12-07n`)}
+      ${tile(`${(D.visits_total||0).toLocaleString()}<span style="font-size:15px;color:var(--muted)"> visits</span><br>${ENG.allSecs != null ? hrs(ENG.allSecs) : "…"}<span style="font-size:15px;color:var(--muted)"> on the Hub</span>`, "All time", `Running totals since launch · ${D.visits_7d||0} visits in the last 7 days · v12-07p`)}
       ${tile(hrs(D.secs_7d||0), "Active time this week", `${perKid ? `~${perKid} min per kid · ` : ""}${hrs(D.secs_total||0)} all time`)}
       ${ENG.est ? tile(hrs(ENG.est.this), "Time on the Hub this week", `Sun–today, all kids · last week ${hrs(ENG.est.last)} · measured only: ${hrs(ENG.est.mThis)}`) : ""}
       ${tile(`${ownPct}%`, "Visits on their own time", `${D.own_time_7d||0} of ${D.visits_7d||0} this week: weekends or outside 3–6 PM`)}
@@ -7859,5 +7859,6 @@ if (SB) {
 <script src="xc2026.js?v=12-06v"></script>
 <script src="coach.js?v=12-06v"></script>
 <script src="research.js?v=12-07d"></script>
+<script src="search.js?v=12-07a"></script>
 </body>
 </html>
