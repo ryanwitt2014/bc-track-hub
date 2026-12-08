@@ -166,7 +166,7 @@ function coachrec(){
         <a class="cw-tile" ${jump("cw-season")}><div class="n">${rows.filter(x => x.r.post.some(p => p.k === "state" && p.team)).length}</div><div class="l">Team state qualifier${rows.filter(x => x.r.post.some(p => p.k === "state" && p.team)).length === 1 ? "" : "s"} (${rows.filter(x => x.r.post.some(p => p.k === "state" && p.team)).map(x => GN[x.g] + " " + x.S.sport.replace("Track & Field", "track").replace("Cross Country", "XC")).join(", ")})</div></a>
         <a class="cw-tile" href="#develop" onclick="CW.yr='2026-XC'"><div class="n">${window.XC26 ? Object.values(XC26.data.runners).filter(a => (a.hon || []).some(h => h.k === "allc")).length : 0}</div><div class="l">All-Conference (XC)</div></a>
         <a class="cw-tile" href="#develop" onclick="CW.yr='2026-XC'"><div class="n">${window.XC26 ? Object.values(XC26.data.runners).reduce((t, a) => t + (a.hon || []).filter(h => h.k === "ichamp").length, 0) : 0}</div><div class="l">Individual XC titles</div></a>
-        <a class="cw-tile" href="#results26"><div class="n">${hn("allst")}</div><div class="l">All-State event performances (2026 JH track · ${nmN("Lillian Weigle")}: 800 4th, 1600 6th)</div></a>
+        <a class="cw-tile" href="#results26"><div class="n">${hn("allst")}</div><div class="l">All-State event performances (2026 JH track · Lillian Weigle: 800 4th, 1600 6th)</div></a>
         <a class="cw-tile" href="#records"><div class="n">${hn("sr")}</div><div class="l">School records broken</div></a>
         <a class="cw-tile" href="#results26"><div class="n">${hn("regc")}</div><div class="l">Regional championships</div></a>
         <a class="cw-tile" href="#results26"><div class="n">${regQ}</div><div class="l">Athletes to regional</div></a>
