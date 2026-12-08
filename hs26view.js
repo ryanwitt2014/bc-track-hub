@@ -31,7 +31,7 @@ const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","
 const md = d => `${+d.slice(5,7)}/${+d.slice(8,10)}`;
 const longD = d => `${MON[+d.slice(5,7)-1]} ${+d.slice(8,10)}, ${d.slice(0,4)}`;
 const ord = n => n + (["th","st","nd","rd"][(n%100>10&&n%100<14)?0:Math.min(n%10,4)%4] || "th");
-const better = (e, x, y) => FIELD.has(e) ? x > y : x < y;
+const better = (e, x, y) => FIELD.has(e) ? x - y > 0.004 : y - x > 0.004;   // tolerance: 1:12.46 parsed two ways can differ by 1e-14
 const rough = r => !FIELD.has(r.e) && !/\./.test(r.m);     // timed to the second (e.g. 2:09)
 const fmtField = m => { const [f, i] = m.split("-"); return `${f}' ${i}"`; };
 const ATH = () => (typeof ATHLETES !== "undefined" ? ATHLETES : []);

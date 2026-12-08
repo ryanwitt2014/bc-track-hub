@@ -43,6 +43,10 @@ MEETS = [
              "B": [["West Lafayette", 146, 1], ["Hamilton Heights", 102, 2], ["Western", 84, 3], ["Twin Lakes", 82, 4], ["Rensselaer Central", 66, 5], ["Logansport", 65, 6], ["Benton Central", 31, 7], ["Lafayette Central Catholic", 24, 8], ["Tipton", 21, 9]]},
    "scoreNote": "Team scores from the Hub's conference history. The paste's 'Results ...' sections repeat or fill in rows of the 'Complete ...' ones; duplicates dropped",
    "raw": "2026-05-08-hoosier-conference.txt", "fmt": "full"},
+  {"d": "2026-05-12", "k": "logan", "s": "vs Logansport", "n": "Logansport vs Benton Central (Senior Night)", "host": "Benton Central",
+   "teams": {"B": [["Benton Central", 250, 1], ["Logansport", 242, 2]], "G": [["Benton Central", 306, 1], ["Logansport", 193, 2]]},
+   "scoreNote": "Unofficial team scores computed from results with 10-8-6-5-4-3-2-1 scoring (as sent by Coach Witt); BC won both",
+   "raw": "2026-05-12-logansport.txt", "fmt": "full"},
 ]
 TEAMS = ["West Lafayette", "Western", "Hamilton Heights", "Logansport", "Tipton", "Hanover Central", "Sheridan", "Clinton Prairie", "Delphi", "Rensselaer Central", "Kankakee Valley", "North Judson-San Pierre", "Hebron", "Delphi Community", "Lafayette Central Catholic", "Faith Christian School", "Attica", "Lafayette Jefferson", "Twin Lakes", "Benton Central", "Fountain Central", "North Newton", "South Newton", "Seeger", "Covington"]
 # name fixes for typos in the pasted results
