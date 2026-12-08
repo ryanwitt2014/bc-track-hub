@@ -7510,7 +7510,7 @@ async function loadVisits(){
     if (s.error || r.error) throw (s.error || r.error);
     VIS.rows = s.data || []; VIS.recent = r.data || []; VIS.state = "ok"; VIS.at = Date.now();
   } catch(e) { VIS.state = "err"; VIS.err = (e && e.message) || String(e); }
-  if (location.hash === "#coaches" && ctab === "logins") render();
+  if (location.hash === "#coaches") render();
 }
 const visSet = (k, v) => { VIS[k] = v; if (k === "lv") { try { localStorage.setItem("hub-vis-lv", v); } catch(e) {} } render(); };
 function visAgo(t){
@@ -7591,15 +7591,24 @@ function lockedKids(){
   const by = {}; LKQ.rows.forEach(r => { const b = by[r.ath] = by[r.ath] || {id:r.ath, n:0, first:r.at, last:r.at}; b.n++; if (r.at < b.first) b.first = r.at; if (r.at > b.last) b.last = r.at; });
   return Object.values(by).map(b => Object.assign(b, {a: ATHLETES.find(x => x.id === b.id)})).filter(b => b.a && !(SIGN[b.id]||{}).gf).sort((p, q) => q.last.localeCompare(p.last));
 }
+// Kids who've opened the Hub before (any visit) with no Google Form: locked the next time they open it
+function lockPending(){
+  if (canPost && (VIS.state === "idle" || (VIS.state === "ok" && Date.now() - VIS.at > 300000))) { if (VIS.state === "idle") VIS.state = "loading"; setTimeout(loadVisits, 0); }
+  const hit = new Set(lockedKids().map(b => b.id));
+  return (VIS.rows || []).map(v => ({v, a: ATHLETES.find(x => x.id === v.ath)})).filter(x => x.a && !hit.has(x.a.id) && !(SIGN[x.a.id]||{}).gf && x.v.last_page !== "locked").sort((p, q) => String(q.v.last_at).localeCompare(String(p.v.last_at)));
+}
 function lockedFold(fold){
-  const L = lockedKids();
-  return fold("locked", `Locked out${L.length ? ` (${L.length})` : ""}`, "Kids who hit the sign-up form lock · reach out and recruit", () => {
+  const L = lockedKids(), P = lockPending(), n = L.length + P.length;
+  return fold("locked", `Locked out${n ? ` (${n})` : ""}`, "No sign-up form yet · reach out and recruit", () => {
     if (LKQ.state === "err") return `<p class="ed-msg err">Couldn't load: ${esc(LKQ.err)}</p>`;
-    if (!L.length) return `<p class="note" style="margin:0">${LKQ.state === "loading" ? "Loading…" : "Nobody is locked out right now."}</p>`;
-    return `<p class="note" style="margin:0 0 8px">These kids opened the Hub without the sign-up Google Form and saw the lock screen with the form link. Talk to them, then tap Unlock once they've filled it out.</p>
+    const pend = P.length ? `<h3 style="margin:12px 0 4px">Locked on their next visit (${P.length})</h3><p class="note" style="margin:0 0 6px">They've opened the Hub before but haven't done the Google Form. The lock screen shows the next time they open it.</p>
+      <div class="tbl"><table><thead><tr><th>Athlete</th><th>Grade</th><th>Last on the Hub</th><th>Final Forms</th><th></th></tr></thead><tbody>${P.map(x => `<tr><td><b>${esc(x.a.name)}</b></td><td>${esc(x.a.level)} ${x.a.grade}</td>
+        <td>${esc(visAgo(x.v.last_at))}</td><td>${(SIGN[x.a.id]||{}).ff ? "Yes" : "No"}</td><td><button type="button" class="btn sm" onclick="hubUnlock('${esc(x.a.id)}')">Unlock</button></td></tr>`).join("")}</tbody></table></div>` : "";
+    if (!L.length) return (pend || `<p class="note" style="margin:0">${LKQ.state === "loading" || VIS.state === "loading" ? "Loading…" : "Nobody is locked out right now."}</p>`) + (UNL.msg ? `<p class="note" style="margin:6px 0 0">${esc(UNL.msg)}</p>` : "");
+    return `<h3 style="margin:0 0 4px">Hit the lock (${L.length})</h3><p class="note" style="margin:0 0 8px">These kids opened the Hub without the sign-up Google Form and saw the lock screen with the form link. Talk to them, then tap Unlock once they've filled it out.</p>
       <div class="tbl"><table><thead><tr><th>Athlete</th><th>Grade</th><th>Hit the lock</th><th>Final Forms</th><th></th></tr></thead><tbody>${L.map(b => `<tr><td><b>${esc(b.a.name)}</b></td><td>${esc(b.a.level)} ${b.a.grade}</td>
         <td>${esc(visAgo(b.last))}${b.n > 1 ? ` <span class="muted">· ${b.n}×</span>` : ""}</td><td>${(SIGN[b.id]||{}).ff ? "Yes" : "No"}</td>
-        <td><button type="button" class="btn sm" onclick="hubUnlock('${esc(b.id)}')">Unlock</button></td></tr>`).join("")}</tbody></table></div>
+        <td><button type="button" class="btn sm" onclick="hubUnlock('${esc(b.id)}')">Unlock</button></td></tr>`).join("")}</tbody></table></div>${pend}
       ${UNL.msg ? `<p class="note" style="margin:6px 0 0">${esc(UNL.msg)}</p>` : ""}`; });
 }
 async function hubUnlock(id){
@@ -7805,6 +7814,6 @@ if (SB) {
 <script src="results2026.js?v=12-06j"></script>
 <script src="xc2026.js?v=12-06v"></script>
 <script src="coach.js?v=12-06v"></script>
-<script src="research.js?v=12-07b"></script>
+<script src="research.js?v=12-07c"></script>
 </body>
 </html>

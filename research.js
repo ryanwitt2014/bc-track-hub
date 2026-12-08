@@ -73,8 +73,8 @@ R.go = async function(kind){
 };
 R.html = function(){
   if (typeof canPost === "undefined" || !canPost) return "";
-  return `<details style="margin-top:10px"><summary><b>Research data (IATCCC)</b> · save a copy every month</summary>
-    <p class="note" style="margin:6px 0">Every visit and every active minute since the Hub launched is kept in the database; nothing deletes it. These downloads are your own backup and open in Excel or Google Sheets.</p>
+  return `<details style="margin-top:10px"><summary><b>Research data (IATCCC)</b> · downloads + the auto-updating Google Sheet</summary>
+    <p class="note" style="margin:6px 0">Every visit and every active minute since the Hub launched is kept in the database; nothing deletes it. The Google Sheet sync (tools/research-sheet-sync.gs) copies it all into one Google Sheet every night, so there's nothing to remember. These downloads are for a quick look any time.</p>
     <div style="display:flex;flex-wrap:wrap;gap:6px">
       <button type="button" class="btn sm primary" onclick="RESEARCH.go('weekly')" ${R.busy ? "disabled" : ""}>Weekly table per athlete</button>
       <button type="button" class="btn sm" onclick="RESEARCH.go('raw')" ${R.busy ? "disabled" : ""}>Raw visits + active time</button>
