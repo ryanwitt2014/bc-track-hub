@@ -7526,6 +7526,10 @@ function loginsView(){
   return wrap(`<p class="lede" style="margin:0 0 10px"><b>${ever}</b> of ${list.length} ${lvLabel} have opened the hub · <b>${wk}</b> in the last 7 days · <b>${never}</b> never.</p>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">${seg("lv", [["JH","Junior High"],["HS","High School"],["All","Everyone"]])}${seg("sort", [["last","Last seen"],["never","Never opened"],["grade","Grade"],["name","Name"]])}
         <button type="button" class="btn sm" onclick="loadVisits()">${VIS.state === "loading" ? "Refreshing…" : "Refresh"}</button></div>
+      ${(() => { const nogf = list.filter(x => x.v && !(SIGN[x.a.id]||{}).gf).sort((p, q) => p.a.name.localeCompare(q.a.name));   // Dec 7: opened the Hub, no Google Form
+        return nogf.length ? `<details class="panel" style="margin-top:10px"><summary><b>Opened the Hub, no Google Form yet (${nogf.length})</b></summary>
+          <ol style="margin:8px 0 0">${nogf.map(x => `<li>${esc(x.a.name)} <span class="muted">· ${esc(x.a.level)} ${x.a.grade} · ${(SIGN[x.a.id]||{}).ff ? "in Final Forms" : "not in Final Forms"}</span></li>`).join("")}</ol>
+          <p class="note" style="margin:6px 0 0">From Sign-ups (Google Form box). Paste the latest form export there to update it.</p></details>` : ""; })()}
       ${isWitt() ? histHTML() : ""}
       ${isWitt() ? `<p class="note" style="margin:8px 0 0">Tap a name to see that kid's full history.</p>` : !/^coach:/.test(me||"") ? `<p class="note" style="margin:8px 0 0">Coach Witt: pick your name (Ryan Witt) on the Hub home to see each kid's full history here.</p>` : ""}
       <div class="tbl" style="margin-top:10px"><table><thead><tr><th>Athlete</th><th>Grade</th><th>Last seen</th><th>Days, last 7</th><th>Visits</th><th>Last page</th></tr></thead><tbody>${rows}</tbody></table></div>
