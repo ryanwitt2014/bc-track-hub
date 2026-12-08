@@ -1,0 +1,253 @@
+Girls
+Relay Team
+Place	Event	Mark	Section
+3rd	4x100 Meter Relay	1:01.97	Finals H1
+1st	4x100 Meter Relay	55.16	Finals H1
+1st	4x400 Meter Relay	4:46.54	Finals H1
+1st	4x800 Meter Relay	10:58.39	Finals H1
+Girls
+Patience Bice
+SR
+Place	Event	Mark	Section
+1st	Long Jump	14-1.25	Finals H1
+Girls
+Olive Budreau
+JR
+Place	Event	Mark	Section
+7th	100 Meter Dash	14.67	Finals H2
+5th	300 Meter Hurdles	1:02.02	Finals H1
+Girls
+Zoe Butzke
+SO
+Place	Event	Mark	Section
+3rd	100 Meter Hurdles	27.89	Finals H1
+8th	200 Meter Dash	33.44	Finals H2
+3rd	High Jump	4-0	Finals H1
+Girls
+Ashira Dean
+SO
+Place	Event	Mark	Section
+2nd	Discus	97-6	Finals H1
+4th	Shot Put	25-6	Finals H1
+Girls
+Briseis Dean
+FR
+Place	Event	Mark	Section
+8th	Discus	66-0	Finals H2
+7th	Shot Put	23-9	Finals H1
+Girls
+Laurana Dillon
+JR
+Place	Event	Mark	Section
+6th	300 Meter Hurdles	1:05.21	Finals H1
+3rd	Long Jump	12-1.5	Finals H1
+Girls
+Veda Duttlinger
+SO
+Place	Event	Mark	Section
+9th	100 Meter Dash	15.71	Finals H2
+4th	Discus	72-6	Finals H1
+Girls
+Kendall Gephart
+JR
+Place	Event	Mark	Section
+5th	100 Meter Dash	14.28	Finals H1
+6th	200 Meter Dash	31.53	Finals H1
+Girls
+Ava Hands
+SO
+Place	Event	Mark	Section
+5th	200 Meter Dash	30.22	Finals H1
+2nd	400 Meter Dash	1:08.75	Finals H1
+Girls
+Harlo Holder
+FR
+Place	Event	Mark	Section
+2nd	1600 Meter Run	5:45.79	Finals H1
+3rd	800 Meter Run	2:39.35	Finals H1
+Girls
+Cailey Jones
+FR
+Place	Event	Mark	Section
+11th	Discus	61-4	Finals H2
+13th	Shot Put	20-7	Finals H2
+Girls
+Sarah Lambeck
+FR
+Place	Event	Mark	Section
+3rd	200 Meter Dash	29.64	Finals H1
+1st	400 Meter Dash	1:07.92	Finals H1
+2nd	Long Jump	13-6.75	Finals H1
+Girls
+Brianna Mendoza
+FR
+Place	Event	Mark	Section
+10th	100 Meter Dash	15.83	Finals H2
+9th	200 Meter Dash	34.21	Finals H2
+Girls
+Emily Mullendore
+FR
+Place	Event	Mark	Section
+17th	Discus	45-4	Finals H2
+17th	Shot Put	15-8	Finals H2
+Girls
+Kenzie Oswald
+FR
+Place	Event	Mark	Section
+6th	Discus	71-7	Finals H1
+6th	Shot Put	24-3.5	Finals H1
+Girls
+Maddie Peterson
+SR
+Place	Event	Mark	Section
+1st	100 Meter Dash	13.63	Finals H1
+2nd	200 Meter Dash	29.37	Finals H1
+Girls
+Loralei Rayman
+SO
+Place	Event	Mark	Section
+1st	3200 Meter Run	12:32.57	Finals H1
+2nd	800 Meter Run	2:38.67	Finals H1
+Girls
+Maggie Rayman
+FR
+Place	Event	Mark	Section
+5th	800 Meter Run	2:50.13	Finals H1
+Girls
+Paige Renfrow
+SO
+Place	Event	Mark	Section
+4th	100 Meter Dash	14.10	Finals H2
+4th	200 Meter Dash	30.00	Finals H2
+Girls
+Azlee Reynolds
+JR
+Place	Event	Mark	Section
+5th	Discus	72-0	Finals H1
+2nd	Shot Put	28-9	Finals H1
+Girls
+Riley Sowders
+FR
+Place	Event	Mark	Section
+2nd	100 Meter Dash	13.89	Finals H2
+2nd	300 Meter Hurdles	54.57	Finals H1
+3rd	High Jump	4-0	Finals H1
+Girls
+Keagan Strickland
+SR
+Place	Event	Mark	Section
+1st	100 Meter Hurdles	17.71	Finals H1
+4th	300 Meter Hurdles	58.22	Finals H1
+1st	High Jump	4-8	Finals H1
+Girls
+Sophia Zarate
+SR
+Place	Event	Mark	Section
+1st	Discus	98-1	Finals H1
+1st	Shot Put	32-7	Finals H1
+Boys
+Relay Team
+Place	Event	Mark	Section
+2nd	4x400 Meter Relay	4:10.17	Finals H1
+1st	4x800 Meter Relay	9:15.07	Finals H1
+Boys
+Dominic Dean
+JR
+Place	Event	Mark	Section
+2nd	Discus	129-9	Finals H1
+11th	Shot Put	28-0	Finals H2
+Boys
+Matthew Drake
+JR
+Place	Event	Mark	Section
+3rd	100 Meter Dash	12.14	Finals H1
+5th	200 Meter Dash	25.92	Finals H1
+1st	Long Jump	18-4	Finals H1
+Boys
+Jonah Fleming
+SR
+Place	Event	Mark	Section
+3rd	800 Meter Run	2:30.27	Finals H1
+Boys
+Sam Fleming
+JR
+Place	Event	Mark	Section
+3rd	1600 Meter Run	5:22.69	Finals H1
+4th	800 Meter Run	2:32.92	Finals H1
+Boys
+Alex Glotzbach
+JR
+Place	Event	Mark	Section
+2nd	400 Meter Dash	54.63	Finals H1
+Boys
+Logan Hoaks
+SR
+Place	Event	Mark	Section
+9th	100 Meter Dash	13.75	Finals H2
+12th	200 Meter Dash	30.32	Finals H2
+4th	Discus	121-9	Finals H1
+5th	Shot Put	35-7	Finals H1
+Boys
+Ethan Hood
+FR
+Place	Event	Mark	Section
+11th	Discus	74-11	Finals H2
+16th	Shot Put	22-9	Finals H2
+Boys
+Bransen Jones
+SO
+Place	Event	Mark	Section
+3rd	Discus	127-5	Finals H1
+8th	Shot Put	33-8	Finals H1
+Boys
+Matthew McKinnis
+JR
+Place	Event	Mark	Section
+1st	800 Meter Run	2:13.85	Finals H1
+Boys
+Otoniel Padilla-Aquino
+SO
+Place	Event	Mark	Section
+13th	100 Meter Dash	15.75	Finals H2
+14th	200 Meter Dash	32.54	Finals H2
+Boys
+Adler Payne
+FR
+Place	Event	Mark	Section
+7th	800 Meter Run	2:45.58	Finals H1
+Boys
+Eliyjah Roberson
+SO
+Place	Event	Mark	Section
+3rd	200 Meter Dash	25.14	Finals H1
+6th	400 Meter Dash	1:00.64	Finals H1
+Boys
+Peyton Thayer
+SR
+Place	Event	Mark	Section
+5th	400 Meter Dash	1:00.59	Finals H2
+Boys
+Parker VanAllen
+JR
+Place	Event	Mark	Section
+4th	300 Meter Hurdles	53.80	Finals H1
+4th	Long Jump	17-5.5	Finals H1
+Boys
+Matthew Vanderwall
+FR
+Place	Event	Mark	Section
+15th	Discus	58-4	Finals H2
+14th	Shot Put	24-4	Finals H2
+Boys
+Kayden Wade
+SO
+Place	Event	Mark	Section
+7th	100 Meter Dash	12.67	Finals H2
+8th	200 Meter Dash	26.77	Finals H2
+3rd	Long Jump	17-5.75	Finals H1
+Boys
+Kian Yeary
+SO
+Place	Event	Mark	Section
+12th	100 Meter Dash	15.03	Finals H2
+15th	200 Meter Dash	34.85	Finals H2
