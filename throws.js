@@ -169,7 +169,7 @@ const phOf = ds => PHASES.find(p => ds >= p.from && ds <= p.to);
 const WU = {
   tue:[["Easy jog or stationary bike","3 min"],["World's greatest stretch","5/side"],["90/90 hip switches","10"],["Walking lunges with rotation","10 yd"],["Inchworms","5"],["Defensive shuffles with med ball","10 yd each way"],["Scapular push-ups","10"],["Bodyweight squats","10"]],
   thuAdd:[["Lateral shuffles","2 × 10 yd each way"],["Controlled trunk rotations","10/side"],["Lateral lunges","5/side"]],
-  jtue:[["Easy jog","2 min"],["World's greatest stretch","3/side"],["90/90 hip switches","6"],["Walking lunges with rotation","10 yd"],["Inchworms","3"],["Lateral band walks","8/side (band optional)"],["Bodyweight squats","8"]],
+  jtue:[["Easy jog","2 min"],["World's greatest stretch","3/side"],["90/90 hip switches","6"],["Walking lunges with rotation","10 yd"],["Inchworms","3"],["Defensive shuffles with med ball","10 yd each way (light ball)"],["Bodyweight squats","8"]],
   jthuAdd:[["Lateral shuffles","2 × 10 yd each way"],["Lateral lunges","4/side"]],
   day1:[["Easy jog","3 min"],["Dynamic hip and shoulder mobility: World's greatest stretch, 90/90 hip switches, arm circles","4 min"],["Walking lunges","10 yd"],["Defensive shuffles with med ball","10 yd each way"],["Bodyweight squats","10"]]};
 const CD = {   // Coach Witt (Dec 3): cool-down is general stretching / mobility, nothing more

@@ -567,7 +567,10 @@ tr.ck-low td{background:#fff7e0}
   body:has(.sheets-wrap) header.top, body:has(.sheets-wrap) #subnav, body:has(.sheets-wrap) #hub-err{display:none!important}
   body:has(.sheets-wrap)::before{display:none!important}
   body:has(.sheets-wrap) #view{padding:0!important;max-width:none!important}
-  body:has(.sheets-wrap) #view .stack > :not(.sheets-wrap), body:has(.sheets-wrap) .no-print, body:has(.sheets-wrap) .backlink{display:none!important}
+  /* Dec 7: sheets now sit inside a Coach Tools fold, so keep any block that CONTAINS the sheets (was printing a blank page) */
+  body:has(.sheets-wrap) #view .stack > :not(.sheets-wrap):not(:has(.sheets-wrap)), body:has(.sheets-wrap) .no-print, body:has(.sheets-wrap) .backlink{display:none!important}
+  body:has(.sheets-wrap) details.cfold:has(.sheets-wrap) > summary{display:none!important}
+  body:has(.sheets-wrap) details.cfold:has(.sheets-wrap), body:has(.sheets-wrap) details.cfold:has(.sheets-wrap) > .cf-b{border:0!important;padding:0!important;margin:0!important;box-shadow:none!important;background:none!important}
   .sheets-wrap{display:block}
   .sheet{border:0;padding:0;overflow:visible;page-break-after:always;break-after:page}
   .sheet:last-child{page-break-after:auto;break-after:auto}
