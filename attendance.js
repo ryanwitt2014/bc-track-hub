@@ -33,11 +33,11 @@ function mergeAdd(v){
   Object.entries(ATT_ADD).forEach(([d, ids]) => { const s = new Set(out[d] || []); ids.forEach(id => { if (!s.has(id)) { s.add(id); changed = true; } }); out[d] = [...s].sort(); });
   return {out, changed};
 }
-let ADD_SAVED = false;
+let ADD_SAVED = false, ADD_PEND = false;
 // As soon as the Hub data loads: put the added days in memory for every page (sheets, research), and save once if a coach is signed in
 let ADD_TRIES = 0; const addTimer = setInterval(() => { const bk = window.HUB_BYKEY; if (++ADD_TRIES > 600) clearInterval(addTimer); if (!bk) return;
-  const m = mergeAdd(bk.attendance); if (m.changed) { bk.attendance = m.out; addTimer.pend = true; }
-  if (typeof canPost !== "undefined" && canPost) { clearInterval(addTimer); if (addTimer.pend && !ADD_SAVED) { ADD_SAVED = true; saveKey("attendance", bk.attendance).catch(e => { ADD_SAVED = false; console.warn("attendance add", e); }); } }
+  const m = mergeAdd(bk.attendance); if (m.changed) { bk.attendance = m.out; ADD_PEND = true; }
+  if (typeof canPost !== "undefined" && canPost) { clearInterval(addTimer); if (ADD_PEND && !ADD_SAVED) { ADD_SAVED = true; saveKey("attendance", bk.attendance).catch(e => { ADD_SAVED = false; console.warn("attendance add", e); }); } }
   else if (ADD_TRIES > 30) clearInterval(addTimer); }, 1000);
 const data = () => { const bk = window.HUB_BYKEY || null, v = bk && bk.attendance;
   if (v !== SRC) { SRC = v; const m = mergeAdd(v); DATA = m.out;
