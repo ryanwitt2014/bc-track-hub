@@ -5537,6 +5537,19 @@ async function saveLogs(next, okText){
   LOGS = next; applyLogs(); dlMsg={kind:"ok",text:okText}; render(); return true;
 }
 function logsCopy(){ return JSON.parse(JSON.stringify(LOGS)); }
+// Workouts Coach Witt sends in chat: merged into the logs on load (skipped if already there) and saved once a coach is signed in
+const LOG_ADD = [
+  {ath:"hs-adler-payne", e:{d:"Dec 8", iso:"2026-12-08", kind:"run", w:"3.4 mi run", n:"8:24 / mi", reps:[{dist:"3.4", unit:"mi", time:"28:34"}]}},
+  {ath:"hs-case-bramer", e:{d:"Dec 8", iso:"2026-12-08", kind:"run", w:"3.19 mi run", n:"9:23 / mi", reps:[{dist:"3.19", unit:"mi", time:"29:59"}]}},
+];
+let LOG_PEND = false, LOG_SAVED = false;
+function mergeLogAdd(){
+  LOG_ADD.forEach(({ath, e}) => { const L = ensure(LOGS, ath); const k = JSON.stringify([e.iso, e.w]);
+    if (!L.log.some(x => JSON.stringify([x.iso, x.w]) === k)) { L.log.push(JSON.parse(JSON.stringify(e))); L.log.sort((x,y)=>(x.iso||"").localeCompare(y.iso||"")); LOG_PEND = true; } });
+  applyLogs();
+}
+setInterval(() => { if (LOG_PEND && !LOG_SAVED && typeof canPost !== "undefined" && canPost && window.HUB_BYKEY) { LOG_SAVED = true;
+  publishFiles({"logs.json": JSON.stringify(LOGS)}).then(err => { if (err) { LOG_SAVED = false; console.warn("log add", err); } else LOG_PEND = false; }); } }, 2000);
 function ensure(next,id){ return next[id] ||= {log:[], meets:[], goals:{}}; }
 async function dlAddWorkout(){
   const a = ATHLETES.find(x=>x.id===dl.id); if(!a) return;
@@ -7758,7 +7771,7 @@ async function loadAll(){
   approvedFlags = {d: byKey.distance_rev === true, s: byKey.sprint_rev === true};
   if (Array.isArray(w)) { RAW_STARTS = w.filter(x=>x && typeof x.start==="string").map(x=>x.start); WORKOUTS = mergeWeeks(w); applyApproved(); try { normDistWarm(); } catch(e) {} }
   if (wu0 && (wu0.distance || wu0.sprint)) { const keepField = WARMUPS.field; WARMUPS = Object.assign({}, WARMUPS, wu0); if (!WARMUPS.field || !Object.keys(WARMUPS.field).length) WARMUPS.field = keepField;  try { normDistWarm(); } catch(e) {} }
-  if (lg && typeof lg === "object") LOGS = lg;
+  if (lg && typeof lg === "object") { LOGS = lg; try { mergeLogAdd(); } catch(e) {} }   // only when the saved logs loaded, so nothing gets overwritten
   if (byKey.links && typeof byKey.links === "object") LINKS = byKey.links;
   if (byKey.dtags && typeof byKey.dtags === "object") { DTAGS = byKey.dtags; dtDraft = null; }
   if (byKey.vdot && typeof byKey.vdot === "object") VOVR = byKey.vdot;
