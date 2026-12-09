@@ -26,7 +26,7 @@ let SRC = null, DATA = {};
 const ATT_ADD = {
   "2026-12-08": ["hs-maya-morales","hs-ella-stacy","hs-case-bramer","jh-claire-bauer","jh-eva-morales","jh-tynlee-becker","hs-dietrich-payne","hs-gabe-holt",
     "hs-elijah-justice","jh-wesley-weigle","jh-wyatt-kelp","jh-jorge-marcial","hs-lillian-weigle","jh-celie-bush","jh-mia-zimmerman","hs-landon-dennis",
-    "hs-chris-ingram","hs-adler-payne","hs-gavin-ellis","jh-kaci-howard","hs-donald-adams"],
+    "hs-chris-ingram","hs-adler-payne","hs-gavin-ellis","jh-kaci-howard","hs-donald-adams","hs-amari-miller"],
 };
 function mergeAdd(v){
   const out = (v && typeof v === "object") ? JSON.parse(JSON.stringify(v)) : {}; let changed = false;
