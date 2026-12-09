@@ -21,7 +21,29 @@ const st = document.createElement("style"); st.textContent = css; document.head.
 
 const AT = window.AT = {d:null, lv:"HS", q:"", draft:null, msg:{kind:"",text:""}};
 let SRC = null, DATA = {};
-const data = () => { const bk = window.HUB_BYKEY || null, v = bk && bk.attendance; if (v !== SRC) { SRC = v; DATA = (v && typeof v==="object") ? JSON.parse(JSON.stringify(v)) : {}; } return DATA; };
+// Attendance Coach Witt sends in chat (clipboard / text). Merged in (never removes anyone) and saved to the database
+// the first time a coach opens the Hub, so it shows everywhere (sheets, research, attendance %).
+const ATT_ADD = {
+  "2026-12-08": ["hs-maya-morales","hs-ella-stacy","hs-case-bramer","jh-claire-bauer","jh-eva-morales","jh-tynlee-becker","hs-dietrich-payne","hs-gabe-holt",
+    "hs-elijah-justice","jh-wesley-weigle","jh-wyatt-kelp","jh-jorge-marcial","hs-lillian-weigle","jh-celie-bush","jh-mia-zimmerman","hs-landon-dennis",
+    "hs-chris-ingram","hs-adler-payne","hs-gavin-ellis","jh-kaci-howard","hs-donald-adams"],
+};
+function mergeAdd(v){
+  const out = (v && typeof v === "object") ? JSON.parse(JSON.stringify(v)) : {}; let changed = false;
+  Object.entries(ATT_ADD).forEach(([d, ids]) => { const s = new Set(out[d] || []); ids.forEach(id => { if (!s.has(id)) { s.add(id); changed = true; } }); out[d] = [...s].sort(); });
+  return {out, changed};
+}
+let ADD_SAVED = false;
+// As soon as the Hub data loads: put the added days in memory for every page (sheets, research), and save once if a coach is signed in
+let ADD_TRIES = 0; const addTimer = setInterval(() => { const bk = window.HUB_BYKEY; if (++ADD_TRIES > 600) clearInterval(addTimer); if (!bk) return;
+  const m = mergeAdd(bk.attendance); if (m.changed) { bk.attendance = m.out; addTimer.pend = true; }
+  if (typeof canPost !== "undefined" && canPost) { clearInterval(addTimer); if (addTimer.pend && !ADD_SAVED) { ADD_SAVED = true; saveKey("attendance", bk.attendance).catch(e => { ADD_SAVED = false; console.warn("attendance add", e); }); } }
+  else if (ADD_TRIES > 30) clearInterval(addTimer); }, 1000);
+const data = () => { const bk = window.HUB_BYKEY || null, v = bk && bk.attendance;
+  if (v !== SRC) { SRC = v; const m = mergeAdd(v); DATA = m.out;
+    if (m.changed && bk && !ADD_SAVED && typeof canPost !== "undefined" && canPost) { ADD_SAVED = true;   // write it once so it's in the database for good
+      saveKey("attendance", DATA).then(() => { bk.attendance = DATA; SRC = DATA; }, e => { ADD_SAVED = false; console.warn("attendance add", e); }); } }
+  return DATA; };
 const A = id => ATHLETES.find(a=>a.id===id);
 const todayIso = () => iso(today);
 const day = () => AT.d || todayIso();
