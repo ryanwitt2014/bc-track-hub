@@ -199,9 +199,75 @@ function coachrec(){
 }
 
 /* ---------- Development page ---------- */
-const DEV = () => { const L = []; if (R()) L.push({key: "2026-JH", label: "2026 · Junior High Track", data: R()}); if (window.XC26) L.push({key: "2026-XC", label: "2026 · JH Cross Country", xc: true, data: XC26.data}); return L; };
-const FIELD = e => ["HJ","LJ","SP","DT"].includes(e);
-const GROUP = {"100":"Sprints","200":"Sprints","400":"Sprints","800":"Distance","1600":"Distance","100H":"Hurdles","110H":"Hurdles","HJ":"Jumps","LJ":"Jumps","SP":"Throws","DT":"Throws"};
+const DEV = () => { const L = []; if (R()) L.push({key: "2026-JH", label: "2026 · Junior High Track", data: R()});
+  try { const H = hsDev(); if (H) L.push({key: "2026-HS", label: "2026 · High School Track (before Coach Witt)", data: H, hs: true}); } catch(e) { console.warn("HS development", e); } if (window.XC26) L.push({key: "2026-XC", label: "2026 · JH Cross Country", xc: true, data: XC26.data}); return L; };
+const FIELD = e => ["HJ","LJ","PV","SP","DT"].includes(e);
+const GROUP = {"100":"Sprints","200":"Sprints","400":"Sprints","800":"Distance","1600":"Distance","3200":"Distance","100H":"Hurdles","110H":"Hurdles","300H":"Hurdles","HJ":"Jumps","LJ":"Jumps","PV":"Jumps","SP":"Throws","DT":"Throws"};
+
+/* ---------- 2026 HS season in the same shape as the JH data (Dec 9 · Coach Witt: see where the returning staff's groups were already strong) ---------- */
+let HSDEV = null;
+function hsDev(){
+  if (HSDEV) return HSDEV; if (!window.HS26 || !Array.isArray(HS26.meets)) return null;
+  const EVN = {"100":"100m","200":"200m","400":"400m","800":"800m","1600":"1600m","3200":"3200m","100H":"100m Hurdles","110H":"110m Hurdles","300H":"300m Hurdles","HJ":"High Jump","LJ":"Long Jump","PV":"Pole Vault","SP":"Shot Put","DT":"Discus",
+    "4x100":"4×100 Relay","4x200":"4×200 Relay","4x400":"4×400 Relay","4x800":"4×800 Relay","SMR800":"Sprint Medley","DMR":"Distance Medley","SHR":"Shuttle Hurdles"};
+  const meets = HS26.meets.filter(m => !m.indoor).map(m => ({d: m.d, k: m.k, s: m.s, n: m.n, url: m.url, type: m.type}));
+  const MK = Object.fromEntries(meets.map(m => [m.k, m]));
+  const slug = n => "x-" + String(n).toLowerCase().replace(/[^a-z]+/g, "-");
+  const athletes = {}, relays = [];
+  HS26.meets.filter(m => !m.indoor).forEach(m => (m.rows || []).forEach(r => {
+    if (r.relay || /^4x|SMR|DMR|SHR/.test(r.e)) { if (r.v != null) relays.push({g: r.g, ev: r.e, d: m.d, m: m.k, pl: r.pl, mk: r.m, v: r.v, div: r.div || ""}); return; }
+    if (!GROUP[r.e]) return;
+    const key = r.id || slug(r.name), a = athletes[key] = athletes[key] || {name: r.name, g: r.g, gr: r.gr, id: r.id || null, res: {}, stats: {}, prior: {}, hon: []};
+    const L = a.res[r.e] = a.res[r.e] || [], prev = L.find(x => x.m === m.k);
+    const row = {d: m.d, m: m.k, pl: r.pl, mk: r.m, v: r.v, div: r.div || ""};
+    if (!prev) L.push(row); else if (r.v != null && (prev.v == null || (FIELD(r.e) ? r.v > prev.v : r.v < prev.v))) Object.assign(prev, row);   // best mark of the day (prelim vs final)
+  }));
+  // A relay = our fastest team in each event at each meet
+  const seen = {}; relays.sort((x, y) => x.v - y.v).forEach(r => { const k = r.g + r.ev + r.m; r.ab = seen[k] ? "B" : "A"; seen[k] = 1; });
+  const fmt = (e, v) => FIELD(e) ? `${Math.floor(v / 12)}' ${+(v % 12).toFixed(2)}"` : v >= 60 ? `${Math.floor(v / 60)}:${(v % 60).toFixed(2).padStart(5, "0")}` : v.toFixed(2);
+  const all = [], grp = {}, LATE = "2026-05-08"; let sbs = 0, late = 0, lateN = 0;
+  Object.values(athletes).forEach(a => Object.entries(a.res).forEach(([e, L]) => {
+    L.sort((x, y) => x.d.localeCompare(y.d)); const ok = L.filter(r => r.v != null); if (!ok.length) return;
+    let best = ok[0], n = 0; ok.slice(1).forEach(r => { if (FIELD(e) ? r.v > best.v : r.v < best.v) { best = r; n++; } }); sbs += n;
+    const st = {n: ok.length, first: ok[0].mk, best: best.mk, bestM: best.m, bestD: best.d, sbs: n};
+    if (ok.length >= 2) { st.imp = Math.round(better(e, best.v, ok[0].v) * 10) / 10; const dv = best.v - ok[0].v;
+      st.impTxt = FIELD(e) ? `${dv >= 0 ? "+" : "−"}${+Math.abs(dv).toFixed(2)}"` : `${dv <= 0 ? "−" : "+"}${Math.abs(dv).toFixed(2)}s`;
+      all.push(st.imp); (grp[GROUP[e]] = grp[GROUP[e]] || []).push(st.imp); }
+    if (ok.length >= 3) { lateN++; if (best.d >= LATE) late++; }
+    a.stats[e] = st;
+    const conf = L.find(r => MK[r.m] && MK[r.m].type === "conf" && !r.div), sec = L.find(r => MK[r.m] && MK[r.m].type === "post" && /^sec/.test(r.m));
+    if (conf && conf.pl && conf.pl <= 3) a.hon.push({k: "conf", t: `HCC ${ord(conf.pl)} · ${EVN[e]}`, note: conf.mk});
+    if (sec && sec.pl && sec.pl <= 3) a.hon.push({k: "sec", t: `Sectional ${ord(sec.pl)} · ${EVN[e]}`, note: sec.mk});
+  }));
+  const relM = ["G-4x100","G-4x400","G-4x800","B-4x100","B-4x400","B-4x800"].map(k => { const [g, ev] = k.split("-");
+    const rs = relays.filter(r => r.g === g && r.ev === ev && r.ab === "A" && !r.div).sort((x, y) => x.d.localeCompare(y.d)); if (rs.length < 2) return null;
+    const b = rs.reduce((m, r) => r.v < m.v ? r : m, rs[0]); return {k, first: rs[0].mk, best: b.mk, d: Math.round((rs[0].v - b.v) * 100) / 100}; }).filter(Boolean);
+  const imp = L => ({n: L.length, improved: L.filter(x => x > 0).length, median: Math.round(median(L) * 10) / 10});
+  HSDEV = {hs: true, meets, athletes, relays, evn: EVN, fmt,
+    metrics: {all: imp(all), groups: Object.fromEntries(Object.entries(grp).map(([k, L]) => [k, imp(L)])), yoy: {n: 0, improved: 0, median: 0, top: []}, late: {late, n: lateN}, relays: relM, sbs},
+    lateTxt: "on or after May 8 (Hoosier Conference, Logansport, Sectional, Regional)"};
+  return HSDEV;
+}
+
+/* HS: where are we already strong? Returning athletes only (still on the roster), by event group */
+function hsStrengths(D){
+  const G = ["Sprints","Hurdles","Distance","Jumps","Throws"], ath = Object.entries(D.athletes);
+  const back = ([id, a]) => a.id && A(a.id) && a.gr < 12;
+  const card = g => {
+    const ev = ath.filter(back).flatMap(([id, a]) => Object.entries(a.stats).filter(([e]) => GROUP[e] === g).map(([e, s]) => ({id, a, e, s, conf: a.res[e].find(r => (D.meets.find(m => m.k === r.m) || {}).type === "conf" && !r.div)})));
+    const m = D.metrics.groups[g] || {n: 0, improved: 0, median: 0};
+    const top = ev.slice().sort((x, y) => (x.conf ? x.conf.pl : 99) - (y.conf ? y.conf.pl : 99) || (y.s.n - x.s.n)).slice(0, 6);
+    const kids = new Set(ev.map(x => x.id)).size;
+    return `<div class="panel"><div class="bar"><h3 style="margin:0">${g}</h3><span class="muted">${kids} returning · ${m.n ? Math.round(m.improved / m.n * 100) + "% improved in-season" : "—"}</span></div>
+      ${top.length ? `<ul style="margin:8px 0 0;padding-left:18px">${top.map(x => `<li>${nm(x.a.id, x.a.name)} <span class="muted">(now ${x.a.gr + 1}th)</span> · ${esc(D.evn[x.e])}: <b class="mono">${esc(x.s.best)}</b>${x.conf && x.conf.pl ? ` · HCC ${ord(x.conf.pl)}` : ""}${x.s.imp > 0 ? ` <span class="muted">(${esc(x.s.impTxt)} in-season)</span>` : ""}</li>`).join("")}</ul>` : `<p class="note" style="margin:8px 0 0">No returning athletes with marks.</p>`}
+      <p class="note" style="margin:6px 0 0">Median in-season gain for the whole group (incl. seniors who graduated): ${m.n ? sgn(m.median) : "—"}.</p></div>`;
+  };
+  const rel = D.metrics.relays.map(r => `<li>${GN[r.k[0]]} ${esc(D.evn[r.k.slice(2)])}: ${esc(r.first)} → <b>${esc(r.best)}</b>${r.d > 0 ? ` (−${r.d.toFixed(2)}s)` : ""}</li>`).join("");
+  return `<div class="panel" style="border-left:4px solid var(--gold)"><div class="eyebrow">2026 HS · before you were head coach · same staff back</div><h2 style="margin:2px 0 4px">Where we're already strong</h2>
+      <p class="note" style="margin:0">Returning athletes only (on this year's roster), best 2026 mark and Hoosier Conference place. Group % = share of athlete-events that got better from first meet to season best.</p></div>
+    <div class="cw-grid2">${G.map(card).join("")}</div>
+    ${rel ? `<div class="panel"><h3 style="margin:0 0 6px">Relays (A team), first race → best</h3><ul style="margin:0;padding-left:18px">${rel}</ul></div>` : ""}`;
+}
 const median = a => { if (!a.length) return 0; const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m-1] + s[m]) / 2; };
 const better = (e, v, w) => FIELD(e) ? (v - w) / w * 100 : (w - v) / w * 100;   // % better than w
 const sgn = p => `${p > 0 ? "+" : ""}${p.toFixed(1)}%`;
@@ -210,14 +276,14 @@ const ab = m => AB[m.k] || m.s;
 
 function relayChart(D, key){
   const [g, ev] = key.split("-");
-  const rs = D.relays.filter(r => r.g === g && r.ev === ev && r.ab === "A" && r.v != null).sort((a, b) => a.d.localeCompare(b.d));
+  const rs = D.relays.filter(r => r.g === g && r.ev === ev && r.ab === "A" && r.v != null && !r.div).sort((a, b) => a.d.localeCompare(b.d));
   if (rs.length < 2) return "";
   const first = rs[0].v, best = Math.min(...rs.map(r => r.v)), span = (first - best) || 1;
   const M = Object.fromEntries(D.meets.map(m => [m.k, m]));
   return `<div class="panel"><div class="eyebrow">${GN[g]} ${esc(D.evn[ev])} · main relay</div><h3 style="margin:2px 0 0">${esc(rs[0].mk)} → ${esc(D.relays.find(r => r.v === best && r.g === g && r.ev === ev).mk)} <span class="cw-w">−${(first - best).toFixed(2)}s</span></h3>
     <p class="note" style="margin:2px 0 0">Bar = seconds faster than the opening race.</p>
     <div class="cw-chart" role="list">${rs.map(r => { const drop = first - r.v; const w = Math.max(0, drop / span * 100);
-      return `<div class="cw-row" role="listitem" title="${esc(M[r.m].n)}: ${esc(r.mk)} (${r.legs.map(esc).join(", ")})"><span class="lab"><a href="${esc(M[r.m].url)}" target="_blank" rel="noopener">${esc(M[r.m].s)}</a></span><span class="cw-track" aria-hidden="true"><i style="width:${w.toFixed(1)}%"></i></span><span class="val">${esc(r.mk)}${drop > 0 ? ` <span class="muted">−${drop.toFixed(2)}</span>` : drop < 0 ? ` <span class="muted">+${(-drop).toFixed(2)}</span>` : ""}</span></div>`; }).join("")}</div>
+      return `<div class="cw-row" role="listitem" title="${esc(M[r.m].n)}: ${esc(r.mk)} ${r.legs ? "(" + r.legs.map(esc).join(", ") + ")" : ""}"><span class="lab"><a href="${esc(M[r.m].url)}" target="_blank" rel="noopener">${esc(M[r.m].s)}</a></span><span class="cw-track" aria-hidden="true"><i style="width:${w.toFixed(1)}%"></i></span><span class="val">${esc(r.mk)}${drop > 0 ? ` <span class="muted">−${drop.toFixed(2)}</span>` : drop < 0 ? ` <span class="muted">+${(-drop).toFixed(2)}</span>` : ""}</span></div>`; }).join("")}</div>
     <p class="note" style="margin:6px 0 0">B relays (a second team in the same race) aren't counted.</p></div>`;
 }
 
@@ -268,7 +334,7 @@ function kidCharts(D){
   if (!CW.kid || !D.athletes[CW.kid]) CW.kid = (L.find(([, a]) => a.name === "Landon Dennis") || L[0])[0];
   const a = D.athletes[CW.kid], M = Object.fromEntries(D.meets.map(m => [m.k, m]));
   const toTxt = (e, v) => FIELD(e) ? `${Math.floor(v / 12)}' ${+(v % 12).toFixed(2)}"` : v >= 60 ? `${Math.floor(v / 60)}:${(v % 60).toFixed(2).padStart(5, "0")}` : v.toFixed(2);
-  const evs = ["100","200","400","800","1600","100H","110H","HJ","LJ","SP","DT"].filter(e => a.res[e] && a.res[e].filter(r => r.v != null).length);
+  const evs = ["100","200","400","800","1600","3200","100H","110H","300H","HJ","LJ","PV","SP","DT"].filter(e => a.res[e] && a.res[e].filter(r => r.v != null).length);
   return `<div class="panel"><div class="bar"><h2>One kid's season</h2><label class="cw-sel no-print">Athlete <select onchange="CW.kid=this.value;render()">${L.map(([id, x]) => `<option value="${id}" ${id === CW.kid ? "selected" : ""}>${esc(x.name)} (${x.g === "G" ? "G" : "B"}, ${x.gr}th)</option>`).join("")}</select></label></div>
     <p class="note" style="margin:2px 0 8px">${nm(CW.kid, a.name)} · every meet, every event. Up = better, gold dot = season best.</p>
     <div class="cw-grid2">${evs.map(e => { const rs = a.res[e].filter(r => r.v != null), s = a.stats[e] || {};
@@ -341,10 +407,11 @@ function develop(){
   if (cur.xc) return xcDevelop(L, cur);
   return `${back}<div class="stack cw-print"><div class="bar"><div><div class="eyebrow">Coach Ryan Witt · athlete development</div><h1>Development</h1></div>
       <div class="cw-sel no-print"><label>Season <select onchange="CW.yr=this.value;render()">${L.map(x => `<option value="${x.key}" ${x.key === cur.key ? "selected" : ""}>${esc(x.label)}</option>`).join("")}</select></label><a class="btn sm" href="#coachrec">Coaching record →</a></div></div>
+    ${cur.hs ? hsStrengths(D) : ""}
     ${trackScore(D)}
-    <details class="cw-more"><summary>More detail: AD summary, relays, each kid, every event</summary>
-    ${adCase(D)}
-    <div><h2 style="margin-bottom:10px">Relays through the season</h2><div class="cw-grid2">${["G-4x100","G-4x400","B-4x100","B-4x400"].map(k => relayChart(D, k)).join("")}</div></div>
+    <details class="cw-more"><summary>More detail: ${cur.hs ? "" : "AD summary, "}relays, each kid, every event</summary>
+    ${cur.hs ? "" : adCase(D)}
+    <div><h2 style="margin-bottom:10px">Relays through the season</h2><div class="cw-grid2">${(cur.hs ? ["G-4x100","G-4x400","G-4x800","B-4x100","B-4x400","B-4x800"] : ["G-4x100","G-4x400","B-4x100","B-4x400"]).map(k => relayChart(D, k)).join("")}</div></div>
     <div><h2 style="margin-bottom:10px">Kids through the season</h2><div class="cw-grid2">${trendChart(D, "G")}${trendChart(D, "B")}</div></div>
     ${kidCharts(D)}
     ${athTable(D)}
@@ -374,9 +441,10 @@ function trackScore(D){
     {how: "Same as above, girls only.", lv: "Working 75%+ \u00b7 Watch 60\u201374% \u00b7 Needs work under 60%", q: "Girls improving?", v: `${pc(gG.filter(s => s.imp > 0).length, gG.length)}%`, goal: "75%+", st: lvl(pc(gG.filter(s => s.imp > 0).length, gG.length), 75, 60)},
     {how: "Same as above, boys only.", lv: "Working 75%+ \u00b7 Watch 60\u201374% \u00b7 Needs work under 60%", q: "Boys improving?", v: `${pc(gB.filter(s => s.imp > 0).length, gB.length)}%`, goal: "75%+", st: lvl(pc(gB.filter(s => s.imp > 0).length, gB.length), 75, 60)},
     {how: "Athletes who did the same event in an earlier season (athletic.net season records). This season's best vs. their most recent earlier-season best. Confirmed bad old marks are left out.", lv: "Working 80%+ \u00b7 Watch 60\u201379% \u00b7 Needs work under 60%", q: "Do returners beat last year?", v: `${X.yoy.improved} of ${X.yoy.n}`, goal: "80%+", st: lvl(pc(X.yoy.improved, X.yoy.n), 80, 60)},
-    {how: "Athletes with 3+ marks in an event. The share whose season best came on or after May 7 (Delphi, WCJC, Regional, State).", lv: "Working 50%+ \u00b7 Watch 35\u201349% \u00b7 Needs work under 35%", q: "Are we peaking at the end?", v: `${pc(X.late.late, X.late.n)}% of bests in the last 3 weeks`, goal: "50%+", st: lvl(pc(X.late.late, X.late.n), 50, 35)},
+    {how: "Athletes with 3+ marks in an event. The share whose season best came " + (D.lateTxt || "on or after May 7 (Delphi, WCJC, Regional, State)") + ".", lv: "Working 50%+ \u00b7 Watch 35\u201349% \u00b7 Needs work under 35%", q: "Are we peaking at the end?", v: `${pc(X.late.late, X.late.n)}% of bests in the last 3 weeks`, goal: "50%+", st: lvl(pc(X.late.late, X.late.n), 50, 35)},
     {how: "A relays only (our fastest team in each meet; B relays never count). First race of the season vs. the best.", lv: "Working = every relay faster \u00b7 Watch = at least half \u00b7 Needs work = fewer than half", q: "Are the main relays faster?", v: `${relUp} of ${X.relays.length}`, goal: "all", st: relUp === X.relays.length ? "good" : relUp * 2 >= X.relays.length ? "ok" : "bad"},
   ];
+  if (!X.yoy.n) { const i = items.findIndex(it => /returners beat last year/i.test(it.q)); if (i >= 0) items.splice(i, 1); }
   const flat = ath.flatMap(([id, a]) => Object.entries(a.stats).filter(([, s]) => s.imp != null && s.imp <= 0 && s.n >= 3).map(([e, s]) => { const ok = a.res[e].filter(r => r.v != null); return `<li>${nm(id, a.name)} · ${esc(D.evn[e] || e)}: best was the first meet, <b class="mono">${esc(ok[0].mk)}</b>; after that <span class="mono">${ok.slice(1).map(r => esc(r.mk)).join(", ")}</span></li>`; }));
   return `<div class="panel"><h2 style="margin:0">Is it working?</h2>${scoreList(items)}</div>
     <div class="cw-grid2">${trendChart(D, "G")}${trendChart(D, "B")}</div>
