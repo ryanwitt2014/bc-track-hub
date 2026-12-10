@@ -26,7 +26,10 @@ function build(lv){
     else if (L) { c = "l"; t = "Lactate: " + L.t.replace(/\s*\(.*\)/, ""); tip = L.t + " · " + L.why; }
     else if (s >= BREAK[0] && s <= BREAK[1]) { t = dow === 1 ? "Break" : ""; tip = "Winter break: no team practices, athlete-led optional work only"; }
     else if (meets[add(s, -1)] || lac[add(s, -1)]) { t = "Recover"; tip = "Day after a " + (meets[add(s, -1)] ? "meet" : "lactate workout") + ": easy, warm-up, drills, mobility"; }
-    else if (meets[add(s, 1)]) { t = "Pre-meet"; tip = "Day before a meet: short, sharp and fresh"; }
+    // Dec 10 (Coach Witt, "as Holler as possible"): in Holler's two-meet week the day before a meet is a speed day
+    // (Mon high · Tue meet · Wed recovery · Thu high · Fri meet · Sat rest). The day AFTER is the sprint holiday (above).
+    else if (meets[add(s, 1)] && dow !== 0 && dow !== 6) { c = "y"; t = dow === 4 ? "Timed Thursday" : "Speed"; tip = (dow === 4 ? "Timed Thursday" : "Speed day") + " before a meet: low volume, full rest (Holler: the day before a meet is a speed day; the day after is the sprint holiday)"; }
+    else if (meets[add(s, 1)]) { t = ""; tip = "Rest (meet tomorrow)"; }
     else if (dow === 4) { c = "y"; t = "Timed Thursday"; tip = "Timed Thursday: 10m flies on the gates. Record, Rank, Publish"; }
     else if (dow === 2) { c = "y"; t = ins ? "Speed" : "X-Factor"; tip = ins ? "Speed day: starts, acceleration, max velocity" : "Starts + X-Factor + technique"; }
     else if (dow === 0) { t = ""; tip = "Rest"; }
@@ -74,6 +77,6 @@ SC.coachTab = function(){
     ${LEG}
     <div class="sc-tot"><div style="background:#ffe680">${cnt.y} speed days</div><div style="background:#c62828;color:#fff">${cnt.l} lactate workouts</div><div style="background:#f4a3a3">${cnt.r} meet days</div><div style="background:#d6efd8">${cnt.g} green days</div></div>
     <div class="sc-ms">${months}</div>
-    <p class="note" style="margin:8px 0 0">${esc(CFG[SC.lv].label)}. Meets come from the Schedule and lactate days from the Holler lactate plan, so changing a date there updates this calendar. The day after a meet or lactate workout and the day before a meet are always green. Tap or hover a day for details.</p>`;
+    <p class="note" style="margin:8px 0 0">${esc(CFG[SC.lv].label)}. Meets come from the Schedule and lactate days from the Holler lactate plan, so changing a date there updates this calendar. The day after a meet or lactate workout is always green (Holler&#39;s sprint holiday). The day before a meet is a speed day, like Holler&#39;s two-meet week: Mon speed · Tue meet · Wed recovery · Thu speed · Fri meet · Sat rest. Tap or hover a day for details.</p>`;
 };
 })();
