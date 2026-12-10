@@ -247,7 +247,7 @@ const THX = {
    11:[S("Dumbbell or barbell bench press","3 × 4","Record working weight, reps and RPE. Not a max."),S("Band external rotations","2 × 12")]},
   thu:{
    1:[S("Medicine ball chest passes","3 × 10","Explosive: every rep fast."),S("Farmer's carries","3 × 20 yd"),S("Dumbbell overhead press","3 × 8"),S("Band face pulls","3 × 12")],
-   2:[S("Rotational medicine ball scoop toss","3 × 4/side"),S("Backward overhead medicine ball toss","3 × 3"),S("Band woodchops","2 × 10/side"),S("Dumbbell overhead press","3 × 8"),S("Band face pulls","2 × 12")],
+   2:[S("Medicine ball chest passes","3 × 5","Explosive: step and throw every rep as hard as you can."),S("Medicine ball shot put-style press","3 × 4/side","Power position, legs first, punch up and out."),S("Seated medicine ball chest throw","3 × 4","Upper body only: fast arms."),S("Forward underhand medicine ball toss","3 × 3","Squat, explode, throw up and out for distance."),S("Band face pulls","2 × 12")],   // Dec 9 (Coach Witt): scoop + backward overhead tosses out, throw-specific work in
    3:[S("Rotational medicine ball scoop toss","3 × 4/side"),S("Backward overhead medicine ball toss","3 × 4"),S("Band or cable woodchops","2 × 10/side"),S("Dumbbell overhead press","3 × 8"),S("Band face pulls","2 × 12")],
    6:[S("Rotational medicine ball scoop toss","3 × 4/side"),S("Backward overhead medicine ball toss","3 × 4"),S("Landmine rotations","2 × 6/side","New this week."),S("Dumbbell overhead press","3 × 8"),S("Band face pulls","2 × 12")],
    7:[S("Rotational medicine ball scoop toss","3 × 4/side"),S("Backward overhead medicine ball toss","3 × 4"),S("Landmine rotations","2 × 6/side"),S("Dumbbell overhead press or landmine press","3 × 6"),S("Band face pulls","2 × 12")],
@@ -266,7 +266,7 @@ const THX = {
    10:[S("Medicine ball shot put-style press","2 × 3/side"),S("Medicine ball chest passes","2 × 4")],
    11:[]},
   thu:{
-   2:[S("Rotational medicine ball scoop toss","2 × 3/side","Light ball."),S("Band woodchops","2 × 8/side")],
+   2:[S("Medicine ball chest passes","2 × 5","Light ball. Explosive."),S("Medicine ball shot put-style press","2 × 3/side","Light ball."),S("Forward underhand medicine ball toss","2 × 3","Light ball.")],   // Dec 9: same swap as HS
    3:[S("Rotational medicine ball scoop toss","2 × 3/side"),S("Band woodchops","2 × 8/side")],
    6:[S("Rotational medicine ball scoop toss","2 × 3/side"),S("Band woodchops","2 × 8/side")],
    7:[S("Rotational medicine ball scoop toss","2 × 3/side"),S("Backward overhead medicine ball toss","2 × 3","Light ball; only with space and a coach calling throws."),S("Band woodchops","2 × 8/side")],
@@ -293,7 +293,9 @@ const lessSet = s => String(s).replace(/(^|up to\s)(\d)(?:–(\d))?(\s*[×x])/i,
 const twoSets = s => String(s).replace(/^(\d)(?:–\d)?(\s*[×x])/, (m0, a, b) => Math.min(2, +a) + b);
 (function shareWeightRoom(){
   ["HS","JH"].forEach(lv => ["tue","thu"].forEach(dn => Object.entries((lv==="JH"?JH:HS)[dn]).forEach(([n, src]) => {
-    const T = teamLift(lv, +n, dn==="tue" ? "Tue" : "Thu"); if (!T) return;
+    let T = teamLift(lv, +n, dn==="tue" ? "Tue" : "Thu");
+    if (T && T.none && dn==="thu") { const TT = teamLift(lv, +n, "Tue"); if (TT && !TT.none) T = TT; }   // Dec 9 (Coach Witt): throwers lift Tue AND Thu; a no-lift Thursday repeats Tuesday's team lift
+    if (!T) return;
     if (T.none) { src.s = []; src.lift = {name:"No lift today (the team lifts Tuesday)", none:true}; src.e = (THX[lv][dn][n] || []).length ? THX[lv][dn][n] : src.e; src.a = null; if (lv==="HS") src.rounds = 2; return; }   // no-lift Thursday: throws block 2 times through (as on Dec 3)
     let rows = T.rows, mod = T.mod;
     if (src.t && lv==="HS" && T.code!=="SWdec3") mod = "light";              // testing day: tests replace most of the lifting (not the 3-set week of Dec 7)

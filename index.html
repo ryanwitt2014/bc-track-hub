@@ -2345,7 +2345,7 @@ const sessOf = (d, lv) => (d && d.sess && d.sess[lv==="Both"?"HS":lv]) || null;
 const isCoachLed = (d, lv) => { const s = sessOf(d, lv); return !!s && (s.kind==="coach" || s.kind==="coachq" || s.kind==="official" || s.kind==="tent" || s.kind==="early"); };
 function sessBadge(d, lv){
   const S = sessOf(d, lv); if (!S || !SESS_K[S.kind]) return "";
-  return `<span class="sess ${SESS_K[S.kind][1]}">${esc(SESS_K[S.kind][0])}</span>${S.flag && canPost ? `<span class="sess-flag" title="${esc(S.flag)}">⚑ check</span>` : ""}`;
+  return `<span class="sess ${SESS_K[S.kind][1]}">${esc(SESS_K[S.kind][0])}</span>`;
 }
 const DIST_G = ["Distance","Mid Distance"];
 function sessInfo(d, lv, g){
@@ -2354,7 +2354,7 @@ function sessInfo(d, lv, g){
   if (ttl && S.kind!=="rest") bits.push(`<span><b>${esc(ttl)}</b>${S.cls ? " · " + esc(S.cls) : ""}</span>`);
   if (S.equip && canPost) bits.push(`<span>Equipment: ${esc(S.equip)}</span>`);
   if (S.note && canPost) bits.push(`<span>Coach note: ${esc(S.note)}</span>`);
-  if (S.flag && canPost) bits.push(`<span class="flag">⚑ Review: ${esc(S.flag)}</span>`);
+  // Dec 9 (Coach Witt): no review/rules flags on any Hub page
   return bits.length ? `<div class="sess-info">${bits.join("")}</div>` : "";
 }
 const weekObj = (w, lv) => { const s = (w.days||[]).map(d=>sessOf(d, lv||"HS")).find(Boolean); return s && s.obj ? `<p class="wkobj"><b>${esc(s.wk||"")}</b>${s.wk?" · ":""}${esc(s.obj)}</p>` : ""; };
