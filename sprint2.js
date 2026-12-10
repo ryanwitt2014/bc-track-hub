@@ -79,6 +79,7 @@ const LAC = [
   {d:"2027-04-08", lv:"JH", k:"450", t:"JH 450m 4×4 Predictor", why:"First JH lactate day: past the 3-week mark (Mar 25), a week before the first meet (Apr 15)."},
   {d:"2027-04-21", lv:"JH", k:"23", t:"JH 27-Second Drill (once this season)", why:"48 hours after the Apr 19 meet, 9 days before the Bison Invitational."},
   {d:"2027-04-26", lv:"JH", k:"600", t:"JH 600m 4×4 Predictor", why:"The hardest one, 5 days after the drill and 4 days before the Bison Invitational. Prepared 4×4 kids only."}];
+window.SP_LAC = LAC;   // Dec 10: the sprint season calendar (seasoncal.js) colors these days red
 const LACX = {
   "450": {how:"3 × 150m from a flying start, in spikes, with the wind. Groups of 3, walk back (3–4 min). Even pace: fast and loose, but definitely fast.", pred:"Add the three 150 times = predicted 4×4 split (16.0 + 16.0 + 16.0 → 48.0)."},
   "600": {how:"3 × 200m from a flying start, with the wind, 3 min rest. Run each like the first 200 of the 4×4: don't blast the first, don't fade the last.", pred:"Add the three 200 times × 0.67, + 2 sec = predicted 4×4 split."},

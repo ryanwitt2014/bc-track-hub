@@ -6218,6 +6218,7 @@ const views = {
           + fold("logins", "Hub Logins", "Who's opening the hub", () => loginsView())
           + fold("liftvid", "Lift videos", "Video links for each exercise", () => views._liftVid())
       : lockedFold(fold) + fold("attend", "Attendance", "Who's here today", () => window.AT ? AT.coachTab() : loading)
+        + fold("scal", "Sprint season calendar", "Holler traffic light · green rest · yellow speed · red lactate/meets", () => window.SCAL ? SCAL.coachTab() : loading)
         + fold("goalplan", "0.1% Goals", "Formula goals for every kid · select and send", () => window.GP ? GP.coachTab() : loading)
         + fold("goals", "Season goals", "Girls win HCC · school record chances", () => goalsView())
         + fold("assign", "Event assignments", "Drag kids onto events · ${MAX_EVENTS} max, relays count", () => views._asgEdit())
@@ -7913,7 +7914,8 @@ if (SB) {
 <script src="runsheet.js?v=12-10a"></script>
 <script src="intelligence.js?v=12-01a"></script>
 <script src="sprints.js?v=12-10a"></script>
-<script src="sprint2.js?v=12-04i"></script>
+<script src="sprint2.js?v=12-10a"></script>
+<script src="seasoncal.js?v=12-10a"></script>
 <script src="exlib.js?v=12-03w"></script>
 <script src="jh.js?v=12-04i"></script>
 <script src="throws.js?v=12-09c"></script>
