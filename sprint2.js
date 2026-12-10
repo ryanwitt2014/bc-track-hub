@@ -77,8 +77,8 @@ const LAC = [
   {d:"2027-02-19", lv:"HS", k:"450", t:"450m 4×4 Predictor #1", why:"First lactate day of the season (Holler: start about 3 weeks before the first meet). Week 1 of official practice, 2 weeks before WL Individuals (Mar 5). Saturday is the sprint holiday."},
   {d:"2027-03-17", lv:"HS", k:"450", t:"450m 4×4 Predictor #2", why:"After the early indoor meets and before HSR Finals."},
   {d:"2027-03-24", lv:"HS", k:"23", t:"23-Second Drill (once this season)", why:"Holler runs it once, near the competitive season. 3 days before HSR Finals (qualifiers only)."},
-  {d:"2027-04-15", lv:"HS", k:"600", t:"600m 4×4 Predictor", why:"The hardest one. Between the Apr 13 and Apr 20 meets, 5 days before the next meet."},
-  {d:"2027-04-22", lv:"HS", k:"450", t:"450m 4×4 Predictor #3 (optional)", why:"Check progress before the May championship meets. Skip it if legs are flat; meets already count."},
+  {d:"2027-03-31", lv:"HS", k:"600", t:"600m 4×4 Predictor", why:"The hardest one. Moved Dec 10 from Apr 15 (now the day before Charger Relays): the only open week before the Apr 6 outdoor opener, 6 days out. April is two meets a week, so the meets are the lactate work."},
+  // Dec 10: optional 450 #3 (Apr 22) dropped: it was the day before the Twin Lakes Relays; April meets cover lactate work.
   {d:"2027-03-26", lv:"JH", k:"450", t:"JH 450m 4×4 Predictor #1", why:"First JH lactate day (Holler: about 3 weeks before the first meet, Apr 15). Friday, so Saturday is the sprint holiday."},
   {d:"2027-04-08", lv:"JH", k:"450", t:"JH 450m 4×4 Predictor #2", why:"Progress check a week before the first meet (Apr 15)."},
   {d:"2027-04-21", lv:"JH", k:"23", t:"JH 27-Second Drill (once this season)", why:"48 hours after the Apr 19 meet, 9 days before the Bison Invitational."},
