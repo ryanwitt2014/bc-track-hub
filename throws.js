@@ -247,7 +247,7 @@ const THX = {
    11:[S("Dumbbell or barbell bench press","3 × 4","Record working weight, reps and RPE. Not a max."),S("Band external rotations","2 × 12")]},
   thu:{
    1:[S("Medicine ball chest passes","3 × 10","Explosive: every rep fast."),S("Farmer's carries","3 × 20 yd"),S("Dumbbell overhead press","3 × 8"),S("Band face pulls","3 × 12")],
-   2:[S("Medicine ball chest passes","3 × 5","Explosive: step and throw every rep as hard as you can."),S("Medicine ball shot put-style press","3 × 4/side","Power position, legs first, punch up and out."),S("Seated medicine ball chest throw","3 × 4","Upper body only: fast arms."),S("Forward underhand medicine ball toss","3 × 3","Squat, explode, throw up and out for distance."),S("Band face pulls","2 × 12")],   // Dec 9 (Coach Witt): scoop + backward overhead tosses out, throw-specific work in
+   2:[S("Medicine ball chest passes","3 × 5","To a partner. Explosive: step and throw every rep as hard as you can."),S("Vertical jumps","3 × 5","Jump as high as you can, stick the landing."),S("Medicine ball slams","3 × 5","Every rep fast."),S("Band face pulls","2 × 12")],   // Dec 9 (Coach Witt): tight space, keep it simple
    3:[S("Rotational medicine ball scoop toss","3 × 4/side"),S("Backward overhead medicine ball toss","3 × 4"),S("Band or cable woodchops","2 × 10/side"),S("Dumbbell overhead press","3 × 8"),S("Band face pulls","2 × 12")],
    6:[S("Rotational medicine ball scoop toss","3 × 4/side"),S("Backward overhead medicine ball toss","3 × 4"),S("Landmine rotations","2 × 6/side","New this week."),S("Dumbbell overhead press","3 × 8"),S("Band face pulls","2 × 12")],
    7:[S("Rotational medicine ball scoop toss","3 × 4/side"),S("Backward overhead medicine ball toss","3 × 4"),S("Landmine rotations","2 × 6/side"),S("Dumbbell overhead press or landmine press","3 × 6"),S("Band face pulls","2 × 12")],
@@ -266,7 +266,7 @@ const THX = {
    10:[S("Medicine ball shot put-style press","2 × 3/side"),S("Medicine ball chest passes","2 × 4")],
    11:[]},
   thu:{
-   2:[S("Medicine ball chest passes","2 × 5","Light ball. Explosive."),S("Medicine ball shot put-style press","2 × 3/side","Light ball."),S("Forward underhand medicine ball toss","2 × 3","Light ball.")],   // Dec 9: same swap as HS
+   2:[S("Medicine ball chest passes","2 × 5","To a partner. Light ball."),S("Vertical jumps","2 × 5","Stick the landing."),S("Medicine ball slams","2 × 5","Light ball.")],   // Dec 9: same as HS, lighter
    3:[S("Rotational medicine ball scoop toss","2 × 3/side"),S("Band woodchops","2 × 8/side")],
    6:[S("Rotational medicine ball scoop toss","2 × 3/side"),S("Band woodchops","2 × 8/side")],
    7:[S("Rotational medicine ball scoop toss","2 × 3/side"),S("Backward overhead medicine ball toss","2 × 3","Light ball; only with space and a coach calling throws."),S("Band woodchops","2 × 8/side")],
