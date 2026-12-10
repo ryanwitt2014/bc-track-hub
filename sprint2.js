@@ -72,11 +72,15 @@ window.sp2HurdleRelayHTML = function(){
 /* ---------------- In-season lactate workouts (Tony Holler / Feed the Cats) ----------------
    Only in season, few of them, far from meets. Meets count as lactate work. Shown on Workouts for S2 (and anyone a coach tags S2). */
 const LAC = [
-  {d:"2027-03-17", lv:"HS", k:"450", t:"450m 4×4 Predictor #1", why:"First lactate day of the season, after the early indoor meets and before HSR Finals."},
+  // Dec 10 (Coach Witt): Holler starts lactate ~3 weeks (at most a month) before the first meet. First HS meet Mar 5, but official
+  // practice starts Feb 15, so the first one goes in week 1 (Fri, so Saturday is the sprint holiday). JH: ~3 weeks before Apr 15.
+  {d:"2027-02-19", lv:"HS", k:"450", t:"450m 4×4 Predictor #1", why:"First lactate day of the season (Holler: start about 3 weeks before the first meet). Week 1 of official practice, 2 weeks before WL Individuals (Mar 5). Saturday is the sprint holiday."},
+  {d:"2027-03-17", lv:"HS", k:"450", t:"450m 4×4 Predictor #2", why:"After the early indoor meets and before HSR Finals."},
   {d:"2027-03-24", lv:"HS", k:"23", t:"23-Second Drill (once this season)", why:"Holler runs it once, near the competitive season. 3 days before HSR Finals (qualifiers only)."},
   {d:"2027-04-15", lv:"HS", k:"600", t:"600m 4×4 Predictor", why:"The hardest one. Between the Apr 13 and Apr 20 meets, 5 days before the next meet."},
-  {d:"2027-04-22", lv:"HS", k:"450", t:"450m 4×4 Predictor #2 (optional)", why:"Check progress before the May championship meets. Skip it if legs are flat; meets already count."},
-  {d:"2027-04-08", lv:"JH", k:"450", t:"JH 450m 4×4 Predictor", why:"First JH lactate day: past the 3-week mark (Mar 25), a week before the first meet (Apr 15)."},
+  {d:"2027-04-22", lv:"HS", k:"450", t:"450m 4×4 Predictor #3 (optional)", why:"Check progress before the May championship meets. Skip it if legs are flat; meets already count."},
+  {d:"2027-03-26", lv:"JH", k:"450", t:"JH 450m 4×4 Predictor #1", why:"First JH lactate day (Holler: about 3 weeks before the first meet, Apr 15). Friday, so Saturday is the sprint holiday."},
+  {d:"2027-04-08", lv:"JH", k:"450", t:"JH 450m 4×4 Predictor #2", why:"Progress check a week before the first meet (Apr 15)."},
   {d:"2027-04-21", lv:"JH", k:"23", t:"JH 27-Second Drill (once this season)", why:"48 hours after the Apr 19 meet, 9 days before the Bison Invitational."},
   {d:"2027-04-26", lv:"JH", k:"600", t:"JH 600m 4×4 Predictor", why:"The hardest one, 5 days after the drill and 4 days before the Bison Invitational. Prepared 4×4 kids only."}];
 window.SP_LAC = LAC;   // Dec 10: the sprint season calendar (seasoncal.js) colors these days red
@@ -94,7 +98,7 @@ function lactateHTML(){
   const nextMeet = (d, lv) => (typeof SCHEDULE!=="undefined" ? SCHEDULE : []).filter(m => m.level===lv && m.date > d).sort((a,b)=>a.date.localeCompare(b.date))[0];
   const prevMeet = (d, lv) => (typeof SCHEDULE!=="undefined" ? SCHEDULE : []).filter(m => m.level===lv && m.date < d).sort((a,b)=>b.date.localeCompare(a.date))[0];
   const gap = (a, b) => Math.round((parseD(b) - parseD(a))/864e5);
-  return P("In-season lactate workouts (Holler)", `<p style="margin:0 0 6px">Few, fast and far from meets. Lactate work happens in season only, never in winter. Meets with a 400 or 4×4 count as lactate days too, so these are all we add.</p>
+  return P("In-season lactate workouts (Holler)", `<p style="margin:0 0 6px">Few, fast and far from meets. Lactate work happens in season only, never in winter. Meets with a 400 or 4×4 count as lactate days too, so these are all we add. The first one comes about 3 weeks before the first meet (Holler: "around 3 weeks before first meet," never more than a month).</p>
       ${tbl(["Date","Level","Workout","Why this day","Nearest meets"], LAC.map(x => { const n = nextMeet(x.d, x.lv), p = prevMeet(x.d, x.lv);
         return [fd(x.d), x.lv, esc(x.t), esc(x.why), `${p ? esc(fd(p.date)) + " (" + gap(p.date, x.d) + " days before)" : "—"}<br>${n ? esc(fd(n.date)) + " (" + gap(x.d, n.date) + " days after)" : "—"}`]; }))}
       ${tbl(["Workout","How","Prediction"], Object.entries({"450m 4×4 Predictor":"450","600m 4×4 Predictor":"600","23-Second Drill":"23"}).map(([n,k]) => [n, esc(LACX[k].how), esc(LACX[k].pred)]))}
