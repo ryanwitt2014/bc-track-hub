@@ -92,7 +92,8 @@ function distPlan(ds, lv){
 function roster(area, ds, lv){
   // Dec 4: HS 800 runners run Timed Thursday with the sprinters every Thursday; JH distance kids only on JH speed Thursdays.
   const thu800 = a => area==="spr" && isThu(ds) && typeof planGroup==="function" && (planGroup(a)==="Mid Distance" || (a.level==="JH" && planGroup(a)==="Distance" && typeof JH_SPEED_THU!=="undefined" && JH_SPEED_THU.includes(ds)));
-  const A = AREAS[area], pool = ATHLETES.filter(a => a.level===lv && ((a.cats||[]).some(c => A.cats.includes(c)) || thu800(a)));
+  const flyKid = a => isThu(ds) && typeof planGroup==="function" && planGroup(a)==="Mid Distance";   // Dec 9: 800-and-under kids are with the sprinters on Thursdays, not on the run list
+  const A = AREAS[area], pool = ATHLETES.filter(a => a.level===lv && ((a.cats||[]).some(c => A.cats.includes(c)) || thu800(a)) && !(area==="dist" && flyKid(a)) && !(area==="dist" && typeof NOT_DIST!=="undefined" && NOT_DIST.has(a.id)));
   const att = (((window.HUB_BYKEY||{}).attendance)||{})[ds];
   let kids, how;
   if (att && att.length) { kids = pool.filter(a => att.includes(a.id)); how = "Here today (from attendance)"; }
@@ -191,7 +192,8 @@ function flyGrid(){
 }
 function seenKids(ds, lv){   // distance kids who've already been to practice this winter (attendance, or a logged workout)
   const both = ds < "2027-02-15";   // Dec 7 (Coach Witt): HS + JH on one pace list until the Feb 15 split
-  const pool = ATHLETES.filter(a => (both || a.level===lv) && (a.cats||[]).some(c => AREAS.dist.cats.includes(c)));
+  const pool = ATHLETES.filter(a => (both || a.level===lv) && (a.cats||[]).some(c => AREAS.dist.cats.includes(c))
+    && !(isThu(ds) && typeof planGroup==="function" && planGroup(a)==="Mid Distance") && !(typeof NOT_DIST!=="undefined" && NOT_DIST.has(a.id)));   // Dec 9: Thursday 800s are with the sprinters
   const att = ((window.HUB_BYKEY||{}).attendance) || {}, from = "2026-12-01", ids = new Set();
   Object.entries(att).forEach(([d, arr]) => { if (d >= from && d <= ds) (arr||[]).forEach(id => ids.add(id)); });
   pool.forEach(a => { if ((a.log||[]).some(l => (l.iso||"") >= from && (l.iso||"") <= ds)) ids.add(a.id); });
