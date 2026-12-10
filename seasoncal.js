@@ -1,5 +1,5 @@
 /* BC Track Hub · Sprint season calendar (Dec 10, 2026 · Coach Witt). Tony Holler / Feed the Cats traffic light:
-   GREEN = rest / recovery / low day · YELLOW = speed (Timed Thursday, X-Factor / starts Tuesday) · RED = lactate workout or meet.
+   GREEN = rest / recovery / low day · YELLOW = speed (Timed Thursday, X-Factor / starts Tuesday) · RED = meet · DARK RED = lactate workout on a non-meet day.
    Sprinters only. Built from SCHEDULE (meets) and SP_LAC (Holler lactate days in sprint2.js), so date changes flow through.
    Shown in Coaches → Today → Sprint season calendar. Uses index.html globals (SCHEDULE, parseD, iso, esc). */
 (function(){
@@ -23,7 +23,7 @@ function build(lv){
     const dow = parseD(s).getDay(), M = meets[s], L = lac[s], ins = s >= INSEASON;
     let c = "g", t = "", tip = "";
     if (M) { c = "r"; t = M.map(short).join(" + "); tip = "Meet (counts as lactate work): " + M.map(m => m.meet + (m.notes ? " · " + m.notes : "")).join(" + "); }
-    else if (L) { c = "r"; t = "Lactate: " + L.t.replace(/\s*\(.*\)/, ""); tip = L.t + " · " + L.why; }
+    else if (L) { c = "l"; t = "Lactate: " + L.t.replace(/\s*\(.*\)/, ""); tip = L.t + " · " + L.why; }
     else if (s >= BREAK[0] && s <= BREAK[1]) { t = dow === 1 ? "Break" : ""; tip = "Winter break: no team practices, athlete-led optional work only"; }
     else if (meets[add(s, -1)] || lac[add(s, -1)]) { t = "Recover"; tip = "Day after a " + (meets[add(s, -1)] ? "meet" : "lactate workout") + ": easy, warm-up, drills, mobility"; }
     else if (meets[add(s, 1)]) { t = "Pre-meet"; tip = "Day before a meet: short, sharp and fresh"; }
@@ -49,13 +49,13 @@ const CSS = `.sc-leg{display:flex;flex-wrap:wrap;gap:8px 14px;margin:6px 0 10px;
 .sc-ms{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.sc-m h3{margin:0 0 6px;font-size:15px}
 .sc-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.sc-h{font-size:11px;font-weight:700;text-align:center;color:var(--muted,#666)}
 .sc-d{min-height:52px;border-radius:5px;padding:3px 4px;font-size:10px;line-height:1.2;overflow:hidden;border:1px solid transparent}.sc-d b{display:block;font-size:12px}
-.sc-d.sc-cg{background:#d6efd8;color:#123d17}.sc-d.sc-cy{background:#ffe680;color:#4a3b00}.sc-d.sc-cr{background:#f4a3a3;color:#5a0d0d}.sc-d.sc-x{background:transparent;color:var(--muted,#999)}
+.sc-d.sc-cg{background:#d6efd8;color:#123d17}.sc-d.sc-cy{background:#ffe680;color:#4a3b00}.sc-d.sc-cl{background:#c62828;color:#fff}.sc-d.sc-cr{background:#f4a3a3;color:#5a0d0d}.sc-d.sc-x{background:transparent;color:var(--muted,#999)}
 .sc-d.sc-now{border:2px solid #004631}.sc-tot{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 10px}.sc-tot div{padding:6px 10px;border-radius:6px;font-size:13px}
 @media print{.sc-d{min-height:44px}.sc-ms{grid-template-columns:repeat(3,1fr)}}`;
-const LEG = `<div class="sc-leg"><span><i style="background:#d6efd8"></i><b>Green</b> · rest / recovery / low day</span><span><i style="background:#ffe680"></i><b>Yellow</b> · speed (Timed Thursday, X-Factor / speed Tuesday)</span><span><i style="background:#f4a3a3"></i><b>Red</b> · lactate workout or meet</span></div>`;
+const LEG = `<div class="sc-leg"><span><i style="background:#d6efd8"></i><b>Green</b> · rest / recovery / low day</span><span><i style="background:#ffe680"></i><b>Yellow</b> · speed (Timed Thursday, X-Factor / speed Tuesday)</span><span><i style="background:#f4a3a3"></i><b>Red</b> · meet</span><span><i style="background:#c62828"></i><b>Dark red</b> · lactate workout (no meet)</span></div>`;
 
 function cal(lv){
-  const day = build(lv), C = CFG[lv], today = iso(new Date()), cnt = {g:0, y:0, r:0};
+  const day = build(lv), C = CFG[lv], today = iso(new Date()), cnt = {g:0, y:0, r:0, l:0};
   Object.values(day).forEach(o => cnt[o.c]++);
   const a = parseD(C.start), b = parseD(C.end); let months = "";
   for (let y = a.getFullYear(), m = a.getMonth(); y < b.getFullYear() || (y === b.getFullYear() && m <= b.getMonth()); m === 11 ? (y++, m = 0) : m++) months += monthHTML(y, m, day, today);
@@ -72,7 +72,7 @@ SC.coachTab = function(){
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><div class="seg" role="group">${["HS","JH"].map(v => `<button type="button" aria-pressed="${SC.lv === v}" onclick="SCAL.set('${v}')">${v === "HS" ? "High School" : "Junior High"}</button>`).join("")}</div>
       <button type="button" class="btn sm" onclick="SCAL.print()">Print</button></div>
     ${LEG}
-    <div class="sc-tot"><div style="background:#ffe680">${cnt.y} speed days</div><div style="background:#f4a3a3">${cnt.r} lactate + meet days</div><div style="background:#d6efd8">${cnt.g} green days</div></div>
+    <div class="sc-tot"><div style="background:#ffe680">${cnt.y} speed days</div><div style="background:#c62828;color:#fff">${cnt.l} lactate workouts</div><div style="background:#f4a3a3">${cnt.r} meet days</div><div style="background:#d6efd8">${cnt.g} green days</div></div>
     <div class="sc-ms">${months}</div>
     <p class="note" style="margin:8px 0 0">${esc(CFG[SC.lv].label)}. Meets come from the Schedule and lactate days from the Holler lactate plan, so changing a date there updates this calendar. The day after a meet or lactate workout and the day before a meet are always green. Tap or hover a day for details.</p>`;
 };
