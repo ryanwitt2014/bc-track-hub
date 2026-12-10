@@ -764,6 +764,9 @@ const XF_WEEKS = {   // new drills every week (Coach Witt, Dec 3: keep it fun). 
   SP_WEEKS_HS.filter(w => w.n===2 && w.tue).forEach(w => ["out","in"].forEach(env => { const L = w.tue[env]; if (!L) return;
     const M = L.filter(r => !(r && r.tech)).map(r => r && r.str ? Object.assign({}, r, {n:"Everyone lifts today, right after X-Factor."}) : r);
     w.tue[env] = [...M, row("Equipment: grab hurdles and pole vault poles", "End of practice", {i:"tech", n:"After the weight room: bring them inside for future practices."})]; }));
+  // Dec 10 (Coach Witt): Thu Dec 10 = no hurdle / LJ / HJ / PV technique. Sprinters + Distance: sprint warm-up → 10m flies → optional weight room.
+  SP_WEEKS_HS.filter(w => w.n===2 && w.thu).forEach(w => ["out","in"].forEach(env => { const L = w.thu[env]; if (!L) return;
+    w.thu[env] = L.filter(r => !(r && r.tech)).map(r => r && r.str ? Object.assign({}, r, {opt:true, flex:true, n:"Optional today: weight room after the flies (light, controlled, never to failure). No hurdle / jump technique today. Not lifting? You're done after the cool-down."}) : r); }));
   // dated revisions (SP_REV): same rules
   Object.entries(SP_REV.HS).forEach(([ds, v]) => { const L = (v.sess||{}).out; if (!L) return;
     const wk = x => { const d = parseD(x.start); d.setDate(d.getDate()+6); return iso(d); }; const w = SP_WEEKS_HS.find(x => ds >= x.start && ds <= wk(x)); const dow = (parseD(ds).getDay()+6)%7;
@@ -871,7 +874,7 @@ function techBlocks(mo, env, g, a){
 }
 function strBlock(r){
   const S = STR[r.str]; if (!S) return "";
-  return `<details class="sp-tech"><summary><b>${r.home ? "Home strength (optional)" : "Team lift (whole team)"} · ${esc(S.n)}</b> · 30–35 min${r.mod?` · <span class="muted">${esc(STR_MOD[r.mod])}</span>`:""}</summary>
+  return `<details class="sp-tech"><summary><b>${r.home ? "Home strength (optional)" : r.opt ? "Optional: team lift" : "Team lift (whole team)"} · ${esc(S.n)}</b> · 30–35 min${r.mod?` · <span class="muted">${esc(STR_MOD[r.mod])}</span>`:""}</summary>
     <ul>${(r.home ? [["Split squat","2×8 each leg"],["Push-ups","2×8–12"],["Single-leg RDL (bodyweight)","2×8 each"],["Glute bridge","2×10"],["Dead bug + side plank","2×8 each / 2×20 s"]] : S.ex).map(([n,p])=>`<li>${esc(n)} <span class="mono">${esc(p)}</span></li>`).join("")}</ul>
     <p class="note" style="margin:4px 0 0"><b>Rest:</b> ${r.home ? "30–45 s between exercises." : "60–90 s between sets of the first two lifts; 30–45 s between the rest (as a circuit)."}</p>
     <p class="note" style="margin:4px 0 0">${esc(r.home ? "Bodyweight at home. Stop well before failure." : S.note)} ${r.n?esc(r.n):""} Supervised and individualized; never to failure.</p></details>`;
@@ -1049,7 +1052,7 @@ SP.runBlocks = function(ds, lv, env){ return withLv(lv==="JH" ? "JH" : "HS", () 
   const repsOf = p => { let n = 0; String(p||"").replace(/(\d+)\s*[×x]\s*\d+/g, (_, a) => { n += +a; return _; }); return n || (+(String(p).match(/^(\d+)\s*reps?/)||[])[1] || 0); };
   const blocks = rows.map(r => {
     if (r.wu) return {name: "Standard warm-up", t: WU_TIME[CUR_LV], rx: WARMUP.map(x => x[0] + " (" + x[1] + "): " + x[2])};
-    if (r.str) { const s2 = STR[r.str]; return {name: "Team lift · " + s2.n, t: "30–35 min", rx: s2.ex.map(e=>e[0]+" "+e[1]), tip: [r.mod ? STR_MOD[r.mod] : "", r.n||""].filter(Boolean).join(" ")}; }
+    if (r.str) { const s2 = STR[r.str]; return {name: (r.opt ? "Optional: team lift · " : "Team lift · ") + s2.n, t: "30–35 min", rx: s2.ex.map(e=>e[0]+" "+e[1]), tip: [r.mod ? STR_MOD[r.mod] : "", r.n||""].filter(Boolean).join(" ")}; }
     if (r.lift) { const Lf = (typeof LIFTS!=="undefined" && LIFTS[r.lift]) || {name:r.lift, ex:[]}; return {name: r.x + " · " + Lf.name, t: r.p, rx: Lf.ex.map(e=>e[0]+" "+e[1]), rest: Lf.rest||""}; }
     if (r.tech) return {name: r.x, t: r.p, rx: [
       "S1/S2 sprints: " + (SPRINT_TECH[w.mo]||[]).map(x=>x[0]).join("; "),
@@ -1330,7 +1333,7 @@ SP.coachTab = function(){
 /* ---------- Workouts page: every sprint day shows under Sprints / Hurdles / Long Jump / High Jump / Pole Vault (display only, never saved into the posted weeks) ---------- */
 const jlTag = r => r.jl ? ` [${r.jl.length===1 ? "Level "+r.jl[0]+" only" : "Level "+r.jl[0]+"+"}]` : "";
 const liftLine = r => { const L = typeof LIFTS!=="undefined" && LIFTS[r.lift]; return L ? `${r.x || L.name}${r.p?" ("+r.p+")":""}: ${(L.rows||L.ex||[]).map(e=>Array.isArray(e)?e.slice(0,2).join(" "):e).join(", ")}` : (r.x || r.lift); };
-const plain = r => r.wu ? `Standard ${CUR_LV==="JH"?"junior high":"sprint"} warm-up: ${WU_TIME[CUR_LV]}` : r.lift ? liftLine(r) : r.str ? `Weight room (${STR[r.str].n}, 30–35 min${r.mod?"; "+STR_MOD[r.mod].replace(/\.$/,"").replace(/:/g," ·"):""}): ${STR[r.str].ex.map(e=>e[0]+" "+e[1]).join(", ")}` : `${r.x}${r.p?": "+r.p:""}${r.r?" · rest "+r.r:""}${r.i&&INT[r.i]?" · "+INT[r.i][0]:""}${r.g?" ("+r.g.join("/")+")":""}${jlTag(r)}`;
+const plain = r => r.wu ? `Standard ${CUR_LV==="JH"?"junior high":"sprint"} warm-up: ${WU_TIME[CUR_LV]}` : r.lift ? liftLine(r) : r.str ? `${r.opt ? "Optional: " : ""}Weight room (${STR[r.str].n}, 30–35 min${r.mod?"; "+STR_MOD[r.mod].replace(/\.$/,"").replace(/:/g," ·"):""}): ${STR[r.str].ex.map(e=>e[0]+" "+e[1]).join(", ")}` : `${r.x}${r.p?": "+r.p:""}${r.r?" · rest "+r.r:""}${r.i&&INT[r.i]?" · "+INT[r.i][0]:""}${r.g?" ("+r.g.join("/")+")":""}${jlTag(r)}`;
 const SG = ["Sprints","Hurdles","Long Jump","High Jump","Pole Vault"];
 // "3 valid timed reps each" → "3 × flying 10m, timed" (was printing "10mvalid timed reps each")
 const flyTail = t => { t = String(t||"").trim().replace(/^valid timed reps each\b/i, "timed").replace(/^[,·]\s*/, ""); return t ? ", " + t : ""; };

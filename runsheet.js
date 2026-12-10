@@ -29,6 +29,7 @@ const css = `
 .sheet.rs .rs-box{border:1px solid #999;padding:5px 7px;font-size:11px;margin-bottom:6px}
 .sheet.rs .rs-lines div{border-bottom:1px solid #999;height:20px}
 .sheet.rs .rs-fly td{height:26px}
+.sheet.rs .rs-fly.big td{height:21px;padding-top:0;padding-bottom:0}
 .sheet.rs td.mono{font-family:var(--mono);white-space:nowrap}
 .sheet.rs .rs-warn{color:#8a2a12;font-weight:700}
 `;
@@ -40,6 +41,9 @@ const RS = window.RS = {d:null, lv:"HS", start:"15:30", end:"17:15", env:"out", 
 const isThu = ds => { try { return parseD(ds).getDay()===4; } catch(e){ return false; } };
 const flyOn = () => RS.fly==null ? isThu(RS.d) : RS.fly;
 const wrOn = () => RS.wr==null ? isThu(RS.d) : RS.wr;
+// Dec 10 (Coach Witt): no hurdle / LJ / HJ / PV technique; Sprints + Distance do the sprint warm-up → 10m flies → optional weights
+const ALL_FLY = {"2026-12-10":true};
+const allFly = () => !!ALL_FLY[RS.d];
 const AREAS = {
   dist:{n:"Distance & Mid Distance", cats:["Distance","Mid Distance"], coach:"Ryan Witt"},
   spr:{n:"Sprints · Hurdles · Jumps", cats:["Sprints","Hurdles","Long Jump","High Jump","Pole Vault"], coach:"Angela Hands"},
@@ -172,7 +176,8 @@ function sprFlow(P){
     P.blocks.splice(w + 1, 0, {name:"Timed Thursday: flying 10m", t:"15–20 min", rest:"~3 min between reps", rx:["3 timed reps each, straight from the warm-up","SKLZ Speed Gates Pro: 20m run-in, 10m timed zone, clear runout","Gate misread = rerun","Write all 3 times in the box below; best rep goes in the Hub"], tip:"Full recovery between reps. Every rep max effort."});
     fi = w + 1; P.safety = "Flys: dry surface, clear runout, full recovery between reps (~3 min), stop anyone who's hurting. Weight room: light, controlled reps, never to failure.";
   }
-  if (fi >= 0) { P.flys = true; if (wrOn()) { const wr = P.blocks.findIndex((b, i) => i > fi && /weight room|strength/i.test(b.name)); if (wr >= 0) P.blocks[wr].tip = ["After flys: weight room with the Throwers if you didn't lift Tuesday. Lifted Tuesday? Optional light lift (2 sets, no soreness), hurdle / HJ / LJ / PV technique, or done.", P.blocks[wr].tip].filter(Boolean).join(" "); } }
+  if (fi >= 0) { P.flys = true; if (wrOn()) { const wr = P.blocks.findIndex((b, i) => i > fi && /weight room|strength/i.test(b.name)); if (wr >= 0) P.blocks[wr].tip = allFly() ? "Optional: weight room with the Throwers after the flys. Light, controlled reps. Not lifting? Done after the cool-down." : ["After flys: weight room with the Throwers if you didn't lift Tuesday. Lifted Tuesday? Optional light lift (2 sets, no soreness), hurdle / HJ / LJ / PV technique, or done.", P.blocks[wr].tip].filter(Boolean).join(" "); } }
+  if (allFly()) P.blocks = P.blocks.filter(b => !/technique/i.test(b.name));
   return P;
 }
 function thrFlow(P){
@@ -184,14 +189,16 @@ function thrFlow(P){
 }
 function flowBox(){
   if (!wrOn() && !flyOn()) return "";
+  if (allFly()) return `<div class="rs-box"><b>Today's flow:</b> <b>Throws</b> start in the weight room. <b>Sprinters + Distance (everyone)</b> do the sprint warm-up drills, then straight into 10m flys (3 reps), then the weight room is optional. No hurdle / LJ / HJ / PV work today.</div>`;
   const runners = typeof DIST_ONLY!=="undefined" && DIST_ONLY.size;   // Dec 9: everyone who runs an 800 does the flies; only 1600/3200-only kids run
   const parts = [wrOn() ? (runners ? "<b>Distance + Throws</b> start in the weight room." : "<b>Throws</b> start in the weight room.") : "", flyOn() ? "<b>Sprinters + every 800 runner</b> do the sprint warm-up, then 10m flys (3 reps)" + (wrOn() ? ", then join the Throws in the weight room." : ".") : "", wrOn() && runners ? "<b>1600/3200-only runners</b> leave the weight room for the full warm-up, then the run." : ""].filter(Boolean);
   return `<div class="rs-box"><b>Today's flow:</b> ${parts.join(" ")}</div>`;
 }
 function flyGrid(){
-  return `<div class="rs-h">10m fly times · 3 trials (best goes in the Hub)</div>
-    <table class="rs-ros rs-fly"><thead><tr><th style="width:22px">#</th><th style="width:34%">Name</th><th>Trial 1</th><th>Trial 2</th><th>Trial 3</th><th>Best</th></tr></thead><tbody>
-      ${Array.from({length:12}, (_, i) => `<tr><td class="ck">${i+1}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join("")}</tbody></table>`;
+  const n = allFly() ? 32 : 12;   // Dec 10: Sprints + Distance on the gates together, so a full page of rows
+  return `<div class="rs-h"${allFly() ? ' style="break-before:page;page-break-before:always"' : ""}>10m fly times · 3 trials (best goes in the Hub)${allFly() ? " · Sprints + Distance" : ""}</div>
+    <table class="rs-ros rs-fly${allFly() ? " big" : ""}"><thead><tr><th style="width:22px">#</th><th style="width:34%">Name</th><th>Trial 1</th><th>Trial 2</th><th>Trial 3</th><th>Best</th></tr></thead><tbody>
+      ${Array.from({length:n}, (_, i) => `<tr><td class="ck">${i+1}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join("")}</tbody></table>`;
 }
 function seenKids(ds, lv){   // distance kids who've already been to practice this winter (attendance, or a logged workout)
   const both = ds < "2027-02-15";   // Dec 7 (Coach Witt): HS + JH on one pace list until the Feb 15 split

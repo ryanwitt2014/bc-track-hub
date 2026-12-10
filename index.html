@@ -3518,10 +3518,12 @@ function winterAlign(){
       G["Mid Distance"] = [{t:"800 runners: Tuesday is the Distance workout (Thursday is Timed Thursday with the sprinters)."}].concat(dist.map(forMid));
       if (d.gfocus["Distance"]) { d.gfocus["Mid Distance"] = d.gfocus["Distance"]; d.gfocus["JH Mid Distance"] = d.gfocus["Distance"]; }
     } else {
-      G["Mid Distance"] = TT_800.map(t => ({t}));
+      // Dec 10 (Coach Witt): weight room is optional after the flies today
+      const TT = ds==="2026-12-10" ? TT_800.map(t => /^After the flies/.test(t) ? "After the flies: weight room is optional today (light, controlled). Not lifting? You're done after the cool-down." : t) : TT_800;
+      G["Mid Distance"] = TT.map(t => ({t}));
       d.gfocus["Mid Distance"] = "Timed Thursday"; d.gfocus["JH Mid Distance"] = "Timed Thursday";
       // Dec 9 (Coach Witt): anyone who runs an 800 does the flies, even 800/1600 kids. Only 1600/3200-only runners (DIST_ONLY, none yet) keep the distance run.
-      if (!DIST_ONLY.size) { G["Distance"] = TT_800.map(t => ({t})); d.gfocus["Distance"] = "Timed Thursday"; d.gfocus["JH Distance"] = "Timed Thursday"; }
+      if (!DIST_ONLY.size) { G["Distance"] = TT.map(t => ({t})); d.gfocus["Distance"] = "Timed Thursday"; d.gfocus["JH Distance"] = "Timed Thursday"; }
     }
     d.combos.forEach(cb => { if ((cb.groups||[]).includes("Mid Distance") && !(cb.groups||[]).includes("Sprints")) cb.groups = cb.groups.filter(g => g!=="Mid Distance"); });
     d.combos = d.combos.filter(cb => (cb.groups||[]).length);
@@ -7908,9 +7910,9 @@ if (SB) {
 <script src="attendance.js?v=12-08c"></script>
 <script src="timedthu.js?v=12-04x"></script>
 <script src="reportcard.js?v=12-06a"></script>
-<script src="runsheet.js?v=12-09b"></script>
+<script src="runsheet.js?v=12-10a"></script>
 <script src="intelligence.js?v=12-01a"></script>
-<script src="sprints.js?v=12-07g"></script>
+<script src="sprints.js?v=12-10a"></script>
 <script src="sprint2.js?v=12-04i"></script>
 <script src="exlib.js?v=12-03w"></script>
 <script src="jh.js?v=12-04i"></script>
