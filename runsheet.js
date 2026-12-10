@@ -91,8 +91,10 @@ function distPlan(ds, lv){
 /* ---------- roster ---------- */
 function roster(area, ds, lv){
   // Dec 4: HS 800 runners run Timed Thursday with the sprinters every Thursday; JH distance kids only on JH speed Thursdays.
-  const thu800 = a => area==="spr" && isThu(ds) && typeof planGroup==="function" && (planGroup(a)==="Mid Distance" || (a.level==="JH" && planGroup(a)==="Distance" && typeof JH_SPEED_THU!=="undefined" && JH_SPEED_THU.includes(ds)));
-  const flyKid = a => isThu(ds) && typeof planGroup==="function" && planGroup(a)==="Mid Distance";   // Dec 9: 800-and-under kids are with the sprinters on Thursdays, not on the run list
+  // Dec 9 (Coach Witt): anyone who runs an 800 (HS or JH, incl. 800/1600 kids) does Thursday flies; only 1600/3200-only kids (DIST_ONLY) run.
+  const run800 = a => typeof planGroup==="function" && !!planGroup(a) && !(typeof DIST_ONLY!=="undefined" && DIST_ONLY.has(a.id));
+  const thu800 = a => area==="spr" && isThu(ds) && run800(a);
+  const flyKid = a => isThu(ds) && run800(a);   // Dec 9: 800-and-under kids are with the sprinters on Thursdays, not on the run list
   const A = AREAS[area], pool = ATHLETES.filter(a => a.level===lv && ((a.cats||[]).some(c => A.cats.includes(c)) || thu800(a)) && !(area==="dist" && flyKid(a)) && !(area==="dist" && typeof NOT_DIST!=="undefined" && NOT_DIST.has(a.id)));
   const att = (((window.HUB_BYKEY||{}).attendance)||{})[ds];
   let kids, how;
@@ -182,7 +184,8 @@ function thrFlow(P){
 }
 function flowBox(){
   if (!wrOn() && !flyOn()) return "";
-  const parts = [wrOn() ? "<b>Distance + Throws</b> start in the weight room." : "", flyOn() ? "<b>Sprinters</b> warm up, then go straight into 10m flys (3 reps)" + (wrOn() ? ", then join the Throws in the weight room." : ".") : "", wrOn() ? "<b>Distance</b> leaves the weight room for the full warm-up, then the run." : ""].filter(Boolean);
+  const runners = typeof DIST_ONLY!=="undefined" && DIST_ONLY.size;   // Dec 9: everyone who runs an 800 does the flies; only 1600/3200-only kids run
+  const parts = [wrOn() ? (runners ? "<b>Distance + Throws</b> start in the weight room." : "<b>Throws</b> start in the weight room.") : "", flyOn() ? "<b>Sprinters + every 800 runner</b> do the sprint warm-up, then 10m flys (3 reps)" + (wrOn() ? ", then join the Throws in the weight room." : ".") : "", wrOn() && runners ? "<b>1600/3200-only runners</b> leave the weight room for the full warm-up, then the run." : ""].filter(Boolean);
   return `<div class="rs-box"><b>Today's flow:</b> ${parts.join(" ")}</div>`;
 }
 function flyGrid(){
@@ -193,7 +196,7 @@ function flyGrid(){
 function seenKids(ds, lv){   // distance kids who've already been to practice this winter (attendance, or a logged workout)
   const both = ds < "2027-02-15";   // Dec 7 (Coach Witt): HS + JH on one pace list until the Feb 15 split
   const pool = ATHLETES.filter(a => (both || a.level===lv) && (a.cats||[]).some(c => AREAS.dist.cats.includes(c))
-    && !(isThu(ds) && typeof planGroup==="function" && planGroup(a)==="Mid Distance") && !(typeof NOT_DIST!=="undefined" && NOT_DIST.has(a.id)));   // Dec 9: Thursday 800s are with the sprinters
+    && !(isThu(ds) && typeof planGroup==="function" && !!planGroup(a) && !(typeof DIST_ONLY!=="undefined" && DIST_ONLY.has(a.id))) && !(typeof NOT_DIST!=="undefined" && NOT_DIST.has(a.id)));   // Dec 9: Thursday 800s are with the sprinters
   const att = ((window.HUB_BYKEY||{}).attendance) || {}, from = "2026-12-01", ids = new Set();
   Object.entries(att).forEach(([d, arr]) => { if (d >= from && d <= ds) (arr||[]).forEach(id => ids.add(id)); });
   pool.forEach(a => { if ((a.log||[]).some(l => (l.iso||"") >= from && (l.iso||"") <= ds)) ids.add(a.id); });
