@@ -56,7 +56,7 @@ let SRC = null, DATA = {sessions:{}};
 // "x" = rep thrown out (big outlier or timing error), so it doesn't count.
 const TT_ADD = {
   "2026-12-10|fly10": {d:"2026-12-10", test:"fly10", pub:true, note:"Big outliers and timing errors thrown out (shown as x).", reps:{
-    "hs-matthew-drake":["1.18","1.14","1.17"], "hs-gabe-ingram":["1.21","x","1.23"], "hs-gabe-holt":["1.25","1.24","1.27"],
+    "hs-matthew-mckinnis":["1.18","1.14","1.17"], "hs-gabe-ingram":["1.21","x","1.23"], "hs-gabe-holt":["1.25","1.24","1.27"],
     "jh-jorge-marcial":["1.25","1.28","1.27"], "hs-elijah-justice":["1.27","1.28","x"], "hs-landon-dennis":["1.34","x","1.36"],
     "hs-dietrich-payne":["1.46","x","1.39"], "jh-wyatt-kelp":["1.62","1.60","1.72"],
     "hs-maya-morales":["1.43","1.39","1.29"], "jh-celie-bush":["1.33","1.35","1.37"], "hs-ella-stacy":["1.36","1.47","1.37"],
@@ -66,6 +66,11 @@ const TT_ADD = {
 };
 function mergeAdd(v){
   const out = (v && v.sessions) ? JSON.parse(JSON.stringify(v)) : {sessions:{}}; let changed = false;
+  // Dec 10 "Matt" was Matthew McKinnis, not Drake: fix it if the first version already got saved
+  const s10 = out.sessions["2026-12-10|fly10"];
+  if (s10 && s10.reps && s10.reps["hs-matthew-drake"] && !s10.reps["hs-matthew-mckinnis"]) {
+    s10.reps["hs-matthew-mckinnis"] = s10.reps["hs-matthew-drake"]; delete s10.reps["hs-matthew-drake"];
+    s10.order = (s10.order||[]).map(id => id==="hs-matthew-drake" ? "hs-matthew-mckinnis" : id); changed = true; }
   Object.entries(TT_ADD).forEach(([k, S]) => { if (out.sessions[k]) return;
     // same run-in/surface as the latest earlier session of this test, so PRs compare
     const prev = Object.values(out.sessions).filter(x => x.test===S.test && x.d < S.d).sort((a,b)=>a.d<b.d?1:-1)[0];
