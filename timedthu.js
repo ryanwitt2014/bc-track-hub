@@ -51,7 +51,37 @@ const SPR = ["Sprints","Hurdles","Long Jump","High Jump","Pole Vault","Triple Ju
 
 /* ---------- data ---------- */
 let SRC = null, DATA = {sessions:{}};
-const data = () => { const bk = window.HUB_BYKEY || null, v = bk && bk.timedthu; if (v !== SRC) { SRC = v; DATA = (v && v.sessions) ? JSON.parse(JSON.stringify(v)) : {sessions:{}}; } return DATA; };
+// Sessions Coach Witt sends in chat. Added only if that date+test isn't in the database yet (never overwrites a coach's edits),
+// shown to everyone right away, and saved to the database the first time a coach opens the Hub.
+// "x" = rep thrown out (big outlier or timing error), so it doesn't count.
+const TT_ADD = {
+  "2026-12-10|fly10": {d:"2026-12-10", test:"fly10", pub:true, note:"Big outliers and timing errors thrown out (shown as x).", reps:{
+    "hs-matthew-drake":["1.18","1.14","1.17"], "hs-gabe-ingram":["1.21","x","1.23"], "hs-gabe-holt":["1.25","1.24","1.27"],
+    "jh-jorge-marcial":["1.25","1.28","1.27"], "hs-elijah-justice":["1.27","1.28","x"], "hs-landon-dennis":["1.34","x","1.36"],
+    "hs-dietrich-payne":["1.46","x","1.39"], "jh-wyatt-kelp":["1.62","1.60","1.72"],
+    "hs-maya-morales":["1.43","1.39","1.29"], "jh-celie-bush":["1.33","1.35","1.37"], "hs-ella-stacy":["1.36","1.47","1.37"],
+    "jh-mia-zimmerman":["1.37","1.36","1.38"], "jh-jordan-hands":["1.47","1.37","1.50"], "hs-lillian-weigle":["1.43","1.41","1.38"],
+    "jh-claire-bauer":["1.44","1.47","1.49"], "hs-harlo-holder":["1.48","x","1.50"], "jh-eva-morales":["1.49","1.53","1.57"],
+    "hs-laila-stewart":["1.50","1.51","1.52"], "hs-morgan-chapman":["1.61","x","1.52"], "jh-destiny-barrera":["x","1.52","1.57"]}}
+};
+function mergeAdd(v){
+  const out = (v && v.sessions) ? JSON.parse(JSON.stringify(v)) : {sessions:{}}; let changed = false;
+  Object.entries(TT_ADD).forEach(([k, S]) => { if (out.sessions[k]) return;
+    // same run-in/surface as the latest earlier session of this test, so PRs compare
+    const prev = Object.values(out.sessions).filter(x => x.test===S.test && x.d < S.d).sort((a,b)=>a.d<b.d?1:-1)[0];
+    out.sessions[k] = Object.assign({runin: prev ? (+prev.runin||20) : 20, surface: prev ? (prev.surface||SURF[0]) : SURF[0], order: Object.keys(S.reps)}, JSON.parse(JSON.stringify(S))); changed = true; });
+  return {out, changed};
+}
+let ADD_SAVED = false;
+const data = () => { const bk = window.HUB_BYKEY || null, v = bk && bk.timedthu;
+  if (v !== SRC) { SRC = v; const m = mergeAdd(v); DATA = m.out;
+    if (m.changed && bk && !ADD_SAVED && typeof canPost !== "undefined" && canPost) { ADD_SAVED = true;   // write it once so it's in the database for good
+      const snap = JSON.parse(JSON.stringify(DATA));
+      saveKey("timedthu", snap).then(() => { bk.timedthu = snap; SRC = snap; }, e => { ADD_SAVED = false; console.warn("timedthu add", e); }); } }
+  return DATA; };
+// Save the added sessions once a coach is signed in, even if the Timed Thursday page isn't opened
+let ADD_TRIES = 0; const addTimer = setInterval(() => { const bk = window.HUB_BYKEY; if (++ADD_TRIES > 600) clearInterval(addTimer); if (!bk) return;
+  if (typeof canPost !== "undefined" && canPost) { clearInterval(addTimer); SRC = {}; data(); } else if (ADD_TRIES > 30) clearInterval(addTimer); }, 1000);
 const A = id => ATHLETES.find(a=>a.id===id);
 // Who runs Timed Thursday: HS + JH sprinters/hurdlers/jumpers, plus every 800 runner, HS and JH (Mid Distance group).
 // Coach Witt, Dec 4: HS 800 runners do distance Tuesday + Timed Thursday Thursday; JH distance (800/1600) join on a few Thursdays.
