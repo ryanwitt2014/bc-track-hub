@@ -2023,7 +2023,17 @@ const RECRUITS_SEED = [
   {"id": "jace-jones", "name": "Jace Jones", "lvl": "HS", "g": "B", "grade": null, "sport": "", "status": "open", "src": "Interest form: named by Ian Atkinson"},
   {"id": "wyatt-gross", "name": "Wyatt Gross", "lvl": "HS", "g": "B", "grade": 10, "sport": "Basketball", "status": "open", "src": "Coach Witt, Dec 11"},
   {"id": "emmitt-wood", "name": "Emmitt Wood", "lvl": "HS", "g": "B", "grade": 12, "sport": "Football", "status": "open", "src": "Football skill list, Dec 11"},
-  {"id": "elijah-gillespie", "name": "Elijah Gillespie", "lvl": "HS", "g": "B", "grade": 10, "sport": "Football", "status": "open", "src": "Football skill list, Dec 11"}
+  {"id": "elijah-gillespie", "name": "Elijah Gillespie", "lvl": "HS", "g": "B", "grade": 10, "sport": "Football", "status": "open", "src": "Football skill list, Dec 11"},
+  {"id": "zoey-brownlow", "name": "Zoey Brownlow", "lvl": "HS", "g": "G", "grade": 9, "sport": "Wrestling", "status": "open", "src": "Coach Witt girls wrestling list, Dec 11"},
+  {"id": "cailee-cook", "name": "Cailee Cook", "lvl": "HS", "g": "G", "grade": 10, "sport": "Wrestling", "status": "open", "src": "Coach Witt girls wrestling list, Dec 11"},
+  {"id": "kimber-cruz", "name": "Kimber Cruz", "lvl": "HS", "g": "G", "grade": 11, "sport": "Wrestling", "status": "open", "src": "Coach Witt girls wrestling list, Dec 11"},
+  {"id": "rayne-gallagher", "name": "Rayne Gallagher", "lvl": "HS", "g": "G", "grade": 12, "sport": "Wrestling", "status": "open", "src": "Coach Witt girls wrestling list, Dec 11"},
+  {"id": "grace-higgs", "name": "Grace Higgs", "lvl": "HS", "g": "G", "grade": 9, "sport": "Wrestling", "status": "open", "src": "Coach Witt girls wrestling list, Dec 11"},
+  {"id": "letty-spurr", "name": "Letty Spurr", "lvl": "HS", "g": "G", "grade": 10, "sport": "Wrestling", "status": "open", "src": "Coach Witt girls wrestling list, Dec 11"},
+  {"id": "kate-whaley", "name": "Kate Whaley", "lvl": "HS", "g": "G", "grade": 11, "sport": "Wrestling", "status": "open", "src": "Coach Witt girls wrestling list, Dec 11"},
+  {"id": "jaelynn-williams", "name": "Jaelynn Williams", "lvl": "HS", "g": "G", "grade": 9, "sport": "Wrestling", "status": "open", "src": "Coach Witt girls wrestling list, Dec 11"},
+  {"id": "keira-haddock", "name": "Keira Haddock", "lvl": "HS", "g": "G", "grade": 11, "sport": "Swimming", "status": "open", "src": "Coach Witt girls swimming list, Dec 11"},
+  {"id": "tea-morales", "name": "Tea Morales", "lvl": "HS", "g": "G", "grade": 11, "sport": "Swimming", "status": "open", "src": "Coach Witt girls swimming list, Dec 11"}
 ];
 /* ========= END DATA ========= */
 
@@ -3079,6 +3089,7 @@ const REC_MARKS = {
   "hudson-gretencord": [["100","14.17","JH 2024"],["200","29.63","JH 2024"],["HJ","4' 2\"","JH 2024"],["4x100","51.62","JH 2024 relay leg"]],
   "aiden-zimmerman": [["100","13.09","JH 2024"],["110H","19.87","JH 2024, 33\" hurdles"],["4x100","51.62","JH 2024 relay leg"],["4x400","4:22.08","JH 2024 relay leg"]],
   "millie-heim": [["100H","19.24","JH 2025, 30\" hurdles"],["100","15.55","JH 2025"],["4x100","59.90","JH 2025 relay leg"]],
+  "letty-spurr": [["DT","55-1","South Newton HS 2026 (FR)"],["SP","20-2","South Newton HS 2026 (FR)"]],
   "leighton-heim": [["100","14.77","JH 2024"],["200","31.88","JH 2024"],["LJ","12' 6\"","JH 2025"],["4x100","59.90","JH 2025 relay leg"]],
 };
 const recMarksHTML = r => { const M = REC_MARKS[r.id]; return M && M.length ? `<div class="rec-marks">🏃 Ran before: ${M.map(([e,m,w])=>`<b>${esc(EV_NAME[e]||e)} ${esc(m)}</b>${w?` <span class="muted">(${esc(w)})</span>`:""}`).join(" · ")}</div>` : ""; };
@@ -4296,7 +4307,7 @@ function todoAdd(name){ const el = document.getElementById("td-add"); const v = 
 function todoDel(name, id){ const T = TODOS[name]; if (!T) return; T.add = (T.add||[]).filter(x=>x.id!==id); if (T.done) delete T.done[id]; saveTodos(); }
 // Things the hub can see need doing, for this coach's groups and role
 // Coaches who own a recruiting group (their "From the hub" list shows only those kids)
-const RECRUIT_SCOPE = {"Angela Hands": {label:"girls soccer", g:"G", sport:"soccer", fit: r => r.g==="G" && /soccer/i.test(r.sport||"")}};
+const RECRUIT_SCOPE = {"Angela Hands": {label:"girls soccer", g:"G", sport:"soccer", fit: r => r.g==="G" && /soccer/i.test(((RECRUITS_SEED.find(x=>x.id===r.id)||{}).sport||"")+" "+(r.sport||"")+" "+(r.note||""))}};
 function coachAuto(s){
   const out = [], head = /Head Coach/.test(s.role), cats = staffGroups(s), lv = staffLv(s);
   const lvOK = a => lv==="Both" || a.level===lv;
@@ -5977,14 +5988,18 @@ function applyRecUpdate(){
    Adds new recruits, sets sports, marks "WE NEED THEM", notes football skill positions, and logs Coach Witt's talks.
    Carsen Brost (football) plays baseball, so he's left off. */
 const REC_U1211 = {
-  add:["wyatt-gross","emmitt-wood","elijah-gillespie"],
-  sport:{"david-daughertry":"Football","wyatt-gross":"Basketball"},
+  add:["wyatt-gross","emmitt-wood","elijah-gillespie","zoey-brownlow","cailee-cook","kimber-cruz","rayne-gallagher","grace-higgs","letty-spurr","kate-whaley","jaelynn-williams","keira-haddock","tea-morales"],
+  sport:{"david-daughertry":"Football","wyatt-gross":"Basketball",
+    "carlie-johnson":"Wrestling","tessa-kasten":"Wrestling","alexis-butzke":"Swimming","ashlynn-collier":"Swimming","abigail-wilson":"Swimming",
+    "ruby-booth":"Basketball","allie-gross":"Basketball","kynzley-richardson":"Basketball"},
   need:["jakeup-gomez","rowan-heim","aiden-zimmerman","miles-cooley"],
   note:{"jakeup-gomez":"No spring sport","rowan-heim":"Coach Witt talked to him · really want","miles-cooley":"Really want","aiden-zimmerman":"Ran track before · Coach Witt talked to him · really want",
     "brock-klemme":"Football QB/DB · 5'11\" 150","max-strawsma":"Football WR/QB · 5'11\" 160","james-stahl":"Football RB/DB · 5'6\" 130","haven-potter":"Football RB/LB · 5'7\" 150",
     "evan-blanding":"Football WR/CB · 5'7\" 140 · also basketball","emmitt-wood":"Football WR/DB · 5'11\" 155","raylan-fultz":"Football WR/DB · 5'9\" 125","aiden-wetli":"Football WR/CB · 6'0\" 165",
-    "alex-cox":"Football WR/DB · 5'11\" 180","elijah-gillespie":"Football WR/DB · 5'11\" 160","david-daughertry":"Also basketball","wyatt-gross":"Basketball"},
-  grade:{"james-stahl":10,"alex-cox":10,"brock-klemme":9,"haven-potter":9,"raylan-fultz":9,"evan-blanding":9,"aiden-wetli":12,"max-strawsma":11},
+    "alex-cox":"Football WR/DB · 5'11\" 180","elijah-gillespie":"Football WR/DB · 5'11\" 160","david-daughertry":"Also basketball","wyatt-gross":"Basketball",
+    "alexis-butzke":"Swimming · also soccer","ashlynn-collier":"Swimming · also soccer","abigail-wilson":"Swimming · also soccer","ruby-booth":"Basketball · also volleyball","kynzley-richardson":"Basketball · also volleyball",
+    "letty-spurr":"Wrestling · threw for South Newton as a freshman (2026)"},
+  grade:{"james-stahl":10,"alex-cox":10,"brock-klemme":9,"haven-potter":9,"raylan-fultz":9,"evan-blanding":9,"aiden-wetli":12,"max-strawsma":11,"carlie-johnson":10},
   talk:[["miles-cooley",4],["rowan-heim",3],["aiden-zimmerman",3]]};
 function applyRecU1211(){
   REC_U1211.add.forEach(id => { if (!REC.list.some(r => r.id === id)) { const r = RECRUITS_SEED.find(x => x.id === id); if (r) REC.list.push({...r}); } });
