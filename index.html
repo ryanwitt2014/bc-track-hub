@@ -2020,7 +2020,10 @@ const RECRUITS_SEED = [
   {"id": "aaron-kerkhoff", "name": "Aaron Kerkhoff", "lvl": "JH", "g": "B", "grade": 7, "sport": "", "status": "open", "src": "Interest form: named by Wesley Weigle"},
   {"id": "landon-deblaso", "name": "Landon Deblaso", "lvl": "JH", "g": "B", "grade": 7, "sport": "", "status": "open", "src": "Interest form: named by Wesley Weigle"},
   {"id": "carlie-johnson", "name": "Carlie Johnson", "lvl": "HS", "g": "G", "grade": null, "sport": "", "status": "open", "src": "Interest form: named by Cecelia Fisher"},
-  {"id": "jace-jones", "name": "Jace Jones", "lvl": "HS", "g": "B", "grade": null, "sport": "", "status": "open", "src": "Interest form: named by Ian Atkinson"}
+  {"id": "jace-jones", "name": "Jace Jones", "lvl": "HS", "g": "B", "grade": null, "sport": "", "status": "open", "src": "Interest form: named by Ian Atkinson"},
+  {"id": "wyatt-gross", "name": "Wyatt Gross", "lvl": "HS", "g": "B", "grade": 10, "sport": "Basketball", "status": "open", "src": "Coach Witt, Dec 11"},
+  {"id": "emmitt-wood", "name": "Emmitt Wood", "lvl": "HS", "g": "B", "grade": 12, "sport": "Football", "status": "open", "src": "Football skill list, Dec 11"},
+  {"id": "elijah-gillespie", "name": "Elijah Gillespie", "lvl": "HS", "g": "B", "grade": 10, "sport": "Football", "status": "open", "src": "Football skill list, Dec 11"}
 ];
 /* ========= END DATA ========= */
 
@@ -5970,6 +5973,31 @@ function applyRecUpdate(){
     r._upd = true;
   });
 }
+/* ---- Recruiting update (Dec 11, 2026 · Coach Witt). Applied on top of the saved list every load. ----
+   Adds new recruits, sets sports, marks "WE NEED THEM", notes football skill positions, and logs Coach Witt's talks.
+   Carsen Brost (football) plays baseball, so he's left off. */
+const REC_U1211 = {
+  add:["wyatt-gross","emmitt-wood","elijah-gillespie"],
+  sport:{"david-daughertry":"Football","wyatt-gross":"Basketball"},
+  need:["jakeup-gomez","rowan-heim","aiden-zimmerman","miles-cooley"],
+  note:{"jakeup-gomez":"No spring sport","rowan-heim":"Coach Witt talked to him · really want","miles-cooley":"Really want","aiden-zimmerman":"Ran track before · Coach Witt talked to him · really want",
+    "brock-klemme":"Football QB/DB · 5'11\" 150","max-strawsma":"Football WR/QB · 5'11\" 160","james-stahl":"Football RB/DB · 5'6\" 130","haven-potter":"Football RB/LB · 5'7\" 150",
+    "evan-blanding":"Football WR/CB · 5'7\" 140 · also basketball","emmitt-wood":"Football WR/DB · 5'11\" 155","raylan-fultz":"Football WR/DB · 5'9\" 125","aiden-wetli":"Football WR/CB · 6'0\" 165",
+    "alex-cox":"Football WR/DB · 5'11\" 180","elijah-gillespie":"Football WR/DB · 5'11\" 160","david-daughertry":"Also basketball","wyatt-gross":"Basketball"},
+  grade:{"james-stahl":10,"alex-cox":10,"brock-klemme":9,"haven-potter":9,"raylan-fultz":9,"evan-blanding":9,"aiden-wetli":12,"max-strawsma":11},
+  talk:[["miles-cooley",4],["rowan-heim",3],["aiden-zimmerman",3]]};
+function applyRecU1211(){
+  REC_U1211.add.forEach(id => { if (!REC.list.some(r => r.id === id)) { const r = RECRUITS_SEED.find(x => x.id === id); if (r) REC.list.push({...r}); } });
+  REC.list.forEach(r => {
+    if (REC_U1211.sport[r.id] && !r._u1211) r.sport = REC_U1211.sport[r.id];
+    if (REC_U1211.grade[r.id] && !r._u1211) r.grade = REC_U1211.grade[r.id];
+    if (REC_U1211.need.includes(r.id)) r.need = true;
+    if (REC_U1211.note[r.id]) r.note = REC_U1211.note[r.id];
+    if (REC_U1211.sport[r.id] || REC_U1211.grade[r.id]) r._u1211 = true;
+  });
+  REC.contacts = REC.contacts.filter(c => !c.u1211);
+  REC_U1211.talk.forEach(([rid, heat]) => { if (REC.list.some(r => r.id === rid)) REC.contacts.push({rid, by:"Coach Witt", self: heat>=4, u1211:true, heat, d:"2026-12-11"}); });
+}
 const athWho = a => REC_UPDATE.athWho[a.id] || "";
 /* Recruits who signed themselves up on Final Forms count as Warm, logged as a "self sign-up" contact (no recruiter credit). */
 const SELF_BY = "Self signed up on Final Forms", SELF_GF = "Filled out the track interest form";
@@ -5986,6 +6014,7 @@ function applySelfSignups(){
   REC.list.forEach(r=>{ const s = signed[keyOf(r.fullName||r.name,r.lvl,r.g)];
     if(s) REC.contacts.push({rid:r.id, by:s.by, self:true, heat:4, d:s.d}); });
   try { applyRecUpdate(); } catch(e) {}
+  try { applyRecU1211(); } catch(e) { console.warn("rec 1211", e); }
 }
 const views = {
   signups(){
@@ -6851,9 +6880,9 @@ const views = {
     const all = RL.map(heat);
     const stat = (n,l) => `<div class="rstat"><b>${n}</b><span>${l}</span></div>`;
     const credit = {};
-    REC.contacts.filter(c=>!c.self).forEach(c=>{ const x = credit[c.by] ||= {n:0,y:0}; x.n++; if(cHeat(c)>=4) x.y++; });
+    REC.contacts.filter(c=>!c.self && !c.u1211).forEach(c=>{ const x = credit[c.by] ||= {n:0,y:0}; x.n++; if(cHeat(c)>=4) x.y++; });
     const joinedBy = {};
-    REC.list.filter(r=>r.status==="joined").forEach(r=>{ new Set(REC.contacts.filter(c=>c.rid===r.id && !c.self).map(c=>c.by)).forEach(b=>{ joinedBy[b]=(joinedBy[b]||0)+1; }); });
+    REC.list.filter(r=>r.status==="joined").forEach(r=>{ new Set(REC.contacts.filter(c=>c.rid===r.id && !c.self && !c.u1211).map(c=>c.by)).forEach(b=>{ joinedBy[b]=(joinedBy[b]||0)+1; }); });
     const top = Object.entries(credit).sort((a,b)=>(joinedBy[b[0]]||0)-(joinedBy[a[0]]||0) || b[1].y-a[1].y || b[1].n-a[1].n).slice(0,8);
     const form = r => `<button type="button" class="btn sm" onclick="talkOpen('${r.id}')">I talked to them</button>`;
     return `${back}<div class="stack"><div><div class="eyebrow">Bring a friend out for track</div><h1>Recruiting</h1>
