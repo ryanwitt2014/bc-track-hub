@@ -3462,6 +3462,15 @@ function threeSets(){
     return (/^(weight room|strength|team lift|distance strength|home strength|jh strength|first day in the weight room|lift\b)/i.test(body) || (liftCode(body) && !isRunLine(t))) && !/^athletic development/i.test(body)
       ? Object.assign({}, i, {t: m[1] + "Team Lift (December, 3 sets)"}) : i; };
   const fixArr = (arr, ds) => { let out = (arr||[]).map(i => i && i.t ? dec3Fix(i) : i); if (ds==="2026-12-08") out = out.map(i => i && i.t ? teamLift(i) : i); return out; };
+  // Dec 13 (Coach Witt): week of Dec 14 = the new December B team lift for everyone (sprints, distance, throws; HS and JH)
+  const liftB = i => { const T = teamLift(i); return T === i ? i : Object.assign({}, i, {t: T.t.replace("Team Lift (December, 3 sets)", "Team Lift (December B)")}); };
+  const fixB = arr => (arr||[]).map(i => i && i.t ? liftB(i) : i);
+  (WORKOUTS||[]).forEach(w => (w.days||[]).forEach(d => { let ds = ""; try { ds = iso(dayDate(w, d.day)); } catch(e) { return; }
+    if (ds!=="2026-12-15" && ds!=="2026-12-17") return;
+    Object.keys(d.groups||{}).forEach(g => { if (!/Sprint|Hurdle|Jump|Vault/.test(g)) d.groups[g] = fixB(d.groups[g]); });
+    (d.combos||[]).forEach(cb => { if (!cb.sp && !(cb.groups||[]).some(g => /Sprint|Hurdle|Jump|Vault/.test(g))) cb.items = fixB(cb.items); });
+    if (d.all) d.all = fixB(d.all);
+  }));
   (WORKOUTS||[]).forEach(w => (w.days||[]).forEach(d => { let ds = ""; try { ds = iso(dayDate(w, d.day)); } catch(e) { return; }
     if (!(ds==="2026-12-03" || (ds >= "2026-12-07" && ds <= "2026-12-13"))) return;
     Object.keys(d.groups||{}).forEach(g => { if (!/Sprint|Hurdle|Jump|Vault/.test(g)) d.groups[g] = fixArr(d.groups[g], ds); });
@@ -7957,14 +7966,14 @@ if (SB) {
 <script src="attendance.js?v=12-08c"></script>
 <script src="timedthu.js?v=12-04x"></script>
 <script src="reportcard.js?v=12-06a"></script>
-<script src="runsheet.js?v=12-10a"></script>
+<script src="runsheet.js?v=12-13a"></script>
 <script src="intelligence.js?v=12-01a"></script>
-<script src="sprints.js?v=12-10a"></script>
+<script src="sprints.js?v=12-13a"></script>
 <script src="sprint2.js?v=12-10c"></script>
 <script src="seasoncal.js?v=12-10e"></script>
 <script src="exlib.js?v=12-03w"></script>
 <script src="jh.js?v=12-04i"></script>
-<script src="throws.js?v=12-09c"></script>
+<script src="throws.js?v=12-13a"></script>
 <script src="legacy.js?v=11-30p"></script>
 <script src="goals.js?v=12-06c"></script>
 <script src="results2026.js?v=12-07b"></script>

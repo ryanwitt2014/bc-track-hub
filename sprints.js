@@ -273,6 +273,10 @@ const STR = {
     note:"Light. Learn positions. Stop 3+ reps before failure."},
   // Coach Witt, Dec 4: week of Dec 7 = 3 sets on every lift, across all programming
   dec3:{n:"December · Movement quality (3 sets)", ex:null, note:"Light. Learn positions. 3 sets of everything this week; stop 3+ reps before failure."},
+  // Dec 13 (Coach Witt): week of Dec 14 gets a NEW team lift (same muscle groups, different exercises) so it doesn't feel stale.
+  // One lift for the whole team: sprints, distance and throws, HS and JH. Simple lifts kids can do without a lot of cueing.
+  decB:{n:"December B · Same muscles, new lifts", ex:[["Goblet squat","3×8"],["Alternating dumbbell bench press","3×6 each arm"],["Weighted step-up","3×6 each leg"],["Dumbbell bent-over row (both arms)","3×8"],["Single-leg glute bridge","3×8 each leg"],["Yoga ball hamstring curl","3×8"],["Single-leg calf raise (hand on the wall)","3×10 each leg"],["Core: bird dog + plank shoulder taps","3×6 each side / 3×10 taps"],["Med-ball chest pass from a split stance (switch legs each set)","3×5"]],
+    note:"New exercises, same muscle groups as the last two weeks. Light to moderate, smooth reps, stop 2–3 reps before failure."},
   jan:{n:"January · Progressive loading", ex:[["Trap-bar deadlift","3×4–6"],["Dumbbell bench press","3×5–6"],["Rear-foot split squat","3×5 each"],["Romanian deadlift","3×6"],["Pull-ups or inverted rows","3×5–8"],["Core: Pallof press + side plank","2×8 / 2×25 s"],["Assisted Nordic hamstring curl","1–2×3–5"],["Bent-knee + straight-knee calf raises","2×10–15 each"],["Med-ball scoop toss","3×3"]],
     note:"Add load only when every rep looks the same. Leave 2–3 reps in reserve."},
   feb:{n:"February · Maintain + move fast", ex:[["Trap-bar deadlift (fast up)","2–3×3–4"],["Dumbbell bench (fast up)","2×5"],["Split squat","2×5 each"],["Rows","2×8"],["Explosive step-up","2×4–6 each"],["Calf isometric hold","2×20–30 s"],["Short-lever Copenhagen plank","2×15–20 s each"],["Med-ball scoop toss / overhead throw","3×3"]],
@@ -373,8 +377,8 @@ const SP_WEEKS_HS = [
  {n:3, start:"2026-12-14", focus:"First-step projection", st:"vol", mo:"dec",
   tue:{out:[WU,row("Falling starts","3×10m",{d:"fall",r:R.fall,i:"max"}),row("Three-point starts","4×20m",{d:"three",r:R.acc,i:"max"}),row("Accelerations","2×30m",{d:"accel",r:"3 min",i:"near",cut:true}),TECH],
        in:[WU,row("Falling starts","3×5m",{d:"fall",r:R.fall,i:"max"}),row("Three-point starts","4×10m",{d:"three",r:R.acc,i:"max"}),row("Accelerations","3×15m if safe",{d:"accel",r:R.acc,i:"near",cut:true}),TECH]},
-  thu:{out:[WU,TT(),row("Broad jumps","3×3",{d:"broad",r:R.bj,i:"max"}),HJT,{str:"dec"}],
-       in:[WU,TT_IN,row("Broad jumps","3×3",{d:"broad",r:R.bj,i:"max"}),HJT,{str:"dec"}]}},
+  thu:{out:[WU,TT(),row("Broad jumps","3×3",{d:"broad",r:R.bj,i:"max"}),HJT,{str:"decB"}],
+       in:[WU,TT_IN,row("Broad jumps","3×3",{d:"broad",r:R.bj,i:"max"}),HJT,{str:"decB"}]}},
  {n:4, start:"2026-12-21", focus:"Holiday: on your own", st:"break", mo:"dec",
   days:{Tue:{k:"opt", tpl:"TA", alts:["RC"], total:"10–15 min", obj:"Keep the drills you know. No practice this week."}, Thu:{k:"rec", tpl:"RC", alts:["RA"], total:"12–18 min", obj:"Christmas Eve: mobility only if you want it."}, Fri:{k:"rest", note:"Christmas Day."}}},
  {n:5, start:"2026-12-28", focus:"Holiday: on your own", st:"break", mo:"dec",
@@ -1356,7 +1360,7 @@ const tplLines = T => [
   ...(T.steps ? (T.rounds ? [`${T.rounds} rounds:`] : []).concat(T.steps.map(([n,p,c])=>`${n}: ${p}${c?" · "+c:""}`)) : []),
   ...(T.rest ? [T.rest] : []), ...(T.end ? [T.end] : [])];
 /* ---------- Simple lines (Workouts page, athlete week, calendar): warm-up / reps / "View lifts" / cool-down, nothing else ---------- */
-const SWN = k => ({dec:"December", dec3:"December, 3 sets", jan:"January", feb:"February", spring:"Spring", sA:"Winter A", sB:"Winter B"})[k] || k;
+const SWN = k => ({dec:"December", dec3:"December, 3 sets", decB:"December B", jan:"January", feb:"February", spring:"Spring", sA:"Winter A", sB:"Winter B"})[k] || k;
 const GTAG = {S1:"S1", S2:"S2", S3:"S3", H:"Hurdles", J:"Jumps"};
 const sTag = r => { const g = (r.g||[]).filter(x=>GTAG[x]).map(x=>`[${GTAG[x]}]`); const l = r.jl ? [`[Level ${r.jl.length===1 ? r.jl[0] : r.jl[0]+"+"}]`] : []; return g.concat(l).join(" ") + (g.length||l.length ? " " : ""); };
 function simpleRow(r){
