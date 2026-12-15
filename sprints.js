@@ -780,6 +780,9 @@ const XF_WEEKS = {   // new drills every week (Coach Witt, Dec 3: keep it fun). 
   // Dec 10 (Coach Witt): Thu Dec 10 = no hurdle / LJ / HJ / PV technique. Sprinters + Distance: sprint warm-up → 10m flies → optional weight room.
   SP_WEEKS_HS.filter(w => w.n===2 && w.thu).forEach(w => ["out","in"].forEach(env => { const L = w.thu[env]; if (!L) return;
     w.thu[env] = L.filter(r => !(r && r.tech)).map(r => r && r.str ? Object.assign({}, r, {opt:true, flex:true, n:"Optional today: weight room after the flies (light, controlled, never to failure). No hurdle / jump technique today. Not lifting? You're done after the cool-down."}) : r); }));
+  // Dec 14 (Coach Witt): Tue Dec 15 flow = warm-up drills → X-Factor → plank drive race (timed) → finish with the lift. No hurdle / jump technique today.
+  SP_WEEKS_HS.filter(w => w.n===3 && w.tue).forEach(w => ["out","in"].forEach(env => { const L = w.tue[env]; if (!L) return;
+    w.tue[env] = L.filter(r => !(r && r.tech)).map(r => r && r.str ? Object.assign({}, r, {n:"Finish here: everyone ends with the team lift today (Distance + Throws lift first, then the room is ours). No hurdle / jump technique today."}) : r); }));
   // dated revisions (SP_REV): same rules
   Object.entries(SP_REV.HS).forEach(([ds, v]) => { const L = (v.sess||{}).out; if (!L) return;
     const wk = x => { const d = parseD(x.start); d.setDate(d.getDate()+6); return iso(d); }; const w = SP_WEEKS_HS.find(x => ds >= x.start && ds <= wk(x)); const dow = (parseD(ds).getDay()+6)%7;

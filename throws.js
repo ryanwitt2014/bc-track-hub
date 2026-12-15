@@ -238,7 +238,7 @@ const THX = {
   tue:{
    1:[S("Medicine ball chest passes","3 × 5"),S("Medicine ball slams","3 × 5"),S("Band external rotations","2 × 12"),S("Farmer's carries","3 × 20 yd")],
    2:[S("Medicine ball chest passes","3 × 5"),S("Medicine ball slams","3 × 5"),S("Band external rotations","3 × 12"),S("Farmer's carries","3 × 20 yd")],   // Dec 7: 3 sets on everything
-   3:[S("Standing broad jumps","3 × 3","Stick every landing."),S("Medicine ball slams","3 × 5"),S("Band external rotations","2 × 12"),S("Farmer's carries","3 × 20 yd")],
+   3:[S("Standing broad jumps","3 × 3","Stick every landing. Walk back, then go again."),S("Medicine ball chest passes","3 × 5","To a partner. Step and throw every rep as hard as you can."),S("Medicine ball slams","3 × 5","Every rep fast."),S("Band face pulls","2 × 12","Pull to your forehead, elbows high."),S("Band external rotations","2 × 12","Elbow at your side, slow back in.")],   // Dec 14 (Coach Witt): Tue Dec 15 = after the team lift, nothing repeated from it (farmer's carries moved out)
    6:[S("Dumbbell or barbell bench press","3 × 8","Record working weight, reps and RPE. Same variation every test."),S("Dumbbell row","3 × 8/arm"),S("Band external rotations","2 × 12")],
    7:[S("Medicine ball shot put-style press","3 × 4/side","New this week."),S("Medicine ball chest passes","3 × 5"),S("Dumbbell or barbell bench press","3 × 6"),S("Dumbbell row","3 × 8/arm"),S("Band external rotations","2 × 12")],
    8:[S("Medicine ball shot put-style press","3 × 4/side"),S("Dumbbell or barbell bench press","2 × 6","Deload week with the sprinters: same weight, one fewer set."),S("Dumbbell row","2 × 8/arm"),S("Band external rotations","2 × 12")],
@@ -258,7 +258,7 @@ const THX = {
  JH:{
   tue:{
    2:[S("Medicine ball chest passes","3 × 5"),S("Medicine ball slams","3 × 5"),S("Band external rotations","3 × 12"),S("Farmer's carries","3 × 20 yd")],   // Dec 7: same as HS
-   3:[S("Medicine ball chest passes","2 × 5","Light ball."),S("Medicine ball slams","2 × 5","Light ball."),S("Farmer's carries","2 × 20 yd","Light.")],
+   3:[S("Standing broad jumps","2 × 3","Stick every landing."),S("Medicine ball chest passes","2 × 5","To a partner. Light ball."),S("Medicine ball slams","2 × 5","Light ball."),S("Band face pulls","2 × 12")],   // Dec 14: same as HS, lighter; no farmer's carries (it's in the team lift)
    6:[],
    7:[S("Medicine ball chest passes","2 × 5","Light ball."),S("Medicine ball slams","2 × 5","Light ball.")],
    8:[S("Medicine ball chest passes","2 × 5"),S("Medicine ball shot put-style press","2 × 3/side","Light ball. New.")],
@@ -358,6 +358,7 @@ function dayPlan(ds, lv){
 
 /* ---- session assembly (Mode A default; Mode B inserts coach-led technique and trims the rest) ---- */
 let MODES = {}, MDRAFT = null, TT = {}, TEV = {}, TMODS = {};
+const LIFT_FIRST = {"2026-12-15":true};   // Dec 14 (Coach Witt): Distance + Throws start the day lifting together
 const modeOf = (ds, lv) => ((MODES[ds]||{})[lv]) || {};
 const modeBOK = (p) => p && (p.k==="coach") && inLC(p.ds);
 const less = s => String(s).replace(/(^|up to\s)(\d)(\s*×)/i, (m0,a,n,b) => a + Math.max(1, +n-1) + b);
@@ -365,6 +366,13 @@ function session(p, lv){
   const J = lv==="JH", src = p.src, dn = p.dn.toLowerCase(), M = modeOf(p.ds, lv), B = M.m==="B" && modeBOK(p);
   const wu = src.wu ? WU[src.wu] : J ? WU.jtue.concat(dn==="thu" ? WU.jthuAdd : []) : WU.tue.concat(dn==="thu" ? WU.thuAdd : []);
   const cd = src.cd ? CD[src.cd] : CD[dn];
+  // Dec 14 (Coach Witt): LIFT_FIRST days start in the weight room with Distance (team lift first), then the throws-only block on their own
+  if (LIFT_FIRST[p.ds] && sharedLift(src) && !src.lift.none && !B && !src.t) {
+    const out = [{k:"team", tk:"teamfirst", n:"A · Team lift (with Distance)", t: J && !src.full ? "15–20 min" : "25–30 min", rows: src.s, rest: J ? "45–60 sec" : "2–3 min on the heavier sets, 60–90 sec on the rest", lift: src.lift}];
+    if (src.e) out.push({k:"thx", tk:"thxafter", n:"B · Throws block (throwers only)", t: J && !src.full ? "10 min" : "15 min", rows: src.e, rest: J ? "60 sec" : "60–90 sec on jumps and med ball throws, 45–60 sec on the bands"});
+    out.push({k:"cool", n:"C · Cool-down", t: J ? "5 min" : "8 min", rows:cd});
+    return {blocks: out, B:false};
+  }
   const blocks = [{k:"warm", n:"A · Dynamic warm-up", t: J ? "8–10 min" : "12 min", rows:wu}];
   if (B) blocks.push({k:"tech", n:"Technical throws development (throwing coach)", t: J ? "15–20 min" : "25–30 min", rows:[], tech:M.tech||""});
   if (src.t) blocks.push({k:"test", n:"B · Testing", t: J ? "20–25 min" : "35–40 min", rows:src.t});
@@ -389,6 +397,8 @@ const BLK_TIP = {warm:"", tech:"", test:"Testing replaces equivalent training vo
   exp:"Explosive work comes before heavy lifting, while you're fresh. Every rep fast; stop the set if it slows down.",
   str:"Beginners: lower loads, higher reps (RPE 5–7) until your coach says your technique is ready. Experienced: RPE 7–8 when appropriate. Leave 2–3 reps in reserve. Never to failure, no forced reps, no maxes.",
   acc:"Controlled reps. Train both sides.", cool:"",
+  teamfirst:"Start here: weight room with the Distance group, same lift and same order. Do one easy warm-up set before each lift. Never to failure; leave 2–3 reps in reserve.",
+  thxafter:"Throwers on your own once Distance heads out: work down the list with a partner. Every jump and throw fast; stop the set if it gets sloppy. None of this repeats the team lift.",
   thx:"Throwers only, kept short. Med ball throws first while you're fresh, every rep fast. Then the upper-body and shoulder work.",
   team:"Same lift as the sprinters this week, same order, same sets: one menu for the whole weight room. Never to failure; leave 2–3 reps in reserve."};
 
@@ -440,7 +450,7 @@ function techHTML(b, p, lv){
 function blockHTML(b, p, lv, out){
   if (b.k==="tech") return techHTML(b, p, lv);
   return `<div class="th-blk ${b.k==="test"?"test":""}"><h4>${esc(b.n)} <small>${esc(b.t)}${b.rest?` · rest ${esc(b.rest)}`:""}</small></h4>${rowsTbl(b.rows, out)}
-    ${b.k==="team" && b.lift ? `<p class="note" style="margin:0">This week: <b>${esc(b.lift.name)}</b>${b.lift.note ? ` · ${esc(b.lift.note)}` : ""}</p>` : ""}${BLK_TIP[b.k] ? `<p class="note" style="margin:0">${esc(lv==="JH" && (b.k==="str" || b.k==="team") ? "Light weights or bodyweight. Learn the movement first; your coach decides when you add weight. Never to failure." : BLK_TIP[b.k])}</p>` : ""}${b.k==="exp" || b.k==="thx" ? noThrowHTML(b.rows) : ""}</div>`;
+    ${b.k==="team" && b.lift ? `<p class="note" style="margin:0">This week: <b>${esc(b.lift.name)}</b>${b.lift.note ? ` · ${esc(b.lift.note)}` : ""}</p>` : ""}${BLK_TIP[b.tk || b.k] ? `<p class="note" style="margin:0">${esc(lv==="JH" && (b.k==="str" || b.k==="team") ? "Light weights or bodyweight. Learn the movement first; your coach decides when you add weight. Never to failure." : BLK_TIP[b.tk || b.k])}</p>` : ""}${b.k==="exp" || b.k==="thx" ? noThrowHTML(b.rows) : ""}</div>`;
 }
 function modeBar(p, lv, B){
   const ok = modeBOK(p), why = p.k==="test" ? "Testing day: Mode A." : !inLC(p.ds) ? "Mode B runs Dec 7 – Feb 6." : "";
@@ -712,8 +722,8 @@ TH.runBlocks = function(ds, lv){
   if (!p || !(p.k==="coach" || p.k==="test")) return {none: p ? (p.title || "No coach-led throws session") : "No throws session this date", title: p && p.title};
   const s = session(p, lv);
   return {title: p.title, sub: (s.B ? "Mode B · technical throws with the throwing coach" : "Mode A · general athletic development") + " · RPE " + p.rpe, obj: p.obj, dur: p.dur,
-    blocks: s.blocks.map(b => ({name: b.n.replace(/^[A-E] · /,""), t: b.t, rest: b.rest || "", rx: b.k==="tech" ? [b.tech || "Positions, footwork, supervised throws (one sector, throw and retrieve on command)."] : b.rows.map(r => r[0] + (r[1] ? " " + r[1] : "") + (r[2] ? " (" + r[2] + ")" : "")), tip: BLK_TIP[b.k] || ""})),
-    safety: "Explosive before heavy, technique before fatigue. Never to failure, no maxes. Med ball releases only in the designated area with a coach watching. No unsupervised shot or discus throws."};
+    blocks: s.blocks.map(b => ({name: b.n.replace(/^[A-E] · /,""), t: b.t, rest: b.rest || "", rx: b.k==="tech" ? [b.tech || "Positions, footwork, supervised throws (one sector, throw and retrieve on command)."] : b.rows.map(r => r[0] + (r[1] ? " " + r[1] : "") + (r[2] ? " (" + r[2] + ")" : "")), tip: BLK_TIP[b.tk || b.k] || ""})),
+    safety: LIFT_FIRST[ds] ? "Never to failure, no maxes. Med balls: partner chest passes and slams only, in the designated spot. No shot or discus throws today." : "Explosive before heavy, technique before fatigue. Never to failure, no maxes. Med ball releases only in the designated area with a coach watching. No unsupervised shot or discus throws."};
 };
 /* ---- print: coach-facing session plan ---- */
 TH.print = function(ds, lv){
@@ -743,11 +753,13 @@ function simpleLines(p, lv, P){
       else if (b.k==="tech") out.push(it(`Technique with the throwing coach (${b.t}): ${b.tech ? b.tech.split(/\n/)[0] : "positions, footwork, supervised throws"}`));
       else if (b.k==="test" || b.k==="exp") b.rows.forEach(r => out.push(it(`${b.k==="test" ? "Test: " : ""}${r[0]} ${r[1]}${b.k==="exp" ? " · rest 60–90 s" : ""}${P && r[2] ? " · " + r[2] : ""}`)));
       else if (b.k==="str") out.push(it(`${lv==="JH"?"JH ":""}Throws Strength · W${p.w.n} ${D}`));
+      else if (b.k==="team" && b.tk) out.push(Object.assign(it(`Start in the weight room with Distance: ${b.lift.name} · ${lv==="JH"?"JH ":""}Throws Strength · W${p.w.n} ${D}`), {lf:true}));
       else if (b.k==="team") out.push(it(`Team lift with the whole team: ${b.lift.name}${b.lift.mod ? " (" + (TL_MOD[b.lift.mod]||"").replace(/:.*/,"") + ")" : ""} · ${lv==="JH"?"JH ":""}Throws Strength · W${p.w.n} ${D}`));
       else if (b.k==="thx") out.push(it(`Throws block (throwers only): ${b.rows.map(r => r[0] + " " + r[1]).join(", ")}`));
       else if (b.k==="cool") out.push(it(P ? `Cool-down (${b.t}): ${b.rows.map(r=>r[0]).join(", ")}` : "Cool-down: general stretching / mobility"));
     });
-    if (P) out.push(it("Coaching: throws block first (med balls fast), then the team lift with the sprinters; beginners RPE 5–7, experienced 7–8; never to failure; med ball releases only in the designated, supervised area."));
+    if (P && LIFT_FIRST[p.ds]) out.push(it("Coaching: team lift first with Distance, then the throws block on their own (jumps and med balls fast); beginners RPE 5–7, experienced 7–8; never to failure; med ball releases only in the designated, supervised area."));
+    else if (P) out.push(it("Coaching: throws block first (med balls fast), then the team lift with the sprinters; beginners RPE 5–7, experienced 7–8; never to failure; med ball releases only in the designated, supervised area."));
   } else if (p.tpl) {
     const T = IND[p.tpl];
     if (p.k==="home") out.push(it(`${p.note ? p.note + " " : ""}Throws Strength · Home ${p.tpl}`));

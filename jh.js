@@ -140,6 +140,7 @@ function dayView(){
       ${comboLines(d, lv).length ? `<details><summary>Sprint/jump lines (${comboLines(d, lv).length})</summary>${ul(comboLines(d, lv).map(esc))}</details>` : ""}</div>`;
   return `<div class="panel ed"><div class="ed-row" style="gap:8px;flex-wrap:wrap"><label>Date <input type="date" value="${ds}" onchange="JHP.day(this.value)"></label>
       <button type="button" class="btn sm" onclick="JHP.step(-1)">← Day</button><button type="button" class="btn sm" onclick="JHP.step(1)">Day →</button><span class="tchip">JH: ${esc(ph[1])}</span></div></div>
+    ${typeof flowFor==="function" && flowFor(ds) ? `<div class="panel"><h3 style="margin:0 0 6px">Practice flow</h3>${flowHTML(ds, true)}</div>` : ""}
     <div class="cols">${col("High school", "HS", sH)}${col("Junior high", "JH", sJ)}</div>
     <p class="note">Winter Tue/Thu: JH lines are the HS lines at the JH dose. JH indoor versions of sprint work are on the Sprints page (Junior High, Indoor).</p>`;
 }

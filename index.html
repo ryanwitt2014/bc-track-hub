@@ -2432,7 +2432,7 @@ function liSimple(arr, o){
   const many = mainL.length > 1;
   // Level versions ([A]/[B]/[C]): a runner sees only their own line, no labels; coaches/team view sees every version, labeled
   const myLv = LI_ATH ? ((DTAGS[LI_ATH.id]||{}).lv || "B") : "";
-  const out = [];
+  const out = [], outIt = [];
   mainL.forEach(it => {
     const {tags, text} = splitTags(it.t); const s = sText(text, many); if (!s) return;
     const lv = tags.find(g => TAG_LV.includes(g));
@@ -2440,8 +2440,8 @@ function liSimple(arr, o){
       if (lv && lv !== myLv) return;
       if (!tagsFit(tags.filter(g=>!TAG_LV.includes(g)), LI_ATH)) return;
       const keep = tags.filter(g => !TAG_LV.includes(g) && !TAG_PATH.includes(g) && g!=="Girls" && g!=="Boys");
-      out.push(`<li>${itemHTML(Object.assign({}, it, {t: keep.map(g=>`[${g}]`).join(" ") + (keep.length?" ":"") + s}))}</li>`);
-    } else out.push(`<li>${itemHTML(rebuild(it, s))}</li>`);
+      out.push(`<li>${itemHTML(Object.assign({}, it, {t: keep.map(g=>`[${g}]`).join(" ") + (keep.length?" ":"") + s}))}</li>`); outIt.push(it);
+    } else { out.push(`<li>${itemHTML(rebuild(it, s))}</li>`); outIt.push(it); }
   });
   const main = out.join("");
   const wt = S.warm.map(it => splitTags(it.t).text).join(" | ");
@@ -2452,7 +2452,16 @@ function liSimple(arr, o){
   const wkF = o.wu ? (o.wu==="s" && arr.some(it=>it.lv==="JH") && !arr.some(it=>it.lv==="HS") ? "j" : o.wu) : wk2;
   const hasWork = !!main || mainS.length || S.str.length;   // something to actually do (not just notes)
   const showWU = (S.warm.length && (hasWork || !o.wu)) || (o.wu && hasWork), showCD = (S.cool.length && (hasWork || !o.wu)) || (o.wu && hasWork);
-  return (showWU || DR.length ? `<li class="s-wu"><button type="button" class="abbr s-pill" data-k="wu:${wkF}">Warm-up</button></li>` : "") + drP
+  const wuPill = showWU || DR.length ? `<li class="s-wu"><button type="button" class="abbr s-pill" data-k="wu:${wkF}">Warm-up</button></li>` : "";
+  // Dec 14 (Coach Witt): lift-first days (DAY_FLOW, item.lf): the lift and its "start here" note come first, then the warm-up and the rest, in posted order
+  if (arr.some(it => it.lf)) {
+    const wi = arr.findIndex(it => secOf(it)==="warm"), before = it => wi < 0 || arr.indexOf(it) < wi;
+    const pre = out.filter((h, k) => before(outIt[k])), post = out.filter((h, k) => !before(outIt[k]));
+    return [...S.str, ...mainS].map(strHTML).join("") + pre.join("") + wuPill + drP + post.join("")
+      + S.opt.map(it => { const s = sText(splitTags(it.t).text, true); return s ? `<li class="s-opt">${itemHTML(rebuild(it, s))}</li>` : ""; }).join("")
+      + (showCD ? `<li class="s-wu"><button type="button" class="abbr s-pill" data-k="cd:${wkF==="t" ? "t" : "p"}">Cool-down</button></li>` : "");
+  }
+  return wuPill + drP
     + main + [...mainS, ...S.str].map(strHTML).join("")
     + S.opt.map(it => { const s = sText(splitTags(it.t).text, true); return s ? `<li class="s-opt">${itemHTML(rebuild(it, s))}</li>` : ""; }).join("")
     + (showCD ? `<li class="s-wu"><button type="button" class="abbr s-pill" data-k="cd:${wkF==="t" ? "t" : "p"}">Cool-down</button></li>` : "");
@@ -3451,6 +3460,7 @@ function normDistWarm(){
     ["Distance","Mid Distance"].forEach(g => { const arr = d.groups && d.groups[g]; if (!arr) return;
       d.groups[g] = arr.map(i => /^\s*cool-?down\b/i.test(i.t||"") ? Object.assign({}, i, {t:"Cool-down: general stretching / mobility, 5–10 min"}) : i);
     }); }));
+  practiceFlow();   // Dec 14: dated whole-team order (before winterAlign so JH + 800 runners mirror it)
   winterAlign();
   threeSets();   // after winterAlign: it moves Distance combos into the groups, so the 3-set pass has to see those lines too
   scrubRules();
@@ -3502,6 +3512,41 @@ function scrubRules(){
    2. HS 800 runners (Mid Distance / Hybrid): Tuesday = the Distance workout, Thursday = Timed Thursday with the sprinters.
       JH has no mid group (Sprints 100–400, Distance 800/1600); JH distance kids join Timed Thursday on JH_SPEED_THU dates only.
    Applied every time the plan loads, on top of whatever is posted (HS lines are never changed; safe to run more than once). Mon/Wed/Fri/weekend home days are untouched. */
+/* Dec 14 (Coach Witt): the whole-team order for a practice day. Shown on the run sheets, Coaches → Today and HS + JH Practice → Combined day,
+   and the Distance lines below replace whatever is posted for that date (JH + 800 runners still get mirrored by winterAlign). */
+const DAY_FLOW = {
+  "2026-12-15": {
+    steps: [
+      ["Distance + Throws", "Start in the weight room together: Team Lift (December B), the main lift for both groups."],
+      ["Distance", "Out of the weight room: distance warm-up, plyos, strides, then the easy run (most likely inside)."],
+      ["Throws", "Stay in the room for the throws block (throwers only, nothing repeated from the team lift), then cool down."],
+      ["Sprinters", "Warm-up drills → X-Factor (triple extension + wickets) → plank drive race through the gates → finish with the team lift."]],
+    coach: "Weight-room coach runs the Distance + Throws lift, sends Distance out (throws block runs itself), then joins the Sprinters for their lift. The other coach takes Distance through plyos and strides, then they run.",
+    dist: [
+      "Team Lift (December B)",
+      "Start here: weight room with the Throwers, one easy warm-up set before each lift and nothing to failure",
+      "Warm-up: distance warm-up drills, 15 min (out of the weight room; save the strides for after the plyos)",
+      "Plyos (quick and light, soft landings): skips for height 2 × 20m, two-foot line hops forward-back 2 × 10 sec, two-foot line hops side to side 2 × 10 sec · 8 min",
+      "Strides: 4–6 × 80m building to about 80%, walk back (inside: longest straight hallway) · 5 min",
+      "Easy run: 25–40 min (based on current conditioning) at E pace, most likely inside",
+      "Cool-down: general stretching / mobility, 5–10 min"]
+  }
+};
+function flowFor(ds){ return DAY_FLOW[ds] || null; }
+function flowHTML(ds, coach){ const F = flowFor(ds); if (!F) return "";
+  return `<ol style="margin:0;padding-left:20px">${F.steps.map(([g, t]) => `<li><b>${esc(g)}:</b> ${esc(t)}</li>`).join("")}</ol>${coach && F.coach ? `<p class="note" style="margin:6px 0 0">${esc(F.coach)}</p>` : ""}`; }
+function practiceFlow(){
+  (WORKOUTS||[]).forEach(w => (w.days||[]).forEach(d => { let ds = ""; try { ds = iso(dayDate(w, d.day)); } catch(e) { return; }
+    const F = flowFor(ds); if (!F || !F.dist) return;
+    d.groups = d.groups || {};
+    d.groups["Distance"] = F.dist.map((t, k) => k===0 && /team lift/i.test(t) ? {t, lv:"HS", lf:true} : {t, lv:"HS"});
+    delete d.groups["Mid Distance"];
+    d.combos = (d.combos||[]).filter(cb => !(cb.groups||[]).every(g => g==="Distance" || g==="Mid Distance"));
+    d.gfocus = Object.assign({}, d.gfocus, {"Distance":"Lift, plyos + strides, easy run"});
+    if (typeof d.focus==="string" || !d.focus) d.focus = {HS: "Lift, plyos + strides, easy run"}; else d.focus.HS = "Lift, plyos + strides, easy run";
+    if (d.sess && d.sess.HS) d.sess.HS = Object.assign({}, d.sess.HS, {title:"Lift, plyos + strides, easy run", obj:"Weight room with the throwers first, then plyos, strides and an easy run"});
+  }));
+}
 const WINTER_ALIGN = {from:"2026-12-08", to:"2027-02-14", brk:["2026-12-19","2027-01-04"], jh6:"2027-01-05"};
 // JH distance (800/1600) kids join Timed Thursday on a few Thursdays only (Coach Witt, Dec 4). Every other in-person Thursday.
 const JH_SPEED_THU = ["2027-01-07","2027-01-21","2027-02-04"];
@@ -6272,7 +6317,8 @@ const views = {
       : ctab==="settings" ? fold("warmups", "Warm-ups", "Sprinter, distance and event warm-ups", () => views._warmEdit())
           + fold("logins", "Hub Logins", "Who's opening the hub", () => loginsView())
           + fold("liftvid", "Lift videos", "Video links for each exercise", () => views._liftVid())
-      : lockedFold(fold) + fold("attend", "Attendance", "Who's here today", () => window.AT ? AT.coachTab() : loading)
+      : lockedFold(fold) + (() => { const d = new Date(today); for (let k = 0; k < 3; k++) { const ds = iso(d); if (flowFor(ds)) return fold("flow", "Practice flow · " + d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}), "Who goes where, in order", () => flowHTML(ds, true)); d.setDate(d.getDate()+1); } return ""; })()
+        + fold("attend", "Attendance", "Who's here today", () => window.AT ? AT.coachTab() : loading)
         + fold("scal", "Sprint season calendar", "Holler traffic light · green rest · yellow speed · red lactate/meets", () => window.SCAL ? SCAL.coachTab() : loading)
         + fold("goalplan", "0.1% Goals", "Formula goals for every kid · select and send", () => window.GP ? GP.coachTab() : loading)
         + fold("goals", "Season goals", "Girls win HCC · school record chances", () => goalsView())
@@ -7966,14 +8012,14 @@ if (SB) {
 <script src="attendance.js?v=12-08c"></script>
 <script src="timedthu.js?v=12-04x"></script>
 <script src="reportcard.js?v=12-06a"></script>
-<script src="runsheet.js?v=12-13a"></script>
+<script src="runsheet.js?v=12-14a"></script>
 <script src="intelligence.js?v=12-01a"></script>
-<script src="sprints.js?v=12-13a"></script>
+<script src="sprints.js?v=12-14b"></script>
 <script src="sprint2.js?v=12-10c"></script>
 <script src="seasoncal.js?v=12-10e"></script>
 <script src="exlib.js?v=12-03w"></script>
-<script src="jh.js?v=12-04i"></script>
-<script src="throws.js?v=12-13a"></script>
+<script src="jh.js?v=12-14a"></script>
+<script src="throws.js?v=12-14a"></script>
 <script src="legacy.js?v=11-30p"></script>
 <script src="goals.js?v=12-06c"></script>
 <script src="results2026.js?v=12-07b"></script>

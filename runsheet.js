@@ -145,6 +145,11 @@ function distFlow(P, ds, lv){
   P.blocks.forEach(b => { b.rx = (b.rx||[]).filter(x => !/^\s*ankling\b/i.test(x)).map(noAnkle).filter(Boolean); if (b.tip) b.tip = noAnkle(b.tip); });
   if (P.safety) P.safety = noAnkle(P.safety);
   if (!P.blocks.some(b => /warm-?up/i.test(b.name)) && typeof WARMUPS!=="undefined") P.blocks.unshift({name:"Warm-up · Distance & Mid", t:"15–20 min", rx:wuRx(WARMUPS.distance).filter(x => !/ankling/i.test(x))});
+  // Dec 14 (Coach Witt): dated whole-team flow (lift first): real lift time, strides only after the plyos, no "· 8 min" tails
+  if (typeof flowFor==="function" && flowFor(ds)) P.blocks.forEach(b => {
+    if (/team lift|weight room/i.test(b.name)) { b.name = "Weight room · Team Lift with the Throwers"; b.t = "25–30 min"; }
+    if (/warm-?up/i.test(b.name)) { b.rx = (b.rx||[]).filter(x => !/^strides/i.test(x)); b.name = "Warm-up · out of the weight room"; }
+    b.rx = (b.rx||[]).map(x => String(x).replace(/\s*·\s*\d+(?:\s*[–-]\s*\d+)?\s*min\s*$/, "")); });
   // Simple run line, no A/B/C or Mid split (Coach Witt). Per-date wording; other days keep the posted groups.
   const RUN = {"2026-12-03":"25–40 min (based on current conditioning) at E pace"};
   if (RUN[ds]) { const isRun = b => b.variants || /\b(easy|aerobic|long)?\s*run\b/i.test(b.name) && !/warm|cool/i.test(b.name);
@@ -188,6 +193,8 @@ function thrFlow(P){
   return P;
 }
 function flowBox(){
+  // Dec 14 (Coach Witt): a dated whole-team order (DAY_FLOW in index.html) wins on its day
+  if (typeof flowFor==="function" && flowFor(RS.d)) return `<div class="rs-box"><b>Today's flow:</b> ${flowFor(RS.d).steps.map(([g, t]) => `<b>${esc(g)}:</b> ${esc(t)}`).join(" ")}</div>`;
   if (!wrOn() && !flyOn()) return "";
   if (allFly()) return `<div class="rs-box"><b>Today's flow:</b> <b>Throws</b> start in the weight room. <b>Sprinters + Distance (everyone)</b> do the sprint warm-up drills, then straight into 10m flys (3 reps), then the weight room is optional. No hurdle / LJ / HJ / PV work today.</div>`;
   const runners = typeof DIST_ONLY!=="undefined" && DIST_ONLY.size;   // Dec 9: everyone who runs an 800 does the flies; only 1600/3200-only kids run
