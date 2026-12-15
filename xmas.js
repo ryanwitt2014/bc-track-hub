@@ -28,6 +28,19 @@ const L = {
        G:["Rylee Carlile","Nora Rogers","Ella Jessie","Keirsten Dolton","Emilee Walker"]}
 };
 const GRADES = [12, 11, 10, 9, 8, 7, 6];
+// Everyone already on the roster when the challenge started (Dec 14). They don't count as new sign-ups and
+// don't show on the recruit list. Plus a copy saved to hub_data "xmas_base" the first time a coach opens the
+// Hub during the challenge (catches kids added from the Hub that aren't in this file).
+const BASE0 = new Set(["hs-dominic-dean", "hs-matthew-drake", "hs-sam-fleming", "hs-alex-glotzbach", "hs-matthew-mckinnis", "hs-parker-vanallen", "hs-bransen-jones", "hs-otoniel-padilla-aquino", "hs-kayden-wade", "hs-kian-yeary", "hs-carson-brost", "hs-ethan-hood", "hs-adler-payne", "hs-ezreall-roberson", "hs-matthew-vanderwall", "hs-beau-budreau", "hs-landon-dennis", "hs-gideon-fisher", "hs-gabe-holt", "hs-chris-ingram", "hs-gabe-ingram", "hs-elijah-justice", "hs-jacob-pitstick", "hs-olive-budreau", "hs-laurana-dillon", "hs-kendall-gephart", "hs-azlee-reynolds", "hs-zoe-butzke", "hs-veda-duttlinger", "hs-ava-hands", "hs-loralei-rayman", "hs-paige-renfrow", "hs-briseis-dean", "hs-cecelia-fisher", "hs-harlo-holder", "hs-cailey-jones", "hs-sarah-lambeck", "hs-brianna-mendoza", "hs-emily-mullendore", "hs-kenzie-oswald", "hs-maggie-rayman", "hs-riley-sowders", "hs-morgan-chapman", "hs-delilah-fuller", "hs-river-gobel", "hs-amari-miller", "hs-maya-morales", "hs-ella-sims", "hs-ella-stacy", "hs-laila-stewart", "hs-millie-stinson", "hs-lillian-weigle", "jh-noah-akins", "jh-gabe-devers", "jh-jorge-marcial", "jh-logan-pyke", "jh-luke-rayman", "jh-gavin-gobel", "jh-carter-norris", "jh-clark-tyson", "jh-wesley-weigle", "jh-wyatt-kelp", "jh-wyatt-weigle", "jh-tripp-johnson", "jh-noah-ellis", "jh-charlie-biddle", "jh-eli-jones", "jh-bode-rhoades", "jh-joey-etter", "jh-cale-yadon", "jh-destiny-barrera", "jh-celie-bush", "jh-olivia-crowder", "jh-jordan-hands", "jh-kaci-howard", "jh-adella-walker", "jh-claire-bauer", "jh-tynlee-becker", "jh-harlow-lynch", "jh-josie-adams", "jh-eva-morales", "jh-alyza-kelp", "jh-corinn-hughes", "jh-annabelle-thomas", "jh-graysson-freeman-rider", "hs-louie-pyke", "hs-cameron-glotzbach", "hs-dietrich-payne", "hs-case-bramer", "hs-bryce-floyd", "hs-grant-slaughter", "hs-katie-caliz", "hs-scarlet-duttlinger", "hs-celeste-fuentes", "hs-hailey-krug", "hs-carter-dalton", "hs-riley-gibson", "hs-jaylin-gonzalez", "hs-ethan-graden", "hs-malachi-hasser", "hs-bruce-trahan", "hs-kobe-wade", "hs-emmitt-wood", "jh-aiden-budreau", "jh-winston-budreau", "jh-maddux-ziembo", "jh-crew-deno", "jh-eli-connor", "jh-kage-gick", "jh-kamdyn-gick", "jh-preston-hoffman", "jh-liam-hughes", "jh-hunter-mikeworth", "jh-clayton-musser", "jh-aiden-neal", "jh-wilson-stewart", "jh-sophia-nunnally", "jh-fayth-plows", "jh-savannah-snow", "jh-mia-zimmerman", "jh-rocklyn-crisp", "jh-deklan-wisniewski", "jh-oakley-sparks", "jh-lexi-dennis", "jh-levis-juarez-fuentes", "hs-donald-adams", "hs-addison-hopkins", "hs-michael-williams", "hs-elizabeth-widmer", "hs-tristan-landis", "hs-gavin-ellis", "jh-kayden-siddens", "hs-aldrin-castro-montero", "hs-sydney-groves", "hs-ian-atkinson"]);
+const REC_JOINED_BEFORE = ["aldrin-castro-montero", "sydney-groves", "ian-atkinson"];
+function base(){ const b = new Set(BASE0); try { const x = window.HUB_BYKEY && HUB_BYKEY.xmas_base; if (x && Array.isArray(x.ids)) x.ids.forEach(i => b.add(i)); } catch(e) {} return b; }
+let baseSaving = false;
+function saveBase(){
+  try { if (baseSaving || !canPost || !window.HUB_BYKEY || HUB_BYKEY.xmas_base || typeof saveKey !== "function") return;
+    baseSaving = true; const v = {at: new Date().toISOString(), ids: ATHLETES.map(a => a.id)};
+    saveKey("xmas_base", v).then(() => { HUB_BYKEY.xmas_base = v; }, () => { baseSaving = false; }); } catch(e) {}
+}
+setInterval(saveBase, 10000);
 const norm = s => String(s||"").toLowerCase().replace(/[^a-z]/g, "");
 const slug = s => String(s).toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
 const KIDS = [];
@@ -35,15 +48,28 @@ GRADES.forEach(gr => ["B","G"].forEach(g => L[gr][g].forEach(n => { const names 
 const ord = n => n + (n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th");
 const SHARE = "Come run track with me at Benton Central! 🦬 No commitment: come try a practice, or race me at Timed Thursday. Sign up here: ";
 
+// Full list for the RECRUIT button: our priority kids first in each grade, then everyone else on the
+// Hub's recruiting list (same look, no marker, so kids don't notice the order).
+function allKids(){
+  const out = KIDS.slice(), have = new Set(); KIDS.forEach(k => k.keys.forEach(x => have.add(x)));
+  const list = (typeof REC !== "undefined" && REC && REC.list) || [];
+  const B = base(), onB = key => ATHLETES.some(a => B.has(a.id) && (norm(a.name) === key || (a.aka||[]).some(x => norm(x) === key)));
+  list.forEach(r => { if (!r || r.status === "closed" || !r.name || REC_JOINED_BEFORE.includes(r.id)) return; const key = norm(r.name); if (have.has(key) || onB(key)) return;
+    const gr = +r.grade || 0; if (gr < 6 || gr > 12) return;   // no grade on file = left off until Coach Witt adds one
+    have.add(key); out.push({id: r.id || slug(r.name), name: r.name, keys: [key], gr, g: r.g === "G" ? "G" : "B", extra: true}); });
+  return out;
+}
 function joined(k){
   try {
-    if (ATHLETES.some(a => k.keys.includes(norm(a.name)) || (a.aka||[]).some(x => k.keys.includes(norm(x))))) return true;
+    const B = base();
+    if (ATHLETES.some(a => !B.has(a.id) && (k.keys.includes(norm(a.name)) || (a.aka||[]).some(x => k.keys.includes(norm(x)))))) return true;
     const list = (typeof REC !== "undefined" && REC && REC.list) || [];
     return list.some(r => r.status === "joined" && (r.id === k.id || k.keys.includes(norm(r.name))));
   } catch(e) { return false; }
 }
 function board(){
-  const b = GRADES.map(gr => { const ks = KIDS.filter(k => k.gr === gr); return {gr, n: ks.filter(joined).length, of: ks.length}; });
+  const A = allKids();   // any recruit who signs up counts for their grade
+  const b = GRADES.map(gr => { const ks = A.filter(k => k.gr === gr); return {gr, n: ks.filter(joined).length, of: ks.length}; });
   return b.slice().sort((x, y) => y.n - x.n || y.gr - x.gr);
 }
 const isOn = () => new Date() < XM_UNTIL;
@@ -52,14 +78,14 @@ const isCoachView = () => !!(canPost || coachOK() || /^(coach:|c:)/.test(me||"")
 
 // What this phone has ticked (so the boxes stay ticked); the real record is in hub_visits.
 let TRY = {}; try { TRY = JSON.parse(localStorage.getItem("hub-xm-try") || "{}") || {}; } catch(e) { TRY = {}; }
-const S = {open: null, msg: ""};
+const S = {open: null, msg: "", all: false};
 
 function tick(id, on){
   const a = athlete();
   if (!a) { S.msg = "Pick your name on the Hub home first, so Coach Witt knows who brought them."; paint(); return; }
   TRY[id] = !!on; try { localStorage.setItem("hub-xm-try", JSON.stringify(TRY)); } catch(e) {}
   try { if (SB) SB.from("hub_visits").insert({ath: a.id, page: ((on ? "try:" : "untry:") + id).slice(0, 40)}).then(r => { if (r && r.error) console.warn("xmas try", r.error.message); }, () => {}); } catch(e) {}
-  const k = KIDS.find(x => x.id === id);
+  const k = allKids().find(x => x.id === id);
   S.msg = on ? `✓ Saved: ${k ? k.name : ""} said they'll try a practice. Coach Witt will see it.` : `Unchecked ${k ? k.name : ""}.`;
   paint();
 }
@@ -72,38 +98,39 @@ async function share(){
 }
 
 function body(){
-  const a = athlete(), mine = a && a.grade ? +a.grade : null;
+  const a = athlete(), mine = a && a.grade ? +a.grade : null, POOL = S.all ? allKids() : KIDS;
   if (S.open === null) S.open = {[mine && L[mine] ? mine : 12]: true};
   const B = board(), top = B[0];
   const chips = B.map(x => `<span class="xm-chip${top.n > 0 && x.n === top.n ? " lead" : ""}${x.gr === mine ? " mine" : ""}">${ord(x.gr)} <b>${x.n}</b></span>`).join("");
   const grade = gr => {
-    const open = !!S.open[gr], ks = KIDS.filter(k => k.gr === gr), done = ks.filter(joined).length;
+    const open = !!S.open[gr], ks = POOL.filter(k => k.gr === gr), done = ks.filter(joined).length;
     const row = k => { const j = joined(k);
       return `<li class="${j ? "xm-in" : ""}"><span>${esc(k.name)}${j ? ` <b class="xm-ok">✓ Signed up</b>` : ""}</span>
-        ${j ? "" : `<label class="xm-try"><input type="checkbox" ${TRY[k.id] ? "checked" : ""} onchange="XM.tick('${k.id}',this.checked)"> Will try a practice</label>`}</li>`; };
+        ${j || !a ? "" : `<label class="xm-try"><input type="checkbox" ${TRY[k.id] ? "checked" : ""} onchange="XM.tick('${k.id}',this.checked)"> Will try a practice</label>`}</li>`; };
     return `<div class="xm-gr${open ? " open" : ""}"><button type="button" class="xm-gh" aria-expanded="${open}" onclick="XM.tog(${gr})">
         <span><b>${ord(gr)} grade</b>${gr === mine ? " · your grade" : ""}</span><span class="muted">${done} of ${ks.length} signed up ${open ? "▴" : "▾"}</span></button>
       ${open ? `<div class="xm-cols"><div><div class="xm-h">Boys</div><ul>${ks.filter(k => k.g === "B").map(row).join("")}</ul></div>
         <div><div class="xm-h">Girls</div><ul>${ks.filter(k => k.g === "G").map(row).join("")}</ul></div></div>` : ""}</div>`; };
-  return `<div class="eyebrow">Coach Witt · ends Tue, Jan 5</div>
-    <h2 id="xm-t">🎄 Christmas Break Challenge</h2>
-    <p class="xm-prize">The grade that gets the <b>most new kids signed up</b> wins <b>cookies made by Coach Witt's wife</b> when we're back from break! 🍪</p>
-    <div class="xm-board">${chips}</div>
-    <p class="note" style="margin:0 0 10px">Scores count by the new kid's grade, so get your own grade out here.</p>
+  return `${isOn() ? `<div class="eyebrow">Coach Witt · ends Tue, Jan 5</div>
+    <h2 id="xm-t">🎄 Christmas Break Challenge</h2>` : `<div class="eyebrow">Coach Witt</div><h2 id="xm-t">🦬 Recruit</h2>`}
+    ${isOn() ? `<p class="xm-prize">The grade that gets the <b>most new kids signed up</b> wins <b>cookies made by Coach Witt's wife</b> when we're back from break! 🍪</p>
+    ${isOn() ? `<div class="xm-board">${chips}</div>
+    <p class="note" style="margin:0 0 10px">Scores count by the new kid's grade, so get your own grade out here.</p>` : ""}
+` : `<h2 id="xm-t" style="display:none"></h2>`}
     <ul class="xm-how"><li>🏃 Invite them to a practice</li><li>⏱️ Challenge them to a Timed Thursday</li><li>👍 <b>No commitment required.</b> Just come try it.</li></ul>
     <div class="xm-btns"><a class="btn primary" href="${esc(SIGNUP_FORM_URL)}" target="_blank" rel="noopener">Sign-up form ↗</a><button type="button" class="btn" onclick="XM.share()">Share invite 📋</button></div>
     ${S.msg ? `<p class="xm-msg">${esc(S.msg)}</p>` : ""}
-    <h3 style="margin:14px 0 4px">Who can you bring?</h3>
-    <p class="note" style="margin:0 0 8px">Check the box when someone says they'll try a practice (even if they're not joining yet).${a ? "" : " Pick your name on the Hub home first."}</p>
+    <h3 style="margin:14px 0 4px">${S.all ? "Recruit list" : "Who can you bring?"}</h3>
+    <p class="note" style="margin:0 0 8px">${a ? "Check the box when someone says they'll try a practice (even if they're not joining yet)." : isCoachView() ? "Coach view: athletes see a checkbox next to each name." : "Pick your name on the Hub home to check kids off."}</p>
     ${(mine && L[mine] ? [mine, ...GRADES.filter(g => g !== mine)] : GRADES).map(grade).join("")}`;
 }
 function paint(){
   const c = document.querySelector("#xmpop .xm-card"); if (c) { const st = c.scrollTop; c.innerHTML = body() + `<div class="ndg-btns" style="margin-top:12px"><button type="button" class="btn primary" onclick="XM.close()">Done</button></div>`; c.scrollTop = st; }
   if (location.hash === "" || location.hash === "#hub") { try { const h = document.querySelector(".xm-home"); if (h) h.outerHTML = XM.hubCard(); } catch(e) {} }
 }
-function show(){
+function show(all){
   if (document.getElementById("xmpop")) return;
-  S.msg = "";
+  S.msg = ""; S.all = !!all; S.open = null;
   const el = document.createElement("div"); el.id = "xmpop";
   el.innerHTML = `<div class="ndg-card xm-card" role="dialog" aria-modal="true" aria-labelledby="xm-t"></div>`;
   document.body.appendChild(el);
@@ -112,7 +139,7 @@ function show(){
 }
 function maybe(){
   try {
-    if (!isOn() || isCoachView() || !athlete()) return;
+    if (!isOn() || (!athlete() && !isCoachView())) return;   // athletes AND coaches (Coach Witt asked to see it on his feed too)
     if (typeof lockId === "function" && lockId()) return;
     if (document.getElementById("xmpop")) return;
     if (document.getElementById("nudge") || document.getElementById("filmpop") || document.querySelector("#hub-lock:not(:empty)")) { setTimeout(maybe, 15000); return; }
@@ -122,7 +149,7 @@ function maybe(){
     if (st.n >= 2 || (st.n && Date.now() - st.t < XM_GAP)) return;
     st.n++; st.t = Date.now(); try { localStorage.setItem("hub-xm", JSON.stringify(st)); } catch(e) {}
     show();
-    try { if (SB) SB.from("hub_visits").insert({ath: athlete().id, page: "xmas:shown"}).then(() => {}, () => {}); } catch(e) {}
+    try { if (SB && athlete()) SB.from("hub_visits").insert({ath: athlete().id, page: "xmas:shown"}).then(() => {}, () => {}); } catch(e) {}
   } catch(e) {}
 }
 
@@ -143,10 +170,27 @@ function coachTab(){
   const last = {}; C.rows.forEach(r => { const on = r.page.startsWith("try:"), rid = r.page.slice(on ? 4 : 6); last[r.ath + "|" + rid] = {ath: r.ath, rid, on, at: r.at}; });
   const by = {}; Object.values(last).filter(x => x.on).forEach(x => (by[x.rid] = by[x.rid] || []).push(x));
   const B = board();
-  const tries = KIDS.filter(k => by[k.id]);
+  const tries = allKids().filter(k => by[k.id]);
+  // Google Form sign-ups by grade (from the Hub's Sign-ups list)
+  const sg = typeof SIGN !== "undefined" && SIGN ? SIGN : {};
+  const G = GRADES.slice().reverse().map(gr => { const ro = ATHLETES.filter(a => +a.grade === gr && (gr >= 9 ? a.level === "HS" : a.level === "JH"));
+    const f = ro.filter(a => (sg[a.id] || {}).gf); return {gr, b: f.filter(a => a.g === "B"), gl: f.filter(a => a.g === "G"), miss: ro.filter(a => !(sg[a.id] || {}).gf)}; });
+  const tot = x => x.b.length + x.gl.length, mx = Math.max(1, ...G.map(tot));
+  const lv = (lo, hi) => { const g = G.filter(x => x.gr >= lo && x.gr <= hi), m = g.reduce((s, x) => s + tot(x), 0) / g.length; return g.map(x => ({gr: x.gr, weak: tot(x) < m * 0.75, strong: tot(x) > m * 1.25})); };
+  const W = {}; [...lv(9, 12), ...lv(6, 8)].forEach(x => W[x.gr] = x);
+  const formHTML = `<h3 style="margin:16px 0 6px">Google Form sign-ups by grade</h3>
+    <p class="note" style="margin:0 0 8px">Kids on the Hub roster who've done the track sign-up Google Form. 🔴 = well behind the other ${"HS/JH"} grades (hit hard) · 🟢 = strong.</p>
+    ${G.map(x => { const t = tot(x), w = W[x.gr] || {};
+      return `<details class="xm-gr" style="padding:0"><summary class="xm-gh" style="list-style:none"><span><b>${ord(x.gr)}</b> ${w.weak ? "🔴" : w.strong ? "🟢" : ""}</span>
+        <span style="flex:1;margin:0 10px;align-self:center;height:10px;border-radius:5px;background:var(--line,#ddd);overflow:hidden"><span style="display:block;height:100%;width:${Math.round(t / mx * 100)}%;background:var(--gold)"></span></span>
+        <span><b>${t}</b> <span class="muted">· ${x.b.length} B · ${x.gl.length} G</span></span></summary>
+        <div class="xm-cols"><div><div class="xm-h">Boys (${x.b.length})</div><ul>${x.b.map(a => `<li>${esc(a.name)}</li>`).join("") || `<li class="muted">None yet</li>`}</ul></div>
+          <div><div class="xm-h">Girls (${x.gl.length})</div><ul>${x.gl.map(a => `<li>${esc(a.name)}</li>`).join("") || `<li class="muted">None yet</li>`}</ul></div></div>
+        ${x.miss.length ? `<p class="note" style="margin:0 12px 10px">On the roster, no Google Form yet: ${x.miss.map(a => esc(a.name)).join(", ")}</p>` : ""}</details>`; }).join("")}`;
   return `<p class="lede" style="margin:0 0 8px">Grade with the most new sign-ups wins cookies. Pop-up runs 2× a day for athletes through Jan 5.</p>
     <div class="tbl"><table><thead><tr><th>Place</th><th>Grade</th><th>Signed up</th><th>Will try a practice</th></tr></thead><tbody>
     ${B.map((x, i) => `<tr><td>${i + 1}</td><td>${ord(x.gr)}</td><td><b>${x.n}</b> of ${x.of}</td><td>${KIDS.filter(k => k.gr === x.gr && by[k.id] && !joined(k)).length}</td></tr>`).join("")}</tbody></table></div>
+    ${formHTML}
     <h3 style="margin:14px 0 6px">Said they'll try a practice</h3>
     ${C.state === "err" ? `<p class="ed-msg err">Couldn't load: ${esc(C.err)}</p>` : C.state === "loading" && !C.at ? `<p class="note">Loading…</p>`
       : tries.length ? `<div class="tbl"><table><thead><tr><th>Kid</th><th>Grade</th><th>Checked by</th><th>Signed up?</th></tr></thead><tbody>
@@ -161,12 +205,14 @@ window.XM = {
   tick, share, load, coachTab,
   tog(gr){ S.open = Object.assign({}, S.open, {[gr]: !S.open[gr]}); paint(); },
   close(){ const el = document.getElementById("xmpop"); if (el) el.remove(); },
-  open(){ show(); },
+  open(){ show(false); },
+  all(){ show(true); },
   preview(){ show(); },
   hubCard(){
-    if (!isOn()) return "";
+    const big = `<button type="button" class="btn primary xm-big" onclick="XM.all()">🦬 RECRUIT</button>`;
+    if (!isOn()) return `<section class="panel xm-home">${big}<p class="note" style="margin:6px 0 0;text-align:center">See the kids we want out for track and who's in.</p></section>`;
     const B = board(), top = B[0], a = athlete();
-    return `<section class="panel xm-home"><div class="bar"><div><div class="eyebrow">Ends Tue, Jan 5</div><h2 style="margin:0">🎄 Christmas Break Challenge</h2></div>
+    return `<section class="panel xm-home">${big}<div class="bar"><div><div class="eyebrow">Ends Tue, Jan 5</div><h2 style="margin:0">🎄 Christmas Break Challenge</h2></div>
       <button type="button" class="btn primary sm" onclick="XM.open()">Open</button></div>
       <p style="margin:8px 0 6px">Most new kids signed up wins cookies from Coach Witt's wife. 🍪${a && a.grade ? ` Bring your ${ord(+a.grade)} graders!` : ""}</p>
       <div class="xm-board">${B.map(x => `<span class="xm-chip${top.n > 0 && x.n === top.n ? " lead" : ""}${a && x.gr === +a.grade ? " mine" : ""}">${ord(x.gr)} <b>${x.n}</b></span>`).join("")}</div></section>`;

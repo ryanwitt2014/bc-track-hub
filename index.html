@@ -844,6 +844,8 @@ button.abbr::after{content:"ⓘ";font-size:.75em;margin-left:2px;color:var(--gol
 .ndg-card p{margin:0 0 16px;font-size:17px;line-height:1.45}
 .ndg-btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 /* Film Study pop-up */
+.xm-big{display:block;width:100%;font-size:22px;font-weight:900;letter-spacing:.08em;padding:14px;margin:0 0 10px}
+.xm-gh::-webkit-details-marker{display:none}
 #xmpop{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:12px}
 .xm-card{max-width:520px;max-height:88vh;overflow:auto;border-top:8px solid #c0392b}
 .xm-card h2{font-size:30px;line-height:1.05}
@@ -6357,7 +6359,7 @@ const views = {
       : lockedFold(fold) + (() => { const d = new Date(today); for (let k = 0; k < 3; k++) { const ds = iso(d); if (flowFor(ds)) return fold("flow", "Practice flow · " + d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}), "Who goes where, in order", () => flowHTML(ds, true)); d.setDate(d.getDate()+1); } return ""; })()
         + fold("attend", "Attendance", "Who's here today", () => window.AT ? AT.coachTab() : loading)
         + fold("scal", "Sprint season calendar", "Holler traffic light · green rest · yellow speed · red lactate/meets", () => window.SCAL ? SCAL.coachTab() : loading)
-        + fold("xmas", "Break Challenge", "Christmas break recruiting · grade scoreboard · who will try a practice", () => window.XM ? XM.coachTab() : loading)
+        + fold("xmas", "Break Challenge + sign-ups by grade", "Google Form sign-ups by grade · challenge scoreboard · who will try a practice", () => window.XM ? XM.coachTab() : loading)
         + fold("film", "Film Study", "Who watched the relay handoff film · who closed the pop-up", () => filmView())
         + fold("goalplan", "0.1% Goals", "Formula goals for every kid · select and send", () => window.GP ? GP.coachTab() : loading)
         + fold("goals", "Season goals", "Girls win HCC · school record chances", () => goalsView())
@@ -8144,7 +8146,7 @@ if (SB) {
 <script src="throws.js?v=12-14z"></script>
 <script src="legacy.js?v=11-30p"></script>
 <script src="goals.js?v=12-06c"></script>
-<script src="xmas.js?v=12-14a"></script>
+<script src="xmas.js?v=12-14c"></script>
 <script src="results2026.js?v=12-07b"></script>
 <script src="xc2026.js?v=12-06v"></script>
 <script src="hs2026.js?v=12-08r"></script>
