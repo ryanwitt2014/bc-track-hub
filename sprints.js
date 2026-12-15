@@ -264,6 +264,12 @@ const SPRINT_TECH_HS = {
 };
 
 /* ---------- strength ---------- */
+// Dec 15 (Coach Witt): week of Dec 14 Team Lift = basic main lifts for everyone + ONE extra per group.
+// Each group's page / run sheet shows only its own extra (sprinters: arm circuit · distance: shoulders · throwers: their throws block).
+const DECB_MAIN = [["Bench press (dumbbell or barbell)","3×8"],["Deadlift (trap bar, barbell, or dumbbell)","3×5"],["Squats (dumbbell or barbell)","3×8"],["Farmer's carries","4 down-and-backs the length of the weight room"],["Abs","5 min: each minute a different athlete picks the exercise, everyone does it"]];
+const DECB_EXTRA = {sprint:["Arm circuit, back to back: hammer curls + banded triceps kickbacks + butler plate hold","3 rounds: 10 curls · 12 kickbacks · 20 s hold"],
+  dist:["Shoulders, back to back: dumbbell overhead press + lateral raises","3 rounds: 8 press · 10 raises"]};
+window.DECB_MAIN = DECB_MAIN; window.DECB_EXTRA = DECB_EXTRA;
 const STR = {
   sA:{n:"Sprint Strength A · Unilateral strength", ex:[["Weighted reverse lunge","3×6 each leg"],["B-stance RDL","2–3×6 each leg"],["Nordic hamstring curl (assisted)","1–2×2–3, building to 3–5"],["Weighted plate tibialis raise","2×15"],["Bent-knee calf raise","2×12"],["Core: dead bug + side plank","2 sets"]],
     note:"Alternates with Strength B each winter week. 25–30 min: do the first 3–4, rotate the rest. Never to failure; 2–3 min between the heavier sets."},
@@ -275,8 +281,8 @@ const STR = {
   dec3:{n:"December · Movement quality (3 sets)", ex:null, note:"Light. Learn positions. 3 sets of everything this week; stop 3+ reps before failure."},
   // Dec 14 (Coach Witt): week of Dec 14 Team Lift = base lifts (deadlift, squat, bench, row, hip thrust, arms, plank, carry). Dec 13: NEW team lift (same muscle groups, different exercises) so it doesn't feel stale.
   // One lift for the whole team: sprints, distance and throws, HS and JH. Simple lifts kids can do without a lot of cueing.
-  decB:{n:"December B · Base lifts", ex:[["Everyone: Bench press (dumbbell or barbell)","3×8"],["Everyone: Deadlift (trap bar, barbell, or dumbbell)","3×5"],["Everyone: Squats (dumbbell or barbell)","3×8"],["Everyone: Farmer's carries","4 down-and-backs the length of the weight room"],["Sprinters: Arm circuit, back to back: hammer curls + banded triceps kickbacks + butler plate hold","3 rounds: 10 curls · 12 kickbacks · 20 s hold"],["Distance: Shoulders, back to back: dumbbell overhead press + lateral raises","3 rounds: 8 press · 10 raises"],["Throwers: your throws block","See Throws block"],["Everyone: Abs","5 min: each minute a different athlete picks the exercise, everyone does it"]],
-    note:"Dec 15 (Coach Witt): basic main lifts for everyone, then your group's extra. Smooth reps, stop 2–3 reps before failure."},
+  decB:{n:"December B · Base lifts", ex:DECB_MAIN.concat([DECB_EXTRA.sprint]),   // sprinters' pages: main lifts + arm circuit
+    note:"Dec 15 (Coach Witt): basic main lifts, then the arm circuit. Smooth reps, stop 2–3 reps before failure."},
   jan:{n:"January · Progressive loading", ex:[["Trap-bar deadlift","3×4–6"],["Dumbbell bench press","3×5–6"],["Rear-foot split squat","3×5 each"],["Romanian deadlift","3×6"],["Pull-ups or inverted rows","3×5–8"],["Core: Pallof press + side plank","2×8 / 2×25 s"],["Assisted Nordic hamstring curl","1–2×3–5"],["Bent-knee + straight-knee calf raises","2×10–15 each"],["Med-ball scoop toss","3×3"]],
     note:"Add load only when every rep looks the same. Leave 2–3 reps in reserve."},
   feb:{n:"February · Maintain + move fast", ex:[["Trap-bar deadlift (fast up)","2–3×3–4"],["Dumbbell bench (fast up)","2×5"],["Split squat","2×5 each"],["Rows","2×8"],["Explosive step-up","2×4–6 each"],["Calf isometric hold","2×20–30 s"],["Short-lever Copenhagen plank","2×15–20 s each"],["Med-ball scoop toss / overhead throw","3×3"]],
@@ -1512,6 +1518,8 @@ if (!SECTIONS.some(s=>s.id==="sprints")) {
   SECTIONS.splice(i+1, 0, {id:"sprints", g:"train", cnav:true, name:"Sprints, Hurdles & Jumps", blurb:"Sprint, hurdle and jump program: winter calendar (indoor/outdoor), drills, block starts, strength"});
 }
 if (typeof LIFTS!=="undefined") Object.keys(STR).forEach(k => { LIFTS["SW"+k] = {name:"Team Lift (" + SWN(k) + ")", when:STR[k].n, spr:1, gen:1, rest:"60–90 s", note:STR[k].note, ex:STR[k].ex.map(e=>[e[0], e[1]])}; });
+// Dec 15: distance (and anyone else reading LIFTS.SWdecB) gets main lifts + shoulders; throwers get main lifts only (throws.js), sprinters get the arm circuit (STR)
+if (typeof LIFTS!=="undefined" && LIFTS.SWdecB) LIFTS.SWdecB.ex = DECB_MAIN.concat([DECB_EXTRA.dist]).map(e=>[e[0], e[1]]);
 SP.phil = lv => withLv(lv==="JH" ? "JH" : "HS", () => philView().split('<div class="panel sp-stage">')[0].split('<div class="panel"><h2>Training groups')[0].split('<div class="cols"><div class="panel"><h2>The week')[0]);
 SP.withLv = withLv; SP.dayInfo = dayInfo; SP.dayTitle = dayTitle; SP.dayFacts = dayFacts; SP.weeksOf = lv => withLv(lv, () => SP_WEEKS);
 SP.weeks = SP_WEEKS; SP.drills = DRILLS; SP.suggest = suggest; SP.groupOf = groupOf;

@@ -135,7 +135,10 @@ function useHubWarmups(area, lv, P){
 /* ---------- Thursday flow + distance warm-up rules ---------- */
 const noAnkle = x => String(x).replace(/,?\s*ankling[^,;.]*/ig, "").replace(/:\s*,\s*/, ": ").trim();
 function teamLift(ds, lv){   // the weight-room lift Throws + Sprinters do that day (one menu for the room)
-  try { const T = window.TH && TH.runBlocks && TH.runBlocks(ds, lv), b = T && T.blocks && T.blocks.find(x => /team lift|primary strength/i.test(x.name)); if (b) return {name:"Weight room · same lift as Throws + Sprinters", t:"20–25 min", rest:b.rest || "", rx:b.rx.slice()}; } catch(e) {}
+  try { const T = window.TH && TH.runBlocks && TH.runBlocks(ds, lv), b = T && T.blocks && T.blocks.find(x => /team lift|primary strength/i.test(x.name)); if (b) { const rx = b.rx.slice();
+      // Dec 15 (Coach Witt): distance's own extra on the December B lift (shoulders), never the sprinters'/throwers' extras
+      if (ds >= "2026-12-14" && ds <= "2026-12-20" && window.DECB_EXTRA && !rx.some(x => /^Shoulders/.test(x))) rx.push(DECB_EXTRA.dist.join(" "));
+      return {name:"Weight room · same lift as Throws + Sprinters", t:"20–25 min", rest:b.rest || "", rx}; } } catch(e) {}
   return null;
 }
 function distFlow(P, ds, lv){

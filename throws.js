@@ -286,7 +286,7 @@ function teamLift(lv, n, D){
     if (r && r.str) { code = "SW" + r.str; mod = r.mod || null; note = r.n || ""; } else if (r) code = r.lift;
     else if (w.tue && w.thu) return {none:true}; }
   const L = code && LIFTS[code]; if (!L) return null;
-  return {code, name: /^SW/.test(code) ? (L.when || L.name) : L.name, mod, note, rows: (L.ex||[]).map(e => [e[0], e[1], ""])};
+  return {code, name: /^SW/.test(code) ? (L.when || L.name) : L.name, mod, note, rows: ((code==="SWdecB" && window.DECB_MAIN) || L.ex || []).map(e => [e[0], e[1], ""])};   // Dec 15: throwers = main lifts only, their extra is the throws block
 }
 const TL_MOD = {red:"Reduced volume: one fewer set on each lift.", light:"Light: 2 sets, no new loads.", mod:"Moderate: normal sets, no new maxes, stop fresh.", intro:"Introductory: technique first, light loads."};
 const lessSet = s => String(s).replace(/(^|up to\s)(\d)(?:–(\d))?(\s*[×x])/i, (m0,a,n,m,b) => a + Math.max(1, +n-1) + (m && Math.max(1, +m-1) !== Math.max(1, +n-1) ? "–" + Math.max(1, +m-1) : "") + b);
