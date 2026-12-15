@@ -46,7 +46,9 @@ const slug = s => String(s).toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-
 const KIDS = [];
 GRADES.forEach(gr => ["B","G"].forEach(g => L[gr][g].forEach(n => { const names = n.split("|"); KIDS.push({id: slug(names[0]), name: names[0], keys: names.map(norm), gr, g}); })));
 const ord = n => n + (n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th");
-const SHARE = "Come run track with me at Benton Central! 🦬 No commitment: come try a practice, or race me at Timed Thursday. Sign up here: ";
+const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSd_9dQtdCg38LdS8KskGujGCeL2zVb_End81xCs48pV5_nUIw/viewform?usp=sharing&ouid=111691447812944234810";
+const BLURB = "Come to Timed Thursday and see how fast you are! 🦬 Practice is only 30–40 minutes, and you can leave after that if you'd like. You don't have to join track to come out and try it. Here's the link to sign up though:";
+const SHARE = BLURB + " ";
 
 // Full list for the RECRUIT button: our priority kids first in each grade, then everyone else on the
 // Hub's recruiting list (same look, no marker, so kids don't notice the order).
@@ -90,7 +92,7 @@ function tick(id, on){
   paint();
 }
 async function share(){
-  const text = SHARE + SIGNUP_FORM_URL;
+  const text = SHARE + FORM;
   try { if (navigator.share) { await navigator.share({text}); return; } } catch(e) { if (e && e.name === "AbortError") return; }
   try { await navigator.clipboard.writeText(text); S.msg = "✓ Copied! Paste it in a text or Snapchat."; }
   catch(e) { S.msg = "Copy this: " + text; }
@@ -118,7 +120,8 @@ function body(){
     <p class="note" style="margin:0 0 10px">Scores count by the new kid's grade, so get your own grade out here.</p>` : ""}
 ` : `<h2 id="xm-t" style="display:none"></h2>`}
     <ul class="xm-how"><li>🏃 Invite them to a practice</li><li>⏱️ Challenge them to a Timed Thursday</li><li>👍 <b>No commitment required.</b> Just come try it.</li></ul>
-    <div class="xm-btns"><a class="btn primary" href="${esc(SIGNUP_FORM_URL)}" target="_blank" rel="noopener">Sign-up form ↗</a><button type="button" class="btn" onclick="XM.share()">Share invite 📋</button></div>
+    <div class="xm-blurb"><p>${esc(BLURB)}</p></div>
+    <div class="xm-btns"><a class="btn primary" href="${esc(FORM)}" target="_blank" rel="noopener">Sign-up form ↗</a><button type="button" class="btn" onclick="XM.share()">Share invite 📋</button></div>
     ${S.msg ? `<p class="xm-msg">${esc(S.msg)}</p>` : ""}
     <h3 style="margin:14px 0 4px">${S.all ? "Recruit list" : "Who can you bring?"}</h3>
     <p class="note" style="margin:0 0 8px">${a ? "Check the box when someone says they'll try a practice (even if they're not joining yet)." : isCoachView() ? "Coach view: athletes see a checkbox next to each name." : "Pick your name on the Hub home to check kids off."}</p>
