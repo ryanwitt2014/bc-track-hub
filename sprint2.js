@@ -74,7 +74,7 @@ window.sp2HurdleRelayHTML = function(){
 const LAC = [
   // Dec 10 (Coach Witt): Holler starts lactate ~3 weeks (at most a month) before the first meet. First HS meet Mar 5, but official
   // practice starts Feb 15, so the first one goes in week 1 (Fri, so Saturday is the sprint holiday). JH: ~3 weeks before Apr 15.
-  {d:"2027-02-19", lv:"HS", k:"450", t:"450m 4×4 Predictor #1", why:"First lactate day of the season (Holler: start about 3 weeks before the first meet). Week 1 of official practice, 2 weeks before WL Individuals (Mar 5). Saturday is the sprint holiday."},
+  {d:"2027-02-19", lv:"HS", k:"450", t:"450m 4×4 Predictor #1", why:"First lactate day of the season (Holler: start about 3 weeks before the first meet). Week 1 of official practice, 2 weeks before WL Individuals (Sat, Mar 6). Saturday is the sprint holiday."},
   {d:"2027-03-17", lv:"HS", k:"450", t:"450m 4×4 Predictor #2", why:"After the early indoor meets and before HSR Finals."},
   {d:"2027-03-24", lv:"HS", k:"23", t:"23-Second Drill (once this season)", why:"Holler runs it once, near the competitive season. 3 days before HSR Finals (qualifiers only)."},
   {d:"2027-03-31", lv:"HS", k:"600", t:"600m 4×4 Predictor", why:"The hardest one. Moved Dec 10 from Apr 15 (now the day before Charger Relays): the only open week before the Apr 6 outdoor opener, 6 days out. April is two meets a week, so the meets are the lactate work."},

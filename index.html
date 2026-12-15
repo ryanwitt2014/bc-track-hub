@@ -1224,8 +1224,8 @@ const SCHEDULE = [
   {date:"2027-05-10",level:"JH",time:"5:45 PM",meet:"WCJC Championships (Boys/Girls)",loc:"West Lafayette",bus:"TBD",notes:"Conference · top 2 athletes per event only"},
   {date:"2027-05-15",level:"JH",time:"TBD",meet:"Regional at Avon",loc:"Avon",bus:"TBD",notes:"Qualifiers only"},
   {date:"2027-05-22",level:"JH",time:"9:00 AM",meet:"MS Track State Finals",loc:"Indiana State University",bus:"TBD",notes:"Qualifiers only"},
-  {date:"2027-03-05",level:"HS",time:"TBD",meet:"West Lafayette Individuals (Indoor) *Anticipated*",loc:"Purdue University",bus:"TBD",notes:"Indoor · date based on 2026, not yet confirmed"},
-  {date:"2027-03-11",level:"HS",time:"TBD",meet:"West Lafayette HSR Qualifier (Indoor) *Anticipated*",loc:"Purdue University",bus:"TBD",notes:"Indoor · HSR qualifier · date based on 2026, not yet confirmed"},
+  {date:"2027-03-06",level:"HS",time:"TBD",meet:"West Lafayette Individuals (Indoor)",loc:"Purdue University",bus:"TBD",notes:"Indoor",info:"https://in.milesplit.com/meets/797677"},
+  {date:"2027-03-11",level:"HS",time:"TBD",meet:"West Lafayette HSR Qualifier (Indoor)",loc:"Purdue University",bus:"TBD",notes:"Indoor · HSR qualifier",info:"https://in.milesplit.com/meets/797683"},
   {date:"2027-03-13",level:"HS",time:"TBD",meet:"Maverick HSR Qualifier (Indoor) *Anticipated*",loc:"Purdue University",bus:"TBD",notes:"Indoor · HSR qualifier · date based on 2026, not yet confirmed"},
   {date:"2027-03-27",level:"HS",time:"TBD",meet:"Athletic Annex HSR Finals (Indoor)",loc:"Fall Creek Pavilion",bus:"TBD",notes:"Indoor · HSR qualifiers only"},
   {date:"2027-04-06",level:"HS",time:"5:15 PM",meet:"Seeger / BC / Covington",bus:"TBD",notes:""},
@@ -6249,7 +6249,7 @@ const views = {
     return `${back}<div class="stack"><div class="bar"><div><div class="eyebrow">${SEASON}</div><h1>Schedule</h1></div>${levelToggle()}</div>
       <div class="tbl"><table><thead><tr><th>Date</th><th>Start</th><th>Meet</th><th>Location</th><th>Bus</th><th>Notes</th><th>Results</th></tr></thead><tbody>
       ${rows.map(m=>{const past=parseD(m.date)<today;return `<tr style="${past?"opacity:.55":""}"><td class="mono">${fmtD(m.date)}</td><td class="mono">${esc(m.time||"—")}</td><td>${indKeyOf(m)?`<a href="#m-${indKeyOf(m)}"><strong>${esc(m.meet)}</strong></a><br><span class="note" style="margin:0">Events &amp; entries →</span>`:`<strong>${esc(m.meet)}</strong>`}</td>
-        <td>${m.home?`<span class="chip home">Home</span>`:`<span class="chip">Away</span> ${esc(m.loc||"")}`}</td><td class="mono">${esc(m.bus)}</td><td>${esc(m.notes)}</td><td>${m.results?`<a href="${esc(m.results)}" target="_blank" rel="noopener">Athletic.net ↗</a>`:`<span class="muted">${past?"Not posted":"—"}</span>`}</td></tr>`}).join("")}
+        <td>${m.home?`<span class="chip home">Home</span>`:`<span class="chip">Away</span> ${esc(m.loc||"")}`}</td><td class="mono">${esc(m.bus)}</td><td>${esc(m.notes)}${m.info?` <a href="${esc(m.info)}" target="_blank" rel="noopener">MileSplit ↗</a>`:""}</td><td>${m.results?`<a href="${esc(m.results)}" target="_blank" rel="noopener">Athletic.net ↗</a>`:`<span class="muted">${past?"Not posted":"—"}</span>`}</td></tr>`}).join("")}
       </tbody></table></div>
       ${level==="HS"?`<p class="note">*Anticipated* Purdue indoor meets use the same weekday as 2026 and will be updated once 2027 dates are posted.</p>`:""}
       <p class="note">All ${level} results: <a href="${anetTeam(level)}" target="_blank" rel="noopener">Athletic.net team page ↗</a></p>${isSample?sample:""}</div>`;
