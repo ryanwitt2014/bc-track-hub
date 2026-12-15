@@ -72,7 +72,7 @@ window.sp2HurdleRelayHTML = function(){
 /* ---------------- In-season lactate workouts (Tony Holler / Feed the Cats) ----------------
    Only in season, few of them, far from meets. Meets count as lactate work. Shown on Workouts for S2 (and anyone a coach tags S2). */
 const LAC = [
-  // Dec 10 (Coach Witt): Holler starts lactate ~3 weeks (at most a month) before the first meet. First HS meet Mar 5, but official
+  // Dec 10 (Coach Witt): Holler starts lactate ~3 weeks (at most a month) before the first meet. First HS meet Mar 6, but official
   // practice starts Feb 15, so the first one goes in week 1 (Fri, so Saturday is the sprint holiday). JH: ~3 weeks before Apr 15.
   {d:"2027-02-19", lv:"HS", k:"450", t:"450m 4×4 Predictor #1", why:"First lactate day of the season (Holler: start about 3 weeks before the first meet). Week 1 of official practice, 2 weeks before WL Individuals (Sat, Mar 6). Saturday is the sprint holiday."},
   {d:"2027-03-17", lv:"HS", k:"450", t:"450m 4×4 Predictor #2", why:"After the early indoor meets and before HSR Finals."},
