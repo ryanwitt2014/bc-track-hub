@@ -843,6 +843,14 @@ button.abbr::after{content:"ⓘ";font-size:.75em;margin-left:2px;color:var(--gol
 .ndg-card h2{margin:4px 0 8px;font-size:26px}
 .ndg-card p{margin:0 0 16px;font-size:17px;line-height:1.45}
 .ndg-btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+/* Film Study pop-up */
+#filmpop{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:16px}
+.film-pop{max-width:460px;border-top-width:8px}
+.film-pop h2{font-size:40px;line-height:1;margin:6px 0 2px;text-transform:uppercase;letter-spacing:.02em}
+.film-pop .film-sub{font-weight:700;margin:0 0 12px;font-size:17px}
+.film-poster{position:relative;display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:#000;cursor:pointer;margin:0 0 12px}
+.film-poster img{display:block;width:100%;max-height:44vh;object-fit:cover}
+.film-poster span{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:28px;display:grid;place-items:center}
 /* Coaches tab dropdowns */
 .cfold{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .cfold > summary{list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:14px 16px;cursor:pointer;position:relative;padding-right:44px}
@@ -7538,6 +7546,40 @@ function maybeNudge(){
 }
 setTimeout(maybeNudge, 5000);   // after coach sign-in settles, so coaches never see it
 window.addEventListener("hashchange", () => setTimeout(maybeNudge, 400));
+// ---- Film Study pop-up (Dec 14 · Coach Witt): big pop-up for the relay handoff film study on Form → Relay handoffs ----
+// Shows once a day (athletes only) until the kid taps "Watch it". New id = shows again for everyone.
+const FILMPOP = {id:"film-relay-dec14", until:"2027-01-10T00:00:00", form:"relays",
+  title:"Film Study 🎥", sub:"Our 2026 JH girls 4x100 handoff",
+  body:"Watch a real Bison handoff at full speed and in slow-mo, with each runner's speed in mph, what went well, and what to practice."};
+function maybeFilm(){
+  try {
+    if (!FILMPOP || new Date() > new Date(FILMPOP.until) || canPost || coachOK() || /^(coach:|c:)/.test(me||"")) return;
+    if (document.querySelector(".ndg-card") || document.getElementById("filmpop")) return;
+    const d = new Date(), day = d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate(), seen = localStorage.getItem("hub-film") || "";
+    if (seen === FILMPOP.id + "|done" || seen === FILMPOP.id + "|" + day) return;
+    if (location.hash === "#form" && ftab === FILMPOP.form) return;
+    localStorage.setItem("hub-film", FILMPOP.id + "|" + day);
+    const f = (FORM.find(x => x.id === FILMPOP.form) || {}).film || {};
+    const el = document.createElement("div"); el.id = "filmpop";
+    el.innerHTML = `<div class="ndg-card film-pop" role="dialog" aria-modal="true" aria-labelledby="film-t"><div class="eyebrow">Coach Witt · New on the Hub</div>
+      <h2 id="film-t">${esc(FILMPOP.title)}</h2><p class="film-sub">${esc(FILMPOP.sub)}</p>
+      ${f.poster ? `<button type="button" class="film-poster" id="film-img" aria-label="Watch the film study"><img src="${esc(f.poster)}" alt=""><span>▶</span></button>` : ""}
+      <p>${esc(FILMPOP.body)}</p>
+      <div class="ndg-btns"><button type="button" class="btn" id="film-later">Later</button><button type="button" class="btn primary" id="film-go">Watch it</button></div></div>`;
+    document.body.appendChild(el);
+    const close = () => el.remove();
+    const go = () => { try { localStorage.setItem("hub-film", FILMPOP.id + "|done"); } catch(e) {} close(); ftab = FILMPOP.form;
+      if (location.hash !== "#form") location.hash = "#form"; else render();
+      setTimeout(() => { const v = document.querySelector(".film-study"); if (v) v.scrollIntoView({behavior:"smooth", block:"start"}); }, 350); };
+    el.addEventListener("click", e => { if (e.target === el) close(); });
+    el.querySelector("#film-later").onclick = close;
+    el.querySelector("#film-go").onclick = go;
+    const im = el.querySelector("#film-img"); if (im) im.onclick = go;
+    el.querySelector("#film-go").focus();
+  } catch(e) {}
+}
+setTimeout(maybeFilm, 6500);   // after the daily pop-up / goals pop-up get their turn
+window.addEventListener("hashchange", () => setTimeout(maybeFilm, 900));
 // ---- Coaches tab dropdowns: remembered per device ----
 const CF_DEFAULT = {engage:true, attend:true, tthu:true};
 let CF = {}; try { CF = JSON.parse(localStorage.getItem("hub-cfold") || "{}") || {}; } catch(e) { CF = {}; }
