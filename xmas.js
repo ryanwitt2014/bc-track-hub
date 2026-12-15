@@ -80,14 +80,28 @@ const isCoachView = () => !!(canPost || coachOK() || /^(coach:|c:)/.test(me||"")
 
 // What this phone has ticked (so the boxes stay ticked); the real record is in hub_visits.
 let TRY = {}; try { TRY = JSON.parse(localStorage.getItem("hub-xm-try") || "{}") || {}; } catch(e) { TRY = {}; }
-const S = {open: null, msg: "", all: false};
+const S = {open: null, msg: "", all: false, more: {}, add: {}};
+// Names a kid added on this phone (also sent to Coach Witt as hub_visits page "add:<grade>:<B|G>:<name>")
+let ADDED = []; try { ADDED = JSON.parse(localStorage.getItem("hub-xm-add") || "[]") || []; } catch(e) { ADDED = []; }
+function addName(gr){
+  const a = athlete(); if (!a) { S.msg = "Pick your name on the Hub home first."; paint(); return; }
+  const inp = document.getElementById("xm-an-" + gr), sel = document.getElementById("xm-ag-" + gr);
+  const name = (inp && inp.value || "").replace(/\s+/g, " ").trim().replace(/[:<>]/g, ""); const g = sel && sel.value === "G" ? "G" : "B";
+  if (name.length < 3 || !/\s/.test(name)) { S.msg = "Type their first and last name."; paint(); return; }
+  if (allKids().some(k => k.gr === gr && k.keys.includes(norm(name)))) { S.msg = name + " is already on the list. Check the box if they'll try a practice!"; paint(); return; }
+  const k = {id: ("add-" + slug(name)).slice(0, 34), name, gr, g}; ADDED.push(k);
+  try { localStorage.setItem("hub-xm-add", JSON.stringify(ADDED)); } catch(e) {}
+  try { if (SB) SB.from("hub_visits").insert({ath: a.id, page: ("add:" + gr + ":" + g + ":" + name).slice(0, 40)}).then(r => { if (r && r.error) console.warn("xmas add", r.error.message); }, () => {}); } catch(e) {}
+  S.add[gr] = false; S.msg = "✓ Added " + name + ". Coach Witt will see it.";
+  paint();
+}
 
 function tick(id, on){
   const a = athlete();
   if (!a) { S.msg = "Pick your name on the Hub home first, so Coach Witt knows who brought them."; paint(); return; }
   TRY[id] = !!on; try { localStorage.setItem("hub-xm-try", JSON.stringify(TRY)); } catch(e) {}
   try { if (SB) SB.from("hub_visits").insert({ath: a.id, page: ((on ? "try:" : "untry:") + id).slice(0, 40)}).then(r => { if (r && r.error) console.warn("xmas try", r.error.message); }, () => {}); } catch(e) {}
-  const k = allKids().find(x => x.id === id);
+  const k = allKids().concat(ADDED).find(x => x.id === id);
   S.msg = on ? `✓ Saved: ${k ? k.name : ""} said they'll try a practice. Coach Witt will see it.` : `Unchecked ${k ? k.name : ""}.`;
   paint();
 }
@@ -100,19 +114,27 @@ async function share(){
 }
 
 function body(){
-  const a = athlete(), mine = a && a.grade ? +a.grade : null, POOL = S.all ? allKids() : KIDS;
+  const a = athlete(), mine = a && a.grade ? +a.grade : null, POOL = allKids();
   if (S.open === null) S.open = {[mine && L[mine] ? mine : 12]: true};
   const B = board(), top = B[0];
   const chips = B.map(x => `<span class="xm-chip${top.n > 0 && x.n === top.n ? " lead" : ""}${x.gr === mine ? " mine" : ""}">${ord(x.gr)} <b>${x.n}</b></span>`).join("");
   const grade = gr => {
-    const open = !!S.open[gr], ks = POOL.filter(k => k.gr === gr), done = ks.filter(joined).length;
+    const open = !!S.open[gr], all = POOL.filter(k => k.gr === gr), done = all.filter(joined).length;
+    const mineAdd = ADDED.filter(k => k.gr === gr && !all.some(x => x.keys.includes(norm(k.name)))).map(k => Object.assign({keys: [norm(k.name)]}, k));
+    const more = S.all || !!S.more[gr], extra = all.filter(k => k.extra).length;
+    const ks = (more ? all : all.filter(k => !k.extra)).concat(mineAdd);   // priority kids first; "See more" adds the rest
     const row = k => { const j = joined(k);
       return `<li class="${j ? "xm-in" : ""}"><span>${esc(k.name)}${j ? ` <b class="xm-ok">✓ Signed up</b>` : ""}</span>
         ${j || !a ? "" : `<label class="xm-try"><input type="checkbox" ${TRY[k.id] ? "checked" : ""} onchange="XM.tick('${k.id}',this.checked)"> Will try a practice</label>`}</li>`; };
     return `<div class="xm-gr${open ? " open" : ""}"><button type="button" class="xm-gh" aria-expanded="${open}" onclick="XM.tog(${gr})">
         <span><b>${ord(gr)} grade</b>${gr === mine ? " · your grade" : ""}</span><span class="muted">${done} of ${ks.length} signed up ${open ? "▴" : "▾"}</span></button>
       ${open ? `<div class="xm-cols"><div><div class="xm-h">Boys</div><ul>${ks.filter(k => k.g === "B").map(row).join("")}</ul></div>
-        <div><div class="xm-h">Girls</div><ul>${ks.filter(k => k.g === "G").map(row).join("")}</ul></div></div>` : ""}</div>`; };
+        <div><div class="xm-h">Girls</div><ul>${ks.filter(k => k.g === "G").map(row).join("")}</ul></div></div>
+        <div class="xm-more">${!S.all && extra ? `<button type="button" class="btn sm" onclick="XM.more(${gr})">${more ? "See less ▴" : `See more ${ord(gr)} graders ▾`}</button>` : ""}
+          ${a ? (S.add[gr] ? `<div class="xm-add"><input id="xm-an-${gr}" placeholder="First and last name" maxlength="30" autocomplete="off">
+              <select id="xm-ag-${gr}" aria-label="Boy or girl"><option value="B">Boy</option><option value="G">Girl</option></select>
+              <button type="button" class="btn sm primary" onclick="XM.addName(${gr})">Add</button></div>`
+            : `<button type="button" class="btn sm" onclick="XM.addOpen(${gr})">+ Add a name</button>`) : ""}</div>` : ""}</div>`; };
   return `${isOn() ? `<div class="eyebrow">Coach Witt · ends Tue, Jan 5</div>
     <h2 id="xm-t">🎄 Christmas Break Challenge</h2>` : `<div class="eyebrow">Coach Witt</div><h2 id="xm-t">🦬 Recruit</h2>`}
     ${isOn() ? `<p class="xm-prize">The grade that gets the <b>most new kids signed up</b> wins <b>cookies made by Coach Witt's wife</b> when we're back from break! 🍪</p>
@@ -161,7 +183,7 @@ const C = {state: "idle", rows: [], err: "", at: 0};
 async function load(){
   if (!SB || !canPost) return;
   C.state = "loading";
-  try { const r = await withTimeout(SB.from("hub_visits").select("ath,page,at").or("page.like.try:%,page.like.untry:%").order("at", {ascending: true}).limit(5000), 15000);
+  try { const r = await withTimeout(SB.from("hub_visits").select("ath,page,at").or("page.like.try:%,page.like.untry:%,page.like.add:%").order("at", {ascending: true}).limit(5000), 15000);
     if (r.error) throw r.error; C.rows = r.data || []; C.state = "ok"; C.at = Date.now();
   } catch(e) { C.state = "err"; C.err = (e && e.message) || String(e); }
   if (location.hash === "#coaches") render();
@@ -170,7 +192,8 @@ function coachTab(){
   if (C.state === "idle" || (C.state === "ok" && Date.now() - C.at > 300000)) { setTimeout(load, 0); if (C.state === "idle") C.state = "loading"; }
   const nm = id => (ATHLETES.find(a => a.id === id) || {}).name || id;
   // latest tick/untick per (athlete, recruit)
-  const last = {}; C.rows.forEach(r => { const on = r.page.startsWith("try:"), rid = r.page.slice(on ? 4 : 6); last[r.ath + "|" + rid] = {ath: r.ath, rid, on, at: r.at}; });
+  const adds = C.rows.filter(r => r.page.startsWith("add:")).map(r => { const [, gr, g, ...n] = r.page.split(":"); return {gr: +gr, g, name: n.join(":"), ath: r.ath, at: r.at}; });
+  const last = {}; C.rows.filter(r => !r.page.startsWith("add:")).forEach(r => { const on = r.page.startsWith("try:"), rid = r.page.slice(on ? 4 : 6); last[r.ath + "|" + rid] = {ath: r.ath, rid, on, at: r.at}; });
   const by = {}; Object.values(last).filter(x => x.on).forEach(x => (by[x.rid] = by[x.rid] || []).push(x));
   const B = board();
   const tries = allKids().filter(k => by[k.id]);
@@ -194,6 +217,11 @@ function coachTab(){
     <div class="tbl"><table><thead><tr><th>Place</th><th>Grade</th><th>Signed up</th><th>Will try a practice</th></tr></thead><tbody>
     ${B.map((x, i) => `<tr><td>${i + 1}</td><td>${ord(x.gr)}</td><td><b>${x.n}</b> of ${x.of}</td><td>${KIDS.filter(k => k.gr === x.gr && by[k.id] && !joined(k)).length}</td></tr>`).join("")}</tbody></table></div>
     ${formHTML}
+    <h3 style="margin:14px 0 6px">Names kids added</h3>
+    ${adds.length ? `<div class="tbl"><table><thead><tr><th>Name</th><th>Grade</th><th>Added by</th><th>Will try?</th></tr></thead><tbody>
+      ${adds.sort((x, y) => y.gr - x.gr || x.name.localeCompare(y.name)).map(x => { const id = ("add-" + slug(x.name)).slice(0, 34);
+        return `<tr><td><b>${esc(x.name)}</b></td><td>${ord(x.gr)} ${x.g === "G" ? "girls" : "boys"}</td><td>${esc(nm(x.ath))} <span class="muted">· ${esc(typeof visAgo === "function" ? visAgo(x.at) : "")}</span></td><td>${by[id] ? "✓" : ""}</td></tr>`; }).join("")}</tbody></table></div>
+      <p class="note" style="margin:6px 0 0">Kids only see names they added themselves. Send these to Claude to put them on the recruiting list for everyone.</p>` : `<p class="note">None yet.</p>`}
     <h3 style="margin:14px 0 6px">Said they'll try a practice</h3>
     ${C.state === "err" ? `<p class="ed-msg err">Couldn't load: ${esc(C.err)}</p>` : C.state === "loading" && !C.at ? `<p class="note">Loading…</p>`
       : tries.length ? `<div class="tbl"><table><thead><tr><th>Kid</th><th>Grade</th><th>Checked by</th><th>Signed up?</th></tr></thead><tbody>
@@ -206,6 +234,8 @@ function coachTab(){
 
 window.XM = {
   tick, share, load, coachTab,
+  addName, more(gr){ S.more = Object.assign({}, S.more, {[gr]: !S.more[gr]}); paint(); },
+  addOpen(gr){ S.add = Object.assign({}, S.add, {[gr]: true}); paint(); setTimeout(() => { const i = document.getElementById("xm-an-" + gr); if (i) i.focus(); }, 50); },
   tog(gr){ S.open = Object.assign({}, S.open, {[gr]: !S.open[gr]}); paint(); },
   close(){ const el = document.getElementById("xmpop"); if (el) el.remove(); },
   open(){ show(false); },
