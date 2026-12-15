@@ -844,6 +844,26 @@ button.abbr::after{content:"ⓘ";font-size:.75em;margin-left:2px;color:var(--gol
 .ndg-card p{margin:0 0 16px;font-size:17px;line-height:1.45}
 .ndg-btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 /* Film Study pop-up */
+#xmpop{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:12px}
+.xm-card{max-width:520px;max-height:88vh;overflow:auto;border-top:8px solid #c0392b}
+.xm-card h2{font-size:30px;line-height:1.05}
+.xm-prize{font-size:17px}
+.xm-board{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.xm-chip{border:1px solid var(--line,#ccc);border-radius:999px;padding:3px 10px;font-size:14px}
+.xm-chip.lead{background:var(--gold);color:#000;border-color:var(--gold)}
+.xm-chip.mine{outline:2px solid var(--green,#1f5d3a)}
+.xm-how{margin:0 0 12px;padding-left:4px;list-style:none}.xm-how li{margin:2px 0}
+.xm-btns{display:flex;gap:8px;flex-wrap:wrap}
+.xm-msg{font-weight:700;margin:10px 0 0!important;font-size:15px!important;word-break:break-word}
+.xm-gr{border:1px solid var(--line,#ddd);border-radius:10px;margin:6px 0;overflow:hidden}
+.xm-gh{display:flex;justify-content:space-between;gap:8px;width:100%;padding:10px 12px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.xm-gr.open .xm-gh{border-bottom:1px solid var(--line,#ddd)}
+.xm-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 12px 10px}
+@media (max-width:480px){.xm-cols{grid-template-columns:1fr}}
+.xm-h{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}
+.xm-cols ul{list-style:none;margin:0;padding:0}.xm-cols li{padding:5px 0;border-bottom:1px dashed var(--line,#e5e5e5)}
+.xm-try{display:flex;gap:6px;align-items:center;font-size:13px;margin-top:2px}
+.xm-ok{color:var(--green,#1f7a3a);font-size:13px}.xm-in{opacity:.75}
 #filmpop{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:16px}
 .film-pop{max-width:460px;border-top-width:8px}
 .film-pop h2{font-size:40px;line-height:1;margin:6px 0 2px;text-transform:uppercase;letter-spacing:.02em}
@@ -6161,6 +6181,7 @@ const views = {
       ${todayHTML()}
       ${goalHTML()}
       ${meX ? hubWeekHTML(meX) : ""}
+      ${window.XM ? XM.hubCard() : ""}
       ${meX && window.GP ? GP.hubCard(meX) : ""}
       ${meX && window.LG ? LG.hubCard(meX) : ""}
       ${meX || coachM ? "" : `<div>
@@ -6336,6 +6357,7 @@ const views = {
       : lockedFold(fold) + (() => { const d = new Date(today); for (let k = 0; k < 3; k++) { const ds = iso(d); if (flowFor(ds)) return fold("flow", "Practice flow · " + d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}), "Who goes where, in order", () => flowHTML(ds, true)); d.setDate(d.getDate()+1); } return ""; })()
         + fold("attend", "Attendance", "Who's here today", () => window.AT ? AT.coachTab() : loading)
         + fold("scal", "Sprint season calendar", "Holler traffic light · green rest · yellow speed · red lactate/meets", () => window.SCAL ? SCAL.coachTab() : loading)
+        + fold("xmas", "Break Challenge", "Christmas break recruiting · grade scoreboard · who will try a practice", () => window.XM ? XM.coachTab() : loading)
         + fold("film", "Film Study", "Who watched the relay handoff film · who closed the pop-up", () => filmView())
         + fold("goalplan", "0.1% Goals", "Formula goals for every kid · select and send", () => window.GP ? GP.coachTab() : loading)
         + fold("goals", "Season goals", "Girls win HCC · school record chances", () => goalsView())
@@ -7791,6 +7813,9 @@ function visPageName(p){
   if (/^a:/.test(p)) { const a = ATHLETES.find(x => x.id === p.slice(2)); return "Looked at " + (a ? a.name : "another athlete"); }
   if (/^m:/.test(p)) return "A meet";
   if (/^goal:/.test(p)) return "Their 0.1% goals";
+  if (/^try:/.test(p)) return "Break Challenge: checked a kid";
+  if (/^untry:/.test(p)) return "Break Challenge: unchecked a kid";
+  if (p === "xmas:shown") return "Break Challenge pop-up";
   if (/^film:/.test(p)) { const a = p.split(":").pop(); return {shown:"Film pop-up: saw it", watch:"Film pop-up: tapped Watch", later:"Film pop-up: tapped Later", closed:"Film pop-up: closed it", play:"Film study: played the video", done:"Film study: watched to the end"}[a] || "Film study"; }
   if (p === "locked") return "Locked out (no sign-up form)";
   const s = SECTIONS.find(x => x.id === p); return s ? s.name : p;
@@ -8119,6 +8144,7 @@ if (SB) {
 <script src="throws.js?v=12-14z"></script>
 <script src="legacy.js?v=11-30p"></script>
 <script src="goals.js?v=12-06c"></script>
+<script src="xmas.js?v=12-14a"></script>
 <script src="results2026.js?v=12-07b"></script>
 <script src="xc2026.js?v=12-06v"></script>
 <script src="hs2026.js?v=12-08r"></script>
