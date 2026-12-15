@@ -718,13 +718,22 @@ const JH_NO = new Set(["fly20","pvcarry","pvplant","tjbound","tjhsj"]);   // not
 const XF_DOSE = {JH:"JH: low end of the reps, low box, stop at the first sloppy rep."};
 const XF = (x, p, n, n2) => row("X-Factor · " + x, p, {i:"max", xf:true, r:"full rest, walk back", n: [n, n2].filter(Boolean).join(" ")});
 const XFB = (b, list, rounds, n) => row("X-Factor · " + b, rounds || "3 rounds", {i:"max", xf:true, r:"full rest between rounds", list, n: n || "Circuit: go through all 3 back to back, then repeat. 3 times through."});
-const XF_ONLY = {2:true};   // Dec 6 (Coach Witt): week of Dec 7 Tuesday = warm-up → X-Factor → technique / lift (no starts or wall drills)
+const XF_ONLY = {2:true, 3:true};   // Dec 14 (Coach Witt): Tue Dec 15 = warm-up → triple-extension X-Factor → wicket series → plank drive race → lift (no starts)   // Dec 6 (Coach Witt): week of Dec 7 Tuesday = warm-up → X-Factor → technique / lift (no starts or wall drills)
 const XF_WEEKS = {   // new drills every week (Coach Witt, Dec 3: keep it fun). Large bands: we have them. Mini-band drills from January.
   // Dec 6 (Coach Witt): each block is one circuit — all 3 drills back to back, 3 times through.
   // Dec 7 (Coach Witt): new order; Block 1 ends with fast arms, Block 2 with seated yoga ball flutter kicks; deadlift up to 10
   2:[XFB("Block 1", ["Resistance band Dru Hills · 12 count","Resistance band explosive high knees · 12 count","Fast arms · 10 sec (max-speed arm action)"]),
      XFB("Block 2", ["Heavy dumbbell deadlift · 10 (heavy but clean, flat back)","Box jump · 5 (soft landing on top, step down)","Seated yoga ball flutter kicks · 12 count"])],
-  3:[XF("Standing resisted knee-drive runs","2×5 sec","Large band from behind. Fast feet, stay tall."), XF("Kneeling-to-standing jumps","2×3","On a mat. Explode up to your feet."), XF("Explosive high skips","2×20m","Skip for height: big arm swing.")],
+  // Dec 14 (Coach Witt): Tue Dec 15 = all about TRIPLE EXTENSION, HS + JH sprinters together
+  3:[row("Triple extension: what it is and why it matters","3 min",{i:"tech", n:"Ankles, knees and hips all fully extended at the same time. It's the push behind every explosive sprint start and every jump."}),
+     XF("Triple-extension iso hold to vertical jump","10 reps","Stand tall, hands on hips. Up on your toes (ankles extended), knees straight, push the hips forward and hold. Roll back down onto your heels, then jump as high as you can."),
+     XF("Partner band: kneeling-to-feet jump into broad jump","3 sets × 2–3 reps each, then switch","On your knees, partner holds a band around your waist. Jump up onto your feet, then go straight into a max broad jump."),
+     Object.assign(XF("Wall drive session","On the coach's count: 2, 3, 4","Hands on the wall, drive on the count. Knees all the way up, hold the position, explode, quick feet."), {d:"wall"}),
+     XF("Backward wicket hop into broad jump","10 reps","Wicket right behind you. Hop backward over it (doesn't need to be explosive), then use your arms and broad jump forward as explosively as you can. Like a football toe drag: almost clip the wicket with your feet to finish the ankle extension."),
+     row("Wicket series: single, double, triple pumps","Single → double → triple",{d:"wicket", i:"tech", r:"walk back", n:"Single: same foot over each wicket. Double: left, right, over. Triple: left, right, left, over. No wickets? Use a speed ladder."}),
+     row("Hands-up wicket runs","Jog building to a sprint",{d:"wicket", i:"near", r:"walk back", n:"Hands up overhead. Semi-jog into a sprint over the wickets to get used to the rhythm."}),
+     row("Sprint over wickets (recorded)","Full sprint",{d:"wicket", i:"max", r:"full rest, walk back", n:"Coach films each rep so we can look at form over the wickets."}),
+     row("Plank drive race (end of the sprint workout)","Through the SKLZ gates",{i:"max", r:"full rest", n:"Hands on the two slider plates in an upright plank. Drive with your feet and push yourself through the timing gates as fast as you can. Fastest HS boy, HS girl, JH boy and JH girl win."})],
   6:[XF("Tennis ball single-leg pogos","2×8 each leg","Bounce on one foot; tap the ball with your hand each hop.","Testing week: light."), XF("Fast Flutter Leg","2×20m each leg")],
   7:[XF("Band-resisted acceleration march","2×15m","Partner holds the band. Lean and drive."), XF("Banded upright toe hops","2×10 contacts","Stiff ankles, quick off the ground."), XF("Box Jumps","3×3","A little higher box if last time looked easy.")],
   8:[XF("Banded auditory reaction knee drive","2×4 each leg","Drive the knee on the coach's clap.","Deload week: short and sharp."), XF("Bilateral glute bridge pogos","2×6 sec")],
