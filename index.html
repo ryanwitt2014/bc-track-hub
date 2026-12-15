@@ -6335,6 +6335,7 @@ const views = {
       : lockedFold(fold) + (() => { const d = new Date(today); for (let k = 0; k < 3; k++) { const ds = iso(d); if (flowFor(ds)) return fold("flow", "Practice flow · " + d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}), "Who goes where, in order", () => flowHTML(ds, true)); d.setDate(d.getDate()+1); } return ""; })()
         + fold("attend", "Attendance", "Who's here today", () => window.AT ? AT.coachTab() : loading)
         + fold("scal", "Sprint season calendar", "Holler traffic light · green rest · yellow speed · red lactate/meets", () => window.SCAL ? SCAL.coachTab() : loading)
+        + fold("film", "Film Study", "Who watched the relay handoff film · who closed the pop-up", () => filmView())
         + fold("goalplan", "0.1% Goals", "Formula goals for every kid · select and send", () => window.GP ? GP.coachTab() : loading)
         + fold("goals", "Season goals", "Girls win HCC · school record chances", () => goalsView())
         + fold("assign", "Event assignments", "Drag kids onto events · ${MAX_EVENTS} max, relays count", () => views._asgEdit())
@@ -7034,7 +7035,7 @@ const views = {
       ${f.legs?`<div class="panel"><h3>4x100 leg chart</h3><div class="tbl" style="border:0"><table><thead><tr><th>Leg</th><th>Part of the track</th><th>Carry in</th><th>Run on</th><th>The pass</th></tr></thead><tbody>
         ${f.legs.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td><span class="chip ${r[2]==="Right"?"gold":"on"}">${esc(r[2])} hand</span></td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join("")}</tbody></table></div></div>`:""}
       ${f.film?`<div class="panel film-study"><h3>${esc(f.film.title)}</h3><p style="margin:0 0 10px">${esc(f.film.intro)}</p>
-        <video controls preload="metadata" playsinline poster="${esc(f.film.poster)}" src="${esc(f.film.src)}" style="width:100%;max-width:420px;display:block;margin:0 auto 12px;border-radius:10px;background:#000;aspect-ratio:9/16"></video>
+        <video controls preload="metadata" playsinline onplay="filmVid(this,'play')" onended="filmVid(this,'done')" poster="${esc(f.film.poster)}" src="${esc(f.film.src)}" style="width:100%;max-width:420px;display:block;margin:0 auto 12px;border-radius:10px;background:#000;aspect-ratio:9/16"></video>
         <div class="tbl" style="border:0;margin:0 0 12px"><table><thead><tr><th>Runner</th><th>Speed</th></tr></thead><tbody>${f.film.speeds.map(([a,b])=>`<tr><td>${esc(a)}</td><td class="mono"><b>${esc(b)}</b></td></tr>`).join("")}</tbody></table></div>
         <div class="cols"><div><h3 style="margin:0 0 6px">✅ What went well</h3><ul class="exp">${f.film.good.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
           <div><h3 style="margin:0 0 6px">❌ Practice this</h3><ul class="exp">${f.film.fix.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
@@ -7551,6 +7552,15 @@ window.addEventListener("hashchange", () => setTimeout(maybeNudge, 400));
 const FILMPOP = {id:"film-relay-dec14", until:"2027-01-10T00:00:00", form:"relays",
   title:"Film Study 🎥", sub:"Our 2026 JH girls 4x100 handoff",
   body:"Watch a real Bison handoff at full speed and in slow-mo, with each runner's speed in mph, what went well, and what to practice."};
+// Dec 14 (Coach Witt): track what each kid does with the pop-up and the video. Rows go in hub_visits as
+// page "film:<id>:<act>": shown (pop-up appeared), watch (tapped Watch it / the picture), later (tapped Later),
+// closed (tapped outside the card), play (started the video), done (watched to the end). Athletes only.
+function filmLog(act){
+  try { if (!SB || !me || /^(coach:|c:)/.test(me) || coachOK() || canPost || !ATHLETES.some(a => a.id === me)) return;
+    SB.from("hub_visits").insert({ath: me, page: ("film:" + FILMPOP.id + ":" + act).slice(0, 40)}).then(r => { if (r && r.error) console.warn("film log", r.error.message); }, () => {}); } catch(e) {}
+}
+const FILMV = {};   // one "play" / "done" per video per page load
+function filmVid(v, act){ if (FILMV[act]) return; FILMV[act] = 1; filmLog(act); }
 function maybeFilm(){
   try {
     if (!FILMPOP || new Date() > new Date(FILMPOP.until) || canPost || coachOK() || /^(coach:|c:)/.test(me||"")) return;
@@ -7566,13 +7576,13 @@ function maybeFilm(){
       ${f.poster ? `<button type="button" class="film-poster" id="film-img" aria-label="Watch the film study"><img src="${esc(f.poster)}" alt=""><span>▶</span></button>` : ""}
       <p>${esc(FILMPOP.body)}</p>
       <div class="ndg-btns"><button type="button" class="btn" id="film-later">Later</button><button type="button" class="btn primary" id="film-go">Watch it</button></div></div>`;
-    document.body.appendChild(el);
+    document.body.appendChild(el); filmLog("shown");
     const close = () => el.remove();
-    const go = () => { try { localStorage.setItem("hub-film", FILMPOP.id + "|done"); } catch(e) {} close(); ftab = FILMPOP.form;
+    const go = () => { filmLog("watch"); try { localStorage.setItem("hub-film", FILMPOP.id + "|done"); } catch(e) {} close(); ftab = FILMPOP.form;
       if (location.hash !== "#form") location.hash = "#form"; else render();
       setTimeout(() => { const v = document.querySelector(".film-study"); if (v) v.scrollIntoView({behavior:"smooth", block:"start"}); }, 350); };
-    el.addEventListener("click", e => { if (e.target === el) close(); });
-    el.querySelector("#film-later").onclick = close;
+    el.addEventListener("click", e => { if (e.target === el) { filmLog("closed"); close(); } });
+    el.querySelector("#film-later").onclick = () => { filmLog("later"); close(); };
     el.querySelector("#film-go").onclick = go;
     const im = el.querySelector("#film-img"); if (im) im.onclick = go;
     el.querySelector("#film-go").focus();
@@ -7780,6 +7790,7 @@ function visPageName(p){
   if (/^a:/.test(p)) { const a = ATHLETES.find(x => x.id === p.slice(2)); return "Looked at " + (a ? a.name : "another athlete"); }
   if (/^m:/.test(p)) return "A meet";
   if (/^goal:/.test(p)) return "Their 0.1% goals";
+  if (/^film:/.test(p)) { const a = p.split(":").pop(); return {shown:"Film pop-up: saw it", watch:"Film pop-up: tapped Watch", later:"Film pop-up: tapped Later", closed:"Film pop-up: closed it", play:"Film study: played the video", done:"Film study: watched to the end"}[a] || "Film study"; }
   if (p === "locked") return "Locked out (no sign-up form)";
   const s = SECTIONS.find(x => x.id === p); return s ? s.name : p;
 }
@@ -7881,6 +7892,36 @@ async function hubUnlock(id){
   const next = JSON.parse(JSON.stringify(SIGN)); next[id] = Object.assign({}, next[id] || {}, {gf:true});
   try { await saveKey("signups", next); SIGN = next; UNL.msg = "✓ " + a.name + " is unlocked."; } catch(e) { UNL.msg = "✗ " + saveErr(e); }
   UNL.open = true; render();
+}
+// ---- Film Study tracker (Dec 14 · Coach Witt): what each athlete did with the film pop-up and video ----
+const FV = {state:"idle", rows:[], err:"", at:0, lv:"All"};
+async function loadFilm(){
+  if (!SB || !canPost) return;
+  FV.state = "loading"; FV.err = "";
+  try { const r = await withTimeout(SB.from("hub_visits").select("ath,page,at").like("page", "film:" + FILMPOP.id + ":%").order("at", {ascending:true}).limit(5000), 15000);
+    if (r.error) throw r.error; FV.rows = r.data || []; FV.state = "ok"; FV.at = Date.now();
+  } catch(e) { FV.state = "err"; FV.err = (e && e.message) || String(e); }
+  if (location.hash === "#coaches") render();
+}
+function filmView(){
+  if (FV.state === "idle" || (FV.state === "ok" && Date.now() - FV.at > 300000)) { setTimeout(loadFilm, 0); if (FV.state === "idle") FV.state = "loading"; }
+  if (FV.state === "loading" && !FV.at) return `<p class="note">Loading…</p>`;
+  if (FV.state === "err") return `<p class="ed-msg err" style="margin:0">Couldn't load: ${esc(FV.err)}</p><button type="button" class="btn sm" onclick="loadFilm()">Try again</button>`;
+  const K = {}; FV.rows.forEach(r => { const k = K[r.ath] = K[r.ath] || {n:{}, last:{}}; const a = r.page.split(":").pop(); k.n[a] = (k.n[a]||0) + 1; k.last[a] = r.at; });
+  const status = k => !k ? 5 : k.n.done ? 0 : k.n.play ? 1 : k.n.watch ? 2 : (k.n.later || k.n.closed) ? 3 : 4;
+  const LBL = ["✅ Watched to the end", "▶️ Played the video", "👆 Tapped Watch, never pressed play", "❌ Closed the pop-up", "👀 Saw it, didn't tap anything", "Hasn't seen it yet"];
+  const list = ATHLETES.filter(a => FV.lv === "All" || a.level === FV.lv).map(a => ({a, k: K[a.id], s: status(K[a.id])}))
+    .sort((x, y) => x.s - y.s || x.a.name.localeCompare(y.a.name));
+  const cnt = i => list.filter(x => x.s === i).length;
+  const seg = `<div class="seg" role="group">${[["All","Everyone"],["HS","High School"],["JH","Junior High"]].map(([v,l]) => `<button type="button" aria-pressed="${FV.lv===v}" onclick="FV.lv='${v}';render()">${l}</button>`).join("")}</div>`;
+  const cell = (k, a) => k && k.n[a] ? `${k.n[a] > 1 ? k.n[a] + "× · " : ""}<span class="muted">${esc(visAgo(k.last[a]))}</span>` : "";
+  const rows = list.map(({a, k, s}) => `<tr${s === 5 ? ` style="opacity:.6"` : ""}><td><a href="#a-${esc(a.id)}"><b>${esc(a.name)}</b></a></td><td>${esc(a.level)} ${a.grade ?? ""}</td><td>${LBL[s]}</td>
+      <td>${cell(k,"shown")}</td><td>${cell(k,"watch")}</td><td>${[cell(k,"later") && "Later " + cell(k,"later"), cell(k,"closed") && "Tapped outside " + cell(k,"closed")].filter(Boolean).join("<br>")}</td><td>${cell(k,"play")}</td><td>${cell(k,"done")}</td></tr>`).join("");
+  return `<p class="lede" style="margin:0 0 8px">${esc(FILMPOP.sub)}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">${seg}<button type="button" class="btn sm" onclick="loadFilm()">${FV.state === "loading" ? "Refreshing…" : "Refresh"}</button></div>
+    <p style="margin:10px 0 0">${LBL.map((l, i) => `${l}: <b>${cnt(i)}</b>`).join(" · ")}</p>
+    <div class="tbl" style="margin-top:10px"><table><thead><tr><th>Athlete</th><th>Grade</th><th>Status</th><th>Saw pop-up</th><th>Tapped Watch</th><th>Closed it</th><th>Played video</th><th>Watched to end</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="note" style="margin:8px 0 0">Tracking started Dec 14 at about 11 pm, so kids who closed the pop-up before then show as "Hasn't seen it yet" until it pops up for them again (it comes back once a day until they tap Watch it). "Played the video" also counts kids who found it on their own under Form → Relay handoffs. Only kids who picked their name on a device are counted; coaches never are.</p>`;
 }
 function loginsView(){
   if (VIS.state === "idle" || (VIS.state === "ok" && Date.now() - VIS.at > 300000)) { setTimeout(loadVisits, 0); if (VIS.state === "idle") VIS.state = "loading"; }
