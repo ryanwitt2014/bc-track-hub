@@ -1650,7 +1650,14 @@ const FORM = [
    legs:[["1st leg","Curve","Right","Inside of the lane","Passes into the 2nd runner's left hand"],["2nd leg","Straightaway","Left","Outside of the lane","Passes into the 3rd runner's right hand"],["3rd leg","Curve","Right","Inside of the lane","Passes into the 4th runner's left hand"],["4th leg","Straightaway","Left","Outside of the lane","Brings it home"]],
    cues:["Hit the mark, go blind","3 to 4 steps, hand up","Steady hand, firm push","Run through their pocket","Curve right, straight left","Never switch hands"],
    fixes:[["Outgoing runner leaving too early or late","Move the go mark in half-foot steps after each practice pass"],["Outgoing runner looking back on the 4x100","Trust the go mark and drive the first 3 to 4 steps"],["Hand coming back too early and slowing down","Drive 3 to 4 full steps first, then hand up"],["Hand waving around","Lock the arm straight and hold the palm still"],["Incoming runner easing up before the pass","Run through your teammate's pocket and push them out of the zone"],["Dropped batons","Practice the same lane, same hands, every day"],["Runners colliding at the pass","Incoming curve runner stays inside, outgoing straight runner stays outside, so the hands line up"],["Switching the baton to the other hand","Take it in the hand for your leg and keep it there"]],
-   drills:[{t:"Standing handoffs in a line", d:"5 min", url:V("4x100 relay handoff drill")},{t:"Full-speed exchanges with go marks", d:"4 to 6 per pair"}]},
+   drills:[{t:"Standing handoffs in a line", d:"5 min", url:V("4x100 relay handoff drill")},{t:"Full-speed exchanges with go marks", d:"4 to 6 per pair"}],
+   // Dec 14 (Coach Witt): film study of a 2026 JH girls 4x100 exchange (speeds in mph, form checks, kid-friendly cues).
+   film:{title:"Film study: our 2026 JH girls 4x100 handoff", src:"vid/handoff-breakdown-2026.mp4", poster:"vid/handoff-breakdown-2026.jpg",
+     intro:"Watch a real Bison handoff, in full speed then slow-mo, with each runner's speed in mph and form checks. Green = incoming runner (brings the stick). Gold = outgoing runner (takes the stick).",
+     speeds:[["Incoming, coming in","17 mph"],["Incoming, at the pass","12 mph"],["Outgoing, at the pass","13 mph"],["Outgoing, top speed","17 mph"]],
+     good:["Outgoing: great low start, leaning like pushing a car","Outgoing: blind handoff, eyes forward the whole way","Incoming: came in tall and fast, head up and arms pumping","Outgoing: ran tall with quick heels at top speed"],
+     fix:["Incoming: arm out too early. Pump both arms until you yell \"STICK!\", then one big reach","Pass at an arm's length (4 to 5 ft). They were only about 2 ft apart","Pass the stick FAST: goal is 15+ mph, not 12","Arms: swing cheek to pocket. Bigger arms, faster legs"],
+     note:"Speeds are estimates from phone video."}},
 ];
 
 // Gear. Paste the BSN team store link here.
@@ -7018,6 +7025,12 @@ const views = {
       </div>
       ${f.legs?`<div class="panel"><h3>4x100 leg chart</h3><div class="tbl" style="border:0"><table><thead><tr><th>Leg</th><th>Part of the track</th><th>Carry in</th><th>Run on</th><th>The pass</th></tr></thead><tbody>
         ${f.legs.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td><span class="chip ${r[2]==="Right"?"gold":"on"}">${esc(r[2])} hand</span></td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join("")}</tbody></table></div></div>`:""}
+      ${f.film?`<div class="panel film-study"><h3>${esc(f.film.title)}</h3><p style="margin:0 0 10px">${esc(f.film.intro)}</p>
+        <video controls preload="metadata" playsinline poster="${esc(f.film.poster)}" src="${esc(f.film.src)}" style="width:100%;max-width:420px;display:block;margin:0 auto 12px;border-radius:10px;background:#000;aspect-ratio:9/16"></video>
+        <div class="tbl" style="border:0;margin:0 0 12px"><table><thead><tr><th>Runner</th><th>Speed</th></tr></thead><tbody>${f.film.speeds.map(([a,b])=>`<tr><td>${esc(a)}</td><td class="mono"><b>${esc(b)}</b></td></tr>`).join("")}</tbody></table></div>
+        <div class="cols"><div><h3 style="margin:0 0 6px">✅ What went well</h3><ul class="exp">${f.film.good.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+          <div><h3 style="margin:0 0 6px">❌ Practice this</h3><ul class="exp">${f.film.fix.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
+        <p class="note" style="margin:8px 0 0">${esc(f.film.note)}</p></div>`:""}
       <div class="panel"><h3>Common mistakes</h3><div class="tbl" style="border:0"><table><thead><tr><th>If you're…</th><th>Try this</th></tr></thead><tbody>
         ${f.fixes.map(([m,fx])=>`<tr><td>${esc(m)}</td><td>${esc(fx)}</td></tr>`).join("")}</tbody></table></div></div>
       <p class="note">More drills for each event are in <a href="#warmups">Warm-ups &amp; Care</a> and in each week's workouts.</p></div>`;
