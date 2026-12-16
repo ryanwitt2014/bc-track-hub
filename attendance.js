@@ -27,6 +27,10 @@ const ATT_ADD = {
   "2026-12-08": ["hs-maya-morales","hs-ella-stacy","hs-case-bramer","jh-claire-bauer","jh-eva-morales","jh-tynlee-becker","hs-dietrich-payne","hs-gabe-holt",
     "hs-elijah-justice","jh-wesley-weigle","jh-wyatt-kelp","jh-jorge-marcial","hs-lillian-weigle","jh-celie-bush","jh-mia-zimmerman","hs-landon-dennis",
     "hs-chris-ingram","hs-adler-payne","hs-gavin-ellis","jh-kaci-howard","hs-donald-adams","hs-amari-miller"],
+  "2026-12-10": ["hs-donald-adams","jh-mia-zimmerman","jh-destiny-barrera","jh-logan-pyke","jh-kaci-howard","jh-jorge-marcial","hs-landon-dennis",
+    "hs-gabe-holt","jh-wyatt-kelp","hs-chris-ingram","hs-gabe-ingram","jh-carter-norris","hs-lillian-weigle","jh-celie-bush","jh-jordan-hands",
+    "jh-claire-bauer","hs-dietrich-payne","hs-elijah-justice","hs-gavin-ellis","hs-ella-stacy","hs-morgan-chapman","hs-maya-morales",
+    "hs-amari-miller","hs-harlo-holder","hs-laila-stewart","hs-matthew-mckinnis","jh-eli-connor"],
   "2026-12-15": ["hs-case-bramer","jh-wyatt-kelp","hs-elijah-justice","jh-claire-bauer","jh-eva-morales","jh-tynlee-becker","hs-ella-stacy",
     "hs-harlo-holder","hs-lillian-weigle","hs-gideon-fisher","hs-adler-payne","hs-matthew-mckinnis","hs-donald-adams","hs-dietrich-payne","hs-gavin-ellis"],
 };
