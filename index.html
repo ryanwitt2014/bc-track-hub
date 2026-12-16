@@ -1212,7 +1212,7 @@ const ATHLETES = [
   {"id": "hs-ian-atkinson", "name": "Ian Atkinson", "level": "HS", "g": "B", "grade": 9, "cats": [], "events": [], "prs": {}, "goals": {}, "log": [], "meets": [], "pri": {}, "isNew": true}
 ];
 // Coach Witt, Dec 3: off the roster (transferred, homeschooled, or fake form entries). Kept out even if a saved roster add lists them.
-const ROSTER_OUT = ["hs-jose","hs-olivia-hall","jh-lena-hall","jh-zyana-felker","jh-zuria-felker","jh-violet-emerich","hs-ashira-dean"];
+const ROSTER_OUT = ["hs-jose","hs-olivia-hall","hs-katie-caliz","jh-lena-hall","jh-zyana-felker","jh-zuria-felker","jh-violet-emerich","hs-ashira-dean"];
 for (let i = ATHLETES.length - 1; i >= 0; i--) if (ROSTER_OUT.includes(ATHLETES[i].id)) ATHLETES.splice(i, 1);
 
 // Set to true to show athletes as "First L." to people who aren't signed in as a coach.
