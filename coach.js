@@ -401,12 +401,44 @@ function athTable(D){
     <p class="note" style="margin:6px 0 0">2024 / 2025 = the athlete's best in earlier seasons (grade shown is spring 2026). In-season = first meet → season best. ${rows.length} rows.</p></div>`;
 }
 
+/* ---------- JH → HS pipeline: does coaching kids in JH carry into HS buy-in? (winter conditioning 2026–27) ----------
+   Live: winter yes list (WINTER.ids), attendance (AT.data), and who ran 2026 JH track for Coach Witt (R26 athletes). 6th graders aren't invited until Jan 5, so they're left out. */
+function pipeline(){
+  const W = (typeof WINTER !== "undefined" && WINTER) || {ids: []}, att = (window.AT && AT.data) ? AT.data() : {}, D = R();
+  if (!D || !W.ids.length) return "";
+  const days = Object.keys(att).sort(), hsDays = days.filter(d => att[d].some(id => (A(id) || {}).level === "HS"));
+  if (!hsDays.length) return "";
+  const came = id => days.filter(d => att[d].includes(id)).length;
+  const mine = id => !!D.athletes[id];   // ran JH track for Coach Witt in spring 2026
+  const yes = W.ids.map(A).filter(a => a && a.level === "HS");
+  const grp = (lab, L) => ({lab, n: L.length, c: L.filter(a => came(a.id)).length});
+  const pc = (a, b) => b ? Math.round(a / b * 100) : 0;
+  const rows = [grp("Freshmen who ran JH for us in 2026", yes.filter(a => mine(a.id))), grp("Everyone else (mostly 10th–12th)", yes.filter(a => !mine(a.id)))];
+  const all = [...new Set(days.flatMap(d => att[d]))].map(A).filter(a => a && a.level === "HS");
+  const visits = all.reduce((s, a) => s + came(a.id), 0), mineV = all.filter(a => mine(a.id)).reduce((s, a) => s + came(a.id), 0);
+  const mineAll = all.filter(a => mine(a.id)).length;
+  return `<div class="panel"><div class="eyebrow">JH → HS pipeline · winter conditioning ${esc(fmtD(hsDays[0]))} – ${esc(fmtD(hsDays[hsDays.length - 1]))} (${hsDays.length} HS sessions)</div>
+    <h2 style="margin:2px 0 6px">The kids we coached in JH are the ones showing up in HS</h2>
+    <div class="su-stats" style="margin:8px 0">
+      <div class="panel su-stat"><b>${pc(rows[0].c, rows[0].n)}%</b><span>of our 2026 JH kids who said yes have come (${rows[0].c} of ${rows[0].n})</span></div>
+      <div class="panel su-stat"><b>${pc(rows[1].c, rows[1].n)}%</b><span>of all other HS kids who said yes have come (${rows[1].c} of ${rows[1].n})</span></div>
+      <div class="panel su-stat"><b>${pc(mineV, visits)}%</b><span>of all HS check-ins come from our 2026 JH kids (${mineV} of ${visits})</span></div>
+      <div class="panel su-stat"><b>${mineAll} of ${all.length}</b><span>different HS kids who've come ran JH for us</span></div>
+    </div>
+    <div class="tbl"><table><thead><tr><th>Said yes to winter (HS)</th><th>Said yes</th><th>Came at least once</th><th>Show-up rate</th></tr></thead><tbody>
+      ${rows.map(r => `<tr><td>${esc(r.lab)}</td><td class="mono">${r.n}</td><td class="mono">${r.c}</td><td class="mono"><b>${pc(r.c, r.n)}%</b></td></tr>`).join("")}</tbody></table></div>
+    <p style="margin:10px 0 0"><b>Takeaway:</b> buy-in follows relationships. HS coaches must be involved in JH development, even if it's just building rapport, because the kids who already know us are the ones who show up.</p>
+    <p class="note" style="margin:6px 0 0">Live from the winter sign-up list and attendance. "Said yes" leaves out kids in a winter sport, waiting on a physical, or starting after break. 6th graders aren't counted (not invited until Jan 5).</p></div>`;
+}
+const fmtD = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("en-US", {month: "short", day: "numeric"}); };
+
 function develop(){
   const L = DEV(); if (!L.length) return `${back}<h1>Development</h1><p class="note">No season data loaded.</p>`;
   const cur = L.find(x => x.key === CW.yr) || L[0], D = cur.data;
   if (cur.xc) return xcDevelop(L, cur);
   return `${back}<div class="stack cw-print"><div class="bar"><div><div class="eyebrow">Coach Ryan Witt · athlete development</div><h1>Development</h1></div>
       <div class="cw-sel no-print"><label>Season <select onchange="CW.yr=this.value;render()">${L.map(x => `<option value="${x.key}" ${x.key === cur.key ? "selected" : ""}>${esc(x.label)}</option>`).join("")}</select></label><a class="btn sm" href="#coachrec">Coaching record →</a></div></div>
+    ${pipeline()}
     ${cur.hs ? hsStrengths(D) : ""}
     ${trackScore(D)}
     <details class="cw-more"><summary>More detail: ${cur.hs ? "" : "AD summary, "}relays, each kid, every event</summary>

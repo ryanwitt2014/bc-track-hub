@@ -89,6 +89,7 @@ function summary(lv){
 
 function chip(a, on, note){ return `<button type="button" class="at-chip ${on?"on":""}" aria-pressed="${on}" onclick="AT.toggle('${a.id}')" ${note?`title="${esc(note)}"`:""}>${esc(a.name)}${AT.lv==="All"?`<span class="m">${a.level}</span>`:""}</button>`; }
 
+AT.data = () => data();   // {date: [ids]} incl. chat-added days (Development page uses it)
 AT.coachTab = function(){
   if (!canPost) return `<div class="panel"><p style="margin:0">Sign in as a coach to take attendance.</p></div>`;
   const P = present(), w = W(), sorted = arr => arr.filter(lvOk).sort((x,y)=>x.name.localeCompare(y.name));
