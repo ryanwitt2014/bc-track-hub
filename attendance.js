@@ -27,7 +27,11 @@ const ATT_ADD = {
   "2026-12-08": ["hs-maya-morales","hs-ella-stacy","hs-case-bramer","jh-claire-bauer","jh-eva-morales","jh-tynlee-becker","hs-dietrich-payne","hs-gabe-holt",
     "hs-elijah-justice","jh-wesley-weigle","jh-wyatt-kelp","jh-jorge-marcial","hs-lillian-weigle","jh-celie-bush","jh-mia-zimmerman","hs-landon-dennis",
     "hs-chris-ingram","hs-adler-payne","hs-gavin-ellis","jh-kaci-howard","hs-donald-adams","hs-amari-miller"],
+  "2026-12-15": ["hs-case-bramer","jh-wyatt-kelp","hs-elijah-justice","jh-claire-bauer","jh-eva-morales","jh-tynlee-becker","hs-ella-stacy",
+    "hs-harlo-holder","hs-lillian-weigle","hs-gideon-fisher","hs-adler-payne","hs-matthew-mckinnis","hs-donald-adams","hs-dietrich-payne","hs-gavin-ellis"],
 };
+// Notes on a day (shown with that day's attendance), e.g. why turnout was low
+const DAY_NOTES = {"2026-12-15": "Finals week: many kids studying."};
 function mergeAdd(v){
   const out = (v && typeof v === "object") ? JSON.parse(JSON.stringify(v)) : {}; let changed = false;
   Object.entries(ATT_ADD).forEach(([d, ids]) => { const s = new Set(out[d] || []); ids.forEach(id => { if (!s.has(id)) { s.add(id); changed = true; } }); out[d] = [...s].sort(); });
@@ -98,7 +102,7 @@ AT.coachTab = function(){
         <div>${segBtns(AT.lv, [["HS","High school"],["JH","Junior high"],["All","All"]], "(v=>{AT.lv=v;render()})")}</div>
         ${day()!==todayIso() ? `<button type="button" class="btn sm" onclick="AT.setDay('')">Today</button>` : ""}
       </div>
-      <p class="note" style="margin:8px 0 0">${esc(fmtDay(day()))}. Tap a name to mark them here (tap again to undo), then <b>Save</b>.</p>
+      <p class="note" style="margin:8px 0 0">${esc(fmtDay(day()))}.${DAY_NOTES[day()]?` <b>${esc(DAY_NOTES[day()])}</b>`:""} Tap a name to mark them here (tap again to undo), then <b>Save</b>.</p>
       <div class="at-h">Signed up for winter (${signed.length})</div><div class="at-chips">${signed.map(a=>chip(a, P.has(a.id))).join("") || `<span class="muted">No one at this level yet.</span>`}</div>
       ${maybe.length ? `<div class="at-h">Maybe (${maybe.length})</div><div class="at-chips">${maybe.map(a=>chip(a, P.has(a.id), w.maybe[a.id])).join("")}</div>` : ""}
       ${extra.length ? `<div class="at-h">Also here (not signed up)</div><div class="at-chips">${extra.map(a=>chip(a, true)).join("")}</div>` : ""}
@@ -112,7 +116,7 @@ AT.coachTab = function(){
       <div class="tbl"><table><thead><tr><th>Athlete</th><th>Came</th><th>Last here</th></tr></thead><tbody>
         ${rows.filter(r=>r.c).map(r=>`<tr><td><a href="#a-${r.a.id}">${esc(r.a.name)}</a>${r.su?"":` <span class="muted">(not signed up)</span>`}${AT.lv==="All"?` <span class="muted">${r.a.level}</span>`:""}</td>
           <td class="at-pct ${n>=4 && r.c/n<0.5?"at-low":""}">${r.c} of ${n}</td><td>${esc(fmtDay(r.last))}</td></tr>`).join("")}</tbody></table></div>
-      ${prev ? `<p class="note" style="margin:6px 0 0">Saved days: ${S.days.map(d=>`<a href="#coaches" onclick="AT.setDay('${d}');return false">${esc(fmtDay(d))}</a> (${data()[d].filter(id=>lvOk(A(id))).length})`).join(" · ")}</p>` : ""}`}</div>`;
+      ${prev ? `<p class="note" style="margin:6px 0 0">Saved days: ${S.days.map(d=>`<a href="#coaches" onclick="AT.setDay('${d}');return false">${esc(fmtDay(d))}</a> (${data()[d].filter(id=>lvOk(A(id))).length}${DAY_NOTES[d]?`, ${esc(DAY_NOTES[d].split(":")[0].toLowerCase())}`:""})`).join(" · ")}</p>` : ""}`}</div>`;
 };
 if (typeof render === "function") render();
 })();
