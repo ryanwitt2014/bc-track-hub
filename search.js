@@ -30,7 +30,6 @@ function index(){
      ["Hub Logins", "Who's opening the Hub, kid history", "#coaches"], ["Recruiting list", "Recruits, heat, contacts", "#coaches"],
      ["Practice sheets", "Day sheets, run sheets, master sheet, recruit list", "#coaches"]].forEach(([t, s, h]) => add("Coach tools", t, s, h));
   }
-  try { add("Pages", "Bring a friend out for track", "Recruiting: tap I talked to them", "#recruiting", "recruit friend"); } catch(e) {}
   try { ATHLETES.forEach(a => add("Athletes", a.name, [a.level, a.grade ? a.grade + "th" : "", (a.cats || []).join(", ")].filter(Boolean).join(" · "), "#a-" + a.id, (a.aka || []).join(" ") + " " + (a.events || []).join(" "))); } catch(e) {}
   try { SCHEDULE.forEach(m => add("Meets", m.meet, [fmtD(m.date), m.level, m.home ? "Home" : m.loc || ""].filter(Boolean).join(" · "), "#schedule", m.date)); } catch(e) {}
   try { (DRILLS.lib || []).forEach(d => add("Drills", d.name, [d.group, d.note].filter(Boolean).join(" · "), "#warmups", "drill video")); } catch(e) {}

@@ -2127,6 +2127,10 @@ const SECTIONS = [
   {id:"tech", g:"more", name:"Tech", blurb:"Watches, wearables, and Strava"},
 ];
 // coach:true = coaches only (kids can't open it) · cnav:true = in the menus for coaches only (kids reach it from a button)
+// Dec 16 (Coach Witt): the main recruiting list lives in his Claude Sheet (Main Recruits, Final Forms / Google Form gaps, winter no-shows).
+// Recruiting in the Hub is coaches-only for now (kids don't see the Recruiting page, the Break Challenge card or its pop-ups).
+const REC_SHEET = "https://claude.ai/artifact/99Rj3PSBdcvPBkNy99esEL";
+const recSheetHTML = () => `<div class="panel" style="border-left:4px solid var(--accent)"><div class="eyebrow">Main recruiting sheet</div><h2 style="margin:2px 0 6px">Track outreach list</h2><p style="margin:0 0 8px">Main recruits and targets, Final Forms with no Google Form, Google Form with no Final Forms, and winter no-shows. Update statuses there.</p><a class="btn primary" href="${REC_SHEET}" target="_blank" rel="noopener">Open the recruiting sheet ↗</a></div>`;
 const navOK = x => (!x.witt || (typeof isWitt === "function" && isWitt())) && (canPost || (!x.coach && !x.cnav));   // witt:true = Coach Witt only
 const NAV_GROUPS = [["team","Team"],["train","Train"],["results","Results"],["more","More"]];
 const shortName = n => { const p = String(n).trim().split(/\s+/); return p.length>1 ? p[0]+" "+p[p.length-1][0]+"." : n; };
@@ -6397,7 +6401,7 @@ const views = {
         + fold("relaylab", "Relay Lab", "Fastest 4 and leg order for each relay", () => relayLabCoach())
         + fold("grades", "Buy-in grades", "Coaches only: who's following the plan", () => window.RC && RC.coachTab ? RC.coachTab() : loading)
         + fold("sheets", "Practice sheets", "Print run sheets for each group", () => views._sheets())
-        + fold("recruit", "Recruiting list", "", () => strip(views.recruiting()))
+        + fold("recruit", "Recruiting list", "Main recruiting sheet + the Hub list", () => strip(views.recruiting()))
         + fold("data", "Data log", "Import from Claude, splits, PRs and goals", () => views._import() + strip(views.data()))
         + `<p class="note" style="margin:0">Groups: open a kid's page from Athletes. Workouts, results, recruiting and mentor changes: message Claude.</p>`;
     return head + body + `</div>`;
@@ -7011,6 +7015,7 @@ const views = {
       <p class="note">${xc?`${xc} ${lv} athletes only have cross country times so far.`:""}</p></div>`;
   },
   recruiting(){
+    if (!canPost) return `${back}<h1>Recruiting</h1><p class="note">Recruiting is coaches only right now.</p>`;
     const LK = recLockedIds(), RL = REC.list.filter(r=>!LK.has(r.id));
     const list = RL.filter(r=>(rf.lv==="All"||r.lvl===rf.lv)&&(rf.g==="All"||r.g===rf.g)&&(rf.gr==="All"||(rf.gr==="JH"?r.lvl==="JH":r.lvl==="HS"&&String(r.grade)===rf.gr))&&(!rf.q||r.name.toLowerCase().includes(rf.q.toLowerCase()))&&(!rf.sport||String(r.sport||"").toLowerCase().includes(rf.sport)));
     const rows = list.map(r=>({r, h:heat(r), cs:REC.contacts.filter(c=>c.rid===r.id)}));
@@ -7026,7 +7031,7 @@ const views = {
     REC.list.filter(r=>r.status==="joined").forEach(r=>{ new Set(REC.contacts.filter(c=>c.rid===r.id && !c.self && !c.u1211).map(c=>c.by)).forEach(b=>{ joinedBy[b]=(joinedBy[b]||0)+1; }); });
     const top = Object.entries(credit).sort((a,b)=>(joinedBy[b[0]]||0)-(joinedBy[a[0]]||0) || b[1].y-a[1].y || b[1].n-a[1].n).slice(0,8);
     const form = r => `<button type="button" class="btn sm" onclick="talkOpen('${r.id}')">I talked to them</button>`;
-    return `${back}<div class="stack"><div><div class="eyebrow">Bring a friend out for track</div><h1>Recruiting</h1>
+    return `${back}<div class="stack">${recSheetHTML()}<div><div class="eyebrow">Bring a friend out for track</div><h1>Recruiting</h1>
       <p class="lede">Talk to someone on this list? Tap <b>I talked to them</b>, slide how likely they are to come out, and send it so you get credit.</p></div>
       <div class="panel me"><label class="ed-row" for="me-pick"><span>Who are you?</span>
         <select id="me-pick" onchange="setMe(this.value)"><option value="">Pick your name…</option>
@@ -8176,7 +8181,7 @@ if (SB) {
 <script src="throws.js?v=12-15b"></script>
 <script src="legacy.js?v=11-30p"></script>
 <script src="goals.js?v=12-06c"></script>
-<script src="xmas.js?v=12-16a"></script>
+<script src="xmas.js?v=12-16b"></script>
 <script src="results2026.js?v=12-07b"></script>
 <script src="xc2026.js?v=12-06v"></script>
 <script src="hs2026.js?v=12-08r"></script>
@@ -8184,7 +8189,7 @@ if (SB) {
 <script src="points.js?v=12-08a"></script>
 <script src="coach.js?v=12-16b"></script>
 <script src="research.js?v=12-07d"></script>
-<script src="search.js?v=12-07a"></script>
+<script src="search.js?v=12-16a"></script>
 <script>
 // Dec 7 (Coach Witt): the December 3-set team lift just says "Lift" on screen and on printed sheets.
 // Display-only: the data keeps its full name so lift lookups still work.

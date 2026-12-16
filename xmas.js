@@ -164,7 +164,7 @@ function show(all){
 }
 function maybe(){
   try {
-    if (!isOn() || (!athlete() && !isCoachView())) return;   // athletes AND coaches (Coach Witt asked to see it on his feed too)
+    if (!isOn() || !isCoachView()) return;   // Dec 16 (Coach Witt): coaches only now; recruiting is off for kids
     if (typeof lockId === "function" && lockId()) return;
     if (document.getElementById("xmpop")) return;
     if (document.getElementById("nudge") || document.getElementById("filmpop") || document.querySelector("#hub-lock:not(:empty)")) { setTimeout(maybe, 15000); return; }
@@ -242,6 +242,7 @@ window.XM = {
   all(){ show(true); },
   preview(){ show(); },
   hubCard(){
+    if (!isCoachView()) return "";   // Dec 16 (Coach Witt): recruiting is coaches-only for now
     const big = `<button type="button" class="btn primary xm-big" onclick="XM.all()">🦬 RECRUIT</button>`;
     if (!isOn()) return `<section class="panel xm-home">${big}<p class="note" style="margin:6px 0 0;text-align:center">See the kids we want out for track and who's in.</p></section>`;
     const B = board(), top = B[0], a = athlete();
