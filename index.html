@@ -5692,6 +5692,10 @@ const LOG_ADD = [
   {ath:"hs-adler-payne", e:{d:"Dec 15", iso:"2026-12-15", kind:"run", w:"2.9 mi run", n:"8:51 / mi · indoors", reps:[{dist:"2.9", unit:"mi", time:"25:39"}]}},
   {ath:"hs-matthew-mckinnis", e:{d:"Dec 15", iso:"2026-12-15", kind:"run", w:"2.9 mi run", n:"8:51 / mi · indoors", reps:[{dist:"2.9", unit:"mi", time:"25:39"}]}},
   {ath:"hs-dietrich-payne", e:{d:"Dec 15", iso:"2026-12-15", kind:"run", w:"2.9 mi run", n:"8:51 / mi · indoors", reps:[{dist:"2.9", unit:"mi", time:"25:39"}]}},
+  // Dec 15 bench press, 5 reps (charted on the athlete page under Strength)
+  {ath:"hs-elijah-justice", e:{d:"Dec 15", iso:"2026-12-15", kind:"lift", w:"Bench press", lifts:[{ex:"Bench press", sets:1, reps:5, wt:85}]}},
+  {ath:"hs-ella-stacy", e:{d:"Dec 15", iso:"2026-12-15", kind:"lift", w:"Bench press", lifts:[{ex:"Bench press", sets:1, reps:5, wt:55}]}},
+  {ath:"jh-claire-bauer", e:{d:"Dec 15", iso:"2026-12-15", kind:"lift", w:"Bench press", lifts:[{ex:"Bench press", sets:1, reps:5, wt:55}]}},
 ];
 let LOG_PEND = false, LOG_SAVED = false;
 function mergeLogAdd(){
@@ -5701,6 +5705,16 @@ function mergeLogAdd(){
 }
 setInterval(() => { if (LOG_PEND && !LOG_SAVED && typeof canPost !== "undefined" && canPost && window.HUB_BYKEY) { LOG_SAVED = true;
   publishFiles({"logs.json": JSON.stringify(LOGS)}).then(err => { if (err) { LOG_SAVED = false; console.warn("log add", err); } else LOG_PEND = false; }); } }, 2000);
+// Strength on the athlete page: one line per lift (weight for the logged reps), from "lift" entries in the log
+function liftChartHTML(a){
+  const by = {};
+  (a.log||[]).filter(l => l.kind==="lift" && l.lifts && l.iso).forEach(l => l.lifts.forEach(x => { const w = +x.wt; if (!isFinite(w) || w <= 0) return;
+    const k = x.ex + (x.reps ? ` · ${x.reps} reps` : ""); (by[k] ||= []).push({d:l.iso, v:w, cap:`${l.d}: ${x.ex} ${x.reps||""}${x.reps?" reps":""} @ ${w} lb`}); }));
+  const keys = Object.keys(by); if (!keys.length) return "";
+  return `<section class="panel"><div class="eyebrow">Weight room</div><h2>Strength</h2>${keys.map((k,i) => { const P = by[k].sort((x,y)=>x.d.localeCompare(y.d)), best = Math.max(...P.map(p=>p.v)), ch = P[P.length-1].v - P[0].v;
+    return `<p style="margin:6px 0 4px"><b>${esc(k)}</b> <span class="muted">· best ${best} lb${P.length>1 ? ` · ${ch>=0?"+":"−"}${Math.abs(ch)} lb since first` : ""}</span></p>
+      ${window.HubLine ? HubLine(P, {uid:"lc-"+a.id+"-"+i, fmt:v=>Math.round(v)+" lb", note:"Each dot = the weight for that day. Tap a dot for details."}) : ""}`; }).join("")}</section>`;
+}
 function ensure(next,id){ return next[id] ||= {log:[], meets:[], goals:{}}; }
 async function dlAddWorkout(){
   const a = ATHLETES.find(x=>x.id===dl.id); if(!a) return;
@@ -7467,6 +7481,7 @@ const views = {
       ${myWeekHTML(a)}
       ${sptPanel(a)}
       ${window.ttAthleteHTML ? ttAthleteHTML(a) : ""}
+      ${liftChartHTML(a)}
       ${window.TH && TH.panel ? TH.panel(a) : ""}
       ${window.LG ? LG.panel(a) : ""}
       ${checkHTML(a)}
@@ -8169,7 +8184,7 @@ if (SB) {
 <script src="meetflow.js?v=12-04t"></script>
 <script src="relays.js?v=12-04p"></script>
 <script src="attendance.js?v=12-16a"></script>
-<script src="timedthu.js?v=12-04x"></script>
+<script src="timedthu.js?v=12-16a"></script>
 <script src="reportcard.js?v=12-06a"></script>
 <script src="runsheet.js?v=12-15b"></script>
 <script src="intelligence.js?v=12-01a"></script>

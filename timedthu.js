@@ -44,7 +44,8 @@ tr.tt-prrow td{background:var(--gold-soft)}
 `;
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
-const TESTS = {fly10:{n:"10m fly", long:"Flying 10m", dist:10, k:22.3694}, g40:{n:"40m gate-to-gate", long:"40m gate-to-gate", dist:40, k:89.4776}};
+const TESTS = {fly10:{n:"10m fly", long:"Flying 10m", dist:10, k:22.3694}, g40:{n:"40m gate-to-gate", long:"40m gate-to-gate", dist:40, k:89.4776},
+  plank:{n:"Plank drive", long:"Plank drive challenge", dist:null, k:null}};   // Dec 16: plank drive is times only (distance not recorded), so no MPH
 const SURF = ["Outdoor track","Indoor hallway","Indoor gym","Other"];
 const COPY = "Every Thursday, you get three shots at your fastest 10 m fly. Your best rep goes on the board, and we'll post the results and PRs in the Track Hub.";
 const SPR = ["Sprints","Hurdles","Long Jump","High Jump","Pole Vault","Triple Jump"];
@@ -55,6 +56,9 @@ let SRC = null, DATA = {sessions:{}};
 // shown to everyone right away, and saved to the database the first time a coach opens the Hub.
 // "x" = rep thrown out (big outlier or timing error), so it doesn't count.
 const TT_ADD = {
+  "2026-12-15|plank": {d:"2026-12-15", test:"plank", pub:true, surface:"Other", note:"Distance not recorded; times only. Coach Witt ran it too: 1.74.", reps:{
+    "hs-elijah-justice":["1.98","1.96","1.83"], "hs-gideon-fisher":["2.13","1.78","1.70"], "hs-lillian-weigle":["2.52","2.16","2.08"],
+    "hs-ella-stacy":["2.52","2.16"], "jh-tynlee-becker":["3.92","2.67"], "jh-claire-bauer":["2.72"]}},
   "2026-12-10|fly10": {d:"2026-12-10", test:"fly10", pub:true, note:"Big outliers and timing errors thrown out (shown as x).", reps:{
     "hs-matthew-mckinnis":["1.18","1.14","1.17"], "hs-gabe-ingram":["1.21","x","1.23"], "hs-gabe-holt":["1.25","1.24","1.27"],
     "jh-jorge-marcial":["1.25","1.28","1.27"], "hs-elijah-justice":["1.27","1.28","x"], "hs-landon-dennis":["1.34","x","1.36"],
@@ -94,7 +98,8 @@ const ttOK = a => !!a && ((a.cats||[]).some(c=>SPR.includes(c)) || (typeof planG
 const num = v => { const s = String(v==null?"":v).trim(); if (!/^\d{0,2}(?::\d{1,2})?(?:\.\d+)?$/.test(s) || !s) return NaN; const t = s.split(":").reduce((a,x)=>a*60+parseFloat(x),0); return t>0 && isFinite(t) ? t : NaN; };
 const isMis = v => /^(x|mis|misread)$/i.test(String(v||"").trim());
 const fmtT = t => !isFinite(t) ? "—" : t >= 60 ? `${Math.floor(t/60)}:${(t%60).toFixed(2).padStart(5,"0")}` : t.toFixed(2);
-const mph = (test, t) => isFinite(t) && t>0 ? (TESTS[test].k / t) : NaN;
+const mph = (test, t) => isFinite(t) && t>0 && TESTS[test] && TESTS[test].k ? (TESTS[test].k / t) : NaN;
+const mphTxt = v => isFinite(v) ? v.toFixed(1) : "—";
 const setupKey = s => [s.test, s.test==="fly10" ? (+s.runin||20) : "", s.surface||SURF[0]].join("|");
 const setupTxt = s => s.test==="fly10" ? `${+s.runin||20}m run-in · ${s.surface||SURF[0]}` : `${s.surface||SURF[0]}`;
 const fmtDay = d => { const [y,m,dd] = d.split("-").map(Number); return new Date(y,m-1,dd).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}); };
@@ -193,12 +198,12 @@ TT.coachTab = function(){
 /* ---------- public board ---------- */
 function boardTable(S, pubOnly){
   const R = results(S, pubOnly), T = TESTS[S.test];
-  return `<div class="tbl"><table class="tt-tbl"><thead><tr><th></th><th>Athlete</th><th>Best</th><th>MPH${S.test==="g40"?" (avg)":""}</th><th>Reps</th><th>Season PR</th><th title="Predicted 100 from today's best rep">≈ 100</th></tr></thead><tbody>
+  return `<div class="tbl"><table class="tt-tbl"><thead><tr><th></th><th>Athlete</th><th>Best</th>${T.k ? `<th>MPH${S.test==="g40"?" (avg)":""}</th>` : ""}<th>Reps</th><th>Season PR</th><th title="Predicted 100 from today's best rep">≈ 100</th></tr></thead><tbody>
     ${R.ranked.map(r=>`<tr class="${r.isPR?"tt-prrow":""}"><td class="tt-rank">${r.rank}</td><td class="nm"><a href="#a-${r.id}"><b>${esc(r.a.name)}</b></a>${r.a.level==="JH"?` <span class="muted">JH</span>`:""}${r.isPR?`<span class="tt-pr">PR</span><span class="tt-drop">−${r.drop.toFixed(2)} s</span>`:r.first?`<span class="tt-base">Baseline</span>`:""}</td>
-      <td class="tt-best">${fmtT(r.best)}</td><td class="tt-mph">${r.mph.toFixed(1)}</td>
+      <td class="tt-best">${fmtT(r.best)}</td>${T.k ? `<td class="tt-mph">${mphTxt(r.mph)}</td>` : ""}
       <td class="tt-reps">${r.reps.filter(x=>isFinite(num(x))).map(x=>{ const t = num(x); return Math.abs(t-r.best)<1e-9 ? `<span class="b">${fmtT(t)}</span>` : fmtT(t); }).join(" · ")}</td>
       <td class="mono">${fmtT(r.pr)}</td><td class="mono muted">${S.test==="fly10" ? fmtT(predict(r.best)[100].t) : "—"}</td></tr>`).join("")}</tbody></table></div>
-    <p class="note" style="margin:6px 0 0">${esc(T.long)} · ${esc(setupTxt(S))}. Ranked by fastest valid rep. MPH = ${T.k===22.3694?"22.3694":"89.4776"} ÷ time. PRs only count on this same setup.${S.test==="fly10"?" ≈ 100 = the 100 m time today's best rep predicts.":""}${S.note?" "+esc(S.note):""}</p>`;
+    <p class="note" style="margin:6px 0 0">${esc(T.long)} · ${esc(setupTxt(S))}. Ranked by fastest valid rep.${T.k ? ` MPH = ${T.k===22.3694?"22.3694":"89.4776"} ÷ time.` : ""} PRs only count on this same setup.${S.test==="fly10"?" ≈ 100 = the 100 m time today's best rep predicts.":""}${S.note?" "+esc(S.note):""}</p>`;
 }
 views.timed = function(){
   const all = Object.values(data().sessions).filter(x=>x.pub).sort((x,y)=>y.d.localeCompare(x.d) || (x.test==="fly10"?-1:1));
@@ -212,7 +217,7 @@ views.timed = function(){
   return intro + `<div class="panel"><div class="bar"><h2 style="margin:0">${esc(fmtDay(pick.d))} · ${esc(TESTS[pick.test].long)}</h2>
       ${all.length>1 ? `<select aria-label="Pick a Thursday" onchange="TT.view=this.value;render()">${all.map(x=>`<option value="${x.d}|${x.test}" ${x===pick?"selected":""}>${esc(fmtDay(x.d))} · ${esc(TESTS[x.test].n)}</option>`).join("")}</select>` : ""}</div>
     <div class="tt-cards" style="margin:8px 0 10px"><div class="tt-card"><span class="muted">Fastest</span><b>${fmtT(top.best)}</b><span class="muted">${esc(top.a.name)}</span></div>
-      <div class="tt-card"><span class="muted">Top speed</span><b>${top.mph.toFixed(1)}</b><span class="muted">mph</span></div>
+      ${TESTS[pick.test].k ? `<div class="tt-card"><span class="muted">Top speed</span><b>${mphTxt(top.mph)}</b><span class="muted">mph</span></div>` : ""}
       <div class="tt-card"><span class="muted">${R.ranked.every(r=>r.first)?"Baselines set":"New PRs"}</span><b>${R.ranked.every(r=>r.first)?R.ranked.length:prs.length}</b><span class="muted">of ${R.ranked.length}</span></div></div>
     ${prs.length ? `<p style="margin:0 0 8px">🔥 <b>PRs:</b> ${prs.sort((x,y)=>y.drop-x.drop).map(r=>`${esc(r.a.name)} <span class="tt-drop">−${r.drop.toFixed(2)}</span>`).join(" · ")}</p>` : ""}
     ${boardTable(pick, true)}</div>`;
@@ -297,15 +302,42 @@ window.ttAthleteHTML = function(a){
   const D = data(), mine = Object.values(D.sessions).filter(x => x.pub && valid((x.reps||{})[a.id]).length).sort((x,y)=>x.d.localeCompare(y.d));
   if (!mine.length) return "";
   const groups = {}; mine.forEach(x => (groups[setupKey(x)] ||= []).push(x));
-  return `<section class="panel"><div class="bar"><div><div class="eyebrow">Timed Thursday</div><h2>Top speed</h2></div><a href="#timed">Board →</a></div>
+  return `<section class="panel"><div class="bar"><div><div class="eyebrow">Timed Thursday</div><h2>Speed tests</h2></div><a href="#timed">Board →</a></div>
     ${Object.values(groups).map((L, gi) => { const S0 = L[L.length-1];
       const pts = L.map(x=>{ const v = valid(x.reps[a.id]); return {d:x.d, best:Math.min(...v), avg:avgMph(x.test, x.reps[a.id]), n:Math.min(3, v.length)}; });
       const pr = Math.min(...pts.map(p=>p.best)), gain = pts[pts.length-1].avg - pts[0].avg;
+      if (!TESTS[S0.test].k) { const tp = pts.map(p => ({d:p.d, v:p.best, cap:`${p.d}: best ${fmtT(p.best)} s`})), ch = tp[tp.length-1].v - tp[0].v;
+        return `<p style="margin:6px 0 4px"><b>${esc(TESTS[S0.test].long)}</b> <span class="muted">· times only</span></p>
+        <div class="tt-cards"><div class="tt-card"><span class="muted">PR (best rep)</span><b>${fmtT(pr)}</b><span class="muted">seconds</span></div>
+          <div class="tt-card"><span class="muted">Latest best</span><b>${fmtT(tp[tp.length-1].v)}</b><span class="muted">seconds</span></div>
+          <div class="tt-card"><span class="muted">Since first try</span><b>${tp.length>1 ? (ch<=0?"−":"+")+Math.abs(ch).toFixed(2) : "—"}</b><span class="muted">${tp.length>1 ? "seconds" : "baseline set"}</span></div></div>
+        ${window.HubLine ? HubLine(tp, {uid:"ttp-"+a.id+"-"+gi, fmt:v=>v.toFixed(2), low:true, note:"Each dot = your best rep that day, in seconds. Lower is faster."}) : ""}`; }
       return `<p style="margin:6px 0 4px"><b>${esc(TESTS[S0.test].long)}</b> <span class="muted">· ${esc(setupTxt(S0))}</span></p>
         <div class="tt-cards"><div class="tt-card"><span class="muted">PR (best rep)</span><b>${fmtT(pr)}</b><span class="muted">${mph(S0.test,pr).toFixed(1)} mph</span></div>
           <div class="tt-card"><span class="muted">Latest average</span><b>${pts[pts.length-1].avg.toFixed(1)}</b><span class="muted">mph</span></div>
           <div class="tt-card"><span class="muted">Since baseline</span><b>${pts.length>1 ? (gain>=0?"+":"−")+Math.abs(gain).toFixed(1) : "—"}</b><span class="muted">${pts.length>1 ? "mph average" : "baseline set"}</span></div></div>
         ${mphChart(S0.test, pts, "ttc-"+a.id+"-"+gi)}`; }).join("")}${predHTML(a)}</section>`;
+};
+// Generic one-line chart: pts = [{d:"YYYY-MM-DD", v:number, cap:string}], opts = {uid, fmt, low (lower is better), note}
+window.HubLine = function(pts, o){
+  if (!pts || !pts.length) return ""; o = o || {}; const fmt = o.fmt || (v => String(v));
+  const W = 560, H = 190, L = 44, Rr = 14, T = 16, B = 26;
+  const t0 = new Date(pts[0].d).getTime(), t1 = new Date(pts[pts.length-1].d).getTime(), span = Math.max(t1 - t0, 7*864e5);
+  const ys = pts.map(p=>p.v), lo0 = Math.min(...ys), hi0 = Math.max(...ys), pad = Math.max(Math.abs(hi0)*0.08, (hi0-lo0)*0.25, 0.1);
+  const lo = lo0 - pad, hi = hi0 + pad;
+  const x = d => pts.length===1 ? L + (W-L-Rr)/2 : L + (new Date(d).getTime()-t0)/span*(W-L-Rr), y = v => T + (hi - v)/(hi-lo)*(H-T-B);
+  const ticks = [lo + (hi-lo)*0.1, (lo+hi)/2, hi - (hi-lo)*0.1];
+  const md = d => { const [yy,mm,dd] = d.split("-").map(Number); return new Date(yy,mm-1,dd).toLocaleDateString("en-US",{month:"short",day:"numeric"}); };
+  const xt = pts.length <= 6 ? pts : [pts[0], pts[Math.floor(pts.length/2)], pts[pts.length-1]];
+  const last = pts[pts.length-1], first = pts[0], uid = o.uid || ("hl-" + Math.random().toString(36).slice(2));
+  return `<svg class="tt-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(pts.map(p=>md(p.d)+" "+fmt(p.v)).join(", "))}">
+      ${ticks.map(v=>`<line class="grid" x1="${L}" x2="${W-Rr}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${L-6}" y="${y(v)+4}" text-anchor="end">${esc(fmt(v))}</text>`).join("")}
+      ${xt.map(p=>`<text class="ax" x="${x(p.d)}" y="${H-6}" text-anchor="middle">${md(p.d)}</text>`).join("")}
+      ${pts.length>1 ? `<polyline class="ln" points="${pts.map(p=>x(p.d)+","+y(p.v)).join(" ")}"/>` : ""}
+      ${pts.map(p=>`<g><title>${esc(p.cap||"")}</title><circle class="hit" cx="${x(p.d)}" cy="${y(p.v)}" r="14" onclick="document.getElementById('${uid}').textContent=${esc(JSON.stringify(p.cap||""))}"/><circle class="dot" cx="${x(p.d)}" cy="${y(p.v)}" r="5"/></g>`).join("")}
+      <text class="lbl" x="${x(last.d)}" y="${y(last.v)-10}" text-anchor="${pts.length>1?"end":"middle"}">${esc(fmt(last.v))}</text>
+      ${pts.length>1 ? `<text class="lbl" x="${x(first.d)}" y="${y(first.v)-10}" text-anchor="start">${esc(fmt(first.v))}</text>` : ""}
+    </svg><p class="tt-cap" id="${uid}">${esc(o.note || "Tap a dot for details.")}</p>`;
 };
 // Plan page panel (sprints philosophy)
 window.ttPlanHTML = function(){
