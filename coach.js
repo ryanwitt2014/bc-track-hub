@@ -158,7 +158,7 @@ function coachrec(){
   const sortTh = (k, lab, al) => { const on = srt.k === k; return `<th style="${al ? "text-align:" + al : ""}" aria-sort="${on ? (srt.d > 0 ? "ascending" : "descending") : "none"}"><button type="button" style="font:inherit;font-weight:700;background:none;border:0;padding:0;cursor:pointer;color:inherit" onclick="CW.oppSort={k:'${k}',d:CW.oppSort.k==='${k}'?-CW.oppSort.d:${k === "name" ? 1 : -1}};render()">${lab} <span class="muted">${on ? (srt.d > 0 ? "▲" : "▼") : "↕"}</span></button></th>`; };
   const oppOpen = CW.opp || (CW.opp = {});
   const recCell = o => { const w = o.w, l = o.l, cw = o.cfw || 0, cl = o.cfl || 0; return (w + l) ? `<span class="${w > l ? "cw-w" : w < l ? "cw-l" : ""}">${w}–${l}</span>` : `<span class="muted">—</span>`; };
-  return `${back}<div class="stack"><div class="bar"><div><div class="eyebrow">Coach Ryan Witt · Benton Central</div><h1>Coaching Record</h1></div><div class="cw-sel"><a class="btn sm" href="#sheet26">Track one-pager</a><a class="btn sm" href="#sheetxc26">XC one-pager</a><a class="btn sm" href="#develop">Development →</a></div></div>
+  return `${back}<div class="stack"><div class="bar"><div><div class="eyebrow">Coach Ryan Witt · Benton Central</div><h1>Coaching Record</h1></div><div class="cw-sel"><a class="btn sm" href="#sheet26">Track one-pager</a><a class="btn sm" href="#sheetxc26">XC one-pager</a>${typeof isWitt === "function" && isWitt() ? `<a class="btn sm" href="#develop">Development →</a>` : ""}</div></div>
     <div class="panel"><div class="eyebrow">Career</div><h2>${SEASONS.length} season${SEASONS.length > 1 ? "s" : ""} as head coach</h2>
       ${recTiles(rows)}
       <div class="cw-tiles">
@@ -661,7 +661,8 @@ function sheetxc26(){
 
 views.coachrec = coachrec;
 views.sheetxc26 = sheetxc26;
-views.develop = develop;
+// Coach Witt only (Dec 16): not other coaches, not kids
+views.develop = () => (typeof isWitt === "function" && isWitt()) ? develop() : `${back}<h1>Development</h1><p class="note">This page is only for Coach Witt.</p>`;
 views.sheet26 = sheet26;
 CW.seasons = SEASONS;
 })();

@@ -2112,14 +2112,14 @@ const SECTIONS = [
   {id:"halloffame", g:"results", name:"Hall of Fame", blurb:"Our legacy: girls state runner-ups, boys and girls sectional titles (under construction)"},
   {id:"letters", g:"results", name:"Letters", blurb:"Varsity letter points: 30 to letter"},
   {id:"coachrec", g:"coach", cnav:true, name:"Coach Record", blurb:"Coach Witt's record: season W-L, teams beaten, honors"},
-  {id:"develop", g:"coach", cnav:true, name:"Development", blurb:"Relays and kids improving through the season, past bests, and a summary for the AD"},
+  {id:"develop", g:"coach", cnav:true, witt:true, name:"Development", blurb:"Relays and kids improving through the season, past bests, and a summary for the AD"},
   {id:"coverage", g:"coach", coach:true, name:"Coverage", blurb:"Two athletes in every event"},
   {id:"data", g:"coach", coach:true, name:"Data Log", blurb:"Workout logs, splits, PRs and goals per athlete"},
   {id:"gear", g:"more", name:"Gear", blurb:"Team store, shoe fitting, spikes, group runs"},
   {id:"tech", g:"more", name:"Tech", blurb:"Watches, wearables, and Strava"},
 ];
 // coach:true = coaches only (kids can't open it) · cnav:true = in the menus for coaches only (kids reach it from a button)
-const navOK = x => canPost || (!x.coach && !x.cnav);
+const navOK = x => (!x.witt || (typeof isWitt === "function" && isWitt())) && (canPost || (!x.coach && !x.cnav));   // witt:true = Coach Witt only
 const NAV_GROUPS = [["team","Team"],["train","Train"],["results","Results"],["more","More"]];
 const shortName = n => { const p = String(n).trim().split(/\s+/); return p.length>1 ? p[0]+" "+p[p.length-1][0]+"." : n; };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -8174,7 +8174,7 @@ if (SB) {
 <script src="hs2026.js?v=12-08r"></script>
 <script src="hs26view.js?v=12-08e"></script>
 <script src="points.js?v=12-08a"></script>
-<script src="coach.js?v=12-16a"></script>
+<script src="coach.js?v=12-16b"></script>
 <script src="research.js?v=12-07d"></script>
 <script src="search.js?v=12-07a"></script>
 <script>
