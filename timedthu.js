@@ -56,9 +56,9 @@ let SRC = null, DATA = {sessions:{}};
 // shown to everyone right away, and saved to the database the first time a coach opens the Hub.
 // "x" = rep thrown out (big outlier or timing error), so it doesn't count.
 const TT_ADD = {
-  "2026-12-15|plank": {d:"2026-12-15", test:"plank", pub:true, surface:"Other", note:"Distance not recorded; times only. Coach Witt ran it too: 1.74.", reps:{
+  "2026-12-15|plank": {d:"2026-12-15", test:"plank", pub:true, surface:"Other", note:"Distance not recorded; times only.", reps:{
     "hs-elijah-justice":["1.98","1.96","1.83"], "hs-gideon-fisher":["2.13","1.78","1.70"], "hs-lillian-weigle":["2.52","2.16","2.08"],
-    "hs-ella-stacy":["2.52","2.16"], "jh-tynlee-becker":["3.92","2.67"], "jh-claire-bauer":["2.72"]}},
+    "hs-ella-stacy":["2.52","2.16"], "jh-tynlee-becker":["3.92","2.67"], "jh-claire-bauer":["2.72"], "coach-witt":["1.74"]}},
   "2026-12-10|fly10": {d:"2026-12-10", test:"fly10", pub:true, note:"Big outliers and timing errors thrown out (shown as x).", reps:{
     "hs-matthew-mckinnis":["1.18","1.14","1.17"], "hs-gabe-ingram":["1.21","x","1.23"], "hs-gabe-holt":["1.25","1.24","1.27"],
     "jh-jorge-marcial":["1.25","1.28","1.27"], "hs-elijah-justice":["1.27","1.28","x"], "hs-landon-dennis":["1.34","x","1.36"],
@@ -75,7 +75,9 @@ function mergeAdd(v){
   if (s10 && s10.reps && s10.reps["hs-matthew-drake"] && !s10.reps["hs-matthew-mckinnis"]) {
     s10.reps["hs-matthew-mckinnis"] = s10.reps["hs-matthew-drake"]; delete s10.reps["hs-matthew-drake"];
     s10.order = (s10.order||[]).map(id => id==="hs-matthew-drake" ? "hs-matthew-mckinnis" : id); changed = true; }
-  Object.entries(TT_ADD).forEach(([k, S]) => { if (out.sessions[k]) return;
+  Object.entries(TT_ADD).forEach(([k, S]) => { const ex = out.sessions[k];
+    if (ex) { Object.entries(S.reps||{}).forEach(([id, reps]) => { if (!(ex.reps||{})[id]) { (ex.reps ||= {})[id] = reps.slice(); ex.order = [...(ex.order||[]), id]; changed = true; } });
+      if (S.note && ex.note !== S.note && /Coach Witt ran it too/.test(ex.note||"")) { ex.note = S.note; changed = true; } return; }
     // same run-in/surface as the latest earlier session of this test, so PRs compare
     const prev = Object.values(out.sessions).filter(x => x.test===S.test && x.d < S.d).sort((a,b)=>a.d<b.d?1:-1)[0];
     out.sessions[k] = Object.assign({runin: prev ? (+prev.runin||20) : 20, surface: prev ? (prev.surface||SURF[0]) : SURF[0], order: Object.keys(S.reps)}, JSON.parse(JSON.stringify(S))); changed = true; });
@@ -92,6 +94,9 @@ const data = () => { const bk = window.HUB_BYKEY || null, v = bk && bk.timedthu;
 let ADD_TRIES = 0; const addTimer = setInterval(() => { const bk = window.HUB_BYKEY; if (++ADD_TRIES > 600) clearInterval(addTimer); if (!bk) return;
   if (typeof canPost !== "undefined" && canPost) { clearInterval(addTimer); SRC = {}; data(); } else if (ADD_TRIES > 30) clearInterval(addTimer); }, 1000);
 const A = id => ATHLETES.find(a=>a.id===id);
+// Coaches who run a test with the kids show on that day's board (not on the roster, no athlete page)
+const GUEST = {"coach-witt": {id:"coach-witt", name:"Coach Witt", level:"Coach", g:"", guest:true}};
+const AG = id => A(id) || GUEST[id];
 // Who runs Timed Thursday: HS + JH sprinters/hurdlers/jumpers, plus every 800 runner, HS and JH (Mid Distance group).
 // Coach Witt, Dec 4: HS 800 runners do distance Tuesday + Timed Thursday Thursday; JH distance (800/1600) join on a few Thursdays.
 const ttOK = a => !!a && ((a.cats||[]).some(c=>SPR.includes(c)) || (typeof planGroup==="function" && (planGroup(a)==="Mid Distance" || (a.level==="JH" && planGroup(a)==="Distance"))));
@@ -110,10 +115,10 @@ function results(S, onlyPub){
   const D = data(), key = setupKey(S);
   const earlier = Object.values(D.sessions).filter(x => setupKey(x)===key && x.d < S.d && (!onlyPub || x.pub));
   const prBefore = id => { const v = earlier.flatMap(x => valid((x.reps||{})[id])); return v.length ? Math.min(...v) : NaN; };
-  const ids = (S.order && S.order.length ? S.order : Object.keys(S.reps||{})).filter(id => A(id));
+  const ids = (S.order && S.order.length ? S.order : Object.keys(S.reps||{})).filter(id => AG(id));
   const rows = ids.map(id => { const reps = (S.reps||{})[id] || [], v = valid(reps), best = v.length ? Math.min(...v) : NaN, pb = prBefore(id);
     const isPR = isFinite(best) && isFinite(pb) && best < pb - 1e-9, first = isFinite(best) && !isFinite(pb);
-    return {id, a:A(id), reps, v, best, pb, pr: isFinite(best) ? (isFinite(pb) ? Math.min(best, pb) : best) : pb, isPR, first, drop: isPR ? pb - best : 0, mph: mph(S.test, best), nMis: reps.filter(isMis).length}; });
+    return {id, a:AG(id), reps, v, best, pb, pr: isFinite(best) ? (isFinite(pb) ? Math.min(best, pb) : best) : pb, isPR, first, drop: isPR ? pb - best : 0, mph: mph(S.test, best), nMis: reps.filter(isMis).length}; });
   const ranked = rows.filter(r=>isFinite(r.best)).sort((x,y)=>x.best-y.best);
   ranked.forEach((r,i) => { r.rank = i && Math.abs(r.best - ranked[i-1].best) < 1e-9 ? ranked[i-1].rank : i+1; });
   return {ranked, none: rows.filter(r=>!isFinite(r.best)), rows};
@@ -199,7 +204,7 @@ TT.coachTab = function(){
 function boardTable(S, pubOnly){
   const R = results(S, pubOnly), T = TESTS[S.test];
   return `<div class="tbl"><table class="tt-tbl"><thead><tr><th></th><th>Athlete</th><th>Best</th>${T.k ? `<th>MPH${S.test==="g40"?" (avg)":""}</th>` : ""}<th>Reps</th><th>Season PR</th><th title="Predicted 100 from today's best rep">≈ 100</th></tr></thead><tbody>
-    ${R.ranked.map(r=>`<tr class="${r.isPR?"tt-prrow":""}"><td class="tt-rank">${r.rank}</td><td class="nm"><a href="#a-${r.id}"><b>${esc(r.a.name)}</b></a>${r.a.level==="JH"?` <span class="muted">JH</span>`:""}${r.isPR?`<span class="tt-pr">PR</span><span class="tt-drop">−${r.drop.toFixed(2)} s</span>`:r.first?`<span class="tt-base">Baseline</span>`:""}</td>
+    ${R.ranked.map(r=>`<tr class="${r.isPR?"tt-prrow":""}"><td class="tt-rank">${r.rank}</td><td class="nm">${r.a.guest ? `<b>${esc(r.a.name)}</b> <span class="muted">coach</span>` : `<a href="#a-${r.id}"><b>${esc(r.a.name)}</b></a>`}${r.a.level==="JH"?` <span class="muted">JH</span>`:""}${r.isPR?`<span class="tt-pr">PR</span><span class="tt-drop">−${r.drop.toFixed(2)} s</span>`:r.first?`<span class="tt-base">Baseline</span>`:""}</td>
       <td class="tt-best">${fmtT(r.best)}</td>${T.k ? `<td class="tt-mph">${mphTxt(r.mph)}</td>` : ""}
       <td class="tt-reps">${r.reps.filter(x=>isFinite(num(x))).map(x=>{ const t = num(x); return Math.abs(t-r.best)<1e-9 ? `<span class="b">${fmtT(t)}</span>` : fmtT(t); }).join(" · ")}</td>
       <td class="mono">${fmtT(r.pr)}</td><td class="mono muted">${S.test==="fly10" ? fmtT(predict(r.best)[100].t) : "—"}</td></tr>`).join("")}</tbody></table></div>
