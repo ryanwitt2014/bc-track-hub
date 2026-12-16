@@ -2972,7 +2972,10 @@ let SIGN = JSON.parse(JSON.stringify(SIGNUPS_SEED));
 // Dec 4 (Coach Witt): in-season athletes from other sports who WILL run track. Counted on the team (relay pools, coverage, lineups)
 // even though they haven't done the Google Form; shown with a note on Sign-ups.
 const LATE_JOIN = {"hs-alex-glotzbach": "Basketball now · joins after the season"};
-function applyLateJoin(){ Object.entries(LATE_JOIN).forEach(([id, note]) => { SIGN[id] = Object.assign({}, SIGN[id], {gf:true, late:note}); }); }
+// Dec 16 (Coach Witt): back on the team. Counted as fully signed up (Final Forms + Google Form) no matter what the saved checklist says.
+const BACK_ON = {"hs-matthew-drake": "Back on the team (Dec 16)"};
+function applyLateJoin(){ Object.entries(LATE_JOIN).forEach(([id, note]) => { SIGN[id] = Object.assign({}, SIGN[id], {gf:true, late:note}); });
+  Object.entries(BACK_ON).forEach(([id, note]) => { SIGN[id] = Object.assign({}, SIGN[id], {ff:true, gf:true, late:note}); }); }
 applyLateJoin();
 let REC = {list: RECRUITS_SEED.map(r=>({...r})), contacts: []};
 let rf = {lv:"All", g:"All", gr:"All", sort:"heat", q:""}, rc = null, rcMsg = {kind:"",text:""}, rcDel = null;
