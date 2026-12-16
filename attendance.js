@@ -24,6 +24,11 @@ let SRC = null, DATA = {};
 // Attendance Coach Witt sends in chat (clipboard / text). Merged in (never removes anyone) and saved to the database
 // the first time a coach opens the Hub, so it shows everywhere (sheets, research, attendance %).
 const ATT_ADD = {
+  "2026-12-01": ["hs-harlo-holder","hs-elijah-justice","hs-donald-adams","hs-gavin-ellis","hs-chris-ingram","hs-gideon-fisher","hs-dietrich-payne",
+    "hs-adler-payne","hs-landon-dennis","hs-matthew-mckinnis","hs-parker-vanallen"],
+  "2026-12-03": ["hs-case-bramer","hs-landon-dennis","hs-chris-ingram","hs-gabe-holt","hs-gabe-ingram","hs-dietrich-payne","hs-matthew-mckinnis",
+    "hs-lillian-weigle","hs-adler-payne","hs-ella-stacy","hs-morgan-chapman","hs-laila-stewart","hs-maya-morales","hs-harlo-holder",
+    "hs-sam-fleming","hs-donald-adams","hs-gavin-ellis"],
   "2026-12-08": ["hs-maya-morales","hs-ella-stacy","hs-case-bramer","jh-claire-bauer","jh-eva-morales","jh-tynlee-becker","hs-dietrich-payne","hs-gabe-holt",
     "hs-elijah-justice","jh-wesley-weigle","jh-wyatt-kelp","jh-jorge-marcial","hs-lillian-weigle","jh-celie-bush","jh-mia-zimmerman","hs-landon-dennis",
     "hs-chris-ingram","hs-adler-payne","hs-gavin-ellis","jh-kaci-howard","hs-donald-adams","hs-amari-miller"],
