@@ -1,5 +1,5 @@
 /* ---- Christmas Break Challenge (Dec 14 · Coach Witt) ----
-   Pop-up for athletes up to 2 times a day (at least 4 hours apart) through Jan 5, plus a card on the Hub home.
+   Pop-up for athletes up to 2 times a day (at least 4 hours apart) through Jan 7, plus a card on the Hub home.
    The grade that gets the most new kids signed up wins cookies made by Coach Witt's wife after break.
    - Sign-ups are counted by the NEW kid's grade: a recruit counts once they're on the Hub roster
      (or marked "Joined" on Coaches > Recruiting list).
@@ -8,7 +8,7 @@
    - Coaches > Today > Break Challenge shows the scoreboard and who agreed to try a practice. */
 (function(){
 const XM_ID = "xmas-2026";
-const XM_UNTIL = new Date(2027, 0, 6);   // through Tue Jan 5
+const XM_UNTIL = new Date(2027, 0, 8);   // through Thu Jan 7 (no school Jan 5)
 const XM_GAP = 4 * 3600 * 1000;          // 2 pop-ups a day, at least 4 hours apart
 // Grade lists. "Name|other name|other name" lets the Hub match a kid who signs up under another spelling.
 const L = {
@@ -135,7 +135,7 @@ function body(){
               <select id="xm-ag-${gr}" aria-label="Boy or girl"><option value="B">Boy</option><option value="G">Girl</option></select>
               <button type="button" class="btn sm primary" onclick="XM.addName(${gr})">Add</button></div>`
             : `<button type="button" class="btn sm" onclick="XM.addOpen(${gr})">+ Add a name</button>`) : ""}</div>` : ""}</div>`; };
-  return `${isOn() ? `<div class="eyebrow">Coach Witt · ends Tue, Jan 5</div>
+  return `${isOn() ? `<div class="eyebrow">Coach Witt · ends Thu, Jan 7</div>
     <h2 id="xm-t">🎄 Christmas Break Challenge</h2>` : `<div class="eyebrow">Coach Witt</div><h2 id="xm-t">🦬 Recruit</h2>`}
     ${isOn() ? `<p class="xm-prize">The grade that gets the <b>most new kids signed up</b> wins <b>cookies made by Coach Witt's wife</b> when we're back from break! 🍪</p>
     ${isOn() ? `<div class="xm-board">${chips}</div>
@@ -213,7 +213,7 @@ function coachTab(){
         <div class="xm-cols"><div><div class="xm-h">Boys (${x.b.length})</div><ul>${x.b.map(a => `<li>${esc(a.name)}</li>`).join("") || `<li class="muted">None yet</li>`}</ul></div>
           <div><div class="xm-h">Girls (${x.gl.length})</div><ul>${x.gl.map(a => `<li>${esc(a.name)}</li>`).join("") || `<li class="muted">None yet</li>`}</ul></div></div>
         ${x.miss.length ? `<p class="note" style="margin:0 12px 10px">On the roster, no Google Form yet: ${x.miss.map(a => esc(a.name)).join(", ")}</p>` : ""}</details>`; }).join("")}`;
-  return `<p class="lede" style="margin:0 0 8px">Grade with the most new sign-ups wins cookies. Pop-up runs 2× a day for athletes through Jan 5.</p>
+  return `<p class="lede" style="margin:0 0 8px">Grade with the most new sign-ups wins cookies. Pop-up runs 2× a day for athletes through Jan 7.</p>
     <div class="tbl"><table><thead><tr><th>Place</th><th>Grade</th><th>Signed up</th><th>Will try a practice</th></tr></thead><tbody>
     ${B.map((x, i) => `<tr><td>${i + 1}</td><td>${ord(x.gr)}</td><td><b>${x.n}</b> of ${x.of}</td><td>${KIDS.filter(k => k.gr === x.gr && by[k.id] && !joined(k)).length}</td></tr>`).join("")}</tbody></table></div>
     ${formHTML}
@@ -245,7 +245,7 @@ window.XM = {
     const big = `<button type="button" class="btn primary xm-big" onclick="XM.all()">🦬 RECRUIT</button>`;
     if (!isOn()) return `<section class="panel xm-home">${big}<p class="note" style="margin:6px 0 0;text-align:center">See the kids we want out for track and who's in.</p></section>`;
     const B = board(), top = B[0], a = athlete();
-    return `<section class="panel xm-home">${big}<div class="bar"><div><div class="eyebrow">Ends Tue, Jan 5</div><h2 style="margin:0">🎄 Christmas Break Challenge</h2></div>
+    return `<section class="panel xm-home">${big}<div class="bar"><div><div class="eyebrow">Ends Thu, Jan 7</div><h2 style="margin:0">🎄 Christmas Break Challenge</h2></div>
       <button type="button" class="btn primary sm" onclick="XM.open()">Open</button></div>
       <p style="margin:8px 0 6px">Most new kids signed up wins cookies from Coach Witt's wife. 🍪${a && a.grade ? ` Bring your ${ord(+a.grade)} graders!` : ""}</p>
       <div class="xm-board">${B.map(x => `<span class="xm-chip${top.n > 0 && x.n === top.n ? " lead" : ""}${a && x.gr === +a.grade ? " mine" : ""}">${ord(x.gr)} <b>${x.n}</b></span>`).join("")}</div></section>`;

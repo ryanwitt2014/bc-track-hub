@@ -476,7 +476,7 @@ const ST_JH = {vol:["Home days are always optional.","sp-banner"],
   break:["Holiday: no required practices. Everything this week is optional; family and travel come first. Missed sessions are never made up.","sp-banner brk"],
   off:["Preseason.","sp-banner off"],
   none:["No junior high sessions this week (HS only). Nothing assigned.","sp-banner off"],
-  ea:["7th and 8th graders start Tue Dec 8 (Tue/Thu with the HS group). Distance kids run; sprint/jump kids do this session. 6th graders start Tue Jan 5.","sp-banner"],
+  ea:["7th and 8th graders start Tue Dec 8 (Tue/Thu with the HS group). Distance kids run; sprint/jump kids do this session. 6th graders start Thu Jan 7.","sp-banner"],
   tent:["6th graders start this week. Every JH athlete does the high school Tue/Thu session at the JH dose (low end of the reps).","sp-banner"]};
 const BLOCKS_JH = [
   {mo:"Stage 1 (Dev weeks 1–2)", t:"Posture + first steps", items:["Wall drives","Falling starts","Standing starts","Push the ground back, low first steps"]},
@@ -548,7 +548,7 @@ const SP_WEEKS_JH = [
  {n:1, start:"2026-11-30", focus:"No JH sessions (HS only)", st:"none", mo:"dec", note:"Nov 30 – Dec 6: high school conditioning only. No junior high sessions, nothing assigned, nothing to report.",
   days:{Mon:{k:"none"},Tue:{k:"none"},Wed:{k:"none"},Thu:{k:"none"},Fri:{k:"none"},Sat:{k:"none"},Sun:{k:"none"}}},
  {n:2, start:"2026-12-07", focus:"7th–8th start · movement + strength", st:"ea", mo:"dec", ea:true,
-  note:"7th and 8th graders start Tue Dec 8 (Tue/Thu with the HS group). Sprint/jump kids do this session; distance kids follow the Distance plan (easy run + strength). 6th graders start Tue Jan 5.",
+  note:"7th and 8th graders start Tue Dec 8 (Tue/Thu with the HS group). Sprint/jump kids do this session; distance kids follow the Distance plan (easy run + strength). 6th graders start Thu Jan 7.",
   days:{Mon:{k:"none"},Wed:{k:"none"},Fri:{k:"none"},Sat:{k:"none"},Sun:{k:"none"}},
   tue:{out:[WUJ,row("Movement stations: A-march, skips, wall drives, single-leg balance","8–10 min",{d:"amarch",i:"tech"}),       row("Introductory standing starts","3×10m",{d:"stand",r:RJ.acc,i:"near"}),JLIFT("JGA1","15 min"),COOL], in:null},
   thu:{out:[WUJ,row("Landing basics: snap-downs + squat jump and stick","2×4 / 2×3",{i:"tech",n:"Quiet landings, knees over toes. About 14 low contacts."}),row("Single-leg balance","2×15 s each leg",{i:"tech"}),JLIFT("JGA2","15 min"),COOL], in:null}},
@@ -563,7 +563,7 @@ const SP_WEEKS_JH = [
  {n:5, start:"2026-12-28", focus:"Winter break", st:"break", mo:"dec",
   days:{Mon:{k:"opt", tpl:"JBRK", total:"Optional", obj:"Winter break. Nothing assigned, nothing to report."},Tue:{k:"none"},Wed:{k:"none"},Thu:{k:"none"},Fri:{k:"none"},Sat:{k:"none"},Sun:{k:"none"}}},
  {n:6, dev:1, start:"2027-01-04", focus:"Dev Week 1 · movement foundations + onboarding", st:"tent", mo:"dec",
-  note:"6th graders start Tue Jan 5. Everyone does the same Tue/Thu session as the high school, at the JH dose.",
+  note:"6th graders start Thu Jan 7. Everyone does the same Tue/Thu session as the high school, at the JH dose.",
   days:{Mon:{k:"none"}},
   tue:{out:[row("General warm-up","8–10 min",{i:"tech"}),row("Dynamic mobility + coordination","5 min",{i:"tech"}),row("A-march, ankling + posture drills","5–8 min",{d:"amarch",i:"tech"}),
        row("Introductory acceleration","3–4 × 10m",{d:"stand",r:RJ.acc,i:"near",n:"Relaxed and controlled. Not timed."}),JLIFT("JA","15 min"),
@@ -1117,7 +1117,7 @@ function calendarView(){
       ${SP.sel!==defaultSel() ? `<button type="button" class="btn sm" onclick="SP.sel=null;render()">Today</button>` : ""}</div>
     <div class="${ST[w.st][1]}"><b>${esc(w.focus)}.</b> ${esc(w.note || ST[w.st][0])}${w.test ? " <b>Testing week:</b> times are logged with method, surface and indoor/outdoor." : ""}</div>
     <div class="sp-strip">${strip}</div>
-    ${sel ? dayCard(sel) : `<div class="panel"><p style="margin:0">${CUR_LV==="JH" ? "No junior high session on this day. 7th–8th graders start Tue Dec 8; 6th graders start Tue Jan 5." : "The program starts Tuesday, Dec 1."}</p></div>`}
+    ${sel ? dayCard(sel) : `<div class="panel"><p style="margin:0">${CUR_LV==="JH" ? "No junior high session on this day. 7th–8th graders start Tue Dec 8; 6th graders start Thu Jan 7." : "The program starts Tuesday, Dec 1."}</p></div>`}
     <details class="panel"><summary><b>All 13 weeks</b></summary><div class="sp-wkgrid" style="margin-top:8px">${SP_WEEKS.map((x,k)=>`<button type="button" class="sp-wk ${x.st==="break"?"brk":""}" aria-pressed="${k===wi}" onclick="SP.sel='${x.start < PROGRAM_START ? PROGRAM_START : iso(addDays(x.start,1))}';render()"><b>Wk ${x.n} · ${fmt(parseD(x.start < PROGRAM_START ? PROGRAM_START : x.start))}</b>${esc(x.focus)}</button>`).join("")}</div></details>`;
 }
 function drillCard(id){
@@ -1163,7 +1163,7 @@ function philViewJH(){
       <div class="cols">${[1,2,3].map(n=>`<div><h3 style="margin:0">${esc(LEVELS_JH[n].n)}</h3><div class="muted" style="font-size:13px">${esc(LEVELS_JH[n].typ)}</div><ul class="exp" style="margin:6px 0 0">${LEVELS_JH[n].focus.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`).join("")}</div></div>
     ${sprintWhyHTML(true)}
     <div class="cols"><div class="panel"><h2>The week</h2><div class="tbl"><table><tbody>${wk.map(([d,x,m])=>`<tr><td><b>${d}</b></td><td>${x}</td><td class="mono">${m}</td></tr>`).join("")}</tbody></table></div>
-        <p class="note" style="margin:8px 0 0">No JH sessions Nov 30 – Dec 6. <b>Dec 8–17: 7th and 8th graders start</b> (Tue/Thu: the same sessions as the high school at the JH dose; distance kids run the HS distance workout, sprinters do the HS sprint session, everyone lifts). Dec 21 – Jan 3: winter break, optional activity menu only. <b>6th graders start Tue Jan 5</b>. Voluntary days are optional, with no completion reporting and no selection advantage for attending.</p></div>
+        <p class="note" style="margin:8px 0 0">No JH sessions Nov 30 – Dec 6. <b>Dec 8–17: 7th and 8th graders start</b> (Tue/Thu: the same sessions as the high school at the JH dose; distance kids run the HS distance workout, sprinters do the HS sprint session, everyone lifts). Dec 21 – Jan 3: winter break, optional activity menu only. <b>6th graders start Thu Jan 7</b>. Voluntary days are optional, with no completion reporting and no selection advantage for attending.</p></div>
       <div class="panel"><h2>Indoor rules</h2><ul class="exp"><li>Hallway/gym space is about 40–60m <b>including</b> slowing down</li><li>Junior high indoor accelerations start at 5–15m, only with traction, clear lanes and stopping room</li><li>Never force longer sprints indoors. No max sprinting in unsafe hallways</li><li>Every coach-led day has an outdoor and indoor version with the same goal</li></ul></div></div>`;
 }
 function philView(){

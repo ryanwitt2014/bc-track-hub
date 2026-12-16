@@ -48,7 +48,7 @@ function overview(){
       ["Nov 30 – Dec 6","High school conditioning only","No JH sessions, nothing assigned. Play and stay active if you want."],
       ["Tue Dec 8 – Dec 17","<b>7th and 8th graders start</b> (Tue/Thu with the HS group)","Same sessions as HS at the JH dose: distance kids run the HS distance workout, sprinters do the HS sprint session (Timed Thursday too), everyone lifts together. 6th graders start after winter break."],
       ["Dec 21 – Jan 3","Winter break","No workouts, no reporting. Optional activity menu (tab above)."],
-      ["Tue Jan 5 → Feb 11","<b>Winter conditioning, everyone</b> (Tue/Thu)","<b>6th graders start Tue Jan 5.</b> Same HS sessions at the JH dose; 6th graders and newer kids take the lowest end. JH groups: Sprints (100–400) and Distance (800/1600)."],
+      ["Tue Jan 5 → Feb 11","<b>Winter conditioning, everyone</b> (Tue/Thu)","<b>6th graders start Thu Jan 7.</b> Same HS sessions at the JH dose; 6th graders and newer kids take the lowest end. JH groups: Sprints (100–400) and Distance (800/1600)."],
       ["Feb 15","Official practice",""],
       ["Mid-April → May 22","Competition + championships","Meets are the hard days. Athletes not continuing to championships get a positive season wrap-up."]]))
    + P("Seasons, not peaks", tbl(["Phase","When","Focus"], [["Foundation","Jan – Feb","Movement competency, aerobic development, acceleration, strength, event exploration"],["Development","Feb – Mar","Progressive speed, controlled aerobic quality, technique, event discovery"],

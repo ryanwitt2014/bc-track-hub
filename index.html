@@ -3620,7 +3620,7 @@ function winterAlign(){
     if (!src.some(i => i.lv==="HS" || isRunLine(i.t||""))) return;   // no HS distance workout posted that day
     const early = ds < WINTER_ALIGN.jh6;
     // 1. JH Distance mirrors HS: copy every HS line (and every shared run line) right after its source, tagged JH
-    const dose = {lv:"JH", t:`JH: same workout as the high school${early ? " (7th and 8th graders; 6th graders start Tue Jan 5)" : ""}, but NOT the high school volume: about half the minutes or reps (6th graders and newer runners less). Stop a rep early before you strain.`};
+    const dose = {lv:"JH", t:`JH: same workout as the high school${early ? " (7th and 8th graders; 6th graders start Thu Jan 7)" : ""}, but NOT the high school volume: about half the minutes or reps (6th graders and newer runners less). Stop a rep early before you strain.`};
     const dist = [dose];
     if (d.day==="Thu" && JH_SPEED_THU.includes(ds)) dist.splice(1, 0, {lv:"JH", t:"JH speed day: start with Timed Thursday with the sprinters (sprinter warm-up, 3 × 10m flies), then a short easy run, about 10–15 min. Skip the rest of today's distance workout."});
     src.forEach(i => { dist.push(i); if (i.lv==="HS" || (!i.lv && isRunLine(i.t||""))) dist.push(Object.assign({}, i, {lv:"JH"})); });
@@ -7114,7 +7114,7 @@ const views = {
           ${MD.phases.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table></div></div>
         <div class="panel"><h2>Junior high: same workout, different dosage, individualized pace</h2>
           <p style="margin:0 0 8px">JH runners train with the same drills, words, and lifts as the high school, at JH volume. An elite 7th or 8th grader keeps progressing, a new 6th grader isn't overwhelmed, and everyone shows up to freshman year already knowing the system.</p>
-          <p class="sp-banner" style="margin:0 0 8px"><b>2026–27 JH dates:</b> no JH sessions Nov 30 – Dec 6 · <b>7th–8th graders start Tue Dec 8</b> (Tue/Thu) · winter break Dec 21 – Jan 3 (optional) · <b>6th graders start Tue Jan 5</b>. Winter Tue/Thu: JH does the HS sessions at the JH dose (fewer reps, less time); 800 runners run distance Tuesday and Timed Thursday on Thursday. Full plan: <a href="#jhprogram">JH Program</a>.</p>
+          <p class="sp-banner" style="margin:0 0 8px"><b>2026–27 JH dates:</b> no JH sessions Nov 30 – Dec 6 · <b>7th–8th graders start Tue Dec 8</b> (Tue/Thu) · winter break Dec 21 – Jan 3 (optional) · <b>6th graders start Thu Jan 7</b>. Winter Tue/Thu: JH does the HS sessions at the JH dose (fewer reps, less time); 800 runners run distance Tuesday and Timed Thursday on Thursday. Full plan: <a href="#jhprogram">JH Program</a>.</p>
           <div class="tbl"><table><thead><tr><th>Level</th><th>Who</th><th>Easy run</th><th>Long run</th></tr></thead><tbody>
             <tr><td><b>Developing [C]</b></td><td>New runners, limited training history, other-sport athletes, run/walk welcome</td><td class="mono">10–15 min or run/walk</td><td class="mono">15–20 min</td></tr>
             <tr><td><b>Intermediate [B]</b></td><td>Basic running foundation; handles consistent easy running</td><td class="mono">15–25 min</td><td class="mono">20–30 min</td></tr>
@@ -7576,8 +7576,8 @@ function jh26Media(){   // same look as the JH XC History page: a photo panel an
 // To change it: edit NUDGE (new id = shows again right away). It stops showing after "until". Coaches never see it.
 const NUDGE = {id:"no-cond-dec17", until:"2026-12-20T23:59:00",
   title:"No conditioning Thursday 12/17 📚",
-  body:"<b>NO CONDITIONING Thursday 12/17</b> because of finals. Good luck on your exams!<br><br>Our next practice is after winter break on <b>Tuesday, January 5</b>. 6th graders will be joining us that day too, so welcome to our newest Bison!<br><br>Over break, check the Track Hub for workout ideas to stay sharp. Questions? Email Coach Witt at <a href=\"mailto:rwitt@benton.k12.in.us\">rwitt@benton.k12.in.us</a>.<br><br>Have a great break! 💚💛",
-  share:"No track conditioning Thursday 12/17 (finals). Next practice is Tuesday, January 5 after winter break, and 6th graders join us that day!"};
+  body:"<b>NO CONDITIONING Thursday 12/17</b> because of finals. Good luck on your exams!<br><br>Our next practice is after winter break on <b>Thursday, January 7</b>. 6th graders will be joining us that day too, so welcome to our newest Bison!<br><br>Over break, check the Track Hub for workout ideas to stay sharp. Questions? Email Coach Witt at <a href=\"mailto:rwitt@benton.k12.in.us\">rwitt@benton.k12.in.us</a>.<br><br>Have a great break! 💚💛",
+  share:"No track conditioning Thursday 12/17 (finals). Next practice is Thursday, January 7 after winter break, and 6th graders join us that day!"};
 function nudgeKey(){ const d = new Date(); return NUDGE.id + "|" + d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate(); }
 function maybeNudge(){
   try {
@@ -8163,15 +8163,15 @@ if (SB) {
 <script src="reportcard.js?v=12-06a"></script>
 <script src="runsheet.js?v=12-15b"></script>
 <script src="intelligence.js?v=12-01a"></script>
-<script src="sprints.js?v=12-15b"></script>
+<script src="sprints.js?v=12-16a"></script>
 <script src="sprint2.js?v=12-10c"></script>
 <script src="seasoncal.js?v=12-10e"></script>
 <script src="exlib.js?v=12-03w"></script>
-<script src="jh.js?v=12-14a"></script>
+<script src="jh.js?v=12-16a"></script>
 <script src="throws.js?v=12-15b"></script>
 <script src="legacy.js?v=11-30p"></script>
 <script src="goals.js?v=12-06c"></script>
-<script src="xmas.js?v=12-14e"></script>
+<script src="xmas.js?v=12-16a"></script>
 <script src="results2026.js?v=12-07b"></script>
 <script src="xc2026.js?v=12-06v"></script>
 <script src="hs2026.js?v=12-08r"></script>
