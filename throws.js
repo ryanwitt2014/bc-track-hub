@@ -331,6 +331,7 @@ function dayPlan(ds, lv){
   const dn = DAYN[(parseD(ds).getDay()+6)%7], J = lv==="JH";
   if (J && ds < JH78) return {ds, w, dn, k:"none", title:"Junior high starts Tue Dec 8", note:"7th–8th graders start Tue Dec 8; 6th graders after winter break (Tue Jan 5)."};
   const base = {ds, w, dn, ph:phOf(ds)};
+  if (typeof DAY_OFF!=="undefined" && DAY_OFF[ds]) return Object.assign(base, {k:"home", tpl: J ? "JHA" : "HB", title:"No practice (finals)", alt:"MOB", dayOff: DAY_OFF[ds]});   // Dec 17: not coach-led
   if (dn==="Sun") return Object.assign(base, {k:"rest", title:"Rest"});
   if (w.brk) {
     if (dn==="Tue") return Object.assign(base, {k:"home", tpl: J ? "JHA" : "HA", title:(J?"JH ":"") + "Home Strength A", alt:"MOB"});
@@ -498,6 +499,7 @@ function dayCard(p, lv){
       ${A ? `<details class="sp-tech"><summary><b>Or: ${esc(A.n)}</b> · ${esc(A.dur)}</summary>${stepsHTML(A, p.ds+"-alt")}</details>` : ""}
       <p class="note" style="margin:4px 0 0">Optional and voluntary. Don't stack extra sessions to "make up" work: more isn't better. Stop if anything hurts and tell your coach or athletic trainer.</p>${doneHTML(p.ds, lv)}`;
   } else body = `<p style="margin:0">${p.k==="none" ? esc(p.note||"") : "No assigned workout. Rest, or a comfortable walk."}${p.note && p.k!=="none" ? ` <b>${esc(p.note)}</b>` : ""}</p>`;
+  if (p.dayOff && typeof offBanner==="function") body = offBanner(p.dayOff) + body;
   return `<div class="panel sp-daycard"><div class="sp-dhead"><div><div class="sp-ddate">${parseD(p.ds).toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"})} · Week ${p.w.n} · Phase ${p.ph?p.ph.n:"–"}</div>
       <span class="sp-lb ${L[1]}">${esc(L[0])}</span></div></div>
     <h2 class="sp-dtitle">${esc(p.title)}</h2>${facts}${body}</div>`;

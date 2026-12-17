@@ -231,6 +231,7 @@ GP.hubCard = a => GP.panel(a, true);
 const SEEN_LS = "hub-goal-seen";
 function maybePop(){
   try {
+    if (typeof popPaused==="function" && popPaused()) return;   // Dec 17: paused while the no-practice pop-up is live
     if (typeof me==="undefined" || !me || canPost || (typeof coachOK==="function" && coachOK()) || /^(coach:|c:)/.test(me)) return;
     const a = A(me), s = a && sentTo(a.id); if (!s || !s.id || document.getElementById("nudge")) return;
     if (localStorage.getItem(SEEN_LS) === s.id) return;

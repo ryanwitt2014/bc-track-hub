@@ -938,6 +938,7 @@ function dayInfo(wi, dn){
     else if (ov.k==="rest") b = {k:"rest"};
     if (ov.note) b.cnote = ov.note;
   }
+  if (typeof DAY_OFF!=="undefined" && DAY_OFF[ds]) b = {k:"closed", tpl:"TA", alts:["RC","GFB"], total: IND.TA.dur, obj:"No practice today (finals). Not coach-led. Drills at home only if you want to.", dayOff: DAY_OFF[ds]};
   if (b.k==="none") return null;
   return Object.assign(b, {wi: b.fromWi ?? wi, ownWi: wi, w: SP_WEEKS[b.fromWi ?? wi], dn, ds, date: parseD(ds)});
 }
@@ -1027,6 +1028,7 @@ function dayCard(i){
       ${doneHTML(i.ds)}`;
   } else if (i.k==="meet") body = `<p style="margin:0">Meet day: follow your coach's meet-day plan. No extra workout.</p>`;
   else body = `<p style="margin:0">No assigned workout. Optional comfortable walk or normal daily activity.${i.note?` <b>${esc(i.note)}</b>`:""}</p>`;
+  if (i.dayOff && typeof offBanner==="function") body = offBanner(i.dayOff) + body;
   return `<div class="panel sp-daycard"><div class="sp-dhead"><div><div class="sp-ddate">${i.date.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"})}</div>
       <span class="sp-lb ${L[1]}">${esc(L[0])}</span>${i.movedFrom ? ` <span class="sp-lb lb-opt">Moved from ${fmt(parseD(i.movedFrom))}</span>` : ""}</div></div>
     <h2 class="sp-dtitle">${CUR_LV==="HS"?`<span class="sp-hl hl-${hlOf(i).toLowerCase()}">${hlOf(i)}</span> `:""}${esc(dayTitle(i))}</h2>
@@ -1438,6 +1440,7 @@ SP.inject = function(w, opt){
     const i = dayInfo(wi, dn); if (!i) return;
     let d = copy.days.find(x=>x.day===dn);
     if (!d) { d = {day:dn, focus:"", all:[], groups:{}, combos:[], gfocus:{}}; copy.days.push(d); }
+    if (i.dayOff) { d.off = i.dayOff; d.sess = {HS:{kind:"nopr"}, JH:{kind:"nopr"}}; }   // Dec 17: no-practice day banner on the Train page
     const L = lab(i), F = dayFacts(i);
     const head = P ? {t: i.k==="rest" ? "Rest" : isCoachLed(i) ? `${CUR_LV==="HS"?hlOf(i)+" · ":""}${L[0]} · ${dayTitle(i)} · ${F.dur}` : `${L[0]} (optional, at home) · ${dayTitle(i)} · ${F.dur} · RPE ${F.rpe}. Full steps on the hub.`, lv:LV} : i.k==="rest" ? {t:"Rest · Full rest", lv:LV} : {t:`${L[0]} · ${dayTitle(i)} · ${F.dur}${isCoachLed(i) ? "" : " · RPE " + F.rpe} → full details, checklist and your group on the Sprints, Hurdles & Jumps page`, link:"#sprints", lv:LV};
     let items = [head];

@@ -842,6 +842,14 @@ button.abbr::after{content:"ⓘ";font-size:.75em;margin-left:2px;color:var(--gol
 .ndg-card{background:var(--surface);color:var(--fg);border-radius:16px;max-width:420px;width:100%;padding:22px 20px 18px;border-top:6px solid var(--gold);box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .ndg-card h2{margin:4px 0 8px;font-size:26px}
 .ndg-card p{margin:0 0 16px;font-size:17px;line-height:1.45}
+.ndg-card.ndg-big{max-width:560px;padding:26px 24px 22px;border-top-width:10px}
+.ndg-big h2{font-size:32px;line-height:1.15}.ndg-big p{font-size:19px}
+.ndg-alert{background:#b3261e;color:#fff;border-radius:10px;padding:12px 14px;margin:0 0 12px;font:800 22px/1.2 var(--body);text-align:center;letter-spacing:.02em}
+.ndg-big .ndg-btns .btn{font-size:18px;padding:12px 18px}
+.ndg-card.ndg-big{max-height:calc(100vh - 40px);overflow:auto}
+.day-off{background:#b3261e;color:#fff;border-radius:12px;padding:16px 14px;margin:0 0 12px;text-align:center}
+.day-off b{display:block;font:900 28px/1.15 var(--body);letter-spacing:.02em;text-transform:uppercase}
+.day-off span{display:block;margin-top:6px;font-size:15px;font-weight:600}
 .ndg-btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 /* Film Study pop-up */
 .xm-big{display:block;width:100%;font-size:22px;font-weight:900;letter-spacing:.08em;padding:14px;margin:0 0 10px}
@@ -2410,8 +2418,11 @@ function drillHTML(text){
   list.sort((a,b)=>low.indexOf(a.toLowerCase())-low.indexOf(b.toLowerCase()));
   return `<details class="lift"><summary>How to</summary><div class="lb">${list.map(n=>`<div style="margin:0 0 4px"><b>${esc(n)}</b>: <span class="sub">${esc(EX[n].cue)}</span></div>`).join("")}</div></details>`;
 }
+// Dec 17 (Coach Witt): days with no practice. The training pages show a big red banner and the day is NOT coach-led.
+const DAY_OFF = {"2026-12-17":"NO PRACTICE DUE TO FINALS"};
+const offBanner = t => `<div class="day-off" role="alert"><b>${esc(t)}</b><span>Not coach-led today. Anything on this page is optional, on your own.</span></div>`;
 // Session info on a day (Dec–Feb winter plan): coach-led vs on your own, voluntary, session type
-const SESS_K = {coach:["Coach-led · voluntary","ss-coach"], coachq:["Coach-led if school is open","ss-coach"], tent:["Coach-led · voluntary","ss-coach"], early:["Coach-led · 7th–8th graders","ss-coach"], off:["No JH session (HS only)","ss-rest"], indep:["On your own · voluntary","ss-indep"], break:["Winter break · optional","ss-break"], spring:["Spring break · on your own","ss-break"], official:["Official practice","ss-off"], meet:["Meet day","ss-meet"], rest:["Rest day","ss-rest"]};
+const SESS_K = {nopr:["Not coach-led · no practice","ss-rest"], coach:["Coach-led · voluntary","ss-coach"], coachq:["Coach-led if school is open","ss-coach"], tent:["Coach-led · voluntary","ss-coach"], early:["Coach-led · 7th–8th graders","ss-coach"], off:["No JH session (HS only)","ss-rest"], indep:["On your own · voluntary","ss-indep"], break:["Winter break · optional","ss-break"], spring:["Spring break · on your own","ss-break"], official:["Official practice","ss-off"], meet:["Meet day","ss-meet"], rest:["Rest day","ss-rest"]};
 const sessOf = (d, lv) => (d && d.sess && d.sess[lv==="Both"?"HS":lv]) || null;
 const isCoachLed = (d, lv) => { const s = sessOf(d, lv); return !!s && (s.kind==="coach" || s.kind==="coachq" || s.kind==="official" || s.kind==="tent" || s.kind==="early"); };
 function sessBadge(d, lv){
@@ -2420,6 +2431,7 @@ function sessBadge(d, lv){
 }
 const DIST_G = ["Distance","Mid Distance"];
 function sessInfo(d, lv, g){
+  if (d && d.off) return offBanner(d.off);
   const S = sessOf(d, lv); if (!S) return "";
   const bits = [], ttl = g && g!=="All" && !DIST_G.includes(g) ? (gFocus(d, g, lv) || "") : S.title;   // session titles are written for distance; other groups show their own focus
   if (ttl && S.kind!=="rest") bits.push(`<span><b>${esc(ttl)}</b>${S.cls ? " · " + esc(S.cls) : ""}</span>`);
@@ -3521,11 +3533,19 @@ function normDistWarm(){
     }); }));
   practiceFlow();   // Dec 14: dated whole-team order (before winterAlign so JH + 800 runners mirror it)
   winterAlign();
+  dayOffMark();
   threeSets();   // after winterAlign: it moves Distance combos into the groups, so the 3-set pass has to see those lines too
   scrubRules();
 }
 // Dec 3 + week of Dec 7: no jump-and-stick, no pogos, all 3 sets, weighted glute bridge (every non-sprint group, groups AND combos).
 // Dec 7 (Coach Witt): Tue Dec 8 every lift is the same 3-set Team Lift (sprints, distance, throws; HS and JH).
+function dayOffMark(){   // Dec 17: flag no-practice days and drop their coach-led tag (HS and JH)
+  (WORKOUTS||[]).forEach(w => (w.days||[]).forEach(d => { let ds = ""; try { ds = iso(dayDate(w, d.day)); } catch(e) { return; }
+    if (!DAY_OFF[ds]) return; d.off = DAY_OFF[ds];
+    if (d.sess) Object.keys(d.sess).forEach(l => { if (d.sess[l]) d.sess[l] = Object.assign({}, d.sess[l], {kind:"nopr"}); });
+    else d.sess = {HS:{kind:"nopr"}, JH:{kind:"nopr"}};
+  }));
+}
 function threeSets(){
   const teamLift = i => { const t = i.t||"", m = t.match(/^((?:\[[^\]]+\]\s*)*)(.*)$/), body = m[2];
     return (/^(weight room|strength|team lift|distance strength|home strength|jh strength|first day in the weight room|lift\b)/i.test(body) || (liftCode(body) && !isRunLine(t))) && !/^athletic development/i.test(body)
@@ -7603,6 +7623,8 @@ const NUDGE = {id:"no-cond-dec17", until:"2026-12-20T23:59:00",
   title:"No conditioning Thursday 12/17 📚",
   body:"<b>NO CONDITIONING Thursday 12/17</b> because of finals. Good luck on your exams!<br><br>Our next practice is after winter break on <b>Thursday, January 7</b>. 6th graders will be joining us that day too, so welcome to our newest Bison!<br><br>Over break, check the Track Hub for workout ideas to stay sharp. Questions? Email Coach Witt at <a href=\"mailto:rwitt@benton.k12.in.us\">rwitt@benton.k12.in.us</a>.<br><br>Have a great break! 💚💛",
   share:"No track conditioning Thursday 12/17 (finals). Next practice is Thursday, January 7 after winter break, and 6th graders join us that day!"};
+// Dec 17 (Coach Witt): while NUDGE is live, every other pop-up (goals, film study, recruiting) is paused so kids only get this one.
+function popPaused(){ try { return !!NUDGE && new Date() <= new Date(NUDGE.until); } catch(e) { return false; } }
 function nudgeKey(){ const d = new Date(); return NUDGE.id + "|" + d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate(); }
 function maybeNudge(){
   try {
@@ -7610,7 +7632,7 @@ function maybeNudge(){
     if (localStorage.getItem("hub-nudge") === nudgeKey() || document.getElementById("nudge")) return;
     localStorage.setItem("hub-nudge", nudgeKey());
     const el = document.createElement("div"); el.id = "nudge";
-    el.innerHTML = `<div class="ndg-card" role="dialog" aria-modal="true" aria-labelledby="ndg-t"><div class="eyebrow">Coach Witt</div><h2 id="ndg-t">${esc(NUDGE.title)}</h2><p>${NUDGE.body}</p>
+    el.innerHTML = `<div class="ndg-card ndg-big" role="dialog" aria-modal="true" aria-labelledby="ndg-t"><div class="ndg-alert">🚫 NO PRACTICE TODAY</div><div class="eyebrow">Coach Witt</div><h2 id="ndg-t">${esc(NUDGE.title)}</h2><p>${NUDGE.body}</p>
       <div class="ndg-btns">${navigator.share ? `<button type="button" class="btn" id="ndg-share">Send to a friend</button>` : ""}<button type="button" class="btn primary" id="ndg-ok">Got it</button></div></div>`;
     document.body.appendChild(el);
     const close = () => el.remove();
@@ -7638,6 +7660,7 @@ const FILMV = {};   // one "play" / "done" per video per page load
 function filmVid(v, act){ if (FILMV[act]) return; FILMV[act] = 1; filmLog(act); }
 function maybeFilm(){
   try {
+    if (popPaused()) return;
     if (!FILMPOP || new Date() > new Date(FILMPOP.until) || canPost || coachOK() || /^(coach:|c:)/.test(me||"")) return;
     if (document.querySelector(".ndg-card") || document.getElementById("filmpop")) return;
     const d = new Date(), day = d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate(), seen = localStorage.getItem("hub-film") || "";
@@ -8193,15 +8216,15 @@ if (SB) {
 <script src="reportcard.js?v=12-06a"></script>
 <script src="runsheet.js?v=12-15b"></script>
 <script src="intelligence.js?v=12-01a"></script>
-<script src="sprints.js?v=12-16a"></script>
+<script src="sprints.js?v=12-17a"></script>
 <script src="sprint2.js?v=12-10c"></script>
 <script src="seasoncal.js?v=12-10e"></script>
 <script src="exlib.js?v=12-03w"></script>
 <script src="jh.js?v=12-16a"></script>
-<script src="throws.js?v=12-15b"></script>
+<script src="throws.js?v=12-17a"></script>
 <script src="legacy.js?v=11-30p"></script>
-<script src="goals.js?v=12-06c"></script>
-<script src="xmas.js?v=12-16b"></script>
+<script src="goals.js?v=12-17a"></script>
+<script src="xmas.js?v=12-17a"></script>
 <script src="results2026.js?v=12-07b"></script>
 <script src="xc2026.js?v=12-06v"></script>
 <script src="hs2026.js?v=12-08r"></script>

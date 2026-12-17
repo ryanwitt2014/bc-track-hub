@@ -164,6 +164,7 @@ function show(all){
 }
 function maybe(){
   try {
+    if (typeof popPaused==="function" && popPaused()) return;   // Dec 17: paused while the no-practice pop-up is live
     if (!isOn() || !isCoachView()) return;   // Dec 16 (Coach Witt): coaches only now; recruiting is off for kids
     if (typeof lockId === "function" && lockId()) return;
     if (document.getElementById("xmpop")) return;
